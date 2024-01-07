@@ -13,6 +13,8 @@ import java.util.Vector;
 import javax.microedition.khronos.egl.EGLConfig;
 import javax.microedition.khronos.opengles.GL10;
 
+import org.xml.sax.helpers.ParserFactory;
+
 import shnoodI.Common.Ball;
 import shnoodI.Common.Collision;
 import shnoodI.Common.CollisionBallToBallReaction;
@@ -32,6 +34,7 @@ import shnoodI.Logic.ShnoodIPhysics;
 
 //import android.R;
 import android.R.color;
+import android.R.string;
 import android.content.Context;
 import android.graphics.Color;
 import android.graphics.PointF;
@@ -42,14 +45,12 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 	private TexFont2 fnt;
 	private Context mContext;
 	private Quad qd;
+	
 	private int texIDBallPlane;
 	private int texIDQuadPlane;
 	private int texIDButtonArrowPlane;
 
-	//private float angle;
-	//private Random rand;
-
-
+	
 	public ShnoodIGame game;
 	private double fps = 40;
 	long LastRenderTimeStamp = 0;
@@ -63,6 +64,7 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 //	buttonRotateMediumLeft
 //	buttonRotateMediumRight
 //	buttonFireCue
+//  rulerFireStrength	
 	public ControllerButton buttonRotateStrongLeft;
 	public ControllerButton buttonRotateStrongRight;
 	public ControllerButton buttonRotateMediumLeft;
@@ -154,8 +156,8 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		}
 		
 		
-		double rotateAngleMedium = Math.PI / 1800;
-		double rotateAngleFast = Math.PI / 120;
+		double rotateAngleMedium = Math.PI / 3000;
+		double rotateAngleFast = Math.PI / 180;
 
 		if (buttonRotateStrongLeft.IsPressed) 
 			game.rotatePickReleaseRight(rotateAngleFast);
@@ -167,10 +169,19 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 			game.rotatePickReleaseLeft(rotateAngleFast);
 		if (buttonFireCue.IsPressed)
 		{
+			double maxCueHitSpeed = 200f;
+			
 			buttonFireCue.ReleaseButton();
+			
+			vector2d pickReleasen = vector2dStatic.Sub(game.release, game.pick).Normal();
+			
+			vector2d cueNewSpeed = vector2dStatic.Scale(pickReleasen, maxCueHitSpeed * rulerFireStrength.Position);
+			
+			game.pick = new vector2d(0,0);
+			game.release = new vector2d(cueNewSpeed);
+			
 			game.FireCue();
 		}
-		
 
 	}
 
@@ -373,6 +384,7 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 
 		DrawGLESRuler(gl, rulerFireStrength);
 		
+		
 //		String s1 = "<<";
 //		fnt.SetCursor((int)buttonRotateStrongLeft.Location.X, (int)buttonRotateStrongLeft.Location.Y);
 //		fnt.SetPolyColor(1.0f, 0.0f, 1.0f);
@@ -520,25 +532,50 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		
 	}
 	private void DrawGLESRuler(GL10 gl, ControllerRuler ruler) {
-		gl.glLoadIdentity();
-		gl.glBindTexture(GL10.GL_TEXTURE_2D, texIDButtonArrowPlane);
-		float r = (float)ruler.Position * (float)ruler.Length * 0.1f;
-		float x = (float)(ruler.Location.X + Math.cos(ruler.Direction) * r);
-		float y = (float)(ruler.Location.Y + Math.sin(ruler.Direction) * r);
-		gl.glTranslatef(x, y, 0.0f);
+//		gl.glLoadIdentity();
+//		gl.glBindTexture(GL10.GL_TEXTURE_2D, texIDButtonArrowPlane);
+//		float r = (float)ruler.Position * (float)ruler.Length;
+//		float x = (float)(ruler.Location.X + Math.cos(ruler.Direction) * r);
+//		float y = (float)(ruler.Location.Y + Math.sin(ruler.Direction) * r);
+//		gl.glTranslatef(x, y, 0.0f);
+//		
+//		//gl.glScalef((float)p.Radious * 0.1f,(float)p.Radious * 0.1f,1.0f);
+//		gl.glScalef(1.0f,r * 0.1f,1.0f);
+//		
+//		int color = ruler.getCurrentRulerColor();
+//		gl.glColor4f((float)Color.red(color) / 255.0f, 
+//					 (float)Color.green(color) / 255.0f, 
+//					 (float)Color.blue(color) / 255.0f,
+//					 (float)Color.alpha(color) / 255.0f);
+//		
+//		gl.glRotatef((float)(ruler.Direction / Math.PI * 180f),0.0f,0.0f,1.f);
+//		
+//		qd.draw(gl);
 		
-		//gl.glScalef((float)p.Radious * 0.1f,(float)p.Radious * 0.1f,1.0f);
-		gl.glScalef(1.0f,r * 0.1f,1.0f);
 		
-		int color = ruler.getCurrentRulerColor();
-		gl.glColor4f((float)Color.red(color) / 255.0f, 
-					 (float)Color.green(color) / 255.0f, 
-					 (float)Color.blue(color) / 255.0f,
-					 (float)Color.alpha(color) / 255.0f);
+		vector2d rv1 = ruler.Location;
+		vector2d rv2 = (new vector2d(1,0)).Scale(ruler.Length * ruler.Position).RotateLeft(ruler.Direction);
+		vector2d rvt = vector2dStatic.Add(rv1, rv2);
 		
-		gl.glRotatef((float)(ruler.Direction / Math.PI * 180f),0.0f,0.0f,1.f);
+		DrawGLESArrow(gl, rv1, rvt, ruler.Width, ruler.getCurrentRulerColor(), false, 0.5f);
 		
-		qd.draw(gl);
+//		float r = (float)ruler.Position * (float)ruler.Length;
+//		float x = (float)(ruler.Location.X + Math.cos(ruler.Direction) * r);
+//		float y = (float)(ruler.Location.Y + Math.sin(ruler.Direction) * r);
+//		gl.glTranslatef(x, y, 0.0f);
+//		
+//		//gl.glScalef((float)p.Radious * 0.1f,(float)p.Radious * 0.1f,1.0f);
+//		gl.glScalef(1.0f,r * 0.1f,1.0f);
+//		
+//		int color = ruler.getCurrentRulerColor();
+//		gl.glColor4f((float)Color.red(color) / 255.0f, 
+//					 (float)Color.green(color) / 255.0f, 
+//					 (float)Color.blue(color) / 255.0f,
+//					 (float)Color.alpha(color) / 255.0f);
+//		
+//		gl.glRotatef((float)(ruler.Direction / Math.PI * 180f),0.0f,0.0f,1.f);
+//		
+//		qd.draw(gl);
 		
 	}
 
@@ -580,19 +617,19 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		//gl.glRotatef(angle,0.0f,0.0f,1.f);
 		qd.draw(gl);
 	}
-	private void DrawGLESArrow(GL10 gl, vector2d p1, vector2d p2, float tipSize, int color, Boolean ratioToLength, double angle) {
+	private void DrawGLESArrow(GL10 gl, vector2d p1, vector2d p2, float tipSize, int color, Boolean ratioToLength, double arrowTipOpenAngle) {
 		DrawGLESLine(gl, p1.getPointF(), p2.getPointF(), color);//draw main line
 		if (ratioToLength)
 		{
 			vector2d tipTemplate = vector2d.Sub(p2, p1).Scale(tipSize).RotateLeft(Math.PI);
-			DrawGLESLine(gl, p2.getPointF(), vector2d.Add(p2, vector2d.RotateLeft(tipTemplate, angle)).getPointF(), color);//draw left tip
-			DrawGLESLine(gl, p2.getPointF(), vector2d.Add(p2, vector2d.RotateRight(tipTemplate, angle)).getPointF(), color);//draw left tip
+			DrawGLESLine(gl, p2.getPointF(), vector2d.Add(p2, vector2d.RotateLeft(tipTemplate, arrowTipOpenAngle)).getPointF(), color);//draw left tip
+			DrawGLESLine(gl, p2.getPointF(), vector2d.Add(p2, vector2d.RotateRight(tipTemplate, arrowTipOpenAngle)).getPointF(), color);//draw left tip
 		}
 		else
 		{
 			vector2d tipTemplate = vector2d.Sub(p2, p1).Normal().Scale(tipSize).RotateLeft(Math.PI);
-			DrawGLESLine(gl,p2.getPointF(), vector2d.Add(p2, vector2d.RotateLeft(tipTemplate, angle)).getPointF(), color);//draw left tip
-			DrawGLESLine(gl, p2.getPointF(), vector2d.Add(p2, vector2d.RotateRight(tipTemplate, angle)).getPointF(), color);//draw left tip
+			DrawGLESLine(gl,p2.getPointF(), vector2d.Add(p2, vector2d.RotateLeft(tipTemplate, arrowTipOpenAngle)).getPointF(), color);//draw left tip
+			DrawGLESLine(gl, p2.getPointF(), vector2d.Add(p2, vector2d.RotateRight(tipTemplate, arrowTipOpenAngle)).getPointF(), color);//draw left tip
 		}
 	}
 
@@ -625,8 +662,8 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 
 	private void SetGameUI(int width, int height) {
 		
-		float tableWidthToSurfaceWidthRatio = 0.95f; //tableWidthToSurfaceWidthRatio
-		float tableHeightToSurfaceHeightRatio = 0.95f; //tableHeightToSurfaceHeightRatio
+		float tableWidthToSurfaceWidthRatio = 0.92f; //tableWidthToSurfaceWidthRatio
+		float tableHeightToSurfaceHeightRatio = 0.93f; //tableHeightToSurfaceHeightRatio
 		
 		float maxButtonRadious = (1f- tableHeightToSurfaceHeightRatio) *  height / 2f;
 		
@@ -643,7 +680,13 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		buttonRotateStrongRight = new ControllerButton(buttonRotateStrongRightLocation, maxButtonRadious* 0.8f, Color.YELLOW, Color.DKGRAY, (float)Math.PI);
 		
 		
-		rulerFireStrength = new ControllerRuler(new vector2d(tableWidthToSurfaceWidthRatio * width,  tableHeightToSurfaceHeightRatio * height),  height * tableHeightToSurfaceHeightRatio, 0.5f, Color.WHITE, Color.BLACK, Math.PI / 2);
+		rulerFireStrength = new ControllerRuler(new vector2d(tableWidthToSurfaceWidthRatio * width + (1-tableWidthToSurfaceWidthRatio) * width / 2f, tableHeightToSurfaceHeightRatio * height - (1-tableHeightToSurfaceHeightRatio) * height),
+												height * tableHeightToSurfaceHeightRatio,
+												0.5f,
+												Color.RED,
+												Color.BLUE,
+												-Math.PI / 2.0f,
+												(1-tableWidthToSurfaceWidthRatio) * width / 2f);
 		
 		
 		InitGame((int)((float)width * tableWidthToSurfaceWidthRatio), (int)((float)height * tableHeightToSurfaceHeightRatio));
@@ -655,9 +698,10 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 
 	public void InitGame(int width, int height)
 	{
-		double ballSize = 10;
+		double ballSize = 13;
 		Integer startHP = 100;
-
+		int playerBallRackWidth = 3;
+		
 		game = new ShnoodIGame();
 		game.friction = 0.01;
 		game.ballPeakHealth = startHP;
@@ -668,17 +712,13 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		game.currentCollision = new Collision();
 		double PotSize = (double)ballSize * 1.45f;
 
-		//		Ball cue = game.BallSet_Single(ballSize, startHP, new PointF(game.maxX / 2, game.maxY - 20 * (int)ballSize), Color.WHITE);
-		//		game.bd.add(cue);
-
-
-
+		
 		for (Integer i = 0; i < game.turnQueue.Count(); i++)
 		{
 			Player p = (Player)game.turnQueue.turn.toArray()[i];
 
 			PointF location = new PointF(game.maxX / (game.turnQueue.Count() + 1) * (i + 1) , 6 * (int)ballSize);
-			Vector<Ball> playerNBalls = game.BallSet_Snooker(4, ballSize, startHP, location, p.Color);
+			Vector<Ball> playerNBalls = game.BallSet_Snooker(playerBallRackWidth, ballSize, startHP, location, p.Color);
 			p.OwnedBalls = playerNBalls;
 
 			game.bd.addAll(playerNBalls);
@@ -687,7 +727,8 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		//Ball cue = game.BallSet_Single(ballSize, startHP, new PointF(game.maxX / 2, game.maxY - 20 * (int)ballSize), Color.WHITE);
 		//Ball cue = game.BallSet_Single(ballSize, startHP, new PointF(game.maxX / 2, 20 * (int)ballSize), Color.WHITE);
 		//Ball cue = game.BallSet_Single(ballSize, startHP, new PointF(game.maxX / 4, 20 * (int)ballSize), Color.WHITE);
-		Ball cue = game.BallSet_Single(ballSize, startHP, new PointF(game.maxX / 2, game.maxY - 30 * (int)ballSize), Color.WHITE);
+		//Ball cue = game.BallSet_Single(ballSize, startHP, new PointF(game.maxX / 2, game.maxY - 30 * (int)ballSize), Color.WHITE);
+		Ball cue = game.BallSet_Single(ballSize, startHP, new PointF(game.maxX / 2, game.maxY - 20 * (int)ballSize), Color.WHITE);
 		game.bd.add(0, cue);
 
 		game.Table_PoolTable(PotSize * 0.6f, PotSize, Color.argb(255, 1, 20, 2), color.black);
