@@ -14,4 +14,6 @@ public class GameControllerButtonText extends GameControllerButton{
 		
 		this.Text = Text;
 	}
+	
+	public void draw() { }
 }

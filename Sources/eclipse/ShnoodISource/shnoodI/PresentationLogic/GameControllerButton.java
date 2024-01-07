@@ -15,4 +15,6 @@ public class GameControllerButton extends GameController{
 		
 		this.Radious = Radious;
 	}
+	
+	public void draw() { }
 }

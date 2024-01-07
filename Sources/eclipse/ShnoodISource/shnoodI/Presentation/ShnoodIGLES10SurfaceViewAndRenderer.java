@@ -150,7 +150,7 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implement
 						else if (currCol.hitWithBallWallWalltip == 2)
 						{
 							SoundHandler.playSound(2, 1.0f, (float)mOptions.SoundsVolume / 100f);
-						}
+						}//
 					}
 				}
 
@@ -566,12 +566,12 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implement
 	
 	private void DrawGameUIControllers(GL10 gl) {
 		//draw game controllers
-		DrawGLESButton(gl, buttonRotateStrongLeft, texIDButtonArrowPlane);
-		DrawGLESButton(gl, buttonRotateStrongRight, texIDButtonArrowPlane);
-		DrawGLESButton(gl, buttonRotateMediumLeft, texIDButtonArrowPlane);
-		DrawGLESButton(gl, buttonRotateMediumRight, texIDButtonArrowPlane);
-		DrawGLESRuler(gl, rulerFireStrength);
-		DrawGLESButton(gl, buttonShowMainMenu, texIDBallPlane);
+		DrawControllerButton(gl, buttonRotateStrongLeft, texIDButtonArrowPlane);
+		DrawControllerButton(gl, buttonRotateStrongRight, texIDButtonArrowPlane);
+		DrawControllerButton(gl, buttonRotateMediumLeft, texIDButtonArrowPlane);
+		DrawControllerButton(gl, buttonRotateMediumRight, texIDButtonArrowPlane);
+		DrawControllerRuler(gl, rulerFireStrength);
+		DrawControllerButton(gl, buttonShowMainMenu, texIDBallPlane);
 	}
 
 	private void DrawGameScoreBoard(GL10 gl, vector2d tableLoc) {
@@ -752,12 +752,7 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implement
 
 
 	
-
-
-
-
-	
-	private void DrawGLESButton(GL10 gl, GameControllerButton button, int texID) {
+	private void DrawControllerButton(GL10 gl, GameControllerButton button, int texID) {
 		gl.glLoadIdentity();
 		gl.glBindTexture(GL10.GL_TEXTURE_2D, texID);
 		float x = (float)button.Location.X;
@@ -779,12 +774,12 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implement
 
 	}
 
-	private void DrawGLESButtonText(GL10 gl, GameControllerButtonText button) {
+	private void DrawControllerButtonText(GL10 gl, GameControllerButtonText button) {
 
 		DrawGLESText(gl, button.Text, button.Radious, (int)button.Location.X, (int)button.Location.Y, button.getCurrentButtonColor());
 	}
 
-	private void DrawGLESRuler(GL10 gl, GameControllerRuler ruler) {
+	private void DrawControllerRuler(GL10 gl, GameControllerRuler ruler) {
 		vector2d rv1 = ruler.Location;
 		vector2d rv2 = (new vector2d(1,0)).Scale(ruler.Length * ruler.Position).RotateLeft(ruler.Direction);
 		vector2d rvt = vector2d.Add(rv1, rv2);
@@ -793,6 +788,7 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implement
 	}
 
 
+	
 	
 	private void DrawGLESQuad(GL10 gl, vector2d location, int width, int height, int texID) {
 

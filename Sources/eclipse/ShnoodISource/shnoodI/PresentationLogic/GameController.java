@@ -42,11 +42,7 @@ public class GameController {
 		else return ReleasedColor;
 	}
 	
-	
-	
-	
-	
-	
+	public void draw() { }
 	
 	
 }
