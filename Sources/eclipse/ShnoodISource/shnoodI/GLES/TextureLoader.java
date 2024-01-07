@@ -2,6 +2,8 @@ package shnoodI.GLES;
 
 import javax.microedition.khronos.opengles.GL10;
 
+import shnoodI.Common.vector2d;
+
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
@@ -18,7 +20,7 @@ public class TextureLoader {
 	}
 
 	// Will load a texture out of a drawable resource file, and return an OpenGL texture ID:
-	public static int loadTexture(GL10 gl, Context context, int resource) {
+	public static Texture loadTexture(GL10 gl, Context context, int resource) {
 	    
 	    // In which ID will we be storing this texture?
 	    int id = newTextureID(gl);
@@ -31,6 +33,8 @@ public class TextureLoader {
 	    Bitmap temp = BitmapFactory.decodeResource(context.getResources(), resource);
 	    Bitmap bmp = Bitmap.createBitmap(temp, 0, 0, temp.getWidth(), temp.getHeight(), flip, true);
 	    temp.recycle();
+	    
+	    vector2d texSize = new vector2d(temp.getWidth(), temp.getHeight());
 	    
 	    gl.glBindTexture(GL10.GL_TEXTURE_2D, id);
 	    
@@ -60,7 +64,7 @@ public class TextureLoader {
 	    
 	    bmp.recycle();
 	    
-	    return id;
+	    return new Texture(id, texSize);
 	}
 	
 	

@@ -21,6 +21,7 @@ import shnoodI.Common.Wall;
 import shnoodI.Common.vector2d;
 import shnoodI.GLES.Quad;
 import shnoodI.GLES.TexFont;
+import shnoodI.GLES.Texture;
 import shnoodI.GLES.TextureLoader;
 import shnoodI.Logic.ShnoodIGame;
 import shnoodI.Logic.ShnoodIPhysics;
@@ -31,6 +32,7 @@ import shnoodI.PresentationLogic.GameControllerButtonText;
 import shnoodI.PresentationLogic.GameControllerRuler;
 import shnoodI.PresentationLogic.ShnoodISoundPoolHandler;
 import android.content.Context;
+import android.content.res.Resources;
 import android.graphics.Color;
 import android.graphics.PointF;
 import android.graphics.Rect;
@@ -46,12 +48,12 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implement
 	public TexFont font;
 	private Quad qd;
 
-	private int texIDBallPlane;
-	private int texIDHollowThickerBallPlane;
-	private int texIDHollowEvenThickerBallPlane;
-	private int texIDQuadPlane;
-	private int texIDButtonArrowPlane;
-	private int texIDILoveYouShani;
+	private Texture texIDBallPlane;
+	private Texture texIDHollowThickerBallPlane;
+	private Texture texIDHollowEvenThickerBallPlane;
+	private Texture texIDQuadPlane;
+	private Texture texIDButtonArrowPlane;
+	private Texture texIDILoveYouShani;
 
 
 	public ShnoodIGame game;
@@ -111,13 +113,57 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implement
 
 	@Override
 	public boolean onTouchEvent(MotionEvent e) {
-
-		return gameTouchInput(e);
+		gameTouchInput(e);
+		return true;
 	}
 
 
 	
-	
+	private void gameSurfaceCreated(GL10 gl) {
+		initGLES(gl);
+
+		initTextures(gl);
+
+		initTexFont(gl);
+		
+		initDrawableShapes();
+
+		//init game object and game ui here because we need the surfaceView to be initialized, so width and height will be noted
+
+		//init game object
+		if (this.game == null)
+		{
+			initGameObject(
+					(int)((float)this.getWidth() * (1 - twtswr)),
+					(int)((float)this.getHeight() * (1 -  thtshr)),
+					(int)((float)this.getWidth() *  twtswr),
+					(int)((float)this.getHeight() *  thtshr),
+					mOptions.rackSize,
+					mOptions.ballSize,
+					mOptions.P1Name,
+					mOptions.P2Name
+					);
+		}
+
+		//init game ui
+		initGameControllers(this.getWidth(), this.getHeight());
+	}
+
+	private void gameSurfaceChanged(GL10 gl, int width, int height) {
+		gl.glViewport(0, 0, width, height);
+
+		// Select and reset the projection matrix
+		gl.glMatrixMode(GL10.GL_PROJECTION);
+		gl.glLoadIdentity();
+
+		// We're using an ortho view for now
+		gl.glOrthof(0.0f, (float)width, 0.0f, (float)height, -1.0f, 100.0f); //normal axis
+		//gl.glOrthof(0.0f, (float)width, (float)height, 0.0f, -1.0f, 100.0f); //reversed y axis
+
+		// Select and reset the modelview matrix
+		gl.glMatrixMode(GL10.GL_MODELVIEW);
+		gl.glLoadIdentity();
+	}
 	
 	private void gameMainLoop_syncToOneFrame(GL10 gl) {
 		////main loop
@@ -206,10 +252,9 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implement
 		gameControllersInputRespond();
 	}
 
-	private boolean gameTouchInput(MotionEvent e) {
+	private void gameTouchInput(MotionEvent e) {
 		releaseAllUIControls();
 		vector2d Ct = new vector2d(e.getX(), this.getHeight() - e.getY());
-
 
 		vector2d ditTobuttonShowMenu = inCircleButtonRange(Ct, buttonShowMainMenu);
 
@@ -280,11 +325,10 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implement
 			}
 
 		}
-
-
-		return true;
 	}
 
+	
+	
 	private void gameControllersInputRespond() {
 		//respond to ui button presses, given in the activity touch  listener
 		if (buttonRotateStrongLeft.IsPressed) 
@@ -325,53 +369,6 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implement
 
 	}
 	
-	private void gameSurfaceCreated(GL10 gl) {
-		initGLES(gl);
-
-		initTextures(gl);
-
-		initTexFont(gl);
-		
-		initDrawableShapes();
-
-		//init game object and game ui here because we need the surfaceView to be initialized, so width and height will be noted
-
-		//init game object
-		if (this.game == null)
-		{
-			initGameObject(
-					(int)((float)this.getWidth() * (1 - twtswr)),
-					(int)((float)this.getHeight() * (1 -  thtshr)),
-					(int)((float)this.getWidth() *  twtswr),
-					(int)((float)this.getHeight() *  thtshr),
-					mOptions.rackSize,
-					mOptions.ballSize,
-					mOptions.P1Name,
-					mOptions.P2Name
-					);
-		}
-
-		//init game ui
-		initGameControllers(this.getWidth(), this.getHeight());
-	}
-
-	
-	private void gameSurfaceChanged(GL10 gl, int width, int height) {
-		gl.glViewport(0, 0, width, height);
-
-		// Select and reset the projection matrix
-		gl.glMatrixMode(GL10.GL_PROJECTION);
-		gl.glLoadIdentity();
-
-		// We're using an ortho view for now
-		gl.glOrthof(0.0f, (float)width, 0.0f, (float)height, -1.0f, 100.0f); //normal axis
-		//gl.glOrthof(0.0f, (float)width, (float)height, 0.0f, -1.0f, 100.0f); //reversed y axis
-
-		// Select and reset the modelview matrix
-		gl.glMatrixMode(GL10.GL_MODELVIEW);
-		gl.glLoadIdentity();
-	}
-
 	
 	public void initGameControllers(int width, int height) {
 
@@ -608,7 +605,7 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implement
 		DrawGLESText(gl, text, 1.0f, this.getWidth() - font.GetTextLength(text),  3 , Color.RED);
 
 		//draw image
-		DrawGLESQuad(gl, new vector2d(this.getWidth() / 2,this.getHeight() / 2), this.getWidth(), this.getHeight(), this.texIDILoveYouShani);
+		DrawGLESQuad(gl, new vector2d(this.getWidth() / 2,this.getHeight() / 2), this.getWidth(), this.getHeight(), texIDILoveYouShani.texID);
 	}
 
 	private void DrawGameUserInteractionResult(GL10 gl, Vector<Ball> bd, Vector<Wall> walls, vector2d pick, vector2d release, vector2d tableLoc) {
@@ -649,7 +646,7 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implement
 				//
 
 				//draw the predicted cue position at hit time
-				DrawGLESCircle(gl, vector2d.Add(cuePredictedPosition, tableLoc), (float)bb1.Radious, cuePredColor, texIDBallPlane);
+				DrawGLESCircle(gl, vector2d.Add(cuePredictedPosition, tableLoc), (float)bb1.Radious, cuePredColor, texIDBallPlane.texID);
 				//- optional- draw a hollow circle on target ball
 				//DrawGLESCircle(gl, bb2.Location.getPointF().x + (float)tableLoc.X, bb2.Location.getPointF().y + (float)tableLoc.Y, (float)bb2.Radious, cuePredColor, texIDHollowEvenThickerBallPlane);
 
@@ -670,7 +667,7 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implement
 				vector2d cueSpeedAfter = ShnoodIPhysics.CollisionWithWallReaction(bb1, vector2d.Sub(w.P2, w.P1).Normal());
 
 				//draw the predicted cue position at hit time
-				DrawGLESCircle(gl, vector2d.Add(cuePredictedPosition, tableLoc), (float)bd.get(0).Radious, cuePredColor, texIDBallPlane);
+				DrawGLESCircle(gl, vector2d.Add(cuePredictedPosition, tableLoc), (float)bd.get(0).Radious, cuePredColor, texIDBallPlane.texID);
 
 				//draw the cue speed after predicted hit
 				DrawGLESArrow(gl, vector2d.Add(bb1.Location, tableLoc), vector2d.Add(bb1.Location, tableLoc).Add(cueSpeedAfter.Normal().Scale(bd.get(0).Radious * 6)), 0.2f, cuePredColor, true, Math.PI / 8.0);
@@ -686,7 +683,7 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implement
 				vector2d cueSpeedAfter = ShnoodIPhysics.CollisionWithPointReaction(bb1, P1Ct);
 
 				//draw the predicted cue position at hit time
-				DrawGLESCircle(gl, vector2d.Add(cuePredictedPosition, tableLoc), (float)bb1.Radious, cuePredColor, texIDBallPlane);
+				DrawGLESCircle(gl, vector2d.Add(cuePredictedPosition, tableLoc), (float)bb1.Radious, cuePredColor, texIDBallPlane.texID);
 
 				//draw the cue speed after predicted hit
 				DrawGLESArrow(gl, vector2d.Add(bb1.Location, tableLoc), vector2d.Add(bb1.Location, tableLoc).Add(cueSpeedAfter.Normal().Scale(bb1.Radious * 6)), 0.2f, cuePredColor,  true, Math.PI / 8.0);
@@ -713,7 +710,7 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implement
 		for (Integer i = 0; i < pots.size(); i++)
 		{
 			Pot p = pots.get(i);
-			DrawGLESCircle(gl, vector2d.Add(p.Location, tableLoc),(float)p.Radious, p.Color, texIDBallPlane);
+			DrawGLESCircle(gl, vector2d.Add(p.Location, tableLoc),(float)p.Radious, p.Color, texIDBallPlane.texID);
 		}
 	}
 
@@ -724,7 +721,7 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implement
 			Ball b = bd.get(i);
 
 			vector2d v = vector2d.Add(b.Location, tableLoc);
-			DrawGLESCircle(gl, v, (float)b.Radious, b.Color, texIDBallPlane);
+			DrawGLESCircle(gl, v, (float)b.Radious, b.Color, texIDBallPlane.texID);
 		}
 	}
 
@@ -752,9 +749,9 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implement
 
 
 	
-	private void DrawControllerButton(GL10 gl, GameControllerButton button, int texID) {
+	private void DrawControllerButton(GL10 gl, GameControllerButton button, Texture texture) {
 		gl.glLoadIdentity();
-		gl.glBindTexture(GL10.GL_TEXTURE_2D, texID);
+		gl.glBindTexture(GL10.GL_TEXTURE_2D, texture.texID);
 		float x = (float)button.Location.X;
 		float y = (float)button.Location.Y;
 		float r = (float)button.Radious;
@@ -809,7 +806,7 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implement
 	private void DrawGLESLine(GL10 gl, vector2d wP1, vector2d wP2, int wColor) {
 
 		gl.glLoadIdentity();
-		gl.glBindTexture(GL10.GL_TEXTURE_2D, texIDQuadPlane);
+		gl.glBindTexture(GL10.GL_TEXTURE_2D, texIDQuadPlane.texID);
 
 		float x = (float) ((wP1.X + wP2.X) /  2f);
 		float y = (float) ((wP1.Y + wP2.Y) /  2f);
