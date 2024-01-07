@@ -92,30 +92,17 @@ public class ShnoodIFactory {
 //	}
 	
 	
-	public static ShnoodIGame initGameObject(int rackSize, int ballSize, int unifieldstartHP, double friction, String P1Name, String P2Name, IEventListenerPlaySound soundListener)
+	public static ShnoodIGame createGameObject(int rackSize, int ballSize, int unifieldstartHP, double friction, String P1Name, String P2Name, IEventListenerPlaySound soundListener)
 	{
-		
-		ShnoodIGame game = initializeGameObject(unifieldstartHP, friction, soundListener);
+		ShnoodIGame game = initializeGameLogicObject(unifieldstartHP, friction, soundListener);
 
-		game.turnQueue = initializeGamePlayers(P1Name, P2Name, game);
-
-		game.gameViewBounds = initializeTableBounds();
-
-		game.pots = initializeGamePots();
-
-		game.walls = initializeGameWalls();
-		
-		game.balls = initializeGameBalls(rackSize, ballSize, unifieldstartHP, game);
-
-		game.gameState = GameState.Menu;		
-		//game.gameState = GameState.WaitForPlayerInput;		
+		game = initializeGameObjects(rackSize, ballSize, unifieldstartHP, P1Name, P2Name, game);		
 
 		return game;
 	}
 
 
-	
-	private static ShnoodIGame initializeGameObject(int unifieldstartHP, double friction, IEventListenerPlaySound soundListener) {
+	private static ShnoodIGame initializeGameLogicObject(int unifieldstartHP, double friction, IEventListenerPlaySound soundListener) {
 		
 		ShnoodIGame game = new ShnoodIGame();
 		game.balls = new Vector<Ball>();
@@ -132,10 +119,29 @@ public class ShnoodIFactory {
 		
 		return game;
 	}
+	
+	
+	public static ShnoodIGame initializeGameObjects(int rackSize, int ballSize, int unifieldstartHP, String P1Name, String P2Name, ShnoodIGame game) {
+		game.turnQueue = initializeGamePlayers(P1Name, P2Name);
+
+		game.gameViewBounds = initializeTableBounds();
+
+		game.pots = initializeGamePots();
+
+		game.walls = initializeGameWalls();
+		
+		game.balls = initializeGameBalls(rackSize, ballSize, unifieldstartHP, game);
+
+		//game.gameState = GameState.Menu;		
+		game.gameState = GameState.WaitForPlayerInput;
+		
+		return game;
+	}
+
+
 
 	
-	private static GamePlayerQueue initializeGamePlayers(String P1Name, String P2Name,
-			ShnoodIGame game) {
+	private static GamePlayerQueue initializeGamePlayers(String P1Name, String P2Name) {
 		//init game players
 		Vector<Player> players = new Vector<Player>();
 		players.add(new Player(P1Name, 0 , Color.BLUE, null));
@@ -145,7 +151,6 @@ public class ShnoodIFactory {
 		return new GamePlayerQueue(playerQueue);
 	}
 
-	
 	private static Rectangle initializeTableBounds() {
 		vector2d boundingRectangleLocation = new vector2d(64,72);
 		vector2d boundingRectangleSize = new vector2d(670,335);
@@ -251,7 +256,6 @@ public class ShnoodIFactory {
 		return tableWalls;
 	}
 
-
 	private static Vector<Ball> initializeGameBalls(int rackSize, int ballSize, int unifieldstartHP, ShnoodIGame game) {
 		//init game balls
 
@@ -282,7 +286,6 @@ public class ShnoodIFactory {
 
 
 	
-
 
 
 
@@ -379,6 +382,7 @@ public class ShnoodIFactory {
 
 
 
+	
 
 	//old factory
 

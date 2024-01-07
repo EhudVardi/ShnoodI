@@ -13,23 +13,28 @@ import shnoodI.Common.Pot;
 import shnoodI.Common.Wall;
 import shnoodI.Common.vector2d;
 import shnoodI.GLES.ShnoodIHandlerGLES;
+import shnoodI.GLES.Texture;
 import shnoodI.Interfaces.IDrawMyself;
 import shnoodI.Logic.ShnoodIGame;
 import shnoodI.Logic.ShnoodIPhysics;
 
-public class GameDrawer implements IDrawMyself{
+public class GameDrawer extends UIElementNode{
 
-	public ShnoodIGame mGame;
-	public vector2d mSurfaceSize;
+	public ShnoodIGame gameContextObject;
+	public vector2d surfaceSizeContextObject;
 
-	public GameDrawer(ShnoodIGame game, vector2d surfaceSize)
+	public GameDrawer(UIElementNode parentController, vector2d Location, float Direction, ShnoodIGame game, vector2d surfaceSize)
 	{
-		this.mGame = game;
-		this.mSurfaceSize = surfaceSize;
+		super(parentController, Location, Direction);
+		this.gameContextObject = game;
+		this.surfaceSizeContextObject = surfaceSize;
 	}
 	
 	
-	public void draw(GL10 gl, ShnoodIHandlerGLES GLESHandler) { }
+	public void draw(GL10 gl, ShnoodIHandlerGLES GLESHandler, ShnoodIGame game) 
+	{
+		
+	}
 	
 	
 	
@@ -38,7 +43,7 @@ public class GameDrawer implements IDrawMyself{
 	// common drawing functions
 
 	protected void DrawGameBackgroundImage(GL10 gl, ShnoodIHandlerGLES GLESHandler) {
-		GLESHandler.drawGLESQuad(gl, (int)this.mSurfaceSize.X / 2f, (int)this.mSurfaceSize.Y / 2f, 0f, Color.WHITE, (int)this.mSurfaceSize.X, (int)this.mSurfaceSize.Y, GLESHandler.texIDGameLayout);
+		GLESHandler.drawGLESQuad(gl, (int)this.surfaceSizeContextObject.X / 2f, (int)this.surfaceSizeContextObject.Y / 2f, 0f, Color.WHITE, (int)this.surfaceSizeContextObject.X, (int)this.surfaceSizeContextObject.Y, GLESHandler.texIDGameLayout);
 	}
 
 
@@ -56,20 +61,20 @@ public class GameDrawer implements IDrawMyself{
 		if (players.length == 2)
 		{
 			String player1ScoreText = "--<(" + players[0].getPlayerScoreText() + ")>-- ";
-			int x1 = (int)this.mSurfaceSize.X / 3 - GLESHandler.font.GetTextLength(player1ScoreText);
-			int y1 = (int)this.mSurfaceSize.Y - GLESHandler.font.GetTextHeight();
+			int x1 = (int)this.surfaceSizeContextObject.X / 3 - GLESHandler.font.GetTextLength(player1ScoreText);
+			int y1 = (int)this.surfaceSizeContextObject.Y - GLESHandler.font.GetTextHeight();
 			GLESHandler.drawGLESText(gl, player1ScoreText, 1.0f, x1, y1, players[0].Color);
 
 			String player2ScoreText = players[1].getPlayerScoreText();
-			int x2 = (int)this.mSurfaceSize.X / 3 * 2 - GLESHandler.font.GetTextLength(player2ScoreText);
-			int y2 = (int)this.mSurfaceSize.Y - GLESHandler.font.GetTextHeight();
+			int x2 = (int)this.surfaceSizeContextObject.X / 3 * 2 - GLESHandler.font.GetTextLength(player2ScoreText);
+			int y2 = (int)this.surfaceSizeContextObject.Y - GLESHandler.font.GetTextHeight();
 			GLESHandler.drawGLESText(gl, player2ScoreText, 1.0f, x2, y2, players[1].Color);
 		}
 		else if (players.length == 1)
 		{
 			String player1ScoreText = "--<(" + players[0].getPlayerScoreText() + ")>-- ";
-			int x1 = (int)(this.mSurfaceSize.X  - GLESHandler.font.GetTextLength(player1ScoreText)) / 2;
-			int y1 = (int)this.mSurfaceSize.Y - GLESHandler.font.GetTextHeight();
+			int x1 = (int)(this.surfaceSizeContextObject.X  - GLESHandler.font.GetTextLength(player1ScoreText)) / 2;
+			int y1 = (int)this.surfaceSizeContextObject.Y - GLESHandler.font.GetTextHeight();
 			GLESHandler.drawGLESText(gl, player1ScoreText, 1.0f, x1, y1, players[0].Color);
 		}
 
@@ -82,7 +87,7 @@ public class GameDrawer implements IDrawMyself{
 			Player winner = game.turnQueue.GetWinner();
 			String text = winner.Name + " wins the game!";
 			float scale = 2f;
-			GLESHandler.drawGLESText(gl, text, scale, (int)(((int)this.mSurfaceSize.X - (int)(GLESHandler.font.GetTextLength(text) * scale)) / 2), (int)(((int)this.mSurfaceSize.Y - (int)(GLESHandler.font.GetTextHeight() * scale)) / 2) , Color.YELLOW);
+			GLESHandler.drawGLESText(gl, text, scale, (int)(((int)this.surfaceSizeContextObject.X - (int)(GLESHandler.font.GetTextLength(text) * scale)) / 2), (int)(((int)this.surfaceSizeContextObject.Y - (int)(GLESHandler.font.GetTextHeight() * scale)) / 2) , Color.YELLOW);
 		}
 		else if (game.turnQueue.Count() == 1)
 		{
@@ -91,7 +96,7 @@ public class GameDrawer implements IDrawMyself{
 			
 			String text = "Nice! You've earned " + Score + " points.";
 			float scale = 1.5f;
-			GLESHandler.drawGLESText(gl, text, scale, (int)(((int)this.mSurfaceSize.X - (int)(GLESHandler.font.GetTextLength(text) * scale)) / 2), (int)(((int)this.mSurfaceSize.Y - (int)(GLESHandler.font.GetTextHeight() * scale)) / 2) , Color.YELLOW);
+			GLESHandler.drawGLESText(gl, text, scale, (int)(((int)this.surfaceSizeContextObject.X - (int)(GLESHandler.font.GetTextLength(text) * scale)) / 2), (int)(((int)this.surfaceSizeContextObject.Y - (int)(GLESHandler.font.GetTextHeight() * scale)) / 2) , Color.YELLOW);
 		
 		}
 		
@@ -100,11 +105,11 @@ public class GameDrawer implements IDrawMyself{
 	protected void DrawShaniText(GL10 gl, ShnoodIHandlerGLES GLESHandler, ShnoodIGame game) {
 
 		//draw image
-		GLESHandler.drawGLESQuad(gl, (int)this.mSurfaceSize.X / 2f, (int)this.mSurfaceSize.Y / 2f, 0f, Color.WHITE, (int)this.mSurfaceSize.X, (int)this.mSurfaceSize.Y, GLESHandler.texIDILoveYouShani);
+		GLESHandler.drawGLESQuad(gl, (int)this.surfaceSizeContextObject.X / 2f, (int)this.surfaceSizeContextObject.Y / 2f, 0f, Color.WHITE, (int)this.surfaceSizeContextObject.X, (int)this.surfaceSizeContextObject.Y, GLESHandler.texIDILoveYouShani);
 
 		//draw shani's text
 		String text = "<I Love You Shani>";
-		GLESHandler.drawGLESText(gl, text, 1.0f, (int)this.mSurfaceSize.X - GLESHandler.font.GetTextLength(text),  3 , Color.RED);
+		GLESHandler.drawGLESText(gl, text, 1.0f, (int)this.surfaceSizeContextObject.X - GLESHandler.font.GetTextLength(text),  3 , Color.RED);
 	}
 
 	protected void DrawGameUserInteractionResult(GL10 gl, ShnoodIHandlerGLES GLESHandler, ShnoodIGame game) {

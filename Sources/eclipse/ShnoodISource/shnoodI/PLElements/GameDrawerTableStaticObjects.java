@@ -13,16 +13,16 @@ import shnoodI.Logic.ShnoodIGame;
 
 public class GameDrawerTableStaticObjects extends GameDrawer{
 
-	public GameDrawerTableStaticObjects(ShnoodIGame game, vector2d surfaceSize)
+	public GameDrawerTableStaticObjects(UIElementNode parentController, vector2d Location, float Direction, ShnoodIGame game, vector2d surfaceSize)
 	{
-		super(game, surfaceSize);
+		super(parentController, Location, Direction, game, surfaceSize);
 	}
 	
 	@Override
 	public void draw(GL10 gl, ShnoodIHandlerGLES GLESHandler) {
 
-		DrawGameWalls(gl, GLESHandler, mGame);
-		DrawGamePots(gl, GLESHandler, mGame);
+		DrawGameWalls(gl, GLESHandler, gameContextObject);
+		DrawGamePots(gl, GLESHandler, gameContextObject);
 	}
 
 

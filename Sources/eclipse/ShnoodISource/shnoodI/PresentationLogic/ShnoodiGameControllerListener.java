@@ -9,6 +9,7 @@ import shnoodI.Common.vector2d;
 import shnoodI.GLES.ShnoodIHandlerGLES;
 import shnoodI.Interfaces.EventClassElementToTree;
 import shnoodI.Interfaces.EventClassGameController;
+import shnoodI.Interfaces.IEventListenerPlaySound;
 import shnoodI.Interfaces.IEventListenerPressButton;
 import shnoodI.Interfaces.IEventListenerPressingButton;
 import shnoodI.Interfaces.IEventListenerReleaseButton;
@@ -55,22 +56,21 @@ public class ShnoodiGameControllerListener {
 	public GameControllerButtonText buttonMenuCredits;
 	public GameControllerButtonText buttonMenuExit;
 
+	
+	
+	
 	public GameControllerRuler buttonMenuSettingsGameSize;
 	public GameControllerRuler buttonMenuSettingsSoundVolume;
-
 
 
 
 	Vector<GameController> gameControllers;
 	Vector<GameController> menuControllers;
 	Vector<GameController> mainController;
+	private vector2d lastTouchRealPoint;
 
 
 
-	//vector2d lastTouchRealPoint;
-
-
-	//ShnoodIGame mGame;
 
 	public ShnoodiGameControllerListener(ShnoodIHandlerGLES GLESHandler, ShnoodIGame game) {
 
@@ -104,46 +104,131 @@ public class ShnoodiGameControllerListener {
 		//
 
 
-		//initialize in-game controllers
+		
+		//////initialize in-game controllers
+		
+		//no handlers cause their input is taken acount in game main loop
 		buttonRotateSlowLeft 	= new GameControllerButton(null, GLESHandler.texIDButtonArrowPlane, buttonRotateSlowLeftLocation, (float)Math.PI, true, Color.YELLOW, Color.DKGRAY, 0, r);
 		buttonRotateMediumLeft  = new GameControllerButton(null, GLESHandler.texIDButtonArrowPlane, buttonRotateMediumLeftLocation, (float)Math.PI, true, Color.YELLOW, Color.DKGRAY, 0, 1.1f * r);
 		buttonRotateStrongLeft  = new GameControllerButton(null, GLESHandler.texIDButtonArrowPlane, buttonRotateStrongLeftLocation, (float)Math.PI, true, Color.YELLOW, Color.DKGRAY, 0, 1.2f * r);
 		buttonRotateStrongRight = new GameControllerButton(null, GLESHandler.texIDButtonArrowPlane, buttonRotateStrongRightLocation, 0f, true, Color.YELLOW, Color.DKGRAY, 0, 1.2f *r);
 		buttonRotateMediumRight = new GameControllerButton(null, GLESHandler.texIDButtonArrowPlane, buttonRotateMediumRightLocation, 0f, true, Color.YELLOW, Color.DKGRAY, 0, 1.1f * r);
 		buttonRotateSlowRight   = new GameControllerButton(null, GLESHandler.texIDButtonArrowPlane, buttonRotateSlowRightLocation, 0f, true, Color.YELLOW, Color.DKGRAY, 0, r);
-
-		buttonTableRectanlge = new GameControllerButtonRectangle(null, GLESHandler.texIDBallPlane, new vector2d(game.gameViewBounds.left, game.gameViewBounds.top), 0f, true, Color.WHITE, Color.TRANSPARENT, 0, 100f, new vector2d(game.gameViewBounds.width(), game.gameViewBounds.height()));
-
-		rulerFireStrength = new GameControllerRuler(null, GLESHandler.texIDBallPlane, rulerFireStrengthLocation, (float)Math.PI / 2.0f, true, Color.YELLOW, Color.DKGRAY, 0, rulerFireStrengthLength, rulerFireStrengthWidth);
 		//
+		
+		buttonTableRectanlge = new GameControllerButtonRectangle(null, GLESHandler.texIDBallPlane, new vector2d(game.gameViewBounds.left, game.gameViewBounds.top), 0f, true, Color.WHITE, Color.TRANSPARENT, 0, 100f, new vector2d(game.gameViewBounds.width(), game.gameViewBounds.height()));
+		buttonTableRectanlge.addEventListenerPressingButton(new IEventListener_gameControllerListener(game)
+		{
+			public void handlePressingButton(EventObject e) {
+				gameContextObject.pick = new vector2d();
+				gameContextObject.release = vector2d.Sub( (((EventClassGameController)e).controller).lastTouchPointAtNormalAxisAlign, gameContextObject.balls.get(0).Location).Normal().Scale(shnoodI.Common.Constants.cueSpeedHintLength);
+			}
+		});
+		
+		
+		
+		rulerFireStrength = new GameControllerRuler(null, GLESHandler.texIDBallPlane, rulerFireStrengthLocation, (float)Math.PI / 2.0f, true, Color.YELLOW, Color.DKGRAY, 0, rulerFireStrengthLength, rulerFireStrengthWidth);
+		rulerFireStrength.addEventListenerReleaseButton(new IEventListener_gameControllerListener(game)
+		{
+			public void handleReleaseButton(EventObject e) 
+			{
+				GameControllerRuler ruler = (GameControllerRuler)((EventClassGameController)e).controller;
+				gameContextObject.FireCue(ruler.Position);
+				ruler.resetRuler();
+			}
+		});
+
+		//////
 
 
 
-		//construct menu tree controller
+		//////construct menu tree controller
 
 		//menu tree
 		treeMenuTree = new GameControllerTree(null, GLESHandler.texIDBallPlane, new vector2d(20, 150), 0f, true, Color.argb(255, Color.red(Color.RED), Color.green(Color.RED), Color.blue(Color.RED)), Color.argb(64, Color.red(Color.RED), Color.green(Color.RED), Color.blue(Color.RED)), 2, r);
-
+		treeMenuTree.addEventListenerReleaseButton(new IEventListener_menuNodeListener(game)
+		{
+			public void handleReleaseButton(EventObject e) {
+				if (gameContextObject.gameState != GameState.Menu) gameContextObject.gameState = GameState.Menu;
+				else gameContextObject.gameState = GameState.WaitForPlayerInput;
+			}
+		});
+		
+		
 		//menu main button
 		buttonMainMenuButton = new GameControllerButton(null, GLESHandler.texIDBallPlane, buttonShowMenuLocation, 0f, true, Color.argb(255, Color.red(Color.RED), Color.green(Color.RED), Color.blue(Color.RED)), Color.argb(64, Color.red(Color.RED), Color.green(Color.RED), Color.blue(Color.RED)), 2, r);
-		buttonMainMenuButton.addEventListenerReleaseButton(new IEventListener_menuRootButton(game));
+		buttonMainMenuButton.addEventListenerReleaseButton(new IEventListener_menuNodeListener(game)
+		{
+			public void handleReleaseButton(EventObject e) {      
+				if (gameContextObject.gameState != GameState.Menu)
+				{
+					gameContextObject.gameState = GameState.Menu;
+				}
+				else
+				{
+					gameContextObject.gameState =  GameState.WaitForPlayerInput;
+				} 
+			}  
+		});
 		//
 
 		
 		//menu level 1
 		buttonMenuStartNewGame = new GameControllerButtonText(treeMenuTree, GLESHandler.texIDButtonArrowPlane, buttonMenuStartNewGameLocation, (float)Math.PI, true, Color.YELLOW, Color.DKGRAY, 0, r, "Start New Game", GLESHandler);
-		buttonMenuStartNewGame.addEventListenerReleaseButton(new IEventListener_menuButtonStartNewGame());
+		buttonMenuStartNewGame.addEventListenerReleaseButton(new IEventListener_menuNodeListener(game)
+		{
+			public void handleReleaseButton(EventObject e) {      
+				gameContextObject = ShnoodIFactory.initializeGameObjects(4, 9, 9, "p1", "p2", gameContextObject);
+			}  
+		}
+		);
+		
+		
 		
 		buttonMenuResumeGame  = new GameControllerButtonText(treeMenuTree, GLESHandler.texIDButtonArrowPlane, buttonMenuResumeGameLocation, (float)Math.PI, true, Color.YELLOW, Color.DKGRAY, 0, r, "Resume Game", GLESHandler);
+		buttonMenuResumeGame.addEventListenerReleaseButton(new IEventListener_menuNodeListener(game)
+//		{
+//			public void handleReleaseButton(EventObject e) {      
+//				((EventClassGameController)e).controller.SetThisAsActive();
+//			}  
+//		}
+		);
 		
 		buttonMenuSettings  = new GameControllerButtonText(treeMenuTree, GLESHandler.texIDButtonArrowPlane, buttonMenuSettingsLocation, (float)Math.PI, true, Color.YELLOW, Color.DKGRAY, 0, r, "Settings", GLESHandler);
-		buttonMenuSettings.addEventListenerReleaseButton(new IEventListener_menuButtonStartNewGame());
+		buttonMenuSettings.addEventListenerReleaseButton(new IEventListener_menuNodeListener(game)
+//		{
+//			public void handleReleaseButton(EventObject e) {      
+//				((EventClassGameController)e).controller.SetThisAsActive();
+//			}  
+//		}
+		);
 		
 		buttonMenuHelp  = new GameControllerButtonText(treeMenuTree, GLESHandler.texIDButtonArrowPlane, buttonMenuHelpLocation, (float)Math.PI, true, Color.YELLOW, Color.DKGRAY, 0, r, "Help", GLESHandler);
+		buttonMenuHelp.addEventListenerReleaseButton(new IEventListener_menuNodeListener(game)
+//		{
+//			public void handleReleaseButton(EventObject e) {      
+//				((EventClassGameController)e).controller.SetThisAsActive();
+//			}  
+//		}
+		);
 		
 		buttonMenuCredits  = new GameControllerButtonText(treeMenuTree, GLESHandler.texIDButtonArrowPlane, buttonMenuCreditsLocation, (float)Math.PI, true, Color.YELLOW, Color.DKGRAY, 0, r, "Credits", GLESHandler);
+		buttonMenuCredits.addEventListenerReleaseButton(new IEventListener_menuNodeListener(game)
+//		{
+//			public void handleReleaseButton(EventObject e) {      
+//				((EventClassGameController)e).controller.SetThisAsActive();
+//			}  
+//		}
+		);
 		
 		buttonMenuExit  = new GameControllerButtonText(treeMenuTree, GLESHandler.texIDButtonArrowPlane, buttonMenuExitLocation, (float)Math.PI, true, Color.YELLOW, Color.DKGRAY, 0, r, "Exit", GLESHandler);
+		buttonMenuExit.addEventListenerReleaseButton(new IEventListener_menuNodeListener(game)
+//		{
+//			public void handleReleaseButton(EventObject e) {      
+//				((EventClassGameController)e).controller.SetThisAsActive();
+//			}  
+//		}
+		);
 		
 		
 		
@@ -189,37 +274,14 @@ public class ShnoodiGameControllerListener {
 
 		//buttonMenuExit
 
-		//
+		
+		
+		//////
 
 
 
 
-
-
-		//set controllers event handlers
-		rulerFireStrength.addEventListenerReleaseButton(new IEventListener_fireRuler(game));
-
-		buttonTableRectanlge.addEventListenerPressingButton(new IEventListener_buttonTableRectangle(game));
-
-		treeMenuTree.addEventListenerReleaseButton(new IEventListener_mainMenuButton(game));
-
-		//buttonRotateSlowLeft.addEventListenerPressingButton(new IEventListener_buttonRotateSlowLeftButton(game));
-
-		//buttonRotateStrongLeft.addEventListenerPressingButton(new IEventListener_buttonRotateFastLeftButton(game));
-		//buttonRotateStrongLeft.addEventListenerPressButton(new IEventListener_buttonRotateFastLeftButton(game));
-
-
-		//buttonMenuResumeGame.addEventListenerReleaseButton(new IEventListener_menuButttonResumeGame(game));
-		//buttonMenuSettings.addEventListenerReleaseButton(new IEventListener_menuButttonSettings(game));
-		//buttonMenuHelp.addEventListenerReleaseButton(new IEventListener_menuButttonHelp(game));
-		//buttonMenuCredits.addEventListenerReleaseButton(new IEventListener_menuButttonCredits(game));
-		buttonMenuExit.addEventListenerReleaseButton(new IEventListener_menuButttonExit(game));
-
-		//
-
-
-
-		//create controller group layers
+		//////create controller group layers
 		gameControllers = new Vector<GameController>();
 		gameControllers.add(buttonRotateSlowLeft);
 		gameControllers.add(buttonRotateMediumLeft);
@@ -244,7 +306,7 @@ public class ShnoodiGameControllerListener {
 
 	public void controllerTouchInput(MotionEvent e, vector2d lastTouchRealPoint, ShnoodIGame game) {
 
-		//this.lastTouchRealPoint = lastTouchRealPoint;
+		this.lastTouchRealPoint = lastTouchRealPoint;
 
 		buttonMainMenuButton.touchInput(e, lastTouchRealPoint);
 		
@@ -270,9 +332,8 @@ public class ShnoodiGameControllerListener {
 
 
 	public void controllersGameMainLoopResponse(ShnoodIGame game) {
-		//since no delegate in java thus each control should be respond togather here.
 
-		//respond to ui button presses, given in the activity touch  listener
+		//regular game loop respons (rotate game controllers). this is because touch input event doesnt fire regularly (only on down/move/up)
 		if (buttonRotateSlowLeft.IsPressed) game.rotatePickReleaseLeft(Constants.rotateAngleSlow);
 		if (buttonRotateMediumLeft.IsPressed) game.rotatePickReleaseLeft(Constants.rotateAngleMedium);
 		if (buttonRotateStrongLeft.IsPressed) game.rotatePickReleaseLeft(Constants.rotateAngleFast);
@@ -286,314 +347,52 @@ public class ShnoodiGameControllerListener {
 
 }
 
-class IEventListener_fireRuler implements IEventListenerPressButton, IEventListenerPressingButton, IEventListenerReleaseButton
+
+
+
+class IEventListener_controllerListerer implements IEventListenerPressButton, IEventListenerPressingButton, IEventListenerReleaseButton
 {
 	ShnoodIGame gameContextObject;
-
-
-	public IEventListener_fireRuler(ShnoodIGame gameContextObject)
+	
+	public IEventListener_controllerListerer(ShnoodIGame gameContextObject)
 	{
 		this.gameContextObject = gameContextObject;
 	}
 
+	public void handlePressButton(EventObject e) { }
+	
+	public void handlePressingButton(EventObject e) { }
 
-	public void handlePressButton(EventObject e) {
+	public void handleReleaseButton(EventObject e) { }
 
-	}
+}
 
-	public void handlePressingButton(EventObject e) {
 
+
+class IEventListener_menuNodeListener extends IEventListener_controllerListerer
+{
+	
+	public IEventListener_menuNodeListener(ShnoodIGame gameContextObject)
+	{
+		super(gameContextObject);
 	}
 
 	public void handleReleaseButton(EventObject e) 
-	{
-		GameControllerRuler cont = (GameControllerRuler)((EventClassGameController)e).controller;
-		gameContextObject.FireCue(cont.Position);
-		cont.resetRuler();
+	{ 
+		((EventClassGameController)e).controller.SetThisAsActive();
 	}
-
 }
 
 
 
-class IEventListener_mainMenuButton implements IEventListenerPressButton, IEventListenerPressingButton, IEventListenerReleaseButton
+class IEventListener_gameControllerListener extends IEventListener_controllerListerer
 {
-	ShnoodIGame gameContextObject;
-
-	public IEventListener_mainMenuButton(ShnoodIGame gameContextObject)
+	public IEventListener_gameControllerListener(ShnoodIGame gameContextObject)
 	{
-		this.gameContextObject = gameContextObject;
+		super(gameContextObject);
 	}
-
-	public void handlePressButton(EventObject e) {
-
-	}
-
-	public void handlePressingButton(EventObject e) {
-
-	}
-
-	public void handleReleaseButton(EventObject e) {
-		if (gameContextObject.gameState != GameState.Menu) gameContextObject.gameState = GameState.Menu;
-		else gameContextObject.gameState = GameState.WaitForPlayerInput;
-	}
-
+	
 }
 
-
-
-class IEventListener_buttonRotateSlowLeftButton implements IEventListenerPressButton, IEventListenerPressingButton, IEventListenerReleaseButton
-{
-	ShnoodIGame gameContextObject;
-
-	public IEventListener_buttonRotateSlowLeftButton(ShnoodIGame gameContextObject)
-	{
-		this.gameContextObject = gameContextObject;
-	}
-
-
-	public void handlePressButton(EventObject e) {
-
-	}
-
-	public void handlePressingButton(EventObject e) {
-		gameContextObject.rotatePickReleaseLeft(Constants.rotateAngleSlow);
-	}
-
-	public void handleReleaseButton(EventObject e) {
-
-	}
-
-
-}
-
-
-class IEventListener_buttonRotateFastLeftButton implements IEventListenerPressButton, IEventListenerPressingButton, IEventListenerReleaseButton
-{
-	ShnoodIGame gameContextObject;
-
-	public IEventListener_buttonRotateFastLeftButton(ShnoodIGame gameContextObject)
-	{
-		this.gameContextObject = gameContextObject;
-	}
-
-
-	public void handlePressButton(EventObject e) {
-		gameContextObject.rotatePickReleaseLeft(Constants.rotateAngleFast);
-	}
-
-	public void handlePressingButton(EventObject e) {
-		gameContextObject.rotatePickReleaseLeft(Constants.rotateAngleFast);
-	}
-
-	public void handleReleaseButton(EventObject e) {
-
-	}
-
-
-}
-
-class IEventListener_buttonTableRectangle implements IEventListenerPressButton, IEventListenerPressingButton, IEventListenerReleaseButton
-{
-	ShnoodIGame gameContextObject;
-
-	public IEventListener_buttonTableRectangle(ShnoodIGame gameContextObject)
-	{
-		this.gameContextObject = gameContextObject;
-	}
-
-
-	public void handlePressButton(EventObject e) {
-
-	}
-
-	public void handlePressingButton(EventObject e) {
-		gameContextObject.pick = new vector2d();
-		gameContextObject.release = vector2d.Sub( (((EventClassGameController)e).controller).lastTouchPointAtNormalAxisAlign, gameContextObject.balls.get(0).Location).Normal().Scale(shnoodI.Common.Constants.cueSpeedHintLength);
-	}
-
-	public void handleReleaseButton(EventObject e) {
-
-	}
-
-
-}
-
-
-
-class IEventListener_menuRootButton implements IEventListenerPressButton, IEventListenerPressingButton, IEventListenerReleaseButton          
-{                           
-	ShnoodIGame gameContextObject;                                                                                                            
-
-	public IEventListener_menuRootButton(ShnoodIGame gameContextObject)                                                                       
-	{                                                                                                                                         
-		this.gameContextObject = gameContextObject;                                                                     
-	}                                                                                                                                         
-
-	public void handlePressButton(EventObject e) {                                                                                            
-
-	}                                                                                                                                         
-
-	public void handlePressingButton(EventObject e) {                                                                                         
-
-	}                                                                                                                                         
-
-	public void handleReleaseButton(EventObject e) {      
-		if (gameContextObject.gameState != GameState.Menu)
-		{
-			gameContextObject.gameState = GameState.Menu;
-		}
-		else
-		{
-			gameContextObject.gameState =  GameState.WaitForPlayerInput;
-		} 
-	}                                                                                                                                         
-
-}                                                                                                                                            
-
-
-
-class IEventListener_menuButtonStartNewGame implements IEventListenerPressButton, IEventListenerPressingButton, IEventListenerReleaseButton          
-{                                                                                                                                            
-	public IEventListener_menuButtonStartNewGame()                                                                       
-	{                                                                                                                                         
-
-	}                                                                                                                                         
-
-	public void handlePressButton(EventObject e) {                                                                                            
-
-	}                                                                                                                                         
-
-	public void handlePressingButton(EventObject e) {                                                                                         
-
-	}                                                                                                                                         
-
-	public void handleReleaseButton(EventObject e) {      
-		((EventClassGameController)e).controller.SetThisAsActive();                                                                                                                           
-	}                                                                                                                                         
-
-}                                                                                                                                            
-
-
-
-
-class IEventListener_menuButttonResumeGame implements IEventListenerPressButton, IEventListenerPressingButton, IEventListenerReleaseButton          
-{                                                                                                                                            
-	ShnoodIGame gameContextObject;                                                                                                            
-
-	public IEventListener_menuButttonResumeGame(ShnoodIGame gameContextObject)                                                                       
-	{                                                                                                                                         
-		this.gameContextObject = gameContextObject;                                                                                           
-	}                                                                                                                                         
-
-	public void handlePressButton(EventObject e) {                                                                                            
-
-	}                                                                                                                                         
-
-	public void handlePressingButton(EventObject e) {                                                                                         
-
-	}                                                                                                                                         
-
-	public void handleReleaseButton(EventObject e) {                                                                                          
-		gameContextObject.gameState = GameState.WaitForPlayerInput;                                                                                                                    
-	}                                                                                                                                         
-
-}                                                                                                                                            
-
-
-class IEventListener_menuButttonSettings implements IEventListenerPressButton, IEventListenerPressingButton, IEventListenerReleaseButton          
-{                                                                                                                                            
-	ShnoodIGame gameContextObject;                                                                                                            
-
-	public IEventListener_menuButttonSettings(ShnoodIGame gameContextObject)                                                                       
-	{                                                                                                                                         
-		this.gameContextObject = gameContextObject;                                                                                           
-	}                                                                                                                                         
-
-	public void handlePressButton(EventObject e) {                                                                                            
-
-	}                                                                                                                                         
-
-	public void handlePressingButton(EventObject e) {                                                                                         
-
-	}                                                                                                                                         
-
-	public void handleReleaseButton(EventObject e) {                                                                                          
-		gameContextObject.gameState = GameState.WaitForPlayerInput;                                                                                                               
-	}                                                                                                                                         
-
-}                                                                                                                                            
-
-
-class IEventListener_menuButttonHelp implements IEventListenerPressButton, IEventListenerPressingButton, IEventListenerReleaseButton          
-{                                                                                                                                            
-	ShnoodIGame gameContextObject;                                                                                                            
-
-	public IEventListener_menuButttonHelp(ShnoodIGame gameContextObject)                                                                       
-	{                                                                                                                                         
-		this.gameContextObject = gameContextObject;                                                                                           
-	}                                                                                                                                         
-
-	public void handlePressButton(EventObject e) {                                                                                            
-
-	}                                                                                                                                         
-
-	public void handlePressingButton(EventObject e) {                                                                                         
-
-	}                                                                                                                                         
-
-	public void handleReleaseButton(EventObject e) {                                                                                          
-		gameContextObject.gameState = GameState.WaitForPlayerInput;                                                                                                                                     
-	}                                                                                                                                         
-
-}                                                                                                                                            
-
-
-class IEventListener_menuButttonCredits implements IEventListenerPressButton, IEventListenerPressingButton, IEventListenerReleaseButton          
-{                                                                                                                                            
-	ShnoodIGame gameContextObject;                                                                                                            
-
-	public IEventListener_menuButttonCredits(ShnoodIGame gameContextObject)                                                                       
-	{                                                                                                                                         
-		this.gameContextObject = gameContextObject;                                                                                           
-	}                                                                                                                                         
-
-	public void handlePressButton(EventObject e) {                                                                                            
-
-	}                                                                                                                                         
-
-	public void handlePressingButton(EventObject e) {                                                                                         
-
-	}                                                                                                                                         
-
-	public void handleReleaseButton(EventObject e) {                                                                                          
-		gameContextObject.gameState = GameState.WaitForPlayerInput;                                                                                                                                   
-	}                                                                                                                                         
-
-}                                                                                                                                            
-
-
-class IEventListener_menuButttonExit implements IEventListenerPressButton, IEventListenerPressingButton, IEventListenerReleaseButton          
-{                                                                                                                                            
-	ShnoodIGame gameContextObject;                                                                                                            
-
-	public IEventListener_menuButttonExit(ShnoodIGame gameContextObject)                                                                       
-	{                                                                                                                                         
-		this.gameContextObject = gameContextObject;                                                                                           
-	}                                                                                                                                         
-
-	public void handlePressButton(EventObject e) {                                                                                            
-
-	}                                                                                                                                         
-
-	public void handlePressingButton(EventObject e) {                                                                                         
-
-	}                                                                                                                                         
-
-	public void handleReleaseButton(EventObject e) {                                                                                          
-		gameContextObject.gameState = GameState.WaitForPlayerInput;                                                                                                                                  
-	}                                                                                                                                         
-
-}                                                                                                                                            
 
 

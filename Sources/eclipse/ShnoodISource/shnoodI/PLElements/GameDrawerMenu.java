@@ -10,13 +10,13 @@ import shnoodI.Logic.ShnoodIGame;
 
 public class GameDrawerMenu extends GameDrawer{
 
-	public GameDrawerMenu(ShnoodIGame game, vector2d surfaceSize)
+	public GameDrawerMenu(UIElementNode parentController, vector2d Location, float Direction, ShnoodIGame game, vector2d surfaceSize)
 	{
-		super(game, surfaceSize);
+		super(parentController, Location, Direction, game, surfaceSize);
 	}
 	
 	@Override
 	public void draw(GL10 gl, ShnoodIHandlerGLES GLESHandler) {
-		DrawGameMenu(gl, GLESHandler, mGame);
+		DrawGameMenu(gl, GLESHandler, gameContextObject);
 	}
 }

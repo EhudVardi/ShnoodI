@@ -13,16 +13,16 @@ import shnoodI.Logic.ShnoodIGame;
 
 public class GameDrawerTableDynamicObjects extends GameDrawer{
 
-	public GameDrawerTableDynamicObjects(ShnoodIGame game, vector2d surfaceSize)
+	public GameDrawerTableDynamicObjects(UIElementNode parentController, vector2d Location, float Direction, ShnoodIGame game, vector2d surfaceSize)
 	{
-		super(game, surfaceSize);
+		super(parentController, Location, Direction, game, surfaceSize);
 	}
 	
 	@Override
 	public void draw(GL10 gl, ShnoodIHandlerGLES GLESHandler) {
 
-		DrawGameBalls(gl, GLESHandler, mGame);
-		DrawGameBallsPoints(gl, GLESHandler, mGame);
+		DrawGameBalls(gl, GLESHandler, gameContextObject);
+		DrawGameBallsPoints(gl, GLESHandler, gameContextObject);
 	}
 
 

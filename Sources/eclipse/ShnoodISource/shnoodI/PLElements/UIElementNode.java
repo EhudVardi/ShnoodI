@@ -5,23 +5,32 @@ import java.util.Vector;
 
 import javax.microedition.khronos.opengles.GL10;
 
+import shnoodI.Common.vector2d;
 import shnoodI.GLES.ShnoodIHandlerGLES;
 import shnoodI.Interfaces.EventClassElementToTree;
+import shnoodI.Interfaces.IDrawMyself;
 import shnoodI.Interfaces.IEventListenerSetAsActiveElement;
 
 
 
 
-public class UIElementNode {
+public class UIElementNode implements IDrawMyself{
 
+	public vector2d Location;
+	public float Direction;
+	
 	public UIElementNode parent;
 	public Vector<UIElementNode> children;
 
-
-	public UIElementNode(UIElementNode parent)
+	public UIElementNode(UIElementNode parent, vector2d Location, float Direction)
 	{
+		this.Location = Location;
+		this.Direction = Direction;
+		
 		this.parent = parent;
 		this.children = new Vector<UIElementNode>();
+		
+		
 	}
 	
 	

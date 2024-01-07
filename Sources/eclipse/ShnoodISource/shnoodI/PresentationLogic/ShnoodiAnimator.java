@@ -46,7 +46,7 @@ public class ShnoodiAnimator implements IEventListenerPlaySound{
 		SoundHandler = new ShnoodIHandlerSoundPool(context, audioManager, new int[] { R.raw.pool_ball_hit_light , R.raw.pool_ball_hit_hard , R.raw.sound_poolshot_hifi});
 
 		
-		if (game == null) this.game = ShnoodIFactory.initGameObject(options.rackSize, options.ballSize, 99, shnoodI.Common.Constants.friction, options.P1Name, options.P2Name, this);
+		if (game == null) this.game = ShnoodIFactory.createGameObject(options.rackSize, options.ballSize, 99, shnoodI.Common.Constants.friction, options.P1Name, options.P2Name, this);
 
 		
 		gameRenderer = new ShnoodiRenderer(gl, context, width, height, game);

@@ -10,13 +10,13 @@ import shnoodI.Logic.ShnoodIGame;
 
 public class GameDrawerScoreBoard extends GameDrawer{
 
-	public GameDrawerScoreBoard(ShnoodIGame game, vector2d surfaceSize)
+	public GameDrawerScoreBoard(UIElementNode parentController, vector2d Location, float Direction, ShnoodIGame game, vector2d surfaceSize)
 	{
-		super(game, surfaceSize);
+		super(parentController, Location, Direction, game, surfaceSize);
 	}
 	
 	@Override
 	public void draw(GL10 gl, ShnoodIHandlerGLES GLESHandler) {
-		DrawGameScoreBoard(gl, GLESHandler, mGame);
+		DrawGameScoreBoard(gl, GLESHandler, gameContextObject);
 	}
 }

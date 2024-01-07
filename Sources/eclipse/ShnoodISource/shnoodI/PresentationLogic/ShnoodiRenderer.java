@@ -71,12 +71,12 @@ public 	class ShnoodiRenderer{
 		
 		
 		//drawers
-		drawerBackgroundImage = new GameDrawerBackgroundImage(game, SurfaceSize);
-		drawerTableStaticObjects  = new GameDrawerTableStaticObjects(game, SurfaceSize);
-		drawerTableDynamicObjects  = new GameDrawerTableDynamicObjects(game, SurfaceSize);
-		drawerInteractionResult  = new GameDrawerInteractionResult(game, SurfaceSize);
-		drawerScoreBoard  = new GameDrawerScoreBoard(game, SurfaceSize);
-		drawerEndGameMessage  = new GameDrawerEndGameMessage(game, SurfaceSize);
+		drawerBackgroundImage = new GameDrawerBackgroundImage(drawerBackgroundImage, SurfaceSize, height, game, SurfaceSize);
+		drawerTableStaticObjects  = new GameDrawerTableStaticObjects(drawerBackgroundImage, SurfaceSize, height, game, SurfaceSize);
+		drawerTableDynamicObjects  = new GameDrawerTableDynamicObjects(drawerBackgroundImage, SurfaceSize, height, game, SurfaceSize);
+		drawerInteractionResult  = new GameDrawerInteractionResult(drawerBackgroundImage, SurfaceSize, height, game, SurfaceSize);
+		drawerScoreBoard  = new GameDrawerScoreBoard(drawerBackgroundImage, SurfaceSize, height, game, SurfaceSize);
+		drawerEndGameMessage  = new GameDrawerEndGameMessage(drawerBackgroundImage, SurfaceSize, height, game, SurfaceSize);
 		
 		
 		

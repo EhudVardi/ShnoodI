@@ -10,9 +10,9 @@ import shnoodI.Logic.ShnoodIGame;
 
 public class GameDrawerBackgroundImage extends GameDrawer{
 
-	public GameDrawerBackgroundImage(ShnoodIGame game, vector2d surfaceSize)
+	public GameDrawerBackgroundImage(UIElementNode parentController, vector2d Location, float Direction, ShnoodIGame game, vector2d surfaceSize)
 	{
-		super(game, surfaceSize);
+		super(parentController, Location, Direction, game, surfaceSize);
 	}
 	
 	@Override

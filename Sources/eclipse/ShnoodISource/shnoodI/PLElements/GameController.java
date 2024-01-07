@@ -19,12 +19,7 @@ import shnoodI.Interfaces.ITouchInput;
 import android.view.MotionEvent;
 import android.widget.Button;
 
-public class GameController extends UIElementNode implements IDrawMyself, ITouchInput{
-	
-	//public ShnoodIHandlerGLES GLESHandler;
-	
-	public vector2d Location;
-	public float Direction;
+public class GameController extends UIElementNode implements ITouchInput{
 	
 	public Boolean isInteractive;
 	public Boolean IsPressed;
@@ -40,10 +35,7 @@ public class GameController extends UIElementNode implements IDrawMyself, ITouch
 	
 	public GameController(GameController parentController, Texture Texture, vector2d Location, float Direction, Boolean isInteractive, int PressedColor, int ReleasedColor, long pressMinimunTime)
 	{
-		super(parentController);
-		
-		this.Location = Location;
-		this.Direction = Direction;
+		super(parentController, Location, Direction);
 		
 		this.isInteractive = isInteractive;
 		this.IsPressed = false;

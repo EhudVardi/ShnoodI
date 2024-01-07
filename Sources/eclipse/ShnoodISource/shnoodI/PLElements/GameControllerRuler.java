@@ -32,6 +32,11 @@ public class GameControllerRuler extends GameController {
 		this.Position = (float)shnoodI.Common.Constants.NANO_EPSILON;
 	}
 
+	public vector2d findCenterOfRuler()
+	{
+		return new vector2d(this.Location.X + this.Length * Math.cos(this.Direction) / 2f, this.Location.Y + this.Length * Math.sin(this.Direction) / 2f);
+	}
+	
 	
 	public void ReleaseButton() {
 		super.ReleaseButton();
@@ -72,7 +77,9 @@ public class GameControllerRuler extends GameController {
 		vector2d rv1 = this.Location;
 		vector2d rv2 = (new vector2d(1,0)).RotateLeft(this.Direction).Scale(this.Length * this.Position).Add(rv1);
 
-		GLESHandler.drawGLESQuad(gl, (float)rv1.X, (float)rv1.Y + this.Length / 2, this.Direction, this.ReleasedColor, this.Length, this.Width, this.Texture);
+		vector2d center = findCenterOfRuler();
+		
+		GLESHandler.drawGLESQuad(gl, (float)center.X, (float)center.Y, this.Direction, this.ReleasedColor, this.Length, this.Width, this.Texture);
 		GLESHandler.drawGLESArrowUsingLine(gl, rv1, rv2, 4f, this.getCurrentRulerColor(), this.Width, false, 0.5f);
 		
 	}
@@ -91,20 +98,6 @@ public class GameControllerRuler extends GameController {
 		
 		return vectorFromRulerStart;
 	}
-
-//	public void touchInput(MotionEvent e, vector2d alignedTouchPosition) {
-//		
-//		vector2d vectorFromRulerStart = this.isPointIncontrollerRange(alignedTouchPosition);
-//		if (vectorFromRulerStart != null)
-//		{
-//			if (e.getAction() == MotionEvent.ACTION_DOWN || e.getAction() == MotionEvent.ACTION_MOVE)
-//			{
-//				this.Position = (float) (vectorFromRulerStart.X / this.Length);
-//			}
-//			else if (e.getAction() == MotionEvent.ACTION_UP)
-//			{
-//				this.PressButton();
-//			}
-//		}
-//	}
+	
+	
 }
