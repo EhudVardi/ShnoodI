@@ -49,18 +49,6 @@ public class ShnoodiOptions {
     
     
     
-//    public void WriteOptions(Activity activity, int rackSize, int ballSize, String P1Name, String P2Name) {
-//		SharedPreferences.Editor ed = activity.getSharedPreferences(this.FILE_NAME, Context.MODE_WORLD_WRITEABLE).edit();
-//		
-//        ed.putInt("RackSize", rackSize);
-//        ed.putInt("BallSize", ballSize);
-//        ed.putString("P1Name", P1Name);
-//        ed.putString("P2Name", P2Name);
-//        
-//        ed.commit();
-//	}
-    
-    
     public void WriteOptions(Activity activity) {
 		SharedPreferences.Editor ed = activity.getSharedPreferences(ShnoodiOptions.FILE_NAME, Context.MODE_WORLD_WRITEABLE).edit();
 		

@@ -22,6 +22,7 @@ import android.graphics.PointF;
 import android.graphics.Rect;
 import android.media.AudioManager;
 import android.opengl.GLSurfaceView;
+import android.view.MotionEvent;
 import android.view.SurfaceView;
 
 public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
@@ -55,7 +56,6 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 	public ControllerButton buttonRotateStrongRight;
 	public ControllerButton buttonRotateMediumLeft;
 	public ControllerButton buttonRotateMediumRight;
-	//public ControllerButton buttonFireCue;
 	public ControllerButton buttonShowMainMenu;
 	public ControllerRuler rulerFireStrength;
 
@@ -345,7 +345,6 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 						{
 							SoundHandler.playSound(2, 1.0f, (float)mOptions.SoundsVolume / 100f);
 						}
-
 					}
 				}
 
@@ -405,9 +404,9 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		}
 
 		RespondToUIInput();
-
-
 	}
+	
+	
 
 	private void drawGLMain(GL10 gl) {
 
@@ -461,6 +460,7 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 
 	}
 
+	
 	private void DrawGameTable(GL10 gl) {
 		vector2d tableLoc = new vector2d(game.gameViewBounds.left, game.gameViewBounds.top);
 		DrawGameBalls(gl, game.bd, tableLoc);
@@ -469,7 +469,6 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		DrawGameWalls(gl, game.walls, tableLoc);
 		DrawGameUserInteractionResult(gl, game.bd, game.walls, game.pick, game.release, tableLoc);
 	}
-
 
 	private void DrawGameUIControllers(GL10 gl) {
 		//draw game controllers
@@ -787,6 +786,146 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 
 
 
+	
+	public boolean onTouchEvent(MotionEvent e) {
+
+
+		releaseAllUIControls();
+		vector2d Ct = new vector2d(e.getX(), mSurfaceView.getHeight() - e.getY());
+
+
+		vector2d ditTobuttonShowMenu = inCircleButtonRange(Ct, buttonShowMainMenu);
+
+		if (ditTobuttonShowMenu != null)
+		{
+			buttonShowMainMenu.PressButton();
+		}
+
+		if (!game.IsGameDynamic())
+		{
+
+			if (vector2d.Length(vector2d.Sub(game.pick, game.release)) == 0)
+			{
+				game.release.X = 0.0f;
+				game.release.Y = 80.0f;
+			}
+
+
+			vector2d ditTobuttonRotateStrongLeft = inCircleButtonRange(Ct, buttonRotateStrongLeft);
+			vector2d ditTobuttonRotateMediumLeft = inCircleButtonRange(Ct, buttonRotateMediumLeft);
+			vector2d ditTobuttonRotateMediumRight = inCircleButtonRange(Ct, buttonRotateMediumRight);
+			vector2d ditTobuttonRotateStrongRight = inCircleButtonRange(Ct, buttonRotateStrongRight);
+
+			double inRulerRange = InRulerRange(Ct, rulerFireStrength);
+
+			vector2d tableP1 = new vector2d((game.gameViewBounds.width() + game.gameViewBounds.left) / 2f, game.gameViewBounds.top);
+			vector2d tableP2 = new vector2d((game.gameViewBounds.width() + game.gameViewBounds.left) / 2f, game.gameViewBounds.bottom);
+			double inGameTableRange = inSegmentRange(Ct,  tableP1, tableP2, game.gameViewBounds.width() /2f);
+
+
+			if (e.getAction() == MotionEvent.ACTION_DOWN || e.getAction() == MotionEvent.ACTION_MOVE)
+			{
+				if (ditTobuttonRotateStrongLeft != null)
+				{
+					buttonRotateStrongLeft.PressButton();
+				}
+				else if (ditTobuttonRotateMediumLeft != null)
+				{
+					buttonRotateMediumLeft.PressButton();
+				}
+				else if (ditTobuttonRotateMediumRight != null)
+				{
+					buttonRotateMediumRight.PressButton();
+				}
+				else if (ditTobuttonRotateStrongRight != null)
+				{
+					buttonRotateStrongRight.PressButton();
+				}
+
+				else if (inRulerRange != -1f)
+				{
+					rulerFireStrength.Position = (float) (inRulerRange / rulerFireStrength.Length);
+				}
+				else if (inGameTableRange != -1f)
+				{
+					vector2d pickRelease = vector2d.Sub(Ct, vector2d.Add(game.bd.get(0).Location, new vector2d(game.gameViewBounds.left, game.gameViewBounds.top))).Normal().Scale(80f);
+
+					game.pick = new vector2d();
+					game.release = pickRelease;
+				}
+			}
+			else if (e.getAction() == MotionEvent.ACTION_UP)
+			{
+				if (inRulerRange != -1f)
+				{
+					rulerFireStrength.PressButton();
+				}
+			}
+
+		}
+		
+
+		return true;
+	}
+	
+	
+	
+	private double InRulerRange(vector2d Ct, ControllerRuler ruler) {
+		vector2d P1 = ruler.Location; 
+		vector2d P2 = new vector2d(ruler.Location.X +  ruler.Length * Math.cos(ruler.Direction), ruler.Location.Y +  ruler.Length * Math.sin(ruler.Direction));
+		return inSegmentRange(Ct, P1, P2, ruler.Width);
+	}
+
+
+	
+	private double inTextButtonRange(vector2d Ct, ControllerButton button, float textNormalScaleHeight, float textNormalScaleLength) {
+
+		return inSegmentRange(Ct, new vector2d(button.Location.X, button.Location.Y + textNormalScaleHeight / 2f * button.Radious) , new vector2d(button.Location.X + textNormalScaleLength, button.Location.Y + textNormalScaleHeight / 2f), textNormalScaleHeight / 2f);
+
+	}
+
+	
+	
+	
+
+	
+	
+	private vector2d inCircleButtonRange(vector2d Ct, ControllerButton button) {
+		vector2d ans = vector2d.Sub(Ct, button.Location);
+		return ans.Length() < button.Radious ? ans : null;
+	}
+
+
+	private double inSegmentRange(vector2d Ct,vector2d P1,vector2d P2, double segmentWidth) {
+
+		vector2d P1Ct = vector2d.Sub(Ct, P1);
+		vector2d P2Ct = vector2d.Sub(Ct, P2);
+
+		vector2d P1P2n = vector2d.Sub(P2, P1).Normal();
+
+
+		double distFromStartPerp = vector2d.Dot(P1P2n, P1Ct);
+		double distFromEndPerp = vector2d.Dot(P1P2n, P2Ct);
+		double distFromRulerLine = Math.abs(vector2d.Dot(vector2d.LeftPerp(P1P2n), P1Ct));
+		Boolean inSegmentRange = distFromStartPerp > 0.0 && distFromEndPerp < 0.0  &&  distFromRulerLine < segmentWidth;
+
+		if (inSegmentRange)
+		{
+			return distFromStartPerp;
+		}
+		else
+		{
+			return  -1;
+		}
+	}
+	
+	private void releaseAllUIControls() {
+		buttonRotateStrongLeft.ReleaseButton();
+		buttonRotateMediumLeft.ReleaseButton();
+		buttonRotateMediumRight.ReleaseButton();
+		buttonRotateStrongRight.ReleaseButton();
+		buttonShowMainMenu.ReleaseButton();
+	}
 }
 
 
