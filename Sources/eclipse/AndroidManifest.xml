@@ -17,7 +17,7 @@
         </activity>
     </application>
 
-    <uses-sdk android:minSdkVersion="7" />
+    <uses-sdk android:minSdkVersion="15" android:targetSdkVersion="15" android:maxSdkVersion="15"/>
 
 <uses-feature android:glEsVersion="0x0001001"></uses-feature>
     

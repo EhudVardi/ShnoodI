@@ -14,15 +14,14 @@ public final class R {
         public static final int background_white=0x7f020000;
         public static final int ball_blue=0x7f020001;
         public static final int ball_fractal=0x7f020002;
-        public static final int ball_fractal_highres_x10=0x7f020003;
-        public static final int ball_hollow_white_highres_x10=0x7f020004;
-        public static final int ball_hollow_white_highres_x10_even_thicker_ring=0x7f020005;
-        public static final int ball_hollow_white_highres_x10_thicker_ring=0x7f020006;
-        public static final int ball_white_highres_x10=0x7f020007;
-        public static final int ball_white_highres_x10_full_radious=0x7f020008;
-        public static final int ball_white_highres_x10_old=0x7f020009;
-        public static final int button_arrow=0x7f02000a;
-        public static final int ic_launcher=0x7f02000b;
+        public static final int ball_hollow_white_highres_x10=0x7f020003;
+        public static final int ball_hollow_white_highres_x10_even_thicker_ring=0x7f020004;
+        public static final int ball_hollow_white_highres_x10_thicker_ring=0x7f020005;
+        public static final int ball_white_highres_x10=0x7f020006;
+        public static final int ball_white_highres_x10_full_radious=0x7f020007;
+        public static final int ball_white_highres_x10_old=0x7f020008;
+        public static final int button_arrow=0x7f020009;
+        public static final int ic_launcher=0x7f02000a;
     }
     public static final class layout {
         public static final int main=0x7f030000;
