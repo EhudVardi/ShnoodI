@@ -132,7 +132,7 @@ public class ShnoodIGame{
 			{
 				if (currentCollision.hitWithBallWallWalltip == 0 || currentCollision.hitWithBallWallWalltip == 1 || currentCollision.hitWithBallWallWalltip == 2)
 				{
-					fireEvent(currentCollision.hitWithBallWallWalltip);
+					fireEvent(currentCollision.hitWithBallWallWalltip, (float)bd.get(currentCollision.closestHitBallIndex).Speed.Length());
 				}
 			}
 		}
@@ -382,7 +382,7 @@ public class ShnoodIGame{
 
 	public void FireCue(float power)
 	{
-		double maxCueHitSpeed = 400f;
+		double maxCueHitSpeed = 40f;
 
 		vector2d cueNewSpeed = vector2d.Scale(vector2d.Sub(this.release, this.pick).Normal(), maxCueHitSpeed * power);
 		this.pick = new vector2d(0,0);
@@ -390,7 +390,7 @@ public class ShnoodIGame{
 		
 		if (gameState != GameState.RunTurn)
 		{
-			bd.get(0).SpeedP = vector2d.Sub(release, pick).Scale(0.1);
+			bd.get(0).SpeedP = vector2d.Sub(release, pick);
 			pick = new vector2d();
 			release = new vector2d();
 			gameState = GameState.RunTurn;
@@ -426,8 +426,8 @@ public class ShnoodIGame{
 
 	// call this method whenever you want to notify
 	//the event listeners of the particular event
-	private synchronized void fireEvent(int soundID) {
-		EventPlaySound event = new EventPlaySound(this, soundID);
+	private synchronized void fireEvent(int soundID, float volume) {
+		EventPlaySound event = new EventPlaySound(this, soundID, volume);
 		Iterator i = _listeners.iterator();
 		while(i.hasNext())  {
 			((EventListenerPlaySound) i.next()).handlePlaySound(event);

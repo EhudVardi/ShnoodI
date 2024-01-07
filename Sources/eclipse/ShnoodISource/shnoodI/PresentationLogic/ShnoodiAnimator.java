@@ -5,6 +5,7 @@ import java.util.EventObject;
 import javax.microedition.khronos.opengles.GL10;
 
 import shnoodI.Common.EventListenerPlaySound;
+import shnoodI.Common.EventPlaySound;
 import shnoodI.Common.ShnoodiOptions;
 import shnoodI.Common.vector2d;
 import shnoodI.Logic.ShnoodIFactory;
@@ -86,7 +87,8 @@ public class ShnoodiAnimator implements EventListenerPlaySound{
 	//implement the required method(s) of the interface
 	public void handlePlaySound(EventObject e)    {
 		// handle the event any way you see fit
-		SoundHandler.playSound(((shnoodI.Common.EventPlaySound)e).soundID, 1.0f, (float)mOptions.SoundsVolume / 100f);
+		EventPlaySound event = (EventPlaySound)e;
+		SoundHandler.playSound(event.soundID, 1.0f, ((float)mOptions.SoundsVolume * 0.01f) * event.volume);
 
 	}
 
