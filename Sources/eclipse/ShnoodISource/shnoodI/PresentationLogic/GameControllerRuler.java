@@ -1,6 +1,9 @@
 package shnoodI.PresentationLogic;
 
+import javax.microedition.khronos.opengles.GL10;
+
 import shnoodI.Common.vector2d;
+import shnoodI.GLES.ShnoodIHandlerGLES;
 import android.graphics.Color;
 
 public class GameControllerRuler extends GameController{
@@ -10,10 +13,10 @@ public class GameControllerRuler extends GameController{
 	public float Position; //0.0-1.0
 	
 	
-	public GameControllerRuler(vector2d Location, float Direction, int PressedColor, int ReleasedColor, long pressMinimunTime, 
+	public GameControllerRuler(ShnoodIHandlerGLES GLESHandler, vector2d Location, float Direction, int PressedColor, int ReleasedColor, long pressMinimunTime, 
 			float Length, float Width)
 	{
-		super(Location, Direction, PressedColor, ReleasedColor, pressMinimunTime);
+		super(GLESHandler, Location, Direction, PressedColor, ReleasedColor, pressMinimunTime);
 		
 		this.Length = Length;
 		this.Width = Width;
@@ -35,4 +38,31 @@ public class GameControllerRuler extends GameController{
 						 (int)(((float)Color.blue(PressedColor) * Position + (float)Color.blue(ReleasedColor) * (1f- Position)))
 						);
 	}
+	
+	
+	public vector2d isPointIncontrollerRange(vector2d Ct)
+	{
+		vector2d P1 = this.Location; 
+		vector2d P2 = new vector2d(this.Location.X +  this.Length * Math.cos(this.Direction), this.Location.Y +  this.Length * Math.sin(this.Direction));
+		
+		double asd = inSegmentRange(Ct, P1, P2, this.Width);
+		if (asd != -1)
+		{
+			return new vector2d(asd, 0f);
+		}
+		else
+		{
+			return null;
+		}
+	}
+	
+	
+	public void draw(GL10 gl)
+	{
+		vector2d rv1 = this.Location;
+		vector2d rv2 = (new vector2d(1,0)).RotateLeft(this.Direction).Scale(this.Length * this.Position).Add(rv1);
+
+		GLESHandler.drawGLESArrowUsingLine(gl, rv1, rv2, 4f, this.getCurrentRulerColor(), this.Width, false, 0.5f);
+	}
+	
 }
