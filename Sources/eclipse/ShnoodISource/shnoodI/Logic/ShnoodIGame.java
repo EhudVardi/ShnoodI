@@ -179,6 +179,8 @@ public class ShnoodIGame implements Serializable{
 		return !anyBallsAreAlive;
 	}
 
+	
+	
 	private void DoGameLogic()
 	{
 		//logic -> health loss in case of a collision
@@ -251,6 +253,8 @@ public class ShnoodIGame implements Serializable{
 		}
 	}
 
+	
+	
 	private void UpdateBallPhysicsByTTC()
 	{
 		MoveGameByTime(this.currentCollision.TTC);

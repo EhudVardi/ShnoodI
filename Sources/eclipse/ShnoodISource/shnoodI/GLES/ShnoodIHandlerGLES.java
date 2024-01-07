@@ -59,8 +59,8 @@ public class ShnoodIHandlerGLES {
 		texIDQuadPlane = TextureLoader.loadTexture(gl, context, R.drawable.background_white);
 		texIDButtonArrowPlane = TextureLoader.loadTexture(gl, context, R.drawable.button_arrow);
 		texIDILoveYouShani = TextureLoader.loadTexture(gl, context, R.drawable.i_love_u_shani_flip_h);
-		texIDGameLayout = TextureLoader.loadTexture(gl, context, R.drawable.cuetable_progress_6);
-						  //TextureLoader.loadTexture(gl, context, R.drawable.cuetable_progress_7_exact_size__selection_marks_and_grid);
+		texIDGameLayout = TextureLoader.loadTexture(gl, context, R.drawable.game_background_table_image_800x480);
+						  //TextureLoader.loadTexture(gl, context, R.drawable.game_background_table_image_800x480_with_object_marks);
 	}
 	public void initGLESSettings(GL10 gl) {
 		gl.glDisable(GL10.GL_DITHER);
