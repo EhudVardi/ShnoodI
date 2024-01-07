@@ -13,7 +13,7 @@ public class ControllerRuler {
 	public int MaxPositionColor;
 	public int MinPositionColor;
 
-	//public Boolean IsPressed;
+	public Boolean IsPressed;
 
 	public ControllerRuler(vector2d Location, float Length, float Position, int MaxPositionColor, int MinPositionColor, double Direction, float Width)
 	{
@@ -24,17 +24,17 @@ public class ControllerRuler {
 		this.MaxPositionColor = MaxPositionColor;
 		this.MinPositionColor = MinPositionColor;
 		this.Direction = Direction;
-		//this.IsPressed = false;
+		this.IsPressed = false;
 	}
 
 	public void PressButton()
 	{
-		//IsPressed = true;
+		IsPressed = true;
 	}
 
 	public void ReleaseButton()
 	{
-		//IsPressed = false;
+		IsPressed = false;
 	}
 
 	public int getCurrentRulerColor()

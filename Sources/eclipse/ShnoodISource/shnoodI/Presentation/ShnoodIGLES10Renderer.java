@@ -55,7 +55,7 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 	public ControllerButton buttonRotateStrongRight;
 	public ControllerButton buttonRotateMediumLeft;
 	public ControllerButton buttonRotateMediumRight;
-	public ControllerButton buttonFireCue;
+	//public ControllerButton buttonFireCue;
 	public ControllerButton buttonShowMainMenu;
 	public ControllerRuler rulerFireStrength;
 
@@ -103,7 +103,7 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 
 		buttonRotateStrongLeft = new ControllerButton(buttonRotateStrongLeftLocation, maxButtonRadious * 0.8f, Color.YELLOW, Color.DKGRAY, (float)Math.PI, "rotate strong left", 0);
 		buttonRotateMediumLeft = new ControllerButton(buttonRotateMediumLeftLocation, maxButtonRadious* 0.9f, Color.YELLOW, Color.DKGRAY, (float)Math.PI, "rotate medium left", 0);
-		buttonFireCue = new ControllerButton(buttonFireCueLocation, maxButtonRadious, Color.YELLOW, Color.DKGRAY, (float)Math.PI * 0.5f, "fire cue", 1000000000);
+		//buttonFireCue = new ControllerButton(buttonFireCueLocation, maxButtonRadious, Color.YELLOW, Color.DKGRAY, (float)Math.PI * 0.5f, "fire cue", 1000000000);
 		buttonRotateMediumRight = new ControllerButton(buttonRotateMediumRightLocation, maxButtonRadious* 0.9f, Color.YELLOW, Color.DKGRAY, 0f, "rotate medium right", 0);
 		buttonRotateStrongRight = new ControllerButton(buttonRotateStrongRightLocation, maxButtonRadious* 0.8f, Color.YELLOW, Color.DKGRAY, 0f, "rotate strong right", 0);
 		int color = Color.argb(64, Color.red(Color.RED), Color.green(Color.RED), Color.blue(Color.RED));
@@ -189,20 +189,34 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 			game.rotatePickReleaseRight(rotateAngleSlow);
 		if (buttonRotateStrongRight.IsPressed) 
 			game.rotatePickReleaseRight(rotateAngleMedium);
-		if (buttonFireCue.IsPressed)
+//		if (buttonFireCue.IsPressed)
+//		{
+//			if (System.nanoTime() - buttonFireCue.MomentTimeStamp > buttonFireCue.pressMinimunTime )//if pressed the button for "pressMinimunTime" nano seconds
+//			{
+//				buttonFireCue.ReleaseButton();
+//
+//				double maxCueHitSpeed = 400f;
+//
+//				vector2d cueNewSpeed = vector2d.Scale(vector2d.Sub(game.release, game.pick).Normal(), maxCueHitSpeed * rulerFireStrength.Position);
+//
+//				game.pick = new vector2d(0,0);
+//				game.release = new vector2d(cueNewSpeed);
+//				game.FireCue();
+//			}
+//		}
+		if (rulerFireStrength.IsPressed)
 		{
-			if (System.nanoTime() - buttonFireCue.MomentTimeStamp > buttonFireCue.pressMinimunTime )//if pressed the button for "pressMinimunTime" nano seconds
-			{
-				buttonFireCue.ReleaseButton();
+			rulerFireStrength.ReleaseButton();
 
-				double maxCueHitSpeed = 400f;
+			double maxCueHitSpeed = 400f;
 
-				vector2d cueNewSpeed = vector2d.Scale(vector2d.Sub(game.release, game.pick).Normal(), maxCueHitSpeed * rulerFireStrength.Position);
+			vector2d cueNewSpeed = vector2d.Scale(vector2d.Sub(game.release, game.pick).Normal(), maxCueHitSpeed * rulerFireStrength.Position);
 
-				game.pick = new vector2d(0,0);
-				game.release = new vector2d(cueNewSpeed);
-				game.FireCue();
-			}
+			game.pick = new vector2d(0,0);
+			game.release = new vector2d(cueNewSpeed);
+			game.FireCue();
+			
+			rulerFireStrength.Position = (float)shnoodI.Common.Constants.NANO_EPSILON;
 		}
 		if (buttonShowMainMenu.IsPressed)
 		{
@@ -463,7 +477,7 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		DrawGLESButton(gl, buttonRotateStrongRight, texIDButtonArrowPlane);
 		DrawGLESButton(gl, buttonRotateMediumLeft, texIDButtonArrowPlane);
 		DrawGLESButton(gl, buttonRotateMediumRight, texIDButtonArrowPlane);
-		DrawGLESButton(gl, buttonFireCue, texIDButtonArrowPlane);
+		//DrawGLESButton(gl, buttonFireCue, texIDButtonArrowPlane);
 
 		DrawGLESRuler(gl, rulerFireStrength);
 	}
