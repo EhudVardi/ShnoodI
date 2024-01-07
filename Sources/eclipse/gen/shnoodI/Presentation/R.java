@@ -60,9 +60,11 @@ public final class R {
         public static final int ResumeGame=0x7f060002;
         public static final int SeekBar_BallSize=0x7f060013;
         public static final int StartGame=0x7f060004;
+        public static final int TableRow7=0x7f060022;
         public static final int TextView01=0x7f060001;
         public static final int TextView_BallSize=0x7f060012;
         public static final int TextView_BallSizeValue=0x7f060014;
+        public static final int TextView_GameMode=0x7f060023;
         public static final int TextView_OptionsTitle=0x7f06000b;
         public static final int TextView_P1Name=0x7f060016;
         public static final int TextView_P2Name=0x7f060019;
@@ -73,6 +75,9 @@ public final class R {
         public static final int TextView_SoundsVolumeValue=0x7f06001e;
         public static final int checkbox_ShowBallPoints=0x7f060021;
         public static final int menuItems=0x7f06000c;
+        public static final int radioButton_multiPlayer=0x7f060026;
+        public static final int radioButton_singlePlayer=0x7f060025;
+        public static final int radioGroup_gameModeSelectores=0x7f060024;
         public static final int seekBar_RackSize=0x7f06000f;
         public static final int seekBar_SoundsVolume=0x7f06001d;
         public static final int tableRow1=0x7f06000d;

@@ -12,6 +12,7 @@ public class ShnoodiOptions {
 	public String P2Name;
 	public int SoundsVolume;
 	public Boolean ShowBallPoints;
+	public GameMode SelectedGameMode;
 	    
 	public static int defaultRackSize = 4;
 	public static int defaultBallSize = 14;
@@ -19,10 +20,11 @@ public class ShnoodiOptions {
 	public static String defaultP2Name = "player 2";
 	public static int defaultSoundsVolume = 70;
 	public static Boolean defaultShowBallPoints = true;
-    
+	public static GameMode defaultGameMode = GameMode.Single;
+	
 	public static String FILE_NAME = "GameOptions";
 	
-    public ShnoodiOptions(int rackSize, int ballSize, String P1Name, String P2Name, int SoundsVolume, Boolean ShowBallPoints)
+    public ShnoodiOptions(int rackSize, int ballSize, String P1Name, String P2Name, int SoundsVolume, Boolean ShowBallPoints, GameMode gameMode)
     {
     	this.rackSize = rackSize;
     	this.ballSize = ballSize;
@@ -30,6 +32,7 @@ public class ShnoodiOptions {
     	this.P2Name = P2Name;
     	this.SoundsVolume = SoundsVolume;
     	this.ShowBallPoints = ShowBallPoints;
+    	this.SelectedGameMode = gameMode;
     }
     
     public ShnoodiOptions()
@@ -44,7 +47,7 @@ public class ShnoodiOptions {
     	this.P2Name = defaultP2Name;
     	this.SoundsVolume = defaultSoundsVolume;
     	this.ShowBallPoints = defaultShowBallPoints;
-    	
+    	this.SelectedGameMode = defaultGameMode;
 	}
     
     
@@ -58,7 +61,7 @@ public class ShnoodiOptions {
         ed.putString("P2Name", this.P2Name);
         ed.putInt("SoundsVolume", this.SoundsVolume);
         ed.putBoolean("ShowBallPoints", this.ShowBallPoints);
-        
+        ed.putInt("SelectedGameMode", this.SelectedGameMode.ordinal());
         ed.commit();
 	}
     
@@ -73,7 +76,7 @@ public class ShnoodiOptions {
     	this.P2Name = mPrefs.getString("P2Name", defaultP2Name);
     	this.SoundsVolume = mPrefs.getInt("SoundsVolume", defaultSoundsVolume);
     	this.ShowBallPoints = mPrefs.getBoolean("ShowBallPoints", defaultShowBallPoints);
-    	
+    	this.SelectedGameMode = GameMode.values()[mPrefs.getInt("SelectedGameMode", defaultGameMode.ordinal())];
 	}
     
     

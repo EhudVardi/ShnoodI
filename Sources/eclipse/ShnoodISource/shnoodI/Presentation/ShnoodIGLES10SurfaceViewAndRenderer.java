@@ -3,6 +3,7 @@ package shnoodI.Presentation;
 import javax.microedition.khronos.egl.EGLConfig;
 import javax.microedition.khronos.opengles.GL10;
 
+import shnoodI.Common.GameMode;
 import shnoodI.Common.ShnoodiOptions;
 import shnoodI.PresentationLogic.ShnoodiAnimator;
 import shnoodI.PresentationLogic.ShnoodiAnimator_SinglePlayerMod;
@@ -19,7 +20,7 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implement
 	private AudioManager mAudioManager;
 
 	
-	ShnoodiAnimator_SinglePlayerMod gameAnimator;
+	ShnoodiAnimator gameAnimator;
 	
 
 	public ShnoodIGLES10SurfaceViewAndRenderer(Context context, AudioManager audioManager, ShnoodiOptions options)
@@ -33,7 +34,10 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implement
 		setRenderer(this);
 		//setRenderMode(GLSurfaceView.RENDERMODE_WHEN_DIRTY);
 		
-		gameAnimator = new ShnoodiAnimator_SinglePlayerMod();
+		if (mOptions.SelectedGameMode == GameMode.Multi)
+			gameAnimator = new ShnoodiAnimator();
+		else 
+			gameAnimator = new ShnoodiAnimator_SinglePlayerMod();
 	}
 
 	public void onSurfaceCreated(GL10 gl, EGLConfig config) 

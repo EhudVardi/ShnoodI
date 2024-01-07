@@ -1,9 +1,11 @@
 package shnoodI.Presentation;
 
+import shnoodI.Common.GameMode;
 import shnoodI.Common.ShnoodiOptions;
 import android.os.Bundle;
 import android.widget.CheckBox;
 import android.widget.EditText;
+import android.widget.RadioButton;
 import android.widget.SeekBar;
 import android.widget.TextView;
 
@@ -24,6 +26,8 @@ public class ShnoodIOptionsActivity extends ShnoodIActivity {
 	
 	public CheckBox mCheckbox_ShowBallPoints;
 	
+	public RadioButton mRadioButton_GameMode_Single;
+	public RadioButton mRadioButton_GameMode_Multi;
 	
 	ShnoodiOptions mOptions;
 	
@@ -42,6 +46,9 @@ public class ShnoodIOptionsActivity extends ShnoodIActivity {
         this.mSeekBar_SoundVolume = (SeekBar)findViewById(R.id.seekBar_SoundsVolume); 
         this.mTextView_SoundVolumeValue = (TextView)findViewById(R.id.TextView_SoundsVolumeValue); 
         this.mCheckbox_ShowBallPoints = (CheckBox)findViewById(R.id.checkbox_ShowBallPoints); 
+        this.mRadioButton_GameMode_Single = (RadioButton)findViewById(R.id.radioButton_singlePlayer); 
+        this.mRadioButton_GameMode_Multi = (RadioButton)findViewById(R.id.radioButton_multiPlayer); 
+        		
         
         this.mSeekBar_RackSize.setMax(8);
         this.mSeekBar_BallSize.setMax(20);
@@ -55,7 +62,6 @@ public class ShnoodIOptionsActivity extends ShnoodIActivity {
         this.mSeekBar_SoundVolume.setOnSeekBarChangeListener(new OnSeekBarChangeListener2(this.mTextView_SoundVolumeValue));
 		
         
-        
         mOptions = new ShnoodiOptions();
         mOptions.ReadOptions(this);
         
@@ -65,6 +71,16 @@ public class ShnoodIOptionsActivity extends ShnoodIActivity {
         this.mEditText_P2Name.setText(mOptions.P2Name);
         this.mSeekBar_SoundVolume.setProgress(mOptions.SoundsVolume);
         this.mCheckbox_ShowBallPoints.setChecked(mOptions.ShowBallPoints);
+        if (mOptions.SelectedGameMode == GameMode.Single)
+        {
+        	this.mRadioButton_GameMode_Single.setChecked(true);
+        	this.mRadioButton_GameMode_Multi.setChecked(false); 
+        }
+        else
+        {
+        	this.mRadioButton_GameMode_Single.setChecked(false);
+        	this.mRadioButton_GameMode_Multi.setChecked(true); 
+        }
     }
     
     
@@ -84,6 +100,8 @@ public class ShnoodIOptionsActivity extends ShnoodIActivity {
     	mOptions.P2Name = this.mEditText_P2Name.getText().toString();
     	mOptions.SoundsVolume = this.mSeekBar_SoundVolume.getProgress();
     	mOptions.ShowBallPoints = this.mCheckbox_ShowBallPoints.isChecked();
+    	if (this.mRadioButton_GameMode_Single.isChecked()) mOptions.SelectedGameMode = GameMode.Single;
+    	else mOptions.SelectedGameMode = GameMode.Multi;
     	
     	mOptions.WriteOptions(this);
     	
