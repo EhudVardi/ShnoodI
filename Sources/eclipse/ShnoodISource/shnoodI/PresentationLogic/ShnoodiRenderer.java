@@ -1,31 +1,21 @@
 package shnoodI.PresentationLogic;
 
-import java.util.List;
 import java.util.Vector;
 
 import javax.microedition.khronos.opengles.GL10;
 
-import shnoodI.Common.Ball;
-import shnoodI.Common.CollisionBallToBallReaction;
-import shnoodI.Common.CollisionTimeAndIndex;
-import shnoodI.Common.Constants;
-import shnoodI.Common.GameState;
-import shnoodI.Common.Player;
-import shnoodI.Common.Pot;
 import shnoodI.Common.ShnoodiOptions;
-import shnoodI.Common.Wall;
 import shnoodI.Common.vector2d;
 import shnoodI.GLES.ShnoodIHandlerGLES;
-import shnoodI.Interfaces.IDrawMyself;
 import shnoodI.Logic.ShnoodIGame;
-import shnoodI.Logic.ShnoodIPhysics;
 import shnoodI.PLElements.GameDrawerBackgroundImage;
 import shnoodI.PLElements.GameDrawerEndGameMessage;
 import shnoodI.PLElements.GameDrawerInteractionResult;
-import shnoodI.PLElements.GameDrawerMenu;
 import shnoodI.PLElements.GameDrawerScoreBoard;
 import shnoodI.PLElements.GameDrawerTableDynamicObjects;
 import shnoodI.PLElements.GameDrawerTableStaticObjects;
+import shnoodI.PLElements.UIElementNode;
+import shnoodI.PLElements.UILayer;
 import android.content.Context;
 import android.graphics.Color;
 
@@ -48,19 +38,15 @@ public 	class ShnoodiRenderer{
 	GameDrawerEndGameMessage drawerEndGameMessage;
 	
 	
+	 
+	private UILayer layerMainButton;
+	
+	private UILayer layerMenuTree;
+	private UILayer layerWaitForPlayerInput;
+	private UILayer layerRunTurn;
+	private UILayer layerEnd;
 	
 	
-	
-	private Vector<IDrawMyself> layerMainButton;
-	
-	private Vector<IDrawMyself> layerMenu;
-	private Vector<IDrawMyself> layerWaitForPlayerInput;
-	private Vector<IDrawMyself> layerRunTurn;
-	private Vector<IDrawMyself> layerEnd;
-	
-	
-	
-	//Vector<IDrawMyself> allDrawers;
 	
 	
 	
@@ -82,45 +68,43 @@ public 	class ShnoodiRenderer{
 		
 		//drawer layer combinations
 		
-		layerMenu = new Vector<IDrawMyself>();
-		
-		layerMainButton  = new Vector<IDrawMyself>();
+		layerMenuTree = new UILayer(null,null,0f);
 		
 		
-		layerWaitForPlayerInput = new Vector<IDrawMyself>();
-		layerWaitForPlayerInput.add(drawerBackgroundImage);
-		layerWaitForPlayerInput.add(drawerBackgroundImage);
-		//layerWaitForPlayerInput.add(drawerTableStaticObjects);
-		layerWaitForPlayerInput.add(drawerTableDynamicObjects);
-		layerWaitForPlayerInput.add(drawerInteractionResult);
-		layerWaitForPlayerInput.add(drawerScoreBoard);
+		layerMainButton = new UILayer(null,null,0f);
 		
-		layerRunTurn = new Vector<IDrawMyself>();
-		layerRunTurn.add(drawerBackgroundImage);
-		//layerRunTurn.add(drawerTableStaticObjects);
-		layerRunTurn.add(drawerTableDynamicObjects);
-		layerRunTurn.add(drawerScoreBoard);
 		
-		layerEnd = new Vector<IDrawMyself>();
-		layerEnd.add(drawerBackgroundImage);
-		layerEnd.add(drawerTableStaticObjects);
-		layerEnd.add(drawerTableDynamicObjects);
-		layerEnd.add(drawerEndGameMessage);
+		layerWaitForPlayerInput = new UILayer(null,null,0f);
+		layerWaitForPlayerInput.addElementToLayer(drawerBackgroundImage);
+		layerWaitForPlayerInput.addElementToLayer(drawerTableDynamicObjects);
+		layerWaitForPlayerInput.addElementToLayer(drawerInteractionResult);
+		layerWaitForPlayerInput.addElementToLayer(drawerScoreBoard);
+		
+		layerRunTurn= new UILayer(null,null,0f);
+		layerRunTurn.addElementToLayer(drawerBackgroundImage);
+		layerRunTurn.addElementToLayer(drawerTableDynamicObjects);
+		layerRunTurn.addElementToLayer(drawerScoreBoard);
+		
+		layerEnd = new UILayer(null,null,0f);
+		layerEnd.addElementToLayer(drawerBackgroundImage);
+		layerEnd.addElementToLayer(drawerTableStaticObjects);
+		layerEnd.addElementToLayer(drawerTableDynamicObjects);
+		layerEnd.addElementToLayer(drawerEndGameMessage);
+		
+		
 		
 	}
 
 
 	
-	public void addControllersToLayers(Vector<IDrawMyself> gameControllers, Vector<IDrawMyself> menuControllers, Vector<IDrawMyself> mainButton)
+	public void addControllersToLayers(Vector<UIElementNode> gameControllers, Vector<UIElementNode> menuControllers, Vector<UIElementNode> mainButton)
 	{
-		layerWaitForPlayerInput.addAll(gameControllers);
-		layerRunTurn.addAll(gameControllers);
-		layerEnd.addAll(gameControllers);
+		layerWaitForPlayerInput.addAllElementsToLayer(gameControllers);
+		layerRunTurn.addAllElementsToLayer(gameControllers);
+		layerEnd.addAllElementsToLayer(gameControllers);
 		
-		layerMenu.addAll(menuControllers);
-		layerMainButton.addAll(mainButton);
-		
-		
+		layerMenuTree.addAllElementsToLayer(menuControllers);
+		layerMainButton.addAllElementsToLayer(mainButton);
 	}
 	
 	
@@ -132,15 +116,14 @@ public 	class ShnoodiRenderer{
 		GLESHandler.frameInit(gl, backgroundColor);
 
 		
-		
 		switch (game.gameState)
 		{
 		case Stop:
 			
 			break;
 		case Menu:
-			drawLayer(gl, layerRunTurn);
-			drawLayer(gl, layerMenu);
+			layerRunTurn.draw(gl, GLESHandler);
+			layerMenuTree.draw(gl, GLESHandler);
 			
 			break;
 		case Initialize:
@@ -150,13 +133,13 @@ public 	class ShnoodiRenderer{
 			
 			break;
 		case WaitForPlayerInput:
-			drawLayer(gl, layerWaitForPlayerInput);
+			layerWaitForPlayerInput.draw(gl, GLESHandler);
 			break;
 		case RunTurn:
-			drawLayer(gl, layerRunTurn);
+			layerRunTurn.draw(gl, GLESHandler);
 			break;
 		case End:
-			drawLayer(gl, layerEnd);
+			layerEnd.draw(gl, GLESHandler);
 			
 			break;
 
@@ -164,71 +147,9 @@ public 	class ShnoodiRenderer{
 			break;
 		}
 		
-		drawLayer(gl, layerMainButton);
-		
-//		switch (game.gameState)
-//		{
-//		case Stop:
-//		case Menu:
-//			DrawGameMenu(gl, GLESHandler, game);
-//
-//			break;
-//		case Initialize:
-//
-//			break;
-//		case Start:
-//		case WaitForPlayerInput:
-//		case RunTurn:
-//		case End:
-//		{
-//			DrawGameBackgroundImage(gl, GLESHandler);
-//
-//			//DrawGamePots(gl, game.pots);
-//			DrawGameWalls(gl, GLESHandler, game);
-//
-//
-//			DrawGameBalls(gl, GLESHandler, game);
-//			if (mOptions.ShowBallPoints) DrawGameBallsPoints(gl, GLESHandler, game);
-//
-//
-//			DrawGameScoreBoard(gl, GLESHandler, game);
-//			DrawGameUIControllers(gl, GLESHandler, gameControllers);
-//
-//
-//
-//			if (game.gameState == GameState.WaitForPlayerInput)  DrawGameUserInteractionResult(gl, GLESHandler, game);
-//
-//			if (game.gameState == GameState.End) DrawGameEndResultText(gl, GLESHandler, game); 
-//		}
-//
-//
-//		break;
-//
-//		default:
-//			break;
-//		}
-
-
+		layerMainButton.draw(gl, GLESHandler);
 
 	}
 
 
-
-	private void drawLayer(GL10 gl, Vector<IDrawMyself> drawables) {
-		for (IDrawMyself iDrawMyself : drawables) {
-			iDrawMyself.draw(gl, GLESHandler);
-		}
-	}
-
-
-
-	protected void DrawGameUIControllers(GL10 gl, ShnoodIHandlerGLES GLESHandler, List<IDrawMyself> gameControllers) {
-		//draw game controllers
-		for (IDrawMyself gameController : gameControllers) {
-			gameController.draw(gl, GLESHandler);
-		}
-	}
-
-
-	
 }

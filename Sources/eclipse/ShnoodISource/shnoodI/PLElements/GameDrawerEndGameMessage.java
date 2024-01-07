@@ -2,12 +2,11 @@ package shnoodI.PLElements;
 
 import javax.microedition.khronos.opengles.GL10;
 
-import android.graphics.Color;
-
 import shnoodI.Common.Player;
 import shnoodI.Common.vector2d;
 import shnoodI.GLES.ShnoodIHandlerGLES;
 import shnoodI.Logic.ShnoodIGame;
+import android.graphics.Color;
 
 public class GameDrawerEndGameMessage extends GameDrawer{
 

@@ -5,19 +5,16 @@ import java.util.Vector;
 
 import javax.microedition.khronos.opengles.GL10;
 
-import android.view.MotionEvent;
-
 import shnoodI.Common.vector2d;
 import shnoodI.GLES.ShnoodIHandlerGLES;
 import shnoodI.GLES.Texture;
 import shnoodI.Interfaces.EventClassElementToTree;
-import shnoodI.Interfaces.EventClassGameController;
 import shnoodI.Interfaces.IDrawMyself;
 import shnoodI.Interfaces.IEventListenerPressButton;
 import shnoodI.Interfaces.IEventListenerPressingButton;
 import shnoodI.Interfaces.IEventListenerReleaseButton;
 import shnoodI.Interfaces.IEventListenerSetAsActiveElement;
-import shnoodI.Logic.ShnoodIGame;
+import android.view.MotionEvent;
 
 
 public class GameControllerTree extends GameControllerButton implements IEventListenerSetAsActiveElement, IDrawMyself{

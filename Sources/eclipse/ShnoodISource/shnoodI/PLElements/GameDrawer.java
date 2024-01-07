@@ -2,8 +2,6 @@ package shnoodI.PLElements;
 
 import javax.microedition.khronos.opengles.GL10;
 
-import android.graphics.Color;
-
 import shnoodI.Common.Ball;
 import shnoodI.Common.CollisionBallToBallReaction;
 import shnoodI.Common.CollisionTimeAndIndex;
@@ -13,10 +11,9 @@ import shnoodI.Common.Pot;
 import shnoodI.Common.Wall;
 import shnoodI.Common.vector2d;
 import shnoodI.GLES.ShnoodIHandlerGLES;
-import shnoodI.GLES.Texture;
-import shnoodI.Interfaces.IDrawMyself;
 import shnoodI.Logic.ShnoodIGame;
 import shnoodI.Logic.ShnoodIPhysics;
+import android.graphics.Color;
 
 public class GameDrawer extends UIElementNode{
 
@@ -49,9 +46,7 @@ public class GameDrawer extends UIElementNode{
 
 	protected void DrawGameMenu(GL10 gl, ShnoodIHandlerGLES GLESHandler, ShnoodIGame game) 
 	{
-		//TODO
-		
-		DrawShaniText(gl, GLESHandler, game);
+		//TODO DrawShaniText(gl, GLESHandler, game);
 	}
 
 	protected void DrawGameScoreBoard(GL10 gl, ShnoodIHandlerGLES GLESHandler, ShnoodIGame game) {

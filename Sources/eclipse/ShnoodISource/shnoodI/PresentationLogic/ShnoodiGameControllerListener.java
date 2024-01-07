@@ -7,9 +7,7 @@ import shnoodI.Common.Constants;
 import shnoodI.Common.GameState;
 import shnoodI.Common.vector2d;
 import shnoodI.GLES.ShnoodIHandlerGLES;
-import shnoodI.Interfaces.EventClassElementToTree;
 import shnoodI.Interfaces.EventClassGameController;
-import shnoodI.Interfaces.IEventListenerPlaySound;
 import shnoodI.Interfaces.IEventListenerPressButton;
 import shnoodI.Interfaces.IEventListenerPressingButton;
 import shnoodI.Interfaces.IEventListenerReleaseButton;
@@ -21,13 +19,8 @@ import shnoodI.PLElements.GameControllerButtonRectangle;
 import shnoodI.PLElements.GameControllerButtonText;
 import shnoodI.PLElements.GameControllerRuler;
 import shnoodI.PLElements.GameControllerTree;
-import shnoodI.PLElements.UIElementNode;
-import shnoodI.Presentation.ShnoodIMenuActivity;
-import android.content.Intent;
 import android.graphics.Color;
 import android.view.MotionEvent;
-import android.view.View;
-import android.view.View.OnClickListener;
 
 public class ShnoodiGameControllerListener {
 

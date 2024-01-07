@@ -8,10 +8,10 @@ import javax.microedition.khronos.opengles.GL10;
 import shnoodI.Common.ShnoodiOptions;
 import shnoodI.Common.vector2d;
 import shnoodI.Interfaces.EventClassPlaySound;
-import shnoodI.Interfaces.IDrawMyself;
 import shnoodI.Interfaces.IEventListenerPlaySound;
 import shnoodI.Logic.ShnoodIFactory;
 import shnoodI.Logic.ShnoodIGame;
+import shnoodI.PLElements.UIElementNode;
 import shnoodI.Presentation.R;
 import shnoodI.Sound.ShnoodIHandlerSoundPool;
 import android.content.Context;
@@ -55,17 +55,17 @@ public class ShnoodiAnimator implements IEventListenerPlaySound{
 		
 		
 		
-		Vector<IDrawMyself> gameDrawableControls = new Vector<IDrawMyself>();
-		for (IDrawMyself iDrawMyself : gameControllerInputListener.gameControllers) {
+		Vector<UIElementNode> gameDrawableControls = new Vector<UIElementNode>();
+		for (UIElementNode iDrawMyself : gameControllerInputListener.gameControllers) {
 			gameDrawableControls.add(iDrawMyself);
 		}
 		
-		Vector<IDrawMyself> menuDrawableControls = new Vector<IDrawMyself>();
-		for (IDrawMyself iDrawMyself : gameControllerInputListener.menuControllers) {
+		Vector<UIElementNode> menuDrawableControls = new Vector<UIElementNode>();
+		for (UIElementNode iDrawMyself : gameControllerInputListener.menuControllers) {
 			menuDrawableControls.add(iDrawMyself);
 		}
 		
-		Vector<IDrawMyself> mainButton = new Vector<IDrawMyself>();
+		Vector<UIElementNode> mainButton = new Vector<UIElementNode>();
 		mainButton.add(gameControllerInputListener.buttonMainMenuButton);
 		
 		gameRenderer.addControllersToLayers(gameDrawableControls, menuDrawableControls, mainButton);
@@ -111,9 +111,7 @@ public class ShnoodiAnimator implements IEventListenerPlaySound{
 
 
 
-	//implement the required method(s) of the interface
 	public void handlePlaySound(EventObject e)    {
-		// handle the event any way you see fit
 		EventClassPlaySound event = (EventClassPlaySound)e;
 		SoundHandler.playSound(event.soundID, 1.0f, ((float)mOptions.SoundsVolume * 0.01f) * event.volume);
 

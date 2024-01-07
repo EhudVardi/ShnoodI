@@ -3,21 +3,14 @@ package shnoodI.PLElements;
 import java.util.EventListener;
 import java.util.Vector;
 
-import javax.microedition.khronos.opengles.GL10;
-
 import shnoodI.Common.vector2d;
-import shnoodI.GLES.ShnoodIHandlerGLES;
 import shnoodI.GLES.Texture;
 import shnoodI.Interfaces.EventClassGameController;
-import shnoodI.Interfaces.EventClassPlaySound;
-import shnoodI.Interfaces.IDrawMyself;
-import shnoodI.Interfaces.IEventListenerPlaySound;
 import shnoodI.Interfaces.IEventListenerPressButton;
 import shnoodI.Interfaces.IEventListenerPressingButton;
 import shnoodI.Interfaces.IEventListenerReleaseButton;
 import shnoodI.Interfaces.ITouchInput;
 import android.view.MotionEvent;
-import android.widget.Button;
 
 public class GameController extends UIElementNode implements ITouchInput{
 	

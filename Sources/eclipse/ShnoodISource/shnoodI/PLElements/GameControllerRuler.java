@@ -5,8 +5,6 @@ import javax.microedition.khronos.opengles.GL10;
 import shnoodI.Common.vector2d;
 import shnoodI.GLES.ShnoodIHandlerGLES;
 import shnoodI.GLES.Texture;
-import shnoodI.Interfaces.IDrawMyself;
-import shnoodI.Interfaces.ITouchInput;
 import android.graphics.Color;
 import android.view.MotionEvent;
 

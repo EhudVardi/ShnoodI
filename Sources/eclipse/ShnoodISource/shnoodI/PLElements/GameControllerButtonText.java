@@ -2,12 +2,9 @@ package shnoodI.PLElements;
 
 import javax.microedition.khronos.opengles.GL10;
 
-import android.view.MotionEvent;
-
 import shnoodI.Common.vector2d;
 import shnoodI.GLES.ShnoodIHandlerGLES;
 import shnoodI.GLES.Texture;
-import shnoodI.Interfaces.ITouchInput;
 
 
 public class GameControllerButtonText extends GameControllerButton{

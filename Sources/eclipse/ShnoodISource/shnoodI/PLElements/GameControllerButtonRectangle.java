@@ -7,7 +7,6 @@ import shnoodI.GLES.ShnoodIHandlerGLES;
 import shnoodI.GLES.Texture;
 import shnoodI.Interfaces.IDrawMyself;
 import shnoodI.Interfaces.ITouchInput;
-import android.view.MotionEvent;
 
 
 public class GameControllerButtonRectangle extends GameControllerButton  implements IDrawMyself, ITouchInput{

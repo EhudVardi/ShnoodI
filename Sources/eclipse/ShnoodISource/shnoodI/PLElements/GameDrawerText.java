@@ -2,20 +2,9 @@ package shnoodI.PLElements;
 
 import javax.microedition.khronos.opengles.GL10;
 
-import android.graphics.Color;
-
-import shnoodI.Common.Ball;
-import shnoodI.Common.CollisionBallToBallReaction;
-import shnoodI.Common.CollisionTimeAndIndex;
-import shnoodI.Common.Constants;
-import shnoodI.Common.Player;
-import shnoodI.Common.Pot;
-import shnoodI.Common.Wall;
 import shnoodI.Common.vector2d;
 import shnoodI.GLES.ShnoodIHandlerGLES;
-import shnoodI.Interfaces.IDrawMyself;
 import shnoodI.Logic.ShnoodIGame;
-import shnoodI.Logic.ShnoodIPhysics;
 
 public class GameDrawerText extends GameDrawer{
 
