@@ -2,13 +2,20 @@ package shnoodI.ShndI;
 
 import java.util.Vector;
 
+import shnoodI.Common.Ball;
+import shnoodI.Common.Constants;
+import shnoodI.Common.Funcs;
+import shnoodI.Common.Wall;
+import shnoodI.Common.vector2d;
+import shnoodI.Common.vector2dStatic;
+
 public class ShnoodIPhysics {
 
     /// <summary>
     /// Returns the amount of frames untill a collision will occur
     /// </summary>
     /// <returns></returns>
-    public static double timeToCollision(Vector<BallData> bd, Vector<Wall> walls, Integer closestHitBallIndex, Integer hitWithBallWallWalltip, Integer targetIndex)
+    public static double timeToCollision(Vector<Ball> bd, Vector<Wall> walls, Integer closestHitBallIndex, Integer hitWithBallWallWalltip, Integer targetIndex)
     {
 
         double tt = Integer.MAX_VALUE;
@@ -62,7 +69,7 @@ public class ShnoodIPhysics {
     /// <param name="walls">the list of walls which has the wall tip</param>
     /// <param name="closestWallTipIndex">returned, the closest walltip index in the given list</param>
     /// <returns></returns>
-    public static double GetClosestWallTipIndexAndTTC(BallData b, Vector<Wall> walls, Integer closestWallTipIndex)
+    public static double GetClosestWallTipIndexAndTTC(Ball b, Vector<Wall> walls, Integer closestWallTipIndex)
     {
         //calculate time to hit with any wall's first point
         closestWallTipIndex = -1;
@@ -126,7 +133,7 @@ public class ShnoodIPhysics {
     /// <param name="walls">the list of walls</param>
     /// <param name="closestWallIndex">returned, the closest wall index in the given list</param>
     /// <returns></returns>
-    public static double GetClosestWallIndexAndTTC(BallData b, Vector<Wall> walls, Integer closestWallIndex)
+    public static double GetClosestWallIndexAndTTC(Ball b, Vector<Wall> walls, Integer closestWallIndex)
     {
         //calculate time to hit with any wall
         closestWallIndex = -1;
@@ -184,7 +191,7 @@ public class ShnoodIPhysics {
     /// <param name="bd">the list of balls</param>
     /// <param name="closestBallIndex">returned, the closest ball index in the given list</param>
     /// <returns></returns>
-    public static double GetClosestBallIndexAndTTC(BallData b, Vector<BallData> bd, Integer closestBallIndex)
+    public static double GetClosestBallIndexAndTTC(Ball b, Vector<Ball> bd, Integer closestBallIndex)
     {
         double A, B, C, D, DISC;
         closestBallIndex = -1;
@@ -244,7 +251,7 @@ public class ShnoodIPhysics {
     /// <param name="b">the ball</param>
     /// <param name="p">the point</param>
     /// <returns></returns>
-    public static Boolean MovingToPoint(BallData b, vector2d p)
+    public static Boolean MovingToPoint(Ball b, vector2d p)
     {
         return vector2d.Dot(vector2d.Sub(b.Location, p), b.Speed) < 0.0;
     }
@@ -255,7 +262,7 @@ public class ShnoodIPhysics {
     /// <param name="b">the ball</param>
     /// <param name="w">the wall</param>
     /// <returns></returns>
-    public static Boolean MovingToWall(BallData b, Wall w)
+    public static Boolean MovingToWall(Ball b, Wall w)
     {
         return vector2d.Dot(vector2dStatic.LeftPerp(vector2d.Sub(w.P2, w.P1).Normal()), b.Speed) < 0;
     }
@@ -266,7 +273,7 @@ public class ShnoodIPhysics {
     /// <param name="b1">the first ball</param>
     /// <param name="b2">the other ball</param>
     /// <returns></returns>
-    public static Boolean MovingToBall(BallData b1, BallData b2)
+    public static Boolean MovingToBall(Ball b1, Ball b2)
     {
         return vector2d.Dot(vector2d.Sub(b2.Location, b1.Location), vector2d.Sub(b1.Speed, b2.Speed)) > 0;
     }
@@ -278,7 +285,7 @@ public class ShnoodIPhysics {
     /// <param name="b1">the ball</param>
     /// <param name="P1C1">a vector from the point to the center of the ball</param>
     /// <param name="ballSpeedAfter">the new vector that represents the new speed</param>
-    public static void CollisionWithPointReaction(BallData b1, vector2d P1C1, vector2d ballSpeedAfter)
+    public static void CollisionWithPointReaction(Ball b1, vector2d P1C1, vector2d ballSpeedAfter)
     {
         //collision with tip reaction
         vector2d hitFictionalWall = vector2dStatic.LeftPerp(P1C1).Normal();
@@ -298,7 +305,7 @@ public class ShnoodIPhysics {
     /// <param name="b1">the ball</param>
     /// <param name="P1P2n">the walls normal vector (not the perpendicular)</param>
     /// <param name="BallSpeedAfter">the new vector that represents the new speed</param>
-    public static void CollisionWithWallReaction(BallData b1, vector2d P1P2n, vector2d BallSpeedAfter)
+    public static void CollisionWithWallReaction(Ball b1, vector2d P1P2n, vector2d BallSpeedAfter)
     {
         //collision with wall reaction
         double aaa = Funcs.pow2(P1P2n.X) - Funcs.pow2(P1P2n.Y);
@@ -318,7 +325,7 @@ public class ShnoodIPhysics {
     /// <param name="b2">the second ball</param>
     /// <param name="cueSpeedAfter">the first ball new speed vector</param>
     /// <param name="targetSpeedAfter">the second ball new speed vector</param>
-    public static void CollisionWithBallReaction(BallData b1, BallData b2, vector2d cueSpeedAfter, vector2d targetSpeedAfter)
+    public static void CollisionWithBallReaction(Ball b1, Ball b2, vector2d cueSpeedAfter, vector2d targetSpeedAfter)
     {
         //vector2d n = new vector2d((b1.Location.X - b2.Location.X) / (b1.Radious + b2.Radious), (b1.Location.Y - b2.Location.Y) / (b1.Radious + b2.Radious));
 
