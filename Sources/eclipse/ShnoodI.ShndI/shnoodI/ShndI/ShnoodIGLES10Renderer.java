@@ -92,10 +92,10 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		float buttonEqualDistDivision = (float)size.X / 6f;
 
 		vector2d buttonFireCueLocation =  new vector2d(loc).Add(new vector2d(size).Scale(0.5));
-		vector2d buttonRotateStrongLeftLocation =  new vector2d(buttonFireCueLocation).Add(new vector2d(- 1 * buttonEqualDistDivision, 0));
-		vector2d buttonRotateMediumLeftLocation =  new vector2d(buttonFireCueLocation).Add(new vector2d(- 2 * buttonEqualDistDivision, 0));
-		vector2d buttonRotateMediumRightLocation =  new vector2d(buttonFireCueLocation).Add(new vector2d( 2 * buttonEqualDistDivision, 0));
-		vector2d buttonRotateStrongRightLocation =  new vector2d(buttonFireCueLocation).Add(new vector2d( 1 * buttonEqualDistDivision, 0));
+		vector2d buttonRotateStrongLeftLocation =  new vector2d(buttonFireCueLocation).Add(new vector2d(- 2 * buttonEqualDistDivision, 0));
+		vector2d buttonRotateMediumLeftLocation =  new vector2d(buttonFireCueLocation).Add(new vector2d(- 1 * buttonEqualDistDivision, 0));
+		vector2d buttonRotateMediumRightLocation =  new vector2d(buttonFireCueLocation).Add(new vector2d( 1 * buttonEqualDistDivision, 0));
+		vector2d buttonRotateStrongRightLocation =  new vector2d(buttonFireCueLocation).Add(new vector2d( 2 * buttonEqualDistDivision, 0));
 
 		vector2d buttonShowMenuLocation =  new vector2d((1 - twtswr) * width / 2,(1 - thtshr) * height / 2);
 
@@ -179,13 +179,13 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 	private void RespondToUIInput() {
 		//respond to ui button presses, given in the activity touch  listener
 		if (buttonRotateStrongLeft.IsPressed) 
-			game.rotatePickReleaseRight(rotateAngleMedium);
-		if (buttonRotateMediumLeft.IsPressed) 
-			game.rotatePickReleaseRight(rotateAngleSlow);
-		if (buttonRotateMediumRight.IsPressed) 
-			game.rotatePickReleaseLeft(rotateAngleSlow);
-		if (buttonRotateStrongRight.IsPressed) 
 			game.rotatePickReleaseLeft(rotateAngleMedium);
+		if (buttonRotateMediumLeft.IsPressed) 
+			game.rotatePickReleaseLeft(rotateAngleSlow);
+		if (buttonRotateMediumRight.IsPressed) 
+			game.rotatePickReleaseRight(rotateAngleSlow);
+		if (buttonRotateStrongRight.IsPressed) 
+			game.rotatePickReleaseRight(rotateAngleMedium);
 		if (buttonFireCue.IsPressed)
 		{
 			if (System.nanoTime() - buttonFireCue.MomentTimeStamp > buttonFireCue.pressMinimunTime )//if pressed the button for "pressMinimunTime" nano seconds

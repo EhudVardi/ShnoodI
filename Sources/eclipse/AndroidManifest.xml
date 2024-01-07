@@ -8,19 +8,19 @@
         android:icon="@drawable/icon_fractal"
         android:label="@string/app_name" >
         
-        <activity android:name=".ShnoodIMenuActivity" android:label="@string/app_name">
+        <activity android:name=".ShnoodIMenuActivity" android:screenOrientation="portrait" android:label="@string/app_name">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
         
-        <activity android:name=".ShnoodIStartGameActivity"> </activity>
-		<activity android:name=".ShnoodIHelpActivity"> </activity>
-		<activity android:name=".ShnoodIOptionsActivity"> </activity>
-		<activity android:name=".ShnoodICreditsActivity"> </activity>
-        
-        <activity android:name="shnoodI.ShndI.ShnoodIGLES10Activity"> </activity>
+        <activity android:name=".ShnoodIStartGameActivity" android:screenOrientation="portrait"> </activity>
+		<activity android:name=".ShnoodIHelpActivity" android:screenOrientation="portrait"> </activity>
+		<activity android:name=".ShnoodIOptionsActivity" android:screenOrientation="portrait"> </activity>
+		<activity android:name=".ShnoodICreditsActivity" android:screenOrientation="portrait"> </activity>
+		
+        <activity android:name="shnoodI.ShndI.ShnoodIGLES10Activity" android:screenOrientation="portrait"> </activity>
         
     </application>
 
