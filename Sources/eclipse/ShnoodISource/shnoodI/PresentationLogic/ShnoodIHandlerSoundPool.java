@@ -7,14 +7,14 @@ import android.content.Context;
 import android.media.AudioManager;
 import android.media.SoundPool;
 
-public class ShnoodISoundPoolHandler
+public class ShnoodIHandlerSoundPool
 {
 	private SoundPool SoundPool;
 	private HashMap<Integer, Integer> SoundsMap;
 	AudioManager mAudioManager;
 	Vector<Integer> soundsIDs; 
 	
-	public ShnoodISoundPoolHandler(Context context, AudioManager audioManager, int[] soundResourceIDs)
+	public ShnoodIHandlerSoundPool(Context context, AudioManager audioManager, int[] soundResourceIDs)
 	{
 		this.mAudioManager = audioManager;
 		

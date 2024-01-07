@@ -30,7 +30,7 @@ import shnoodI.PresentationLogic.GameControllerButton;
 import shnoodI.PresentationLogic.GameControllerButton;
 import shnoodI.PresentationLogic.GameControllerButtonText;
 import shnoodI.PresentationLogic.GameControllerRuler;
-import shnoodI.PresentationLogic.ShnoodISoundPoolHandler;
+import shnoodI.PresentationLogic.ShnoodIHandlerSoundPool;
 import android.content.Context;
 import android.content.res.Resources;
 import android.graphics.Color;
@@ -73,7 +73,7 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implement
 	float twtswr = 0.93f; //tableWidthToSurfaceWidthRatio
 	float thtshr = 0.90f; //tableHeightToSurfaceHeightRatio
 
-	ShnoodISoundPoolHandler SoundHandler;
+	ShnoodIHandlerSoundPool SoundHandler;
 	
 	
 	long LastRenderTimeStamp = 0;
@@ -92,7 +92,7 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implement
 
 
 		
-		this.SoundHandler = new ShnoodISoundPoolHandler(context, audioManager, new int[] { R.raw.pool_ball_hit_light , R.raw.pool_ball_hit_hard , R.raw.sound_poolshot_hifi});
+		this.SoundHandler = new ShnoodIHandlerSoundPool(context, audioManager, new int[] { R.raw.pool_ball_hit_light , R.raw.pool_ball_hit_hard , R.raw.sound_poolshot_hifi});
 	}
 
 	public void onSurfaceCreated(GL10 gl, EGLConfig config) 
