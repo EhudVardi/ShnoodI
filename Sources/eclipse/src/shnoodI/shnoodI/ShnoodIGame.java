@@ -1,0 +1,772 @@
+package shnoodI;
+
+import java.util.List;
+import java.util.Queue;
+import java.util.Vector;
+
+import android.graphics.Color;
+import android.graphics.Point;
+
+import shnoodI.ShnoodICommon.*;
+
+public class ShnoodIGame {
+
+	/* A List of the balls */
+    public Vector<BallData> bd;
+
+    /* A List Of Pots On Table */
+    public Vector<Pot> pots;
+
+    /* A List Of Walls that define the table Limits */
+    public Vector<Wall> walls;
+
+    /* temporary pick release user input */
+    public vector2d pick, release;
+    
+    /* Dimension of max rendered screen */
+    public int maxX, maxY;
+
+    /* rolling friction  value */
+    public double friction = 0.004;
+
+    /* a game time counter */
+    public long gameTime;
+
+    /* an Enum representing the game current state */
+    public GameState gameState;
+
+    /* used as the game turn Queue, and also holds inside the players instances */
+    public GameTurn turnQueue;
+
+    /* the max and initial amount of health the balls are given at game start */
+    public double ballPeakHealth ;
+
+    public ShnoodIGame()
+    {
+        this.bd = new Vector<BallData>();
+        this.walls = new Vector<Wall>();
+        this.pots = new Vector<Pot>();
+        this.pick = new vector2d();
+        this.release = new vector2d();
+        
+        gameTime = 0;
+        gameState = GameState.Stop;
+
+
+        Vector<Player> players = new Vector<Player>();
+        players.add(new Player("Udi", 0 , Color.RED, null));
+        players.add(new Player("Shani", 0 , Color.BLUE, null));
+                                                    	};
+
+
+        turnQueue = new GameTurn(new Queue<Player>(players));
+
+    }
+
+
+
+    public void WallSet_Complex(float h)
+    {
+        //create complex  table with double crossing walls
+        walls = new Vector<Wall>();
+        walls.add(new Wall(new vector2d(-(maxX / 2 - h), -(maxY / 2 - h)), new vector2d(-(maxX / 4 - h), 0)));
+        walls.add(new Wall(new vector2d(-(maxX / 4 - h), 0), new vector2d(-(maxX / 2 - h), (maxY / 2 - h))));
+        walls.add(new Wall(new vector2d(-(maxX / 2 - h), (maxY / 2 - h)), new vector2d((maxX / 2 - h), (maxY / 2 - h))));
+        walls.add(new Wall(new vector2d((maxX / 2 - h), (maxY / 2 - h)), new vector2d((maxX / 4 - h), 0)));
+        walls.add(new Wall(new vector2d((maxX / 4 - h), 0), new vector2d((maxX / 2 - h), -(maxY / 2 - h))));
+        walls.add(new Wall(new vector2d((maxX / 2 - h), -(maxY / 2 - h)), new vector2d(-(maxX / 2 - h), -(maxY / 2 - h))));
+
+        for (int i = 0; i < walls.size(); i++)
+        {
+            Wall w = walls.get(i);
+            w.P1 = new vector2d(w.P1.X + maxX / 2, w.P1.Y + maxY / 2);
+            w.P2 = new vector2d(w.P2.X + maxX / 2, w.P2.Y + maxY / 2);
+
+        }
+    }
+
+    public void WallSet_Single(float h)
+    {
+        //create complex  table with double crossing walls
+        walls = new Vector<Wall>();
+        walls.add(new Wall(new vector2d(-(maxX / 2 - h), -(maxY / 2 - h)), new vector2d(-(maxX / 4 - h), 0)));
+        walls.add(new Wall(new vector2d(-(maxX / 4 - h), 0), new vector2d(-(maxX / 2 - h), -(maxY / 2 - h))));
+
+        for (int i = 0; i < walls.size(); i++)
+        {
+            Wall w = walls.get(i);
+            w.P1 = new vector2d(w.P1.X + maxX / 2, w.P1.Y + maxY / 2);
+            w.P2 = new vector2d(w.P2.X + maxX / 2, w.P2.Y + maxY / 2);
+
+        }
+    }
+
+    public void WallSet_SingleDoubleSided(float h)
+    {
+        //create complex  table with double crossing walls
+        walls = new Vector<Wall>();
+        walls.add(new Wall(new vector2d(-(maxX / 2 - h), -(maxY / 2 - h)), new vector2d(-(maxX / 4 - h), 0)));
+        walls.add(new Wall(new vector2d(-(maxX / 4 - h), 0), new vector2d(-(maxX / 2 - h), -(maxY / 2 - h))));
+
+        for (int i = 0; i < walls.size(); i++)
+        {
+            Wall w = walls.get(i);
+            w.P1 = new vector2d(w.P1.X + maxX / 2, w.P1.Y + maxY / 2);
+            w.P2 = new vector2d(w.P2.X + maxX / 2, w.P2.Y + maxY / 2);
+
+        }
+    }
+
+    public void WallSet_Simple(int wallsize)
+    {
+        walls = new Vector<Wall>();
+        //make simple tilted table with single crossing walls
+        walls = new Vector<Wall>();
+        walls.add(new Wall(new vector2d(wallsize, wallsize), new vector2d(wallsize, maxY - wallsize)));
+        walls.add(new Wall(new vector2d(wallsize, maxY - wallsize), new vector2d(maxX - wallsize, maxY - wallsize)));
+        walls.add(new Wall(new vector2d(maxX - wallsize, maxY - wallsize), new vector2d(maxX - wallsize, wallsize)));
+        walls.add(new Wall(new vector2d(maxX - wallsize, wallsize), new vector2d(wallsize, wallsize)));
+
+        for (int i = 0; i < walls.size(); i++)
+        {
+            Wall w = walls.get(i);
+            double ph0 = Math.PI / 30;
+            double cos0 = Math.cos(ph0);
+            double sin0 = Math.sin(ph0);
+
+            //w.P1.Location.Location.X = w.P1.Location.Location.X * (float)cos0 - w.P1.Location.Y * (float)sin0;
+            //w.P1.Location.Y = w.P1.Location.Location.X * (float)sin0 + w.P1.Location.Y * (float)cos0;
+            w.P1 = new vector2d(w.P1.X * cos0 - w.P1.Y * sin0, w.P1.X * sin0 + w.P1.Y * cos0);
+            w.P2 = new vector2d(w.P2.X * cos0 - w.P2.Y * sin0, w.P2.X * sin0 + w.P2.Y * cos0);
+
+        }
+    }
+
+
+
+    public void Table_PoolTable(double so, double pr)
+    {
+        //double so = 12;//l1
+        //double pr = 18;//l2
+
+        //create pots on the table
+        pots = new Vector<Pot>(); Pot.PotColor = Color.FromArgb(0, 0, 100);
+        Pot pt1 = new Pot(); pt1.Location = new vector2d(so + pr, so + pr); pt1.Radious = pr; pots.add(pt1); pt1.PotColor = Color.CYAN;
+        Pot pt2 = new Pot(); pt2.Location = new vector2d((double)maxX - (so + pr), so + pr); pt2.Radious = pr; pots.add(pt2); pt2.PotColor = Color.CYAN;
+        Pot pt3 = new Pot(); pt3.Location = new vector2d((double)maxX - (so + pr), (double)maxY - (so + pr)); pt3.Radious = pr; pots.add(pt3); pt3.PotColor = Color.CYAN;
+        Pot pt4 = new Pot(); pt4.Location = new vector2d(so + pr, (double)maxY - (so + pr)); pt4.Radious = pr; pots.add(pt4); pt4.PotColor = Color.CYAN;
+        Pot pt5 = new Pot(); pt5.Location = new vector2d((double)maxX - (so + pr), 0.5 * (double)maxY); pt5.Radious = pr; pots.add(pt5); pt5.PotColor = Color.CYAN;
+        Pot pt6 = new Pot(); pt6.Location = new vector2d(so + pr, 0.5 * (double)maxY); pt6.Radious = pr; pots.add(pt6); pt6.PotColor = Color.CYAN;
+
+        pt1.Direction = Math.PI / 4.0;
+        pt2.Direction = Math.PI / 4.0 * 3;
+        pt3.Direction = Math.PI / 4.0 * 5;
+        pt4.Direction = Math.PI / 4.0 * 7;
+        pt5.Direction = Math.PI;
+        pt6.Direction = 0.0;
+
+        double middlePotOpenAngle = Math.PI / 12;
+        double distProjAtX = pt5.Radious * (2 * Math.cos(middlePotOpenAngle) - 1);
+        vector2d RightOffset = new vector2d(distProjAtX, 0.0);
+        vector2d LeftOffset = new vector2d(-distProjAtX, 0.0);
+
+
+        Wall protoWall1 = new Wall(new vector2d(0, pr), new vector2d(1.3 * pr, pr));
+        Wall protoWall2 = new Wall(new vector2d(1.3 * pr, -pr), new vector2d(0, -pr));
+
+        //Wall protoWallSides1 = new Wall(new vector2d(0, pr), new vector2d(pr, pr * Math.Sqrt(2)));
+        //Wall protoWallSides2 = new Wall(new vector2d(pr, -pr * Math.Sqrt(2)), new vector2d(0, -pr));
+
+        Wall pt1w1 = new Wall(vector2d.RotateLeft(protoWall1.P1, pt1.Direction).Add(pt1.Location)
+                            , vector2d.RotateLeft(protoWall1.P2, pt1.Direction).Add(pt1.Location));
+        Wall pt1w2 = new Wall(vector2d.RotateLeft(protoWall2.P1, pt1.Direction).Add(pt1.Location)
+                            , vector2d.RotateLeft(protoWall2.P2, pt1.Direction).Add(pt1.Location));
+
+        Wall pt2w1 = new Wall(vector2d.RotateLeft(protoWall1.P1, pt2.Direction).Add(pt2.Location)
+                            , vector2d.RotateLeft(protoWall1.P2, pt2.Direction).Add(pt2.Location));
+        Wall pt2w2 = new Wall(vector2d.RotateLeft(protoWall2.P1, pt2.Direction).Add(pt2.Location)
+                            , vector2d.RotateLeft(protoWall2.P2, pt2.Direction).Add(pt2.Location));
+
+        Wall pt3w1 = new Wall(vector2d.RotateLeft(protoWall1.P1, pt3.Direction).Add(pt3.Location)
+                            , vector2d.RotateLeft(protoWall1.P2, pt3.Direction).Add(pt3.Location));
+        Wall pt3w2 = new Wall(vector2d.RotateLeft(protoWall2.P1, pt3.Direction).Add(pt3.Location)
+                            , vector2d.RotateLeft(protoWall2.P2, pt3.Direction).Add(pt3.Location));
+
+        Wall pt4w1 = new Wall(vector2d.RotateLeft(protoWall1.P1, pt4.Direction).Add(pt4.Location)
+                            , vector2d.RotateLeft(protoWall1.P2, pt4.Direction).Add(pt4.Location));
+        Wall pt4w2 = new Wall(vector2d.RotateLeft(protoWall2.P1, pt4.Direction).Add(pt4.Location)
+                            , vector2d.RotateLeft(protoWall2.P2, pt4.Direction).Add(pt4.Location));
+
+        Wall pt5w1 = new Wall(vector2d.RotateLeft(protoWall1.P1, pt5.Direction).RotateLeft(middlePotOpenAngle).Add(pt5.Location).Add(RightOffset)
+                            , vector2d.RotateLeft(protoWall1.P2, pt5.Direction).RotateLeft(middlePotOpenAngle).Add(pt5.Location).Add(RightOffset));
+        Wall pt5w2 = new Wall(vector2d.RotateLeft(protoWall2.P1, pt5.Direction).RotateRight(middlePotOpenAngle).Add(pt5.Location).Add(RightOffset)
+                            , vector2d.RotateLeft(protoWall2.P2, pt5.Direction).RotateRight(middlePotOpenAngle).Add(pt5.Location).Add(RightOffset));
+        pt5.Location.Sub(LeftOffset);
+
+        Wall pt6w1 = new Wall(vector2d.RotateLeft(protoWall1.P1, pt6.Direction).RotateLeft(middlePotOpenAngle).Add(pt6.Location).Add(LeftOffset)
+                            , vector2d.RotateLeft(protoWall1.P2, pt6.Direction).RotateLeft(middlePotOpenAngle).Add(pt6.Location).Add(LeftOffset));
+        Wall pt6w2 = new Wall(vector2d.RotateLeft(protoWall2.P1, pt6.Direction).RotateRight(middlePotOpenAngle).Add(pt6.Location).Add(LeftOffset)
+                            , vector2d.RotateLeft(protoWall2.P2, pt6.Direction).RotateRight(middlePotOpenAngle).Add(pt6.Location).Add(LeftOffset));
+        pt6.Location.Sub(RightOffset);
+
+
+        Wall pt1_pt2 = new Wall(new vector2d(pt2w1.P2), new vector2d(pt1w2.P1));
+        Wall pt2_pt5 = new Wall(new vector2d(pt5w1.P2), new vector2d(pt2w2.P1));
+        Wall pt5_pt3 = new Wall(new vector2d(pt3w1.P2), new vector2d(pt5w2.P1));
+        Wall pt3_pt4 = new Wall(new vector2d(pt4w1.P2), new vector2d(pt3w2.P1));
+        Wall pt4_pt6 = new Wall(new vector2d(pt6w1.P2), new vector2d(pt4w2.P1));
+        Wall pt6_pt1 = new Wall(new vector2d(pt1w1.P2), new vector2d(pt6w2.P1));
+
+
+        walls = new Vector<Wall>();
+        walls.add(pt1w1);
+        walls.add(pt1w2);
+        walls.add(pt2w1);
+        walls.add(pt2w2);
+        walls.add(pt3w1);
+        walls.add(pt3w2);
+        walls.add(pt4w1);
+        walls.add(pt4w2);
+        walls.add(pt5w1);
+        walls.add(pt5w2);
+        walls.add(pt6w1);
+        walls.add(pt6w2);
+        walls.add(pt1_pt2);
+        walls.add(pt2_pt5);
+        walls.add(pt5_pt3);
+        walls.add(pt3_pt4);
+        walls.add(pt4_pt6);
+        walls.add(pt6_pt1);
+    }
+
+    
+    public void BallSet_Random(int ballCount, int tb_startHpValue)
+    {
+        bd = new Vector<BallData>();
+
+        for (int i = 0; i < ballCount; i++)
+        {
+            BallData bdi = new BallData();
+
+            bdi.Location = new vector2d(Funcs.randNext(1 + 100, maxX - 100), Funcs.randNext(1 + 100, maxY - 100));
+            bdi.Speed = new vector2d(Funcs.randNext(-5, 5) * 2, Funcs.randNext(-5, 5) * 2);
+            bdi.SpeedP = new vector2d(bdi.Speed.X, bdi.Speed.Y);
+            bdi.Radious = Funcs.randNext(10, 20);
+            bdi.Mass = Math.PI * Funcs.pow2(bdi.Radious);
+            int Radious = Convert.ToInt16(Funcs.rand.nextDouble() * 255);
+            int g = Convert.ToInt16(Funcs.rand.nextDouble() * 255);
+            int b = Convert.ToInt16(Funcs.rand.nextDouble() * 255);
+            bdi.Color = Color.FromArgb(Radious, g, b);
+            bdi.State = BallState.Alive;
+            bdi.Type = BallType.Dynamic;
+            bdi.IsInvincible = false;
+            try
+            {
+                bdi.Health = tb_startHpValue;
+            }
+            catch (Exception)
+            {
+                bdi.Health = 0;
+            }
+
+            bd.add(bdi);
+        }
+    }
+
+    public void BallSet_Triangle(int ballPackSize, int ballSize, int startHp)
+    {
+        bd = new Vector<BallData>();
+
+        double ballSizeEpsilon = (double)ballSize / 15;
+
+        int xTeta = maxX / 2 - (ballPackSize - 1) * ballSize;
+        int yTeta = 6 * ballSize;
+
+        int tempX;
+        int tempY;
+
+        //set cue ball
+        tempX = maxX / 2;
+        tempY = maxY - yTeta;
+
+        BallData bdc = new BallData();
+
+        bdc.Location = new vector2d(tempX, tempY);
+        bdc.Speed = new vector2d(0, 0);
+        bdc.SpeedP = new vector2d(bdc.Speed.X, bdc.Speed.Y);
+        bdc.Radious = ballSize - ballSizeEpsilon;
+        bdc.Mass = Math.PI * Funcs.pow2(bdc.Radious);
+        bdc.Color = Color.BLACK;
+        bdc.Health = startHp;
+        bdc.State = BallState.Alive;
+        bdc.Type = BallType.Dynamic;
+        bdc.IsInvincible = false;
+        bd.add(bdc);
+
+
+        //set ball rack;
+        tempX = xTeta;
+        tempY = yTeta;
+        for (int i = 0; i < ballPackSize; i++)
+        {
+            tempX = xTeta + i * ballSize;
+            tempY = yTeta + (int)((double)(i * 2 * ballSize) * Math.Sin(Math.PI / 3));
+            for (int j = i; j < ballPackSize; j++)
+            {
+                BallData bdi = new BallData();
+
+                bdi.Location = new vector2d(tempX, tempY);
+                bdi.Speed = new vector2d(0 /*Funcs.rand.NextDouble() * EPSILON*/, 0 /*Funcs.rand.NextDouble() * EPSILON*/);
+                bdi.SpeedP = new vector2d(bdi.Speed.X, bdi.Speed.Y);
+                bdi.Radious = ballSize - ballSizeEpsilon;
+                bdi.Mass = Math.PI * Funcs.pow2(bdi.Radious);
+                int r = Convert.ToInt16(Funcs.rand.nextDouble() * 255);
+                int g = Convert.ToInt16(Funcs.rand.nextDouble() * 255);
+                int b = Convert.ToInt16(Funcs.rand.nextDouble() * 255);
+                bdi.Color = Color.FromArgb(r, g, b);
+                bdc.State = BallState.Alive;
+                bdc.Type = BallType.Dynamic;
+                bdi.IsInvincible = false;
+                try
+                {
+                    bdi.Health = startHp;
+                }
+                catch (Exception)
+                {
+                    bdi.Health = 0;
+                }
+                bd.add(bdi);
+
+                tempX += 2 * ballSize;
+
+            }
+        }
+
+
+
+    }
+
+    public BallData BallSet_Single(double ballSize, int startHp, Point Location, Color color)
+    {
+        //set cue ball
+        //tempX = maxX / 2;
+        //tempY = maxY - yTeta;
+        double ballSizeEpsilon = (double)ballSize / 15;
+
+        BallData bdc = new BallData();
+
+        bdc.Location = new vector2d(Location.x, Location.y);
+        bdc.Speed = new vector2d(0 /*Funcs.rand.NextDouble() * EPSILON*/, 0 /*Funcs.rand.NextDouble() * EPSILON*/);
+        bdc.SpeedP = new vector2d(bdc.Speed.X, bdc.Speed.Y);
+        bdc.Radious = ballSize - ballSizeEpsilon;
+        bdc.Mass = Math.PI * Funcs.pow2(bdc.Radious);
+        bdc.Color = color;
+        bdc.Health = startHp;
+        bdc.State = BallState.Alive;
+        bdc.Type = BallType.Dynamic;
+        bdc.IsInvincible = true;
+
+        return bdc;
+    }
+
+    public Vector<BallData> BallSet_Snooker(int ballPackSize, double ballSize, int startHp, Point Location, Color color)
+    {
+        Vector<BallData> newbd = new Vector<BallData>();
+
+        double ballSizeEpsilon = (double)ballSize / 15;
+
+        int xTeta = Location.x - (ballPackSize - 1) * (int)ballSize;
+        int yTeta = Location.y ;
+
+        int tempX;
+        int tempY;
+
+        //set ball rack;
+        tempX = xTeta;
+        tempY = yTeta;
+        for (int i = 0; i < ballPackSize; i++)
+        {
+            tempX = xTeta + i * (int)ballSize;
+            tempY = yTeta + (int)((double)(i * 2 * ballSize) * Math.sin(Math.PI / 3));
+            for (int j = i; j < ballPackSize; j++)
+            {
+                BallData bdi = new BallData();
+
+                bdi.Location = new vector2d(tempX, tempY);
+                bdi.Speed = new vector2d(0 /*Funcs.rand.NextDouble() * EPSILON*/, 0 /*Funcs.rand.NextDouble() * EPSILON*/);
+                bdi.SpeedP = new vector2d(bdi.Speed.X, bdi.Speed.Y);
+                bdi.Radious = ballSize - ballSizeEpsilon;
+                bdi.Mass = Math.PI * Funcs.pow2(bdi.Radious);
+                bdi.Color = color;
+                bdi.Health = startHp;
+                bdi.State = BallState.Alive;
+                bdi.Type = BallType.Dynamic;
+                bdi.IsInvincible = false;
+
+                newbd.add(bdi);
+
+                tempX += 2 * (int)ballSize;
+
+            }
+        }
+
+        return newbd;
+
+    }
+
+    public void BallSet_Snooker_With_Pots(int ballPackSize, int ballSize, int tb_startHpValue)
+    {
+        bd = new Vector<BallData>();
+
+        int startHp = tb_startHpValue;
+
+        double ballSizeEpsilon = (double)ballSize / 15;
+
+        int xTeta = maxX / 2 - (ballPackSize - 1) * ballSize;
+        int yTeta = 6 * ballSize;
+
+        int tempX;
+        int tempY;
+
+        //set cue ball
+        tempX = maxX / 2;
+        tempY = maxY - yTeta;
+
+        BallData bdc = new BallData();
+
+        bdc.Location = new vector2d(tempX, tempY);
+        bdc.Speed = new vector2d(0 /*Funcs.rand.NextDouble() * EPSILON*/, 0 /*Funcs.rand.NextDouble() * EPSILON*/);
+        bdc.SpeedP = new vector2d(bdc.Speed.X, bdc.Speed.Y);
+        bdc.Radious = ballSize - ballSizeEpsilon;
+        bdc.Mass = Math.PI * Funcs.pow2(bdc.Radious);
+        bdc.Color = Color.WHITE;
+        bdc.Health = startHp;
+        bdc.State = BallState.Alive;
+        bdc.Type = BallType.Dynamic;
+        bdc.IsInvincible = true;
+        bd.add(bdc);
+
+
+        //set ball rack;
+        tempX = xTeta;
+        tempY = yTeta;
+        for (int i = 0; i < ballPackSize; i++)
+        {
+            tempX = xTeta + i * ballSize;
+            tempY = yTeta + (int)((double)(i * 2 * ballSize) * Math.sin(Math.PI / 3));
+            for (int j = i; j < ballPackSize; j++)
+            {
+                BallData bdi = new BallData();
+
+                bdi.Location = new vector2d(tempX, tempY);
+                bdi.Speed = new vector2d(0 /*Funcs.rand.NextDouble() * EPSILON*/, 0 /*Funcs.rand.NextDouble() * EPSILON*/);
+                bdi.SpeedP = new vector2d(bdc.Speed.X, bdc.Speed.Y);
+                bdi.Radious = ballSize - ballSizeEpsilon;
+                bdi.Mass = Math.PI * Funcs.pow2(bdi.Radious);
+                bdi.Color = Color.RED;
+                bdi.Health = startHp;
+                bdc.State = BallState.Alive;
+                bdc.Type = BallType.Dynamic;
+                bdi.IsInvincible = false;
+
+                bd.add(bdi);
+
+                tempX += 2 * ballSize;
+
+            }
+        }
+
+
+        //set pots
+        int potSize = 5;
+
+
+
+    }
+    
+    
+
+    public double DoGameLoop()
+    {
+        switch (gameState)
+        {
+            case Stop:
+                gameState = GameState.Initialize;//temporary
+                break;
+
+            case Initialize:
+                //init
+                gameState = GameState.Start;
+                break;
+
+            case Start:
+                gameState = GameState.WaitForPlayerInput;
+                break;
+
+            case WaitForPlayerInput:
+                break;
+
+            case RunTurn:
+                if (IsGameEnded())
+                {
+                    gameState = GameState.End;
+                }
+                else if (!IsGameDynamic())
+                {
+                    turnQueue.Next();
+                    gameState = GameState.WaitForPlayerInput;
+                }
+                break;
+
+            case End:
+                break;
+
+            default:
+                break;
+        }
+
+
+        Integer closestHitBallIndex;
+        Integer hitWithBallWallWalltip;
+        Integer targetIndex;
+
+        double ttc = CheckForCollisionAndGetTTC(closestHitBallIndex, hitWithBallWallWalltip, targetIndex);
+
+        UpdateBallPhysicsByTTC(closestHitBallIndex, hitWithBallWallWalltip, targetIndex, ttc);
+
+        DoGameLogic(closestHitBallIndex, hitWithBallWallWalltip, targetIndex);
+
+        return ttc;
+    }
+
+    public Boolean IsGameDynamic()
+    {
+    	Boolean anyBallsAreMoving = false;
+    	for (int i=0;i<bd.size();i++)
+    	{
+    		if (bd.get(i).SpeedP.Length() > 0)
+    		{
+    			anyBallsAreMoving = true;
+    			break;
+    		}
+    	}
+        return anyBallsAreMoving;
+    }
+
+    public Boolean IsGameEnded()
+    {
+    	Boolean anyBallsAreAlive = false;
+    	for (int i=0;i<bd.size();i++)
+    	{
+    		if (i != 0) //all but cue ball
+    		{
+    			if (bd.get(i).Health > 0)
+    			{
+    				anyBallsAreAlive = true;
+    				break;
+    			}
+    		}
+    	}
+        return !anyBallsAreAlive;
+    }
+
+    private void DoGameLogic(int closestHitBallIndex, int hitWithBallWallWalltip, int targetIndex)
+    {
+        if (closestHitBallIndex != -1)
+        {
+            BallData b1 = bd.get(closestHitBallIndex);
+            if (hitWithBallWallWalltip == 0)
+            {
+                if (turnQueue.Current().OwnedBalls.contains(b1))
+                {
+                    b1.Health--;
+                    b1.Radious = b1.Radious * (float)b1.Health / ballPeakHealth;
+                }
+                else
+                {
+                    b1.Health++;
+                    b1.Radious = b1.Radious * (float)b1.Health / ballPeakHealth;
+                }
+                
+
+                BallData b2 = bd.get(targetIndex);
+
+                if (turnQueue.Current().OwnedBalls.contains(b2))
+                {
+                    b2.Health--;
+                    b2.Radious = b2.Radious * (float)b2.Health / ballPeakHealth;
+                }
+                else
+                {
+                    b2.Health++;
+                    b2.Radious = b2.Radious * (float)b2.Health / ballPeakHealth;
+                }
+                
+            }
+            
+        }
+
+
+        for (int i = 0; i < bd.size(); i++)
+        {
+            BallData b1 = bd.get(i);
+
+            //if hit with any pot then kill the ball and reward player
+            for (int j = 0; j < pots.size(); j++)
+            {
+                if (vector2d.Sub(b1.Location, pots.get(j).Location).Length() < pots.get(j).Radious)
+                {
+                    if (turnQueue.Current().OwnedBalls.contains(b1))
+                    {
+                        turnQueue.Current().Score += b1.Health;
+                        b1.Health = 0;
+                    }
+                    else
+                    {
+                        turnQueue.Current().Score -= b1.Health;
+                        b1.Health = 0;
+                    }
+                }
+
+            }
+
+            //if dead then remove
+            if (b1.IsInvincible == false && b1.Health < 1)
+            {
+                b1.State = BallState.Dead;
+                bd.remove(b1);
+            }
+
+        }
+    }
+
+    private void UpdateBallPhysicsByTTC(int closestHitBallIndex, int hitWithBallWallWalltip, int targetIndex, double ttc)
+    {
+        for (int i = 0; i < bd.Size(); i++)
+        {
+            //do move
+            bd.get(i).Location.X += bd.get(i).Speed.X * ttc;
+            bd.get(i).Location.Y += bd.get(i).Speed.Y * ttc;
+
+            ////addetive randomize speed
+            //bd[i].SpeedP.X += (Funcs.rand.NextDouble() - 0.5) * Constants.EPSILON * 100;
+            //bd[i].SpeedP.Y += (Funcs.rand.NextDouble() - 0.5) * Constants.EPSILON * 100;
+        }
+
+        if (closestHitBallIndex != -1)
+        {
+            BallData b1 = bd.get(closestHitBallIndex);
+            if (hitWithBallWallWalltip == 0)
+            {
+                BallData b2 = bd.get(targetIndex);
+                vector2d b1SpeedAfter;
+                vector2d b2SpeedAfter;
+                Physics.Physics.CollisionWithBallReaction(b1, b2, b1SpeedAfter, b2SpeedAfter);
+                b1.SpeedP = b1SpeedAfter;
+                b2.SpeedP = b2SpeedAfter;
+                b1.Health--;
+                b2.Health--;
+            }
+            else if (hitWithBallWallWalltip == 1)
+            {
+                Wall w = walls.get(targetIndex);
+                vector2d ballSpeedAfter = null;
+                Physics.Physics.CollisionWithWallReaction(b1, vector2d.Sub(walls.get(targetIndex).P2, walls.get(targetIndex).P1).Normal(), ballSpeedAfter);
+                b1.SpeedP = ballSpeedAfter;
+                b1.Health--;
+            }
+            else //(hitWithBallWallWalltip == 2)
+            {
+                Wall w = walls.get(targetIndex);
+                vector2d ballSpeedAfter = null;
+                Physics.Physics.CollisionWithPointReaction(b1, vector2d.Sub(b1.Location, w.P1), ballSpeedAfter);
+                b1.SpeedP = ballSpeedAfter;
+                b1.Health--;
+            }
+        }
+
+
+        for (int i = 0; i < bd.Size(); i++)
+        {
+            //add friction
+            bd.get(i).SpeedP.Scale(1.0 - friction);
+            //friction threashold ends movement.
+            double speedLowThreshold = 500000000 * Constants.EPSILON;
+            if (bd.get(i).SpeedP.Length() < speedLowThreshold)
+            {
+                bd.get(i).Speed = new vector2d();
+                bd.get(i).SpeedP = new vector2d();
+            }
+
+            bd.get(i).Speed.X = bd.get(i).SpeedP.X;
+            bd.get(i).Speed.Y = bd.get(i).SpeedP.Y;
+        }
+    }
+
+    private double CheckForCollisionAndGetTTC(Integer closestHitBallIndex, Integer hitWithBallWallWalltip, Integer targetIndex)
+    {
+        double ttc = Physics.Physics.timeToCollision(bd, walls, closestHitBallIndex, hitWithBallWallWalltip, targetIndex);
+        if (ttc > 1.0)
+        {
+            closestHitBallIndex = -1;
+            ttc = 1.0;
+        }
+        return ttc;
+    }
+
+    
+    public void GrowPickRelease(double resizeRate)
+    {
+        vector2d pickRelease = vector2d.Sub(pick, release);
+        double pickReleaseLength = pickRelease.Length();
+        if (pickReleaseLength == 0)
+        {
+            pickRelease = new vector2d(0, -60);
+            pickReleaseLength = pickRelease.Length();
+        }
+        pickRelease.Normal().Scale(pickReleaseLength * (1.0 + resizeRate));
+
+        pick = vector2d.Add(release, pickRelease);
+    }
+
+    public void ShrinkPickRelease(double resizeRate)
+    {
+        vector2d pickRelease = vector2d.Sub(pick, release);
+        double pickReleaseLength = pickRelease.Length();
+        if (pickReleaseLength == 0)
+        {
+            pickRelease = new vector2d(0, -60);
+            pickReleaseLength = pickRelease.Length();
+        }
+        pickRelease.Normal().Scale(pickReleaseLength * (1.0 - resizeRate));
+
+        pick = vector2d.Add(release, pickRelease);
+    }
+
+    public void rotatePickReleaseLeft(double rotateAngle)
+    {
+        vector2d pickRelease = vector2d.Sub(pick, release);
+        pickRelease.RotateLeft(rotateAngle);
+        pick = vector2d.Add(release, pickRelease);
+    }
+
+    public void rotatePickReleaseRight(double rotateAngle)
+    {
+        vector2d pickRelease = vector2d.Sub(pick, release);
+        pickRelease.RotateRight(rotateAngle);
+        pick = vector2d.Add(release, pickRelease);
+    }
+
+    
+    public void FireCue()
+    {
+        if (gameState != GameState.RunTurn)
+        {
+            bd.get(0).SpeedP = vector2d.Sub(pick, release).Scale(0.1);
+            pick = new vector2d();
+            release = new vector2d();
+            gameState = GameState.RunTurn;
+        }
+    }
+
+}
