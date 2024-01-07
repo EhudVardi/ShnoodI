@@ -6,6 +6,7 @@ import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.FloatBuffer;
+import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Random;
@@ -39,7 +40,9 @@ import android.R.string;
 import android.content.Context;
 import android.graphics.Color;
 import android.graphics.PointF;
+import android.media.AudioManager;
 import android.media.MediaPlayer;
+import android.media.SoundPool;
 import android.opengl.GLSurfaceView;
 
 public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
@@ -86,7 +89,7 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 	public ControllerButton buttonMenuOption3;
 	public ControllerButton buttonMenuOption4;
 	public ControllerButton buttonMenuOption5;
-	
+
 	float twtswr = 0.92f; //tableWidthToSurfaceWidthRatio
 	float thtshr = 0.93f; //tableHeightToSurfaceHeightRatio
 
@@ -95,13 +98,13 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 	double rotateAngleFast = Math.PI / 180;
 
 
-	MediaPlayer mPlayer;
+	//MediaPlayer mPlayer;
 
-	public ShnoodIGLES10Renderer(Context context)
+	public ShnoodIGLES10Renderer(Context context, AudioManager mgr)
 	{
-		mContext = context;
-		qd = new Quad();
-
+		this.mContext = context;
+		this.qd = new Quad();
+		this.mgr = mgr;
 		//angle = 180.0f;
 	}
 
@@ -135,18 +138,18 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 				-Math.PI / 2.0f,
 				(1-twtswr) * width / 2f);
 
-		
-		
-		
+
+
+
 		vector2d center = new vector2d(SurfaceWidth / 2f, SurfaceHeight / 2f);
-		
+
 		float menuButtonHalfSize = 10;
 		buttonMenuOption1 = new ControllerButton(vector2dStatic.Add(center, new vector2d(0,  6*menuButtonHalfSize)),menuButtonHalfSize , Color.YELLOW, Color.DKGRAY, 0f, "option1");
 		buttonMenuOption2 = new ControllerButton(vector2dStatic.Add(center, new vector2d(0,  3*menuButtonHalfSize)),menuButtonHalfSize , Color.YELLOW, Color.DKGRAY, 0f, "option2");
 		buttonMenuOption3 = new ControllerButton(vector2dStatic.Add(center, new vector2d(0,  0*menuButtonHalfSize)),menuButtonHalfSize , Color.YELLOW, Color.DKGRAY, 0f, "option3");
 		buttonMenuOption4 = new ControllerButton(vector2dStatic.Add(center, new vector2d(0, -3*menuButtonHalfSize)),menuButtonHalfSize , Color.YELLOW, Color.DKGRAY, 0f, "option4");
 		buttonMenuOption5 = new ControllerButton(vector2dStatic.Add(center, new vector2d(0, -6*menuButtonHalfSize)),menuButtonHalfSize , Color.YELLOW, Color.DKGRAY, 0f, "option5");
-		
+
 	}
 
 	public void InitGameObject(int width, int height)
@@ -242,33 +245,33 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 					game.gameState = GameState.Menu;
 			}
 		}
-		
+
 		if (buttonMenuOption1.IsPressed)
 		{
 			//buttonMenuOption1.ReleaseButton();
-			
+
 			//InitGameUI(this.SurfaceWidth, this.SurfaceHeight);
 			//InitGameObject((int)((float)this.SurfaceWidth * twtswr), (int)((float)this.SurfaceHeight * thtshr));
 		}
 		if (buttonMenuOption2.IsPressed)
 		{
 			//buttonMenuOption2.ReleaseButton();
-			
+
 		}
 		if (buttonMenuOption3.IsPressed)
 		{
 			//buttonMenuOption2.ReleaseButton();
-			
+
 		}
 		if (buttonMenuOption4.IsPressed)
 		{
 			//buttonMenuOption2.ReleaseButton();
-			
+
 		}
 		if (buttonMenuOption5.IsPressed)
 		{
 			//buttonMenuOption2.ReleaseButton();
-			
+
 		}
 	}
 
@@ -285,7 +288,7 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		gl.glEnable(GL10.GL_CULL_FACE);
 
 		//init media player
-		mPlayer = MediaPlayer.create(mContext, R.raw.sound_poolshot_hifi);
+		//mPlayer = MediaPlayer.create(mContext, R.raw.sound_poolshot_hifi);
 
 		// Create font
 		font = new TexFont2(mContext,gl);
@@ -309,6 +312,15 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		texIDButtonArrowPlane = TextureLoader.loadTexture(gl, mContext, R.drawable.button_arrow);
 
 
+		
+		//sound init
+		soundPool = new SoundPool(4, AudioManager.STREAM_MUSIC, 100);
+        soundsMap = new HashMap<Integer, Integer>();
+        //soundsMap.put(SOUND1, soundPool.load(mContext, R.raw.sound_poolshot_hifi, 1));
+        soundsMap.put(SOUND1, soundPool.load(mContext, R.raw.pool_ball_hit_light, 1));
+        soundsMap.put(SOUND2, soundPool.load(mContext, R.raw.pool_ball_hit_hard, 1));
+        //soundsMap.put(SOUND2, soundPool.load(mContext, R.raw.sound_pool_hifi, 1));
+		
 	}    
 
 	public void onSurfaceChanged(GL10 gl, int width, int height) 
@@ -348,7 +360,12 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		//playPoolHitSound
 		if (currCol.closestHitBallIndex != -1 && currCol.hitWithBallWallWalltip == 0)
 		{
-			mPlayer.start();
+			playSound(SOUND1, 1.0f);
+			//mPlayer.start();
+		}
+		else if (currCol.closestHitBallIndex != -1 && currCol.hitWithBallWallWalltip == 1)
+		{
+			playSound(SOUND2, 1.0f);
 		}
 
 		double elapsed = System.nanoTime() - LastRenderTimeStamp;
@@ -372,7 +389,7 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 	}
 
 
-	
+
 	private void drawGLMain(GL10 gl) {
 
 		gl.glClear(GL10.GL_COLOR_BUFFER_BIT | GL10.GL_DEPTH_BUFFER_BIT);
@@ -398,20 +415,20 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		case Start:
 		case WaitForPlayerInput:
 		case RunTurn:
-			
+
 			DrawGameBalls(gl, game.bd);
 			DrawGamePots(gl, game.pots);
 			DrawGameWalls(gl, game.walls);
-			
+
 			DrawGameUserInteractionResult(gl, game.bd, game.walls, game.pick, game.release);
-			
+
 			if (buttonShowMenu.IsPressed) DrawShaniText(gl);
-			
+
 			if (game.gameState == GameState.End) DrawGameWinnerText(gl);
 			else DrawGameScoreBoard(gl);
 
 			DrawGameUIControllers(gl);
-			
+
 			break;
 
 		case End:
@@ -421,9 +438,9 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		default:
 			break;
 		}
-		
+
 		DrawGLESButton(gl, buttonShowMenu, texIDBallPlane);
-		
+
 	}
 
 
@@ -434,7 +451,7 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		DrawGLESButton(gl, buttonRotateMediumLeft, texIDButtonArrowPlane);
 		DrawGLESButton(gl, buttonRotateMediumRight, texIDButtonArrowPlane);
 		DrawGLESButton(gl, buttonFireCue, texIDButtonArrowPlane);
-		
+
 		DrawGLESRuler(gl, rulerFireStrength);
 	}
 
@@ -596,10 +613,10 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		DrawGLESButtonText(gl, buttonMenuOption3);
 		DrawGLESButtonText(gl, buttonMenuOption4);
 		DrawGLESButtonText(gl, buttonMenuOption5);
-		
+
 	}
-	
-	
+
+
 
 	private void DrawGLESButton(GL10 gl, ControllerButton button, int texID) {
 		gl.glLoadIdentity();
@@ -625,7 +642,7 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 	}
 
 	private void DrawGLESButtonText(GL10 gl, ControllerButton button) {
-		
+
 		DrawGLESText(gl, button.Text, 1.0f, (int)button.Location.X, (int)button.Location.Y, button.getCurrentButtonColor());
 	}
 
@@ -707,6 +724,49 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 
 
 
+	
+	private SoundPool soundPool;
+    private HashMap<Integer, Integer> soundsMap;
+    int SOUND1=1;
+    int SOUND2=2;
+    AudioManager mgr;
+    
+    public void playSound(int sound, float fSpeed) {
+    	float streamVolumeCurrent = mgr.getStreamVolume(AudioManager.STREAM_MUSIC);
+        float streamVolumeMax = mgr.getStreamMaxVolume(AudioManager.STREAM_MUSIC);
+        float volume = streamVolumeCurrent / streamVolumeMax; 
+ 
+        soundPool.play(soundsMap.get(sound), volume, volume, 1, 0, fSpeed);
+    }
+ 
+//    // User has clicked "Play" . . .
+//    public void Audio1ButtonHandler(View target) {
+//       RadioButton radioSound1 =
+//             (RadioButton)this.findViewById(R.id.radioSound1);
+//       RadioButton radioSpeedLo =
+//             (RadioButton)this.findViewById(R.id.radioSpeedLo);
+//       RadioButton radioSpeedNorm =
+//              (RadioButton)this.findViewById(R.id.radioSpeedNorm);
+//       float fSpeed = 1.0f;
+//       if (radioSpeedLo.isChecked()) {
+//           fSpeed = 0.5f;
+//       }
+//       else if (radioSpeedNorm.isChecked()) {
+//           fSpeed = 1.0f;
+//       }
+//       else {
+//           fSpeed = 2.0f;
+//       }
+// 
+//       // select the sound file
+//       if (radioSound1.isChecked()) {
+//         playSound(SOUND1, fSpeed);
+//       }
+//       else {
+//         playSound(SOUND2, fSpeed);
+//       }
+//    }
+	
 }
 
 

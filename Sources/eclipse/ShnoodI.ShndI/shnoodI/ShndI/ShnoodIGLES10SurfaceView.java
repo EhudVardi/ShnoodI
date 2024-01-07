@@ -4,6 +4,7 @@ import javax.microedition.khronos.egl.EGLConfig;
 import javax.microedition.khronos.opengles.GL10;
 
 import android.content.Context;
+import android.media.AudioManager;
 import android.opengl.GLSurfaceView;
 
 class ShnoodIGLES10SurfaceView extends GLSurfaceView 
@@ -11,11 +12,11 @@ class ShnoodIGLES10SurfaceView extends GLSurfaceView
 	public ShnoodIGLES10Renderer mRenderer;
 	public Context mContext;
 
-	public ShnoodIGLES10SurfaceView(Context context) 
+	public ShnoodIGLES10SurfaceView(Context context, AudioManager amr) 
 	{
 		super(context);
 		mContext = context;
-		mRenderer = new ShnoodIGLES10Renderer(mContext);
+		mRenderer = new ShnoodIGLES10Renderer(mContext, amr);
 
 		setRenderer(mRenderer);
 		setRenderMode(GLSurfaceView.RENDERMODE_CONTINUOUSLY);

@@ -22,13 +22,15 @@ public final class R {
         public static final int ball_white_highres_x10_old=0x7f020008;
         public static final int button_arrow=0x7f020009;
         public static final int ic_launcher=0x7f02000a;
+        public static final int icon_fractal=0x7f02000b;
     }
     public static final class layout {
         public static final int main=0x7f030000;
     }
     public static final class raw {
-        public static final int sound_pool_hifi=0x7f040000;
-        public static final int sound_poolshot_hifi=0x7f040001;
+        public static final int pool_ball_hit_hard=0x7f040000;
+        public static final int pool_ball_hit_light=0x7f040001;
+        public static final int sound_poolshot_hifi=0x7f040002;
     }
     public static final class string {
         public static final int app_name=0x7f050001;

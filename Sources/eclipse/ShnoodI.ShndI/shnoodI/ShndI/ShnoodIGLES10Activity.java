@@ -10,6 +10,8 @@ import shnoodI.Common.vector2d;
 import shnoodI.Common.vector2dStatic;
 
 import android.app.Activity;
+import android.content.Context;
+import android.media.AudioManager;
 import android.os.Bundle;
 import android.view.MotionEvent;
 import android.view.Window;
@@ -25,11 +27,13 @@ public class ShnoodIGLES10Activity extends Activity
 		super.onCreate(savedInstanceState);
 
 		SetFullScreenMode();
-
-		mGLSurfaceView = new ShnoodIGLES10SurfaceView(this);
+		
+		mGLSurfaceView = new ShnoodIGLES10SurfaceView(this, (AudioManager)getSystemService(Context.AUDIO_SERVICE));
 		setContentView(mGLSurfaceView);
 		mGLSurfaceView.requestFocus();
 		mGLSurfaceView.setFocusableInTouchMode(true);
+		
+		
 	}
 
 	@Override
