@@ -56,9 +56,12 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 
 	
 	public ShnoodIGame game;
+	
 	private double fps = 40;
+	
 	long LastRenderTimeStamp = 0;
 	long NewGameButtonPressMomnetTimeStamp = 0;
+	
 	Integer mtableColor = Color.rgb(5, 130, 2);
 
 	public int SurfaceWidth;
@@ -191,6 +194,38 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		game.gameState = GameState.Initialize;
 	}
 
+	private void RespondToUIInput() {
+		//respond to ui button presses, given in the activity touch  listener
+		if (buttonRotateStrongLeft.IsPressed) 
+			game.rotatePickReleaseRight(rotateAngleMedium);
+		if (buttonRotateMediumLeft.IsPressed) 
+			game.rotatePickReleaseRight(rotateAngleSlow);
+		if (buttonRotateMediumRight.IsPressed) 
+			game.rotatePickReleaseLeft(rotateAngleSlow);
+		if (buttonRotateStrongRight.IsPressed) 
+			game.rotatePickReleaseLeft(rotateAngleMedium);
+		if (buttonFireCue.IsPressed)
+		{
+			buttonFireCue.ReleaseButton();
+			
+			double maxCueHitSpeed = 200f;
+			
+			vector2d cueNewSpeed = vector2dStatic.Scale(vector2dStatic.Sub(game.release, game.pick).Normal(), maxCueHitSpeed * rulerFireStrength.Position);
+			
+			game.pick = new vector2d(0,0);
+			game.release = new vector2d(cueNewSpeed);
+			game.FireCue();
+		}
+		if (buttonShowMenu.IsPressed)
+		{
+			if (System.nanoTime() - NewGameButtonPressMomnetTimeStamp > 3 * 1000000000.0F )//if pressed the button for 3 seconds
+			{
+				buttonShowMenu.ReleaseButton();
+				InitGameUI(this.SurfaceWidth, this.SurfaceHeight);
+				InitGameObject((int)((float)this.SurfaceWidth * twtswr), (int)((float)this.SurfaceHeight * thtshr));
+			}
+		}
+	}
 
 	
 	public void onSurfaceCreated(GL10 gl, EGLConfig config) 
@@ -257,7 +292,6 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		
 	}
 	
-	
 	public void onDrawFrame(GL10 gl) 
 	{
 		//run a step in the game
@@ -295,41 +329,6 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		
 	}
 
-	private void RespondToUIInput() {
-		//respond to ui button presses, given in the activity touch  listener
-		if (buttonRotateStrongLeft.IsPressed) 
-			game.rotatePickReleaseRight(rotateAngleMedium);
-		if (buttonRotateMediumLeft.IsPressed) 
-			game.rotatePickReleaseRight(rotateAngleSlow);
-		if (buttonRotateMediumRight.IsPressed) 
-			game.rotatePickReleaseLeft(rotateAngleSlow);
-		if (buttonRotateStrongRight.IsPressed) 
-			game.rotatePickReleaseLeft(rotateAngleMedium);
-		if (buttonFireCue.IsPressed)
-		{
-			buttonFireCue.ReleaseButton();
-			
-			double maxCueHitSpeed = 200f;
-			
-			vector2d cueNewSpeed = vector2dStatic.Scale(vector2dStatic.Sub(game.release, game.pick).Normal(), maxCueHitSpeed * rulerFireStrength.Position);
-			
-			game.pick = new vector2d(0,0);
-			game.release = new vector2d(cueNewSpeed);
-			game.FireCue();
-		}
-		if (buttonShowMenu.IsPressed)
-		{
-			if (System.nanoTime() - NewGameButtonPressMomnetTimeStamp > 3 * 1000000000.0F )//if pressed the button for 3 seconds
-			{
-				buttonShowMenu.ReleaseButton();
-				InitGameUI(this.SurfaceWidth, this.SurfaceHeight);
-				InitGameObject((int)((float)this.SurfaceWidth * twtswr), (int)((float)this.SurfaceHeight * thtshr));
-			}
-		}
-	}
-
-	
-	
 	private void drawGLMain(GL10 gl) {
 		gl.glClear(GL10.GL_COLOR_BUFFER_BIT | GL10.GL_DEPTH_BUFFER_BIT);
 		gl.glClearColor((float)Color.red(mtableColor) / 255.0f, 
