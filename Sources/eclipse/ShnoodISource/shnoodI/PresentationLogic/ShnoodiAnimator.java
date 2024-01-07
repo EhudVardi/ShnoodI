@@ -84,101 +84,107 @@ public class ShnoodiAnimator {
 
 		if (elapsed > frameTime)
 		{
-			double frameTimeAcc = 0;
-			int loopCounter = 0;
+			game.DoGameLoop(mOptions, SoundHandler);
 			
-			while (frameTimeAcc < 1f)
-			{
-				//run a step in the game
-				game.DoGameLoop();
-				Collision currCol = game.currentCollision;
-
-				//playPoolHitSound
-				if (mOptions.SoundsVolume > 0)
-				{
-					if (currCol.closestHitBallIndex != -1)
-					{
-						if (currCol.hitWithBallWallWalltip == 0)
-						{
-							SoundHandler.playSound(0, 1.0f, (float)mOptions.SoundsVolume / 100f);
-						}
-						else if (currCol.hitWithBallWallWalltip == 1)
-						{
-							SoundHandler.playSound(1, 1.0f, (float)mOptions.SoundsVolume / 100f);
-						}
-						else if (currCol.hitWithBallWallWalltip == 2)
-						{
-							SoundHandler.playSound(2, 1.0f, (float)mOptions.SoundsVolume / 100f);
-						}
-					}
-				}
-				//
-				
-				frameTimeAcc += currCol.TTC;
-				loopCounter++;
-			} 
-
 			drawGLMain(gl);
 			LastRenderTimeStamp = System.nanoTime();
 
 			gameControllersInputRespond();
 		}
 	}
-	public void gameMainLoop_stepByStep(GL10 gl) {
-		////main loop
-
-		//run a step in the game
-		game.DoGameLoop();
-		Collision currCol = game.currentCollision;
-
-		//playPoolHitSound
-		if (mOptions.SoundsVolume > 0)
-		{
-			if (currCol.closestHitBallIndex != -1)
-			{
-				if (currCol.hitWithBallWallWalltip == 0)
-				{
-					SoundHandler.playSound(0, 1.0f, (float)mOptions.SoundsVolume / 100f);
-				}
-				else
-				{
-					SoundHandler.playSound(1, 1.0f, (float)mOptions.SoundsVolume / 100f);
-				}
-			}
-		}
-
-		double elapsed = System.nanoTime() - LastRenderTimeStamp;
-		double frameTime = 1.0 / (fps * shnoodI.Common.Constants.NANO_EPSILON) ;
-
-		drawGLMain(gl);
-		LastRenderTimeStamp = System.nanoTime();
-
-		if (elapsed < frameTime || ((currCol.TTC > 0f && currCol.TTC <1.0) && elapsed < frameTime * currCol.TTC))
-		{
-			try {
-				Thread.sleep((int)((frameTime - elapsed) * shnoodI.Common.Constants.NANO_EPSILON * currCol.TTC));
-			} catch (InterruptedException e) {
-				// TODO Auto-generated catch block
-				e.printStackTrace();
-			}
-		}
-
-		gameControllersInputRespond();
-	}
+	
+//	public void gameMainLoop_stepByStep(GL10 gl) {
+//		////main loop
+//
+//		//run a step in the game
+//		game.DoGameLoop();
+//		Collision currCol = game.currentCollision;
+//
+//		//playPoolHitSound
+//		if (mOptions.SoundsVolume > 0)
+//		{
+//			if (currCol.closestHitBallIndex != -1)
+//			{
+//				if (currCol.hitWithBallWallWalltip == 0)
+//				{
+//					SoundHandler.playSound(0, 1.0f, (float)mOptions.SoundsVolume / 100f);
+//				}
+//				else
+//				{
+//					SoundHandler.playSound(1, 1.0f, (float)mOptions.SoundsVolume / 100f);
+//				}
+//			}
+//		}
+//
+//		double elapsed = System.nanoTime() - LastRenderTimeStamp;
+//		double frameTime = 1.0 / (fps * shnoodI.Common.Constants.NANO_EPSILON) ;
+//
+//		drawGLMain(gl);
+//		LastRenderTimeStamp = System.nanoTime();
+//
+//		if (elapsed < frameTime || ((currCol.TTC > 0f && currCol.TTC <1.0) && elapsed < frameTime * currCol.TTC))
+//		{
+//			try {
+//				Thread.sleep((int)((frameTime - elapsed) * shnoodI.Common.Constants.NANO_EPSILON * currCol.TTC));
+//			} catch (InterruptedException e) {
+//				// TODO Auto-generated catch block
+//				e.printStackTrace();
+//			}
+//		}
+//
+//		gameControllersInputRespond();
+//	}
 
 
 	
 	
 	//game input listener
 
+	public GameControllerButton buttonRotateSlowLeft;
+	public GameControllerButton buttonRotateMediumLeft;
 	public GameControllerButton buttonRotateStrongLeft;
 	public GameControllerButton buttonRotateStrongRight;
-	public GameControllerButton buttonRotateMediumLeft;
 	public GameControllerButton buttonRotateMediumRight;
+	public GameControllerButton buttonRotateSlowRight;
+	
 	public GameControllerButton buttonShowMainMenu;
 	public GameControllerRuler rulerFireStrength;
 	public GameControllerButtonRectangle buttonTableRectanlge;
+	
+	
+	public void initGameControllers(int width, int height) {
 
+
+		float r = 15;
+		vector2d buttonRotateSlowLeftLocation = new vector2d(148,18);
+		vector2d buttonRotateMediumLeftLocation =   new vector2d(232,18);
+		vector2d buttonRotateStrongLeftLocation = new vector2d(315,18);
+		
+		vector2d buttonRotateStrongRightLocation =   new vector2d(484,18);
+		vector2d buttonRotateMediumRightLocation =  new vector2d(567,18);
+		vector2d buttonRotateSlowRightLocation = new vector2d(652,18);
+		
+		vector2d buttonShowMenuLocation =  new vector2d(19,445);
+
+		buttonRotateSlowLeft 	= new GameControllerButton(GLESHandler, buttonRotateSlowLeftLocation, (float)Math.PI, Color.YELLOW, Color.DKGRAY, 0, 0.8f * r);
+		buttonRotateMediumLeft  = new GameControllerButton(GLESHandler, buttonRotateMediumLeftLocation, (float)Math.PI, Color.YELLOW, Color.DKGRAY, 0, r);
+		buttonRotateStrongLeft  = new GameControllerButton(GLESHandler, buttonRotateStrongLeftLocation, (float)Math.PI, Color.YELLOW, Color.DKGRAY, 0, 1.2f * r);
+		
+		buttonRotateStrongRight = new GameControllerButton(GLESHandler, buttonRotateStrongRightLocation, 0f, Color.YELLOW, Color.DKGRAY, 0, 1.2f *r);
+		buttonRotateMediumRight = new GameControllerButton(GLESHandler, buttonRotateMediumRightLocation, 0f, Color.YELLOW, Color.DKGRAY, 0, r);
+		buttonRotateSlowRight   = new GameControllerButton(GLESHandler, buttonRotateSlowRightLocation, 0f, Color.YELLOW, Color.DKGRAY, 0, 0.8f *r);
+		
+		buttonShowMainMenu = new GameControllerButton(GLESHandler, buttonShowMenuLocation, 0f, Color.argb(255, Color.red(Color.RED), Color.green(Color.RED), Color.blue(Color.RED)), Color.argb(64, Color.red(Color.RED), Color.green(Color.RED), Color.blue(Color.RED)), 2, r);
+		buttonTableRectanlge = new GameControllerButtonRectangle(GLESHandler, new vector2d(game.gameViewBounds.left, game.gameViewBounds.top), 0f, Color.WHITE, Color.TRANSPARENT, 0, 100f, new vector2d(game.gameViewBounds.width(), game.gameViewBounds.height()));
+
+
+
+		vector2d rulerFireStrengthLocation =  new vector2d(784,69);
+		float rulerFireStrengthWidth = 14;
+		float rulerFireStrengthLength = 344;
+		rulerFireStrength = new GameControllerRuler(GLESHandler, rulerFireStrengthLocation, (float)Math.PI / 2.0f, Color.YELLOW, Color.DKGRAY, 0, rulerFireStrengthLength, rulerFireStrengthWidth);
+
+	}
 	public void gameTouchInput(MotionEvent e) {
 		releaseAllUIControls();
 		vector2d Ct = new vector2d(e.getX(), this.SurfaceSize.Y - e.getY());
@@ -200,10 +206,13 @@ public class ShnoodiAnimator {
 				game.release.Y = 0.0f;
 			}
 
-			vector2d ditTobuttonRotateStrongLeft = buttonRotateStrongLeft.isPointIncontrollerRange(Ct);
+			vector2d ditTobuttonRotateSlowLeft = buttonRotateSlowLeft.isPointIncontrollerRange(Ct);
 			vector2d ditTobuttonRotateMediumLeft = buttonRotateMediumLeft.isPointIncontrollerRange(Ct);
-			vector2d ditTobuttonRotateMediumRight = buttonRotateMediumRight.isPointIncontrollerRange(Ct);
+			vector2d ditTobuttonRotateStrongLeft = buttonRotateStrongLeft.isPointIncontrollerRange(Ct);
 			vector2d ditTobuttonRotateStrongRight = buttonRotateStrongRight.isPointIncontrollerRange(Ct);
+			vector2d ditTobuttonRotateMediumRight = buttonRotateMediumRight.isPointIncontrollerRange(Ct);
+			vector2d ditTobuttonRotateSlowRight = buttonRotateSlowRight.isPointIncontrollerRange(Ct);
+			
 			vector2d inRulerRange = rulerFireStrength.isPointIncontrollerRange(Ct);
 			vector2d inGameTableRange = buttonTableRectanlge.isPointIncontrollerRange(Ct, new vector2d(game.bd.get(0).Location));
 
@@ -211,22 +220,31 @@ public class ShnoodiAnimator {
 
 			if (e.getAction() == MotionEvent.ACTION_DOWN || e.getAction() == MotionEvent.ACTION_MOVE)
 			{
-				if (ditTobuttonRotateStrongLeft != null)
+				if (ditTobuttonRotateSlowLeft != null)
 				{
-					buttonRotateStrongLeft.PressButton();
+					buttonRotateSlowLeft.PressButton();
 				}
 				else if (ditTobuttonRotateMediumLeft != null)
 				{
 					buttonRotateMediumLeft.PressButton();
 				}
-				else if (ditTobuttonRotateMediumRight != null)
+				else if (ditTobuttonRotateStrongLeft != null)
 				{
-					buttonRotateMediumRight.PressButton();
+					buttonRotateStrongLeft.PressButton();
 				}
 				else if (ditTobuttonRotateStrongRight != null)
 				{
 					buttonRotateStrongRight.PressButton();
 				}
+				else if (ditTobuttonRotateMediumRight != null)
+				{
+					buttonRotateMediumRight.PressButton();
+				}
+				else if (ditTobuttonRotateSlowRight != null)
+				{
+					buttonRotateSlowRight.PressButton();
+				}
+				
 
 				else if (inRulerRange != null)
 				{
@@ -254,14 +272,14 @@ public class ShnoodiAnimator {
 
 	public void gameControllersInputRespond() {
 		//respond to ui button presses, given in the activity touch  listener
-		if (buttonRotateStrongLeft.IsPressed) 
-			game.rotatePickReleaseLeft(Constants.rotateAngleMedium);
-		if (buttonRotateMediumLeft.IsPressed) 
-			game.rotatePickReleaseLeft(Constants.rotateAngleSlow);
-		if (buttonRotateMediumRight.IsPressed) 
-			game.rotatePickReleaseRight(Constants.rotateAngleSlow);
-		if (buttonRotateStrongRight.IsPressed) 
-			game.rotatePickReleaseRight(Constants.rotateAngleMedium);
+		if (buttonRotateSlowLeft.IsPressed) game.rotatePickReleaseLeft(Constants.rotateAngleSlow);
+		if (buttonRotateMediumLeft.IsPressed) game.rotatePickReleaseLeft(Constants.rotateAngleMedium);
+		if (buttonRotateStrongLeft.IsPressed) game.rotatePickReleaseLeft(Constants.rotateAngleFast);
+		if (buttonRotateStrongRight.IsPressed)  game.rotatePickReleaseRight(Constants.rotateAngleFast);
+		if (buttonRotateMediumRight.IsPressed) game.rotatePickReleaseRight(Constants.rotateAngleMedium);
+		if (buttonRotateSlowRight.IsPressed) game.rotatePickReleaseRight(Constants.rotateAngleSlow);
+		
+		
 		if (rulerFireStrength.IsPressed)
 		{
 			game.FireCue(rulerFireStrength.Position);
@@ -289,41 +307,20 @@ public class ShnoodiAnimator {
 	}
 
 	private void releaseAllUIControls() {
-		buttonRotateStrongLeft.ReleaseButton();
+		buttonRotateSlowLeft.ReleaseButton();
 		buttonRotateMediumLeft.ReleaseButton();
-		buttonRotateMediumRight.ReleaseButton();
+		buttonRotateStrongLeft.ReleaseButton();
 		buttonRotateStrongRight.ReleaseButton();
+		buttonRotateMediumRight.ReleaseButton();
+		buttonRotateSlowRight.ReleaseButton();
+		
 		buttonShowMainMenu.ReleaseButton();
 		buttonTableRectanlge.ReleaseButton();
 	}
 
 
 
-	public void initGameControllers(int width, int height) {
 
-
-		float r = 15;
-		vector2d buttonRotateStrongLeftLocation =  new vector2d(232,18);
-		vector2d buttonRotateMediumLeftLocation =  new vector2d(315,18);
-		vector2d buttonRotateMediumRightLocation =  new vector2d(484,18);
-		vector2d buttonRotateStrongRightLocation =  new vector2d(567,18);
-		vector2d buttonShowMenuLocation =  new vector2d(19,445);
-
-		buttonRotateStrongLeft = new GameControllerButton(GLESHandler, buttonRotateStrongLeftLocation, (float)Math.PI, Color.YELLOW, Color.DKGRAY, 0, r);
-		buttonRotateMediumLeft = new GameControllerButton(GLESHandler, buttonRotateMediumLeftLocation, (float)Math.PI, Color.YELLOW, Color.DKGRAY, 0, r);
-		buttonRotateMediumRight = new GameControllerButton(GLESHandler, buttonRotateMediumRightLocation, 0f, Color.YELLOW, Color.DKGRAY, 0, r);
-		buttonRotateStrongRight = new GameControllerButton(GLESHandler, buttonRotateStrongRightLocation, 0f, Color.YELLOW, Color.DKGRAY, 0, r);
-		buttonShowMainMenu = new GameControllerButton(GLESHandler, buttonShowMenuLocation, 0f, Color.argb(255, Color.red(Color.RED), Color.green(Color.RED), Color.blue(Color.RED)), Color.argb(64, Color.red(Color.RED), Color.green(Color.RED), Color.blue(Color.RED)), 2, r);
-		buttonTableRectanlge = new GameControllerButtonRectangle(GLESHandler, new vector2d(game.gameViewBounds.left, game.gameViewBounds.top), 0f, Color.WHITE, Color.TRANSPARENT, 0, 100f, new vector2d(game.gameViewBounds.width(), game.gameViewBounds.height()));
-
-
-
-		vector2d rulerFireStrengthLocation =  new vector2d(784,69);
-		float rulerFireStrengthWidth = 13;
-		float rulerFireStrengthLength = 344;
-		rulerFireStrength = new GameControllerRuler(GLESHandler, rulerFireStrengthLocation, (float)Math.PI / 2.0f, Color.YELLOW, Color.DKGRAY, 0, rulerFireStrengthLength, rulerFireStrengthWidth);
-
-	}
 
 	////
 	
@@ -358,7 +355,7 @@ public class ShnoodiAnimator {
 		{
 			DrawGameBackgroundImage(gl);
 			
-			DrawGamePots(gl, game.pots);
+			//DrawGamePots(gl, game.pots);
 			DrawGameWalls(gl, game.walls);
 
 			
@@ -391,13 +388,17 @@ public class ShnoodiAnimator {
 
 	private void DrawGameUIControllers(GL10 gl) {
 		//draw game controllers
+		
+		buttonRotateSlowLeft.draw(gl, GLESHandler.texIDButtonArrowPlane);
+		buttonRotateMediumLeft.draw(gl, GLESHandler.texIDButtonArrowPlane);
 		buttonRotateStrongLeft.draw(gl, GLESHandler.texIDButtonArrowPlane);
 		buttonRotateStrongRight.draw(gl, GLESHandler.texIDButtonArrowPlane);
-		buttonRotateMediumLeft.draw(gl, GLESHandler.texIDButtonArrowPlane);
 		buttonRotateMediumRight.draw(gl, GLESHandler.texIDButtonArrowPlane);
+		buttonRotateSlowRight.draw(gl, GLESHandler.texIDButtonArrowPlane);
+		
 		buttonShowMainMenu.draw(gl, GLESHandler.texIDBallPlane);
 		rulerFireStrength.draw(gl);
-		buttonTableRectanlge.draw(gl, GLESHandler.texIDBallPlane);
+		//buttonTableRectanlge.draw(gl, GLESHandler.texIDBallPlane);
 	}
 
 	private void DrawGameBackgroundImage(GL10 gl) {
@@ -544,7 +545,7 @@ public class ShnoodiAnimator {
 		{
 			Wall w = walls.get(i);
 			//GLESHandler.drawGLESLine_UsingQuadTex(gl, w.P1, w.P2, 1f, w.color);
-			GLESHandler.drawGLESArrowUsingLine(gl, w.P1, w.P2,3f, Color.BLUE, 10f, false, 0.5);
+			//GLESHandler.drawGLESArrowUsingLine(gl, w.P1, w.P2,3f, Color.BLUE, 10f, false, 0.5);
 		}
 	}
 

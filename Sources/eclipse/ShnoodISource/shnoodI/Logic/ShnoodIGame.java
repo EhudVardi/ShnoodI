@@ -12,8 +12,10 @@ import shnoodI.Common.GamePlayerQueue;
 import shnoodI.Common.GameState;
 import shnoodI.Common.Player;
 import shnoodI.Common.Pot;
+import shnoodI.Common.ShnoodiOptions;
 import shnoodI.Common.Wall;
 import shnoodI.Common.vector2d;
+import shnoodI.Sound.ShnoodIHandlerSoundPool;
 import android.graphics.Rect;
 
 
@@ -61,68 +63,90 @@ public class ShnoodIGame implements Serializable{
 
 
 
-	int oldNumOfBalls;
-	public Collision DoGameLoop()
+	public void DoGameLoop(ShnoodiOptions options, ShnoodIHandlerSoundPool SoundHandler)
 	{
-		switch (gameState)
+		
+		double frameTimeAcc = 0;
+		int loopCounter = 0;
+		
+		while (frameTimeAcc < 1f)
 		{
-		case Stop:
-			//gameState = GameState.Initialize;//temporary
-			break;
-
-		case Menu:
-			break;
-
-		case Initialize:
-			//init game
-			gameState = GameState.Start;
-			break;
-
-		case Start:
-			gameState = GameState.WaitForPlayerInput;
-			break;
-
-		case WaitForPlayerInput:
-			oldNumOfBalls = turnQueue.Current().OwnedBalls.size(); //save last score
-			break;
-
-		case RunTurn:
-			if (IsGameEnded())
+			//run a step in the game
+			
+			switch (gameState)
 			{
-				gameState = GameState.End;
-			}
-			else if (!IsGameDynamic())
-			{
-				//if player potted one ball or more
-				if (turnQueue.Current().OwnedBalls.size() < oldNumOfBalls)
+			case Stop: break;
+			case Menu: break;
+
+			case Initialize: gameState = GameState.Start; break;
+
+			case Start: gameState = GameState.WaitForPlayerInput; break;
+
+			case WaitForPlayerInput: break;
+
+			case RunTurn:
+				if (IsGameEnded())
 				{
-					//stay at current turn
+					gameState = GameState.End;
 				}
-				else
+				else if (!IsGameDynamic())
 				{
 					turnQueue.Next();
+					gameState = GameState.WaitForPlayerInput;
 				}
-				gameState = GameState.WaitForPlayerInput;
+				break;
+
+			case End:
+				break;
+
+			default:
+				break;
 			}
-			break;
-
-		case End:
-			break;
-
-		default:
-			break;
-		}
 
 
 
-		this.currentCollision = CheckForCollisionAndGetTTC();
+			this.currentCollision = CheckForCollisionAndGetTTC();
 
-		UpdateBallPhysicsByTTC();
+			UpdateBallPhysicsByTTC();
 
-		DoGameLogic();
+			DoGameSound(options, SoundHandler);
+			DoGameLogic();
+			
+			frameTimeAcc += currentCollision.TTC;
+			loopCounter++;
+		} 
 
-		return this.currentCollision;
+		//after moved game accumulated above 1.0, need to move the game backwards for the friction time after 1.0 frame, to make the game steps more exact
+		double diffFromOneFrame = frameTimeAcc - 1.0f;
+		MoveGameByTime(-diffFromOneFrame);
+		
+		
 	}
+
+
+
+	private void DoGameSound(ShnoodiOptions options, ShnoodIHandlerSoundPool SoundHandler) {
+		if (options.SoundsVolume > 0)
+		{
+			if (currentCollision.closestHitBallIndex != -1)
+			{
+				if (currentCollision.hitWithBallWallWalltip == 0)
+				{
+					SoundHandler.playSound(0, 1.0f, (float)options.SoundsVolume / 100f);
+				}
+				else if (currentCollision.hitWithBallWallWalltip == 1)
+				{
+					SoundHandler.playSound(1, 1.0f, (float)options.SoundsVolume / 100f);
+				}
+				else if (currentCollision.hitWithBallWallWalltip == 2)
+				{
+					SoundHandler.playSound(2, 1.0f, (float)options.SoundsVolume / 100f);
+				}
+			}
+		}
+	}
+	
+	
 
 	public Boolean IsGameDynamic()
 	{
@@ -229,42 +253,54 @@ public class ShnoodIGame implements Serializable{
 
 	private void UpdateBallPhysicsByTTC()
 	{
+		MoveGameByTime(this.currentCollision.TTC);
+
+		DoCollisionReaction(this.currentCollision);
+
+		AddFriction();
+	}
+
+
+	private void MoveGameByTime(double time) {
 		for (Integer i = 0; i < bd.size(); i++)
 		{
 			//do move
-			bd.get(i).Location.X += bd.get(i).Speed.X * this.currentCollision.TTC;
-			bd.get(i).Location.Y += bd.get(i).Speed.Y * this.currentCollision.TTC;
+			bd.get(i).Location.X += bd.get(i).Speed.X * time;
+			bd.get(i).Location.Y += bd.get(i).Speed.Y * time;
 
 			////addetive randomize speed
 			//bd[i].SpeedP.X += (Funcs.rand.NextDouble() - 0.5) * Constants.EPSILON * 100;
 			//bd[i].SpeedP.Y += (Funcs.rand.NextDouble() - 0.5) * Constants.EPSILON * 100;
 		}
-
-		if (this.currentCollision.closestHitBallIndex != -1)
+	}
+	
+	private void DoCollisionReaction(Collision collision) {
+		if (collision.closestHitBallIndex != -1)
 		{
-			Ball b1 = bd.get(this.currentCollision.closestHitBallIndex);
-			if (this.currentCollision.hitWithBallWallWalltip == 0)
+			Ball b1 = bd.get(collision.closestHitBallIndex);
+			if (collision.hitWithBallWallWalltip == 0)
 			{
-				Ball b2 = bd.get(this.currentCollision.targetIndex);
+				Ball b2 = bd.get(collision.targetIndex);
 				CollisionBallToBallReaction colBtBR = ShnoodIPhysics.CollisionWithBallReaction(b1, b2);
 				b1.SpeedP = colBtBR.Ball1SpeedAfter;
 				b2.SpeedP = colBtBR.Ball2SpeedAfter;
 			}
-			else if (this.currentCollision.hitWithBallWallWalltip == 1)
+			else if (collision.hitWithBallWallWalltip == 1)
 			{
-				Wall w = walls.get(this.currentCollision.targetIndex);
+				Wall w = walls.get(collision.targetIndex);
 				vector2d ballSpeedAfter = ShnoodIPhysics.CollisionWithWallReaction(b1, vector2d.Sub(w.P2, w.P1).Normal());
 				b1.SpeedP = ballSpeedAfter;
 			}
 			else //(hitWithBallWallWalltip == 2)
 			{
-				Wall w = walls.get(this.currentCollision.targetIndex);
+				Wall w = walls.get(collision.targetIndex);
 				vector2d ballSpeedAfter = ShnoodIPhysics.CollisionWithPointReaction(b1, vector2d.Sub(b1.Location, w.P1));
 				b1.SpeedP = ballSpeedAfter;
 			}
 		}
-
-
+	}
+	
+	private void AddFriction() {
 		for (Integer i = 0; i < bd.size(); i++)
 		{
 			//add friction
@@ -282,6 +318,11 @@ public class ShnoodIGame implements Serializable{
 		}
 	}
 
+
+
+	
+	
+	
 	private Collision CheckForCollisionAndGetTTC()
 	{
 		this.currentCollision = ShnoodIPhysics.timeToCollision(bd, walls);
@@ -369,12 +410,6 @@ public class ShnoodIGame implements Serializable{
 		return ScoreText;
 	}
 
-
-//public class ShnoodIFactory {
-
-
-
-	//}
 
 
 }
