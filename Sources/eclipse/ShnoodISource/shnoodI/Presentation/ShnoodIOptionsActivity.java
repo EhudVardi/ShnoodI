@@ -11,7 +11,7 @@ import android.widget.EditText;
 import android.widget.SeekBar;
 import android.widget.TextView;
 
-public class ShnoodIOptionsActivity extends Activity {
+public class ShnoodIOptionsActivity extends ShnoodIActivity {
     /** Called when the activity is first created. */
    
 	public SeekBar mSeekBar_RackSize;

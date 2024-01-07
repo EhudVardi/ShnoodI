@@ -8,11 +8,13 @@
     android:gravity="center"
     android:orientation="vertical" >
 
-     <Button android:id="@+id/ResumeGame" 
+    <Button
+        android:id="@+id/ResumeGame"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:background="@drawable/resumegame_button" />
-     <TextView
+
+    <TextView
         android:id="@+id/widget36"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content" />
@@ -55,63 +57,5 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:background="@drawable/credits_button" />
-    
-    
-<!-- <TableLayout -->
-<!--     android:id="@+id/widget28" -->
-<!--     android:layout_width="295px" -->
-<!--     android:layout_height="wrap_content" -->
-<!--     android:layout_alignParentTop="true" -->
-<!--     android:layout_centerHorizontal="true" -->
-<!--     android:layout_marginTop="97dp" -->
-<!--     android:orientation="vertical" id/ResumeGame" -->
-<!--         android:layout_width="wrap_content" -->
-<!--         android:layout_height="wrap_content" -->
-<!--         android:background="@drawable/resumegame_button" /> -->
-
-<!--     <TextView -->
-<!--         android:id="@+id/widget36" -->
-<!--         android:layout_width="wrap_content" -->
-<!--         android:layout_height="wrap_content" /> -->
-
-<!--     <Button -->
-<!--         android:id="@+id/StartGame" -->
-<!--         android:layout_width="wrap_content" -->
-<!--         android:layout_height="wrap_content" -->
-<!--         android:background="@drawable/startgame_button" /> -->
-
-<!--     <TextView -->
-<!--         android:id="@+id/widget34" -->
-<!--         android:layout_width="wrap_content" -->
-<!--         android:layout_height="wrap_content" /> -->
-
-<!--     <Button -->
-<!--         android:id="@+id/Help" -->
-<!--         android:layout_width="wrap_content" -->
-<!--         android:layout_height="wrap_content" -->
-<!--         android:background="@drawable/help_button" /> -->
-
-<!--     <TextView -->
-<!--         android:id="@+id/widget35" -->
-<!--         android:layout_width="wrap_content" -->
-<!--         android:layout_height="wrap_content" /> -->
-
-<!--     <Button -->
-<!--         android:id="@+id/Options" -->
-<!--         android:layout_width="wrap_content" -->
-<!--         android:layout_height="wrap_content" -->
-<!--         android:background="@drawable/options_button" /> -->
-
-<!--     <TextView -->
-<!--         android:id="@+id/widget38" -->
-<!--         android:layout_width="wrap_content" -->
-<!--         android:layout_height="wrap_content" /> -->
-
-<!--     <Button -->
-<!--         android:id="@+id/Credits" -->
-<!--         android:layout_width="wrap_content" -->
-<!--         android:layout_height="wrap_content" -->
-<!--         android:background="@drawable/credits_button" /> -->
-<!-- </TableLayout> -->
 
 </LinearLayout>

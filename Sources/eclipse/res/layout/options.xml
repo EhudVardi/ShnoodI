@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
+    android:id="@+id/widget32"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent"
+    android:layout_gravity="center"
+    android:background="@drawable/background_green"
+    android:gravity="center"
     android:orientation="vertical" >
 
     <TextView
@@ -10,7 +14,7 @@
         android:layout_height="wrap_content"
         android:text="@string/options"
         android:textSize="20dp" android:layout_gravity="center"/>
-
+
 	<TableLayout
 	    android:id="@+id/menuItems"
 	    android:layout_width="match_parent"
@@ -20,7 +24,7 @@
 	    <TableRow
 	        android:id="@+id/tableRow1"
 	        android:layout_width="wrap_content"
-	        android:layout_height="30px" >
+	        android:layout_height="wrap_content" >
 
 	        <TextView
 	            android:id="@+id/TextView_RackSize"
@@ -31,7 +35,7 @@
 
 	        <SeekBar
 	            android:id="@+id/seekBar_RackSize"
-	            android:layout_width="150dp"
+	            android:layout_width="300dp"
 	            android:layout_height="wrap_content"
 	            android:max="7" />
 
@@ -59,7 +63,7 @@
 
 	        <SeekBar
 	            android:id="@+id/SeekBar_BallSize"
-	            android:layout_width="150dp"
+	            android:layout_width="300dp"
 	            android:layout_height="wrap_content"
 	            android:max="18" />
 
@@ -130,7 +134,7 @@
 
 	        <SeekBar
 	            android:id="@+id/seekBar_SoundsVolume"
-	            android:layout_width="wrap_content"
+	            android:layout_width="300dp"
 	            android:layout_height="wrap_content" />
 
 	        <TextView

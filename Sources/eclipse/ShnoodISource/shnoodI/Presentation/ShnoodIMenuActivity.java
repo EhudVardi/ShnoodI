@@ -10,7 +10,7 @@ import android.view.View;
 import android.view.View.OnClickListener;
 import android.widget.Button;
 
-public class ShnoodIMenuActivity extends Activity {
+public class ShnoodIMenuActivity extends ShnoodIActivity {
 	
 	Button mResumeGameButton; 
     Button mStartGameButton; 
