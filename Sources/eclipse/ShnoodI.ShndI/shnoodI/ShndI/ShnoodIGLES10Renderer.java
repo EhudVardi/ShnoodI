@@ -81,6 +81,11 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 	float twtswr = 0.92f; //tableWidthToSurfaceWidthRatio
 	float thtshr = 0.93f; //tableHeightToSurfaceHeightRatio
 	
+	double rotateAngleSlow = Math.PI / 20000;
+	double rotateAngleMedium = Math.PI / 4000;
+	double rotateAngleFast = Math.PI / 180;
+
+	
 	MediaPlayer mPlayer;
 	
 	public ShnoodIGLES10Renderer(Context context)
@@ -127,10 +132,6 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 	public void InitGameObject(int width, int height)
 	{
 		
-		double ballSize = 14;
-		Integer startHP = 100;
-		int playerBallRackWidth = 3;
-		
 		game = new ShnoodIGame();
 		
 		game.bd = new Vector<Ball>();
@@ -142,6 +143,16 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		game.gameTime = 0;
 		game.gameState = GameState.Stop;
 
+		game.currentCollision = new Collision();
+		
+		
+		double ballSize = 11;
+		int playerBallRackWidth = 4;
+		double PotSize = (double)ballSize * 1.45f;
+		double friction = 0.012f;
+		Integer startHP = 100;
+		
+		
 
 		Vector<Player> players = new Vector<Player>();
 		players.add(new Player("Shani", 0 , Color.BLUE, null));
@@ -150,15 +161,14 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		java.util.Queue<Player> playerQueue = new LinkedList<Player>(players);
 		game.turnQueue = new GamePlayerTurn(playerQueue);
 
-		game.friction = 0.01;
+		game.friction = friction;
 		game.ballPeakHealth = startHP;
 		game.gameTime = 0;
 		game.maxX = width;
 		game.maxY = height;
 
 		game.currentCollision = new Collision();
-		double PotSize = (double)ballSize * 1.45f;
-
+		
 		
 		for (Integer i = 0; i < game.turnQueue.Count(); i++)
 		{
@@ -171,34 +181,29 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 			game.bd.addAll(playerNBalls);
 		}
 
-		//Ball cue = game.BallSet_Single(ballSize, startHP, new PointF(game.maxX / 2, game.maxY - 20 * (int)ballSize), Color.WHITE);
-		//Ball cue = game.BallSet_Single(ballSize, startHP, new PointF(game.maxX / 2, 20 * (int)ballSize), Color.WHITE);
-		//Ball cue = game.BallSet_Single(ballSize, startHP, new PointF(game.maxX / 4, 20 * (int)ballSize), Color.WHITE);
 		//Ball cue = game.BallSet_Single(ballSize, startHP, new PointF(game.maxX / 2, game.maxY - 30 * (int)ballSize), Color.WHITE);
 		Ball cue = game.BallSet_Single(ballSize, startHP, new PointF(game.maxX / 2, game.maxY - 12 * (int)ballSize), Color.WHITE);
 		game.bd.add(0, cue);
 
 		game.Table_PoolTable(PotSize * 0.6f, PotSize, Color.argb(255, 1, 20, 2), color.black);
 		
-		//cue.SpeedP = new vector2d(-1,-10);
 		
-
 		game.gameState = GameState.Initialize;
 	}
-
 
 
 	
 	public void onSurfaceCreated(GL10 gl, EGLConfig config) 
 	{
+		
 		gl.glDisable(GL10.GL_DITHER);
 		gl.glHint(GL10.GL_PERSPECTIVE_CORRECTION_HINT, GL10.GL_FASTEST);
-
 		gl.glClearColor(.0f, .0f, .0f, 1);
 		gl.glShadeModel(GL10.GL_SMOOTH);
 		gl.glDisable(GL10.GL_DEPTH_TEST);
 		gl.glEnable(GL10.GL_TEXTURE_2D);
-
+		gl.glEnable(GL10.GL_CULL_FACE);
+		
 		//init media player
 		mPlayer = MediaPlayer.create(mContext, R.raw.sound_poolshot_hifi);
 		
@@ -224,40 +229,61 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		texIDButtonArrowPlane = TextureLoader.loadTexture(gl, mContext, R.drawable.button_arrow);
 
 		
-		
+	}    
+	
+	public void onSurfaceChanged(GL10 gl, int width, int height) 
+	{
+		gl.glViewport(0, 0, width, height);
+
+		// Select and reset the projection matrix
+		gl.glMatrixMode(GL10.GL_PROJECTION);
+		gl.glLoadIdentity();
+
+		// We're using an ortho view for now
+		//gl.glOrthof(0.0f, (float)width, 0.0f, (float)height, -1.0f, 100.0f); //normal axis
+		gl.glOrthof(0.0f, (float)width, (float)height, 0.0f, -1.0f, 100.0f); //reversed y axis
+
+		// Select and reset the modelview matrix
+		gl.glMatrixMode(GL10.GL_MODELVIEW);
+		gl.glLoadIdentity();
+
+		this.SurfaceWidth = width;
+		this.SurfaceHeight = height;
+
+
 		InitGameUI(this.SurfaceWidth, this.SurfaceHeight);
 		
 		InitGameObject((int)((float)this.SurfaceWidth * twtswr), (int)((float)this.SurfaceHeight * thtshr));
 		
-	}    
+	}
 	
 	
 	public void onDrawFrame(GL10 gl) 
 	{
-		Collision currCol = game.DoGameLoop();
-		double ttc = currCol.TTC;
+		//run a step in the game
+		game.DoGameLoop();
+		Collision currCol = game.currentCollision;
+		
 		
 		//playPoolHitSound
 		if (currCol.closestHitBallIndex != -1 && currCol.hitWithBallWallWalltip == 0)
 		{
-			mPlayer.seekTo(0);
 			mPlayer.start();
 		}
 		
 		
-		if (ttc < 0)
+		if (currCol.TTC <= 0)
 		{
 			//physics error
-			//while(ttc < shnoodI.Common.Constants.EPSILON)
-			//{
-			//	ttc = game.DoGameLoop();
-			//}
+			int thisIsAnError = 1;
+			thisIsAnError = 2;
+			if (thisIsAnError == 1) thisIsAnError = 3;
 		}
 
 		
-		//if ( (double)(System.nanoTime() - LastRenderTimeStamp)  >  ttc / (fps * shnoodI.Common.Constants.EPSILON) )
+		if ( (double)(System.nanoTime() - LastRenderTimeStamp)  >=  currCol.TTC / (fps * shnoodI.Common.Constants.NANO_EPSILON) )
 		//if (true)
-		if ( (double)(System.nanoTime() - LastRenderTimeStamp) > ttc * (1000000000.0F / fps))
+		//if ( (double)(System.nanoTime() - LastRenderTimeStamp) > currCol.TTC * (1000000000.0F / fps))
 		{
 			drawGLMain(gl);
 			LastRenderTimeStamp = System.nanoTime();
@@ -265,11 +291,12 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		
 		
 		
-		//respond to ui button presses, given in the activity touch  listener
-		double rotateAngleSlow = Math.PI / 20000;
-		double rotateAngleMedium = Math.PI / 4000;
-		double rotateAngleFast = Math.PI / 180;
+		RespondToUIInput();
+		
+	}
 
+	private void RespondToUIInput() {
+		//respond to ui button presses, given in the activity touch  listener
 		if (buttonRotateStrongLeft.IsPressed) 
 			game.rotatePickReleaseRight(rotateAngleMedium);
 		if (buttonRotateMediumLeft.IsPressed) 
@@ -280,31 +307,25 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 			game.rotatePickReleaseLeft(rotateAngleMedium);
 		if (buttonFireCue.IsPressed)
 		{
-			double maxCueHitSpeed = 200f;
-			
 			buttonFireCue.ReleaseButton();
 			
-			vector2d pickReleasen = vector2dStatic.Sub(game.release, game.pick).Normal();
+			double maxCueHitSpeed = 200f;
 			
-			vector2d cueNewSpeed = vector2dStatic.Scale(pickReleasen, maxCueHitSpeed * rulerFireStrength.Position);
+			vector2d cueNewSpeed = vector2dStatic.Scale(vector2dStatic.Sub(game.release, game.pick).Normal(), maxCueHitSpeed * rulerFireStrength.Position);
 			
 			game.pick = new vector2d(0,0);
 			game.release = new vector2d(cueNewSpeed);
-			
 			game.FireCue();
 		}
 		if (buttonShowMenu.IsPressed)
 		{
 			if (System.nanoTime() - NewGameButtonPressMomnetTimeStamp > 3 * 1000000000.0F )//if pressed the button for 3 seconds
 			{
-				InitGameUI(this.SurfaceWidth, this.SurfaceHeight);
-				
-				InitGameObject((int)((float)this.SurfaceWidth * twtswr), (int)((float)this.SurfaceHeight * thtshr));
-				
 				buttonShowMenu.ReleaseButton();
+				InitGameUI(this.SurfaceWidth, this.SurfaceHeight);
+				InitGameObject((int)((float)this.SurfaceWidth * twtswr), (int)((float)this.SurfaceHeight * thtshr));
 			}
 		}
-		
 	}
 
 	
@@ -686,28 +707,7 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 	}
 
 	
-	public void onSurfaceChanged(GL10 gl, int width, int height) 
-	{
-		gl.glViewport(0, 0, width, height);
-
-		// Select and reset the projection matrix
-		gl.glMatrixMode(GL10.GL_PROJECTION);
-		gl.glLoadIdentity();
-
-		// We're using an ortho view for now
-		//gl.glOrthof(0.0f, (float)width, 0.0f, (float)height, -1.0f, 100.0f); //normal axis
-		gl.glOrthof(0.0f, (float)width, (float)height, 0.0f, -1.0f, 100.0f); //reversed y axis
-
-		// Select and reset the modelview matrix
-		gl.glMatrixMode(GL10.GL_MODELVIEW);
-		gl.glLoadIdentity();
-
-		this.SurfaceWidth = width;
-		this.SurfaceHeight = height;
-
-		InitGameUI(this.SurfaceWidth, this.SurfaceHeight);
-		
-	}
+	
 
 }
 
