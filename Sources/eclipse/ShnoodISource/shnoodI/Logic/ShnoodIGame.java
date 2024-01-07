@@ -1,8 +1,11 @@
 package shnoodI.Logic;
 
 import java.util.ArrayList;
+import java.util.Collection;
+import java.util.EventListener;
 import java.util.Iterator;
 import java.util.List;
+import java.util.ListIterator;
 import java.util.Vector;
 
 import shnoodI.Common.Ball;
@@ -382,9 +385,7 @@ public class ShnoodIGame{
 
 	public void FireCue(float power)
 	{
-		double maxCueHitSpeed = 40f;
-
-		vector2d cueNewSpeed = vector2d.Scale(vector2d.Sub(this.release, this.pick).Normal(), maxCueHitSpeed * power);
+		vector2d cueNewSpeed = vector2d.Scale(vector2d.Sub(this.release, this.pick).Normal(), shnoodI.Common.Constants.maxCueHitSpeed * power);
 		this.pick = new vector2d(0,0);
 		this.release = new vector2d(cueNewSpeed);
 		
@@ -414,9 +415,8 @@ public class ShnoodIGame{
 
 	
 	
+	private Vector<EventListener> _listeners = new Vector<EventListener>();
 	
-	
-	private List _listeners = new ArrayList();
 	public synchronized void addEventListener(EventListenerPlaySound listener)  {
 		_listeners.add(listener);
 	}
@@ -428,10 +428,11 @@ public class ShnoodIGame{
 	//the event listeners of the particular event
 	private synchronized void fireEvent(int soundID, float volume) {
 		EventPlaySound event = new EventPlaySound(this, soundID, volume);
-		Iterator i = _listeners.iterator();
-		while(i.hasNext())  {
-			((EventListenerPlaySound) i.next()).handlePlaySound(event);
+		
+		for (EventListener listener : _listeners) {
+			((EventListenerPlaySound)listener).handlePlaySound(event);
 		}
+		
 	}
 }
 

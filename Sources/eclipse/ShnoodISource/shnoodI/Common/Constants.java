@@ -15,5 +15,5 @@ public class Constants
     
     public static float cueSpeedHintLength = 80f;
     
-    
+    public static double maxCueHitSpeed = 40f;
 }
