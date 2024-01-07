@@ -12,10 +12,10 @@ public class GameControllerButton extends GameController{
 	public float Radious;
 	
 	
-	public GameControllerButton(ShnoodIHandlerGLES GLESHandler, vector2d Location, float Direction, int PressedColor, int ReleasedColor, long pressMinimunTime, 
+	public GameControllerButton(ShnoodIHandlerGLES GLESHandler, vector2d Location, float Direction, int PressedColor, int ReleasedColor, long pressMinimunTimeInSeconds, 
 			float Radious)
 	{
-		super(GLESHandler, Location, Direction, PressedColor, ReleasedColor, pressMinimunTime);
+		super(GLESHandler, Location, Direction, PressedColor, ReleasedColor, (long)((double)pressMinimunTimeInSeconds / shnoodI.Common.Constants.NANO_EPSILON));
 		
 		this.Radious = Radious;
 	}

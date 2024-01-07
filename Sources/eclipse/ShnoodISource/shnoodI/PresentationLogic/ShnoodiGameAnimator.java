@@ -31,37 +31,37 @@ import android.view.MotionEvent;
 
 public class ShnoodiGameAnimator {
 
-	
-	
+
+
 	public ShnoodIGame game;
 
 	public ShnoodIHandlerSoundPool SoundHandler;
-	
+
 	public ShnoodIHandlerGLES GLESHandler;
 
 
 	float twtswr = 0.93f; //tableWidthToSurfaceWidthRatio
 	float thtshr = 0.90f; //tableHeightToSurfaceHeightRatio
 
-	
+
 	private Context mContext;
 	private ShnoodiOptions mOptions;
-	
+
 	private vector2d SurfaceSize;
-	
+
 	public void gameSurfaceCreated(GL10 gl, Context context, AudioManager audioManager, ShnoodiOptions options, int width, int height) {
-		
+
 		mContext = context;
 		mOptions = options;
 		SurfaceSize = new vector2d(width, height);
-		
-		
-		
-		
+
+
+
+
 		GLESHandler = new ShnoodIHandlerGLES(gl, context);
-		
+
 		SoundHandler = new ShnoodIHandlerSoundPool(context, audioManager, new int[] { R.raw.pool_ball_hit_light , R.raw.pool_ball_hit_hard , R.raw.sound_poolshot_hifi});
-		
+
 		//init game object and game ui here because we need the surfaceView to be initialized, so width and height will be noted
 
 		//init game object
@@ -97,18 +97,17 @@ public class ShnoodiGameAnimator {
 		// Select and reset the modelview matrix
 		gl.glMatrixMode(GL10.GL_MODELVIEW);
 		gl.glLoadIdentity();
-		
-		
-		
-		
+
+
+
+
 		this.SurfaceSize = new vector2d(width, height);
 	}
-	
-	
-	
+
+
 	long LastRenderTimeStamp = 0;
 	private double fps = 60;
-	
+
 	public void gameMainLoop_syncToOneFrame(GL10 gl) {
 		////main loop
 		double elapsed = System.nanoTime() - LastRenderTimeStamp;
@@ -196,10 +195,9 @@ public class ShnoodiGameAnimator {
 		gameControllersInputRespond();
 	}
 
-	
-	
-	
-	
+
+
+
 	public GameControllerButton buttonRotateStrongLeft;
 	public GameControllerButton buttonRotateStrongRight;
 	public GameControllerButton buttonRotateMediumLeft;
@@ -207,7 +205,7 @@ public class ShnoodiGameAnimator {
 	public GameControllerButton buttonShowMainMenu;
 	public GameControllerRuler rulerFireStrength;
 	public GameControllerButtonRectangle buttonTableRectanlge;
-	
+
 	public void gameTouchInput(MotionEvent e) {
 		releaseAllUIControls();
 		vector2d Ct = new vector2d(e.getX(), this.SurfaceSize.Y - e.getY());
@@ -219,7 +217,7 @@ public class ShnoodiGameAnimator {
 			buttonShowMainMenu.PressButton();
 		}
 
-		
+
 		if (game.gameState == GameState.WaitForPlayerInput)
 		{
 
@@ -236,8 +234,8 @@ public class ShnoodiGameAnimator {
 			vector2d inRulerRange = rulerFireStrength.isPointIncontrollerRange(Ct);
 			vector2d inGameTableRange = buttonTableRectanlge.isPointIncontrollerRange(Ct, new vector2d(game.bd.get(0).Location));
 
-			
-			
+
+
 			if (e.getAction() == MotionEvent.ACTION_DOWN || e.getAction() == MotionEvent.ACTION_MOVE)
 			{
 				if (ditTobuttonRotateStrongLeft != null)
@@ -314,9 +312,9 @@ public class ShnoodiGameAnimator {
 			game.pick = new vector2d();
 			game.release = new vector2d(buttonTableRectanlge.LastCueLocToCtLoc).Normal().Scale(shnoodI.Common.Constants.cueSpeedHintLength);
 		}
-		
+
 	}
-	
+
 	private void releaseAllUIControls() {
 		buttonRotateStrongLeft.ReleaseButton();
 		buttonRotateMediumLeft.ReleaseButton();
@@ -325,12 +323,11 @@ public class ShnoodiGameAnimator {
 		buttonShowMainMenu.ReleaseButton();
 		buttonTableRectanlge.ReleaseButton();
 	}
-	
-	public void initGameControllers(int width, int height) {
 
+
+	public void initGameControllers_old(int width, int height) {
 
 		float maxButtonRadious = (1f- thtshr) *  height / 2f;
-
 
 		vector2d loc = new vector2d((1f - twtswr) * width, 0f);
 		vector2d size = new vector2d(twtswr * width, (1-thtshr) * height);
@@ -352,25 +349,39 @@ public class ShnoodiGameAnimator {
 		buttonShowMainMenu = new GameControllerButton(GLESHandler, buttonShowMenuLocation, 0f, Color.argb(255, Color.red(Color.RED), Color.green(Color.RED), Color.blue(Color.RED)), Color.argb(64, Color.red(Color.RED), Color.green(Color.RED), Color.blue(Color.RED)), 2000000000, maxButtonRadious* 0.5f);
 		rulerFireStrength = new GameControllerRuler(GLESHandler, rulerFireStrengthLocation, (float)Math.PI / 2.0f, Color.YELLOW, Color.DKGRAY, 0, height * thtshr, (1-twtswr) * width / 2f);
 		buttonTableRectanlge = new GameControllerButtonRectangle(GLESHandler, new vector2d(game.gameViewBounds.left, game.gameViewBounds.top), 0f, Color.WHITE, Color.TRANSPARENT, 0, 100f, new vector2d(game.gameViewBounds.width(), game.gameViewBounds.height()));
-	}
-	
-	private void DrawGameUIControllers(GL10 gl) {
-		//draw game controllers
-		buttonRotateStrongLeft.draw(gl, GLESHandler.texIDButtonArrowPlane);
-		buttonRotateStrongRight.draw(gl, GLESHandler.texIDButtonArrowPlane);
-		buttonRotateMediumLeft.draw(gl, GLESHandler.texIDButtonArrowPlane);
-		buttonRotateMediumRight.draw(gl, GLESHandler.texIDButtonArrowPlane);
-		buttonShowMainMenu.draw(gl, GLESHandler.texIDBallPlane);
-		rulerFireStrength.draw(gl);
-		buttonTableRectanlge.draw(gl, GLESHandler.texIDBallPlane);
+
 	}
 
-	
-	
-	
-	
-	
-	public void initGameObject(int x, int y, int width, int height, int rackSize, int ballSize, String P1Name, String P2Name)
+	public void initGameControllers(int width, int height) {
+
+
+		float r = 15;
+		vector2d buttonRotateStrongLeftLocation =  new vector2d(232,18);
+		vector2d buttonRotateMediumLeftLocation =  new vector2d(315,18);
+		vector2d buttonRotateMediumRightLocation =  new vector2d(484,18);
+		vector2d buttonRotateStrongRightLocation =  new vector2d(548,18);
+		vector2d buttonShowMenuLocation =  new vector2d(19,445);
+
+		buttonRotateStrongLeft = new GameControllerButton(GLESHandler, buttonRotateStrongLeftLocation, (float)Math.PI, Color.YELLOW, Color.DKGRAY, 0, r);
+		buttonRotateMediumLeft = new GameControllerButton(GLESHandler, buttonRotateMediumLeftLocation, (float)Math.PI, Color.YELLOW, Color.DKGRAY, 0, r);
+		buttonRotateMediumRight = new GameControllerButton(GLESHandler, buttonRotateMediumRightLocation, 0f, Color.YELLOW, Color.DKGRAY, 0, r);
+		buttonRotateStrongRight = new GameControllerButton(GLESHandler, buttonRotateStrongRightLocation, 0f, Color.YELLOW, Color.DKGRAY, 0, r);
+		buttonShowMainMenu = new GameControllerButton(GLESHandler, buttonShowMenuLocation, 0f, Color.argb(255, Color.red(Color.RED), Color.green(Color.RED), Color.blue(Color.RED)), Color.argb(64, Color.red(Color.RED), Color.green(Color.RED), Color.blue(Color.RED)), 2, r);
+		buttonTableRectanlge = new GameControllerButtonRectangle(GLESHandler, new vector2d(game.gameViewBounds.left, game.gameViewBounds.top), 0f, Color.WHITE, Color.TRANSPARENT, 0, 100f, new vector2d(game.gameViewBounds.width(), game.gameViewBounds.height()));
+
+
+
+		vector2d rulerFireStrengthLocation =  new vector2d(784,158);
+		float rulerFireStrengthWidth = 13;
+		float rulerFireStrengthLength = 162;
+		rulerFireStrength = new GameControllerRuler(GLESHandler, rulerFireStrengthLocation, (float)Math.PI / 2.0f, Color.YELLOW, Color.DKGRAY, 0, rulerFireStrengthLength, rulerFireStrengthWidth);
+
+	}
+
+
+
+
+	public void initGameObject_old(int x, int y, int width, int height, int rackSize, int ballSize, String P1Name, String P2Name)
 	{
 
 		game = new ShnoodIGame();
@@ -428,11 +439,186 @@ public class ShnoodiGameAnimator {
 		game.gameState = GameState.Initialize;
 	}
 
-	
-	
+
+
+	public void initGameObject(int x, int y, int width, int height, int rackSize, int ballSize, String P1Name, String P2Name)
+	{
+		//double PotSize = (double)ballSize * 1.5f;
+		double friction = 0.025f;
+		Integer startHP = 99;
+
+
+		//init game object
+		game = new ShnoodIGame();
+
+		game.bd = new Vector<Ball>();
+		game.walls = new Vector<Wall>();
+		game.pots = new Vector<Pot>();
+		game.pick = new vector2d();
+		game.release = new vector2d();
+		game.currentCollision = new Collision();
+
+		game.friction = friction;
+		game.ballPeakHealth = startHP;
+		game.gameViewBounds = new Rect(x, y, x + width, y + height);
+		game.gameTime = 0;
+
+		game.gameState = GameState.Stop;
+
+
+		
+		
+
+		//init game players
+		Vector<Player> players = new Vector<Player>();
+		players.add(new Player(P1Name, 0 , Color.BLUE, null));
+		players.add(new Player(P2Name, 0 , Color.RED, null));
+
+		java.util.Queue<Player> playerQueue = new LinkedList<Player>(players);
+		game.turnQueue = new GamePlayerQueue(playerQueue);
+
+
+		
+		
+
+		//init game table
+		vector2d boundingRectangleLocation = new vector2d(64,72);
+		vector2d boundingRectangleSize = new vector2d(670,335);
+
+
+		double r = 15;
+		vector2d ptA_loc = new vector2d(61,69);
+		vector2d ptB_loc = new vector2d(399,57);
+		vector2d ptC_loc = new vector2d(737,69);
+		vector2d ptD_loc = new vector2d(61,409);
+		vector2d ptE_loc = new vector2d(399,422);
+		vector2d ptF_loc = new vector2d(737,709);
+
+
+		Vector<Pot> tablePots = new Vector<Pot>();
+		tablePots.add(new Pot(ptA_loc, 0f, r, Color.BLACK));
+		tablePots.add(new Pot(ptB_loc, 0f, r, Color.BLACK));
+		tablePots.add(new Pot(ptC_loc, 0f, r, Color.BLACK));
+		tablePots.add(new Pot(ptD_loc, 0f, r, Color.BLACK));
+		tablePots.add(new Pot(ptE_loc, 0f, r, Color.BLACK));
+		tablePots.add(new Pot(ptF_loc, 0f, r, Color.BLACK));
+
+
+		//A
+		vector2d ptA_p1 = new vector2d(64,98);
+		vector2d ptA_p2 = new vector2d(47,76);
+		vector2d ptA_p3 = new vector2d(68,55);
+		vector2d ptA_p4 = new vector2d(88,72);
+
+		//B
+		vector2d ptB_p1 = new vector2d(380,72);
+		vector2d ptB_p2 = new vector2d(384,51);
+		vector2d ptB_p3 = new vector2d(414,51);
+		vector2d ptB_p4 = new vector2d(418,73);
+
+		//C											 
+		vector2d ptC_p1 = new vector2d(709,73);
+		vector2d ptC_p2 = new vector2d(730,55);
+		vector2d ptC_p3 = new vector2d(752,74);
+		vector2d ptC_p4 = new vector2d(734,97);
+
+		//D											 
+		vector2d ptD_p1 = new vector2d(734,383);
+		vector2d ptD_p2 = new vector2d(751,402);
+		vector2d ptD_p3 = new vector2d(731,424);
+		vector2d ptD_p4 = new vector2d(709,407);
+
+		//E
+		vector2d ptE_p1 = new vector2d(418,407);
+		vector2d ptE_p2 = new vector2d(414,427);
+		vector2d ptE_p3 = new vector2d(384,427);
+		vector2d ptE_p4 = new vector2d(380,407);
+
+		//F
+		vector2d ptF_p1 = new vector2d(89,407);
+		vector2d ptF_p2 = new vector2d(68,423);
+		vector2d ptF_p3 = new vector2d(47,402);
+		vector2d ptF_p4 = new vector2d(64,383);
+
+
+		Vector<vector2d> poligon = new Vector<vector2d>();
+		poligon.add(ptA_p1);
+		poligon.add(ptA_p2);
+		poligon.add(ptA_p3);
+		poligon.add(ptA_p4);
+		poligon.add(ptB_p1);
+		poligon.add(ptB_p2);
+		poligon.add(ptB_p3);
+		poligon.add(ptB_p4);
+		poligon.add(ptC_p1);
+		poligon.add(ptC_p2);
+		poligon.add(ptC_p3);
+		poligon.add(ptC_p4);
+		poligon.add(ptD_p1);
+		poligon.add(ptD_p2);
+		poligon.add(ptD_p3);
+		poligon.add(ptD_p4);
+		poligon.add(ptE_p1);
+		poligon.add(ptE_p2);
+		poligon.add(ptE_p3);
+		poligon.add(ptE_p4);
+		poligon.add(ptF_p1);
+		poligon.add(ptF_p2);
+		poligon.add(ptF_p3);
+		poligon.add(ptF_p4);
+
+		Vector<Wall> tableWalls = new Vector<Wall>();
+		for (int i = 0; i < poligon.size() ; i++)
+		{
+			tableWalls.add(new Wall(new vector2d(poligon.get((i+1) % poligon.size())), new vector2d(poligon.get((i) % poligon.size())), Color.BLACK));
+		}
+
+		game.walls = tableWalls;
+		game.pots = tablePots;
+
+
+
+		
+		
+		
+
+		//init game balls
+		
+		vector2d cuePosition = new vector2d(148, 239);
+		vector2d p1RackPosition = new vector2d(567, 155);
+		vector2d p2RackPosition = new vector2d(567, 324);
+		
+		
+		
+		Ball cue = game.BallSet_Single(ballSize, startHP, cuePosition.getPointF(), Color.WHITE);
+		game.bd.add(0, cue);
+
+		
+		Player p1 = (Player)game.turnQueue.turn.toArray()[0];
+		Player p2 = (Player)game.turnQueue.turn.toArray()[1];
+
+		Vector<Ball> player1NBalls = game.BallSet_Snooker(rackSize, ballSize, startHP, p1RackPosition.getPointF(), p1.Color);
+		p1.OwnedBalls = player1NBalls;
+		
+		Vector<Ball> player2NBalls = game.BallSet_Snooker(rackSize, ballSize, startHP, p2RackPosition.getPointF(), p2.Color);
+		p2.OwnedBalls = player2NBalls;
+		
+		game.bd.addAll(player1NBalls);
+		game.bd.addAll(player2NBalls);
+		
+		
+		
+
+		game.gameState = GameState.Initialize;		
+	}
+
+
 	Integer backgroundColor = Color.rgb(8, 130, 55);
 
 	private void drawGLMain(GL10 gl) {
+
+		Boolean drawTableWallsAndPots = false;
+
 
 		gl.glClear(GL10.GL_COLOR_BUFFER_BIT | GL10.GL_DEPTH_BUFFER_BIT);
 		gl.glClearColor((float)Color.red(backgroundColor) / 255.0f, 
@@ -445,41 +631,49 @@ public class ShnoodiGameAnimator {
 
 		//temporary
 		vector2d tableLoc = new vector2d(game.gameViewBounds.left, game.gameViewBounds.top);
-		
+		tableLoc = new vector2d(0,0);
+
 		switch (game.gameState)
 		{
 		case Stop:
 		case Menu:
 			DrawGameMenu(gl, game.bd);
-			break;
 
+			break;
 		case Initialize:
-			break;
 
+			break;
 		case Start:
 		case WaitForPlayerInput:
-
-			GLESHandler.drawGLESQuad(gl, (int)this.SurfaceSize.X / 2f, (int)this.SurfaceSize.Y / 2f, 0f, backgroundColor, (int)this.SurfaceSize.X, (int)this.SurfaceSize.Y, GLESHandler.texIDQuadPlane);
-			
-			DrawGameUserInteractionResult(gl, game.bd, game.walls, game.pick, game.release, tableLoc);
-
 		case RunTurn:
+		{
+			DrawGameBackgroundImage(gl);
 
 			DrawGameBalls(gl, game.bd, tableLoc);
-			
+
 			if (mOptions.ShowBallPoints) DrawGameBallsPoints(gl, game.bd, tableLoc);
-			
-			DrawGamePots(gl, game.pots, tableLoc);
-			
-			DrawGameWalls(gl, game.walls, tableLoc);
-			
+
+			if (drawTableWallsAndPots)
+			{
+				DrawGamePots(gl, game.pots, tableLoc);
+				DrawGameWalls(gl, game.walls, tableLoc);
+				DrawGameTableDivision(gl);
+			}
+
+
 			DrawGameScoreBoard(gl, tableLoc);
 
 			DrawGameUIControllers(gl);
 
-			DrawGameTableDivision(gl);
+
+			if (game.gameState == GameState.WaitForPlayerInput)
+			{
+				DrawGameUserInteractionResult(gl, game.bd, game.walls, game.pick, game.release, tableLoc);
+			}
+
 
 			break;
+		}
 
 		case End:
 			DrawGameWinnerText(gl);
@@ -490,16 +684,32 @@ public class ShnoodiGameAnimator {
 			break;
 		}
 
-		
+
 
 	}
 
-	
+
+	private void DrawGameUIControllers(GL10 gl) {
+		//draw game controllers
+		buttonRotateStrongLeft.draw(gl, GLESHandler.texIDButtonArrowPlane);
+		buttonRotateStrongRight.draw(gl, GLESHandler.texIDButtonArrowPlane);
+		buttonRotateMediumLeft.draw(gl, GLESHandler.texIDButtonArrowPlane);
+		buttonRotateMediumRight.draw(gl, GLESHandler.texIDButtonArrowPlane);
+		buttonShowMainMenu.draw(gl, GLESHandler.texIDBallPlane);
+		rulerFireStrength.draw(gl);
+		buttonTableRectanlge.draw(gl, GLESHandler.texIDBallPlane);
+	}
+
+	private void DrawGameBackgroundImage(GL10 gl) {
+		GLESHandler.drawGLESQuad(gl, (int)this.SurfaceSize.X / 2f, (int)this.SurfaceSize.Y / 2f, 0f, Color.WHITE, (int)this.SurfaceSize.X, (int)this.SurfaceSize.Y, GLESHandler.texIDGameLayout);
+	}
+
+
 	private void DrawGameMenu(GL10 gl, Vector<Ball> bd) 
 	{
 		DrawShaniText(gl);
 	}
-	
+
 	private void DrawGameScoreBoard(GL10 gl, vector2d tableLoc) {
 		//draw score board old
 		Player[] players = game.turnQueue.getPlayersAsArray();
@@ -529,16 +739,19 @@ public class ShnoodiGameAnimator {
 
 	private void DrawShaniText(GL10 gl) {
 
+		//draw image
+		GLESHandler.drawGLESQuad(gl, (int)this.SurfaceSize.X / 2f, (int)this.SurfaceSize.Y / 2f, 0f, Color.WHITE, (int)this.SurfaceSize.X, (int)this.SurfaceSize.Y, GLESHandler.texIDILoveYouShani);
+
 		//draw shani's text
 		String text = "<I Love You Shani>";
 		GLESHandler.drawGLESText(gl, text, 1.0f, (int)this.SurfaceSize.X - GLESHandler.font.GetTextLength(text),  3 , Color.RED);
-
-		//draw image
-		GLESHandler.drawGLESQuad(gl, (int)this.SurfaceSize.X / 2f, (int)this.SurfaceSize.Y / 2f, 0f, Color.WHITE, (int)this.SurfaceSize.X, (int)this.SurfaceSize.Y, GLESHandler.texIDILoveYouShani);
 	}
 
 	private void DrawGameUserInteractionResult(GL10 gl, Vector<Ball> bd, Vector<Wall> walls, vector2d pick, vector2d release, vector2d tableLoc) {
 		//draw user interaction result
+
+		float width = 2f;
+
 		vector2d pickRelease = vector2d.Sub(release, pick);
 		if (pickRelease.Length() > Constants.EPSILON)
 		{
@@ -546,7 +759,7 @@ public class ShnoodiGameAnimator {
 
 			//draw user PickRelease vector
 			//DrawGLESLine(gl, vector2dStatic.Add(bd.get(0).Location,tableLoc), vector2dStatic.Add(pickRelease, bd.get(0).Location).Add(tableLoc), Color.WHITE);
-			GLESHandler.drawGLESArrowUsingLine(gl, vector2d.Add(bd.get(0).Location,tableLoc), vector2d.Add(pickRelease, bd.get(0).Location).Add(tableLoc), 0.2f, cuePredColor, true, Math.PI / 8.0);
+			GLESHandler.drawGLESArrowUsingLine(gl, vector2d.Add(bd.get(0).Location,tableLoc), vector2d.Add(pickRelease, bd.get(0).Location).Add(tableLoc), width, cuePredColor, 0.2f, true, Math.PI / 8.0);
 
 			//draw predicting hit
 			vector2d cueSpeedTemp = new vector2d(bd.get(0).Speed);
@@ -580,9 +793,9 @@ public class ShnoodiGameAnimator {
 				//DrawGLESCircle(gl, bb2.Location.getPointF().x + (float)tableLoc.X, bb2.Location.getPointF().y + (float)tableLoc.Y, (float)bb2.Radious, cuePredColor, texIDHollowEvenThickerBallPlane);
 
 				//draw the cue speed after predicted hit
-				GLESHandler.drawGLESArrowUsingLine(gl, vector2d.Add(bb1.Location, tableLoc), vector2d.Add(bb1.Location, tableLoc).Add(ColBtBR.Ball1SpeedAfter.Normal().Scale(bd.get(0).Radious * 6)), 0.2f, cuePredColor, true, Math.PI / 8.0);
+				GLESHandler.drawGLESArrowUsingLine(gl, vector2d.Add(bb1.Location, tableLoc), vector2d.Add(bb1.Location, tableLoc).Add(ColBtBR.Ball1SpeedAfter.Normal().Scale(bd.get(0).Radious * 6)), width, cuePredColor, 0.2f, true, Math.PI / 8.0);
 				//draw the target ball speed after predicted hit
-				GLESHandler.drawGLESArrowUsingLine(gl, vector2d.Add(bb2.Location, tableLoc), vector2d.Add(bb2.Location, tableLoc).Add(ColBtBR.Ball2SpeedAfter.Normal().Scale(bd.get(0).Radious * 6)), 0.2f, game.turnQueue.Current().Color, true, Math.PI / 8.0);
+				GLESHandler.drawGLESArrowUsingLine(gl, vector2d.Add(bb2.Location, tableLoc), vector2d.Add(bb2.Location, tableLoc).Add(ColBtBR.Ball2SpeedAfter.Normal().Scale(bd.get(0).Radious * 6)), width, game.turnQueue.Current().Color, 0.2f, true, Math.PI / 8.0);
 
 			}
 			else if (tt == colBnW.TTC && tt != Integer.MAX_VALUE)
@@ -599,7 +812,7 @@ public class ShnoodiGameAnimator {
 				GLESHandler.drawGLESCircle_UsingQuadTex(gl, vector2d.Add(cuePredictedPosition, tableLoc), (float)bd.get(0).Radious, cuePredColor, GLESHandler.texIDBallPlane);
 
 				//draw the cue speed after predicted hit
-				GLESHandler.drawGLESArrowUsingLine(gl, vector2d.Add(bb1.Location, tableLoc), vector2d.Add(bb1.Location, tableLoc).Add(cueSpeedAfter.Normal().Scale(bd.get(0).Radious * 6)), 0.2f, cuePredColor, true, Math.PI / 8.0);
+				GLESHandler.drawGLESArrowUsingLine(gl, vector2d.Add(bb1.Location, tableLoc), vector2d.Add(bb1.Location, tableLoc).Add(cueSpeedAfter.Normal().Scale(bd.get(0).Radious * 6)), width, cuePredColor, 0.2f, true, Math.PI / 8.0);
 
 			}
 			else if (tt == colBnWT.TTC && tt != Integer.MAX_VALUE)
@@ -615,7 +828,7 @@ public class ShnoodiGameAnimator {
 				GLESHandler.drawGLESCircle_UsingQuadTex(gl, vector2d.Add(cuePredictedPosition, tableLoc), (float)bb1.Radious, cuePredColor, GLESHandler.texIDBallPlane);
 
 				//draw the cue speed after predicted hit
-				GLESHandler.drawGLESArrowUsingLine(gl, vector2d.Add(bb1.Location, tableLoc), vector2d.Add(bb1.Location, tableLoc).Add(cueSpeedAfter.Normal().Scale(bb1.Radious * 6)), 0.2f, cuePredColor,  true, Math.PI / 8.0);
+				GLESHandler.drawGLESArrowUsingLine(gl, vector2d.Add(bb1.Location, tableLoc), vector2d.Add(bb1.Location, tableLoc).Add(cueSpeedAfter.Normal().Scale(bb1.Radious * 6)), width, cuePredColor, 0.2f,  true, Math.PI / 8.0);
 			}
 
 
@@ -629,8 +842,8 @@ public class ShnoodiGameAnimator {
 		for (Integer i = 0; i < walls.size(); i++)
 		{
 			Wall w = walls.get(i);
-			GLESHandler.drawGLESLine_UsingQuadTex(gl, vector2d.Add(w.P1, tableLoc), vector2d.Add(w.P2, tableLoc), 1f, w.color);
-			//GLESHandler.DrawGLESArrow(gl, vector2d.Add(w.P1, tableLoc), vector2d.Add(w.P2, tableLoc), 10f, Color.BLUE, false, 0.5);
+			//GLESHandler.drawGLESLine_UsingQuadTex(gl, vector2d.Add(w.P1, tableLoc), vector2d.Add(w.P2, tableLoc), 1f, w.color);
+			GLESHandler.drawGLESArrowUsingLine(gl, vector2d.Add(w.P1, tableLoc), vector2d.Add(w.P2, tableLoc),3f, Color.BLUE, 10f, false, 0.5);
 		}
 	}
 
@@ -678,6 +891,6 @@ public class ShnoodiGameAnimator {
 
 
 
-	
+
 
 }

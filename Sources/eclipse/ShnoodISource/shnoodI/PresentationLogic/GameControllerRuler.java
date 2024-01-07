@@ -62,7 +62,7 @@ public class GameControllerRuler extends GameController{
 		vector2d rv1 = this.Location;
 		vector2d rv2 = (new vector2d(1,0)).RotateLeft(this.Direction).Scale(this.Length * this.Position).Add(rv1);
 
-		GLESHandler.drawGLESArrowUsingLine(gl, rv1, rv2, this.Width, this.getCurrentRulerColor(), false, 0.5f);
+		GLESHandler.drawGLESArrowUsingLine(gl, rv1, rv2, 4f, this.getCurrentRulerColor(), this.Width, false, 0.5f);
 	}
 	
 }

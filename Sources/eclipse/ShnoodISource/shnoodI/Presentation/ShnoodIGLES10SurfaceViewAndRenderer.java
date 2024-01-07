@@ -93,11 +93,6 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implement
 
 
 	
-	
-	
-
-
-	
 }
 
 

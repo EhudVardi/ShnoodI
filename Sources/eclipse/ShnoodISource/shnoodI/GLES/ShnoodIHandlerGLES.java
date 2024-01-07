@@ -26,6 +26,7 @@ public class ShnoodIHandlerGLES {
 	public Texture texIDQuadPlane;
 	public Texture texIDButtonArrowPlane;
 	public Texture texIDILoveYouShani;
+	public Texture texIDGameLayout;
 
 	
 	public ShnoodIHandlerGLES(GL10 gl, Context context) 
@@ -59,6 +60,8 @@ public class ShnoodIHandlerGLES {
 		texIDQuadPlane = TextureLoader.loadTexture(gl, context, R.drawable.background_white);
 		texIDButtonArrowPlane = TextureLoader.loadTexture(gl, context, R.drawable.button_arrow);
 		texIDILoveYouShani = TextureLoader.loadTexture(gl, context, R.drawable.i_love_u_shani_flip_h);
+		texIDGameLayout = TextureLoader.loadTexture(gl, context, R.drawable.cuetable_progress_6);
+		//texIDGameLayout = TextureLoader.loadTexture(gl, context, R.drawable.cuetable_progress_7_exact_size__selection_marks);
 	}
 	public void initGLESSettings(GL10 gl) {
 		gl.glDisable(GL10.GL_DITHER);
@@ -67,7 +70,7 @@ public class ShnoodIHandlerGLES {
 		gl.glShadeModel(GL10.GL_SMOOTH);
 		gl.glDisable(GL10.GL_DEPTH_TEST);
 		gl.glEnable(GL10.GL_TEXTURE_2D);
-		//gl.glEnable(GL10.GL_CULL_FACE);
+		gl.glEnable(GL10.GL_CULL_FACE);
 	}    
 	public void initDrawableShapes() {
 		quad = new Quad();
@@ -123,19 +126,19 @@ public class ShnoodIHandlerGLES {
 	}
 
 	
-	public void drawGLESArrowUsingLine(GL10 gl, vector2d p1, vector2d p2, float tipSize, int color, Boolean ratioToLength, double arrowTipOpenAngle) {
-		drawGLESLine_UsingQuadTex(gl, p1, p2, 1f, color);//draw main line
+	public void drawGLESArrowUsingLine(GL10 gl, vector2d p1, vector2d p2, float width, int color, float tipSize, Boolean ratioToLength, double arrowTipOpenAngle) {
+		drawGLESLine_UsingQuadTex(gl, p1, p2, width, color);//draw main line
 		if (ratioToLength)
 		{
 			vector2d tipTemplate = vector2d.Sub(p2, p1).Scale(tipSize).RotateLeft(Math.PI);
-			drawGLESLine_UsingQuadTex(gl, p2, vector2d.Add(p2, vector2d.RotateLeft(tipTemplate, arrowTipOpenAngle)), 1f, color);//draw left tip
-			drawGLESLine_UsingQuadTex(gl, p2, vector2d.Add(p2, vector2d.RotateRight(tipTemplate, arrowTipOpenAngle)), 1f, color);//draw right tip
+			drawGLESLine_UsingQuadTex(gl, p2, vector2d.Add(p2, vector2d.RotateLeft(tipTemplate, arrowTipOpenAngle)), width, color);//draw left tip
+			drawGLESLine_UsingQuadTex(gl, p2, vector2d.Add(p2, vector2d.RotateRight(tipTemplate, arrowTipOpenAngle)), width, color);//draw right tip
 		}
 		else
 		{
 			vector2d tipTemplate = vector2d.Sub(p2, p1).Normal().Scale(tipSize).RotateLeft(Math.PI);
-			drawGLESLine_UsingQuadTex(gl,p2, vector2d.Add(p2, vector2d.RotateLeft(tipTemplate, arrowTipOpenAngle)), 1f, color);//draw left tip
-			drawGLESLine_UsingQuadTex(gl, p2, vector2d.Add(p2, vector2d.RotateRight(tipTemplate, arrowTipOpenAngle)), 1f, color);//draw right tip
+			drawGLESLine_UsingQuadTex(gl,p2, vector2d.Add(p2, vector2d.RotateLeft(tipTemplate, arrowTipOpenAngle)), width, color);//draw left tip
+			drawGLESLine_UsingQuadTex(gl, p2, vector2d.Add(p2, vector2d.RotateRight(tipTemplate, arrowTipOpenAngle)), width, color);//draw right tip
 		}
 	}
 
