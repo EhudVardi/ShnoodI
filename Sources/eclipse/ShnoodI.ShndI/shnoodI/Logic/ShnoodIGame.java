@@ -246,7 +246,7 @@ public class ShnoodIGame {
 		}
 	}
 
-	private void UpdateBallPhysicsByTTC()
+	public void UpdateBallPhysicsByTTC()
 	{
 		for (Integer i = 0; i < bd.size(); i++)
 		{
@@ -831,6 +831,35 @@ public class ShnoodIGame {
 
 	}
 
+	
+	
+	public Vector<Ball> getGameCurrentPhysicalState()
+	{
+		Vector<Ball> currBallData =  new Vector<Ball>(this.bd.size());
+		currBallData.setSize(this.bd.size());
+		
+		for (int i=0;i<currBallData.size();i++)
+		{
+			currBallData.set(i, new Ball(this.bd.get(i)));
+		}
+		
+		
+		return currBallData;
+		
+	}
+	
+	public void setGameCurrentPhysicalState(Vector<Ball> newBallData)
+	{
+		this.bd = new Vector<Ball>(newBallData.size());
+		this.bd.setSize(newBallData.size());
+		
+		for (int i=0;i<newBallData.size();i++)
+		{
+			this.bd.set(i, new Ball(newBallData.get(i)));
+		}
+		
+	}
+	
 	//}
 
 
