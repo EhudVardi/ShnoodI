@@ -61,10 +61,12 @@ import android.graphics.PointF;
 			vertexBuffer.position(0);
 		}
 
-		public void TransformToLocation(PointF loc)
+		public void TransformByVector(PointF loc)
 		{
-			
-			
+			for (int i= 0; i < vertexBuffer.capacity() ; i++)
+			{
+				
+			}
 		}
 		
 		

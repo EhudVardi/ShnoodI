@@ -768,8 +768,8 @@ public class ShnoodIGame {
         if (gameState != GameState.RunTurn)
         {
             bd.get(0).SpeedP = vector2d.Sub(release, pick).Scale(0.1);
-            pick = null;
-            release = null;
+            pick = new vector2d();
+            release = new vector2d();
             gameState = GameState.RunTurn;
         }
     }
