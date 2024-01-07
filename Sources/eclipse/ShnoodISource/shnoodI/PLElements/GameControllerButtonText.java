@@ -11,7 +11,7 @@ public class GameControllerButtonText extends GameControllerButton{
 
 	public String Text;
 	
-	ShnoodIHandlerGLES GLESHandler;
+	ShnoodIHandlerGLES GLESHandlercontextObject;
 	
 	public GameControllerButtonText(GameController parentController, Texture Texture, vector2d Location, float Direction, Boolean isInteractive, int PressedColor, int ReleasedColor, long pressMinimunTime, 
 			float Radious, String Text, ShnoodIHandlerGLES GLESHandler)
@@ -19,15 +19,15 @@ public class GameControllerButtonText extends GameControllerButton{
 		super(parentController, Texture, Location, Direction, isInteractive, PressedColor, ReleasedColor, pressMinimunTime, Radious);
 		
 		this.Text = Text;
-		this.GLESHandler = GLESHandler;
+		this.GLESHandlercontextObject = GLESHandler;
 	}
 	
 	public vector2d isPointIncontrollerRange(vector2d Ct)
 	{
-		vector2d P1 = new vector2d(this.Location.X - GLESHandler.getFontTextWidth(Text) / 2f, this.Location.Y); 
-		vector2d P2 = new vector2d(this.Location.X + GLESHandler.getFontTextWidth(Text) / 2f, this.Location.Y);
+		vector2d P1 = new vector2d(this.Location.X - GLESHandlercontextObject.getFontTextWidth(Text) / 2f, this.Location.Y); 
+		vector2d P2 = new vector2d(this.Location.X + GLESHandlercontextObject.getFontTextWidth(Text) / 2f, this.Location.Y);
 		
-		double asd = inSegmentRange(Ct, P1, P2, GLESHandler.getFontTextHeight() / 2);
+		double asd = inSegmentRange(Ct, P1, P2, GLESHandlercontextObject.getFontTextHeight() / 2);
 		if (asd != -1)
 		{
 			return new vector2d(asd, 0f);

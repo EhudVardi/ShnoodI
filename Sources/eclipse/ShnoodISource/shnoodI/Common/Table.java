@@ -19,6 +19,6 @@ public class Table {
 	
 	public Table()
 	{
-		color = Color.rgb(8, 130, 55);
+		color = Color.rgb(8, 8, 8);
 	}
 }

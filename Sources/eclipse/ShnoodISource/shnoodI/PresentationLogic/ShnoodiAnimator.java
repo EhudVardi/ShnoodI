@@ -49,7 +49,7 @@ public class ShnoodiAnimator implements IEventListenerPlaySound{
 		if (game == null) {
 			//this.game = .createGameObject(options.rackSize, options.ballSize, 99, shnoodI.Common.Constants.friction, options.P1Name, options.P2Name, this, options.SelectedGameMode);
 			this.game = ShnoodIFactory.initializeGameLogicObject(99, shnoodI.Common.Constants.friction, this);
-			this.game = ShnoodIFactory.initializeGameObjects2Players(options.rackSize, options.ballSize, 99, options.P1Name, options.P2Name, game, options.SelectedGameMode);
+			this.game = ShnoodIFactory.initializeGameObjects1Player(options.rackSize, options.ballSize, 99, options.P1Name, game, options.SelectedGameMode);
 		}
 		
 		gameRenderer = new ShnoodiRenderer(gl, context, width, height, game);

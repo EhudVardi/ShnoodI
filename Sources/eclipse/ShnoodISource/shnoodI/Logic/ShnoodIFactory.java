@@ -84,16 +84,6 @@ public class ShnoodIFactory {
 	 */
 
 
-	//	public static ShnoodIGame initGameObject_singlePlayerMode(int rackSize, int ballSize, int unifieldstartHP, double friction, String P1Name, String P2Name, EventListenerPlaySound soundListener)
-	//	{
-	//		ShnoodIGame game = initGameObject(rackSize, ballSize, unifieldstartHP, friction, P1Name, P2Name, soundListener);
-	//
-	//		//remove second player for single play game. all balls should stay the same
-	//		game.turnQueue.turn.remove(game.turnQueue.getPlayersAsArray()[1]);
-	//		
-	//		return game;
-	//	}
-
 
 //	public static ShnoodIGame createGameObject(int rackSize, int ballSize, int unifieldstartHP, double friction, String P1Name, String P2Name, IEventListenerPlaySound soundListener, GameMode gameMode)
 //	{
@@ -133,7 +123,7 @@ public class ShnoodIFactory {
 		Integer[] pColors = {Color.RED , Color.BLUE};
 		Vector<Integer> playerColors = new Vector<Integer>(Arrays.asList(pColors));
 
-
+		
 		game.turnQueue = initializeGamePlayers(playerNames, playerColors);
 
 		game.table.gameViewBounds = initializeTableBounds();

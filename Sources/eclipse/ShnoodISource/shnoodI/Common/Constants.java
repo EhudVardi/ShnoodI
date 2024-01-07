@@ -23,4 +23,8 @@ public class Constants
     
     /* table to ball constant friction */
     public static double maxCueHitSpeed = 40f;
+    
+    /*  */
+    public static double speedLowThreshold = 100000000 * Constants.NANO_EPSILON;
+    
 }

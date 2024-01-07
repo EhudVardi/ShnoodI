@@ -28,7 +28,7 @@ public class ShnoodIGame{
 	public vector2d pick, release;
 
 	/* rolling friction  value */
-	public double friction = 0.026;
+	public double friction;
 
 	/* a game time counter */
 	public long gameTime;
@@ -42,8 +42,10 @@ public class ShnoodIGame{
 	/* the max and initial amount of health the balls are given at game start */
 	public double ballPeakHealth ;
 
+	/* an object containing the last collision occured in the game system */
 	public Collision currentCollision;
 
+	
 	public ShnoodIGame()
 	{
 
@@ -140,7 +142,6 @@ public class ShnoodIGame{
 	
 	
 
-	
 
 	public Boolean IsGameDynamic()
 	{
@@ -172,6 +173,7 @@ public class ShnoodIGame{
 		return !anyOwnedBallsAreAlive;
 	}
 
+	
 	
 	
 	public void DoGameLogic()
@@ -314,8 +316,7 @@ public class ShnoodIGame{
 			//add friction
 			table.balls.get(i).SpeedP.Scale(1.0 - friction);
 			//friction threshold ends movement.
-			double speedLowThreshold = 40000000 * Constants.NANO_EPSILON;
-			if (table.balls.get(i).SpeedP.Length() < speedLowThreshold)
+			if (table.balls.get(i).SpeedP.Length() < shnoodI.Common.Constants.speedLowThreshold)
 			{
 				table.balls.get(i).Speed = new vector2d();
 				table.balls.get(i).SpeedP = new vector2d();

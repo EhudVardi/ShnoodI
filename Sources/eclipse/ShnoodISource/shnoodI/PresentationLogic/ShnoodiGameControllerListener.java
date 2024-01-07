@@ -54,7 +54,7 @@ public class ShnoodiGameControllerListener {
 	public GameControllerButtonText buttonMenuSettings;
 	public GameControllerButtonText buttonMenuHelp;
 	public GameControllerButtonText buttonMenuCredits;
-	public GameControllerButtonText buttonMenuExit;
+	//public GameControllerButtonText buttonMenuExit;
 
 
 	
@@ -143,7 +143,7 @@ public class ShnoodiGameControllerListener {
 		//////construct menu tree controller
 
 		//menu tree
-		treeMenu = new GameControllerTree(null, GLESHandler.texIDCirclePlane, new vector2d(20, 150), 0f, true, Color.argb(255, Color.red(Color.RED), Color.green(Color.RED), Color.blue(Color.RED)), Color.argb(64, Color.red(Color.RED), Color.green(Color.RED), Color.blue(Color.RED)), 2, r);
+		treeMenu = new GameControllerTree(null, GLESHandler.texIDCirclePlane, buttonMenuExitLocation, 0f, true, Color.GRAY, Color.GREEN, 2, r, GLESHandler);
 		treeMenu.addEventListenerReleaseButton(new IEventListener_menuNodeListener(game)
 		{
 			public void handleReleaseButton(EventObject e) {
@@ -211,8 +211,8 @@ public class ShnoodiGameControllerListener {
 		buttonMenuCredits  = new GameControllerButtonText(treeMenu, GLESHandler.texIDButtonArrowPlane, buttonMenuCreditsLocation, (float)Math.PI, true, Color.YELLOW, Color.DKGRAY, 0, r, "Credits", GLESHandler);
 		buttonMenuCredits.addEventListenerReleaseButton(new IEventListener_menuNodeListener(game));
 		
-		buttonMenuExit  = new GameControllerButtonText(treeMenu, GLESHandler.texIDButtonArrowPlane, buttonMenuExitLocation, (float)Math.PI, true, Color.YELLOW, Color.DKGRAY, 0, r, "Exit", GLESHandler);
-		buttonMenuExit.addEventListenerReleaseButton(new IEventListener_menuNodeListener(game));
+		//buttonMenuExit  = new GameControllerButtonText(treeMenu, GLESHandler.texIDButtonArrowPlane, buttonMenuExitLocation, (float)Math.PI, true, Color.YELLOW, Color.DKGRAY, 0, r, "Exit", GLESHandler);
+		//buttonMenuExit.addEventListenerReleaseButton(new IEventListener_menuNodeListener(game));
 		
 		
 		
@@ -222,7 +222,7 @@ public class ShnoodiGameControllerListener {
 		treeMenu.AddChildElement(buttonMenuSettings);
 		treeMenu.AddChildElement(buttonMenuHelp);
 		treeMenu.AddChildElement(buttonMenuCredits);
-		treeMenu.AddChildElement(buttonMenuExit);
+		//treeMenu.AddChildElement(buttonMenuExit);
 
 		
 		//
