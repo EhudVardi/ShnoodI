@@ -2,13 +2,12 @@ package shnoodI.PresentationLogic;
 
 import javax.microedition.khronos.opengles.GL10;
 
-import android.view.MotionEvent;
-
 import shnoodI.Common.IDrawMyself;
 import shnoodI.Common.ITouchInput;
 import shnoodI.Common.vector2d;
 import shnoodI.GLES.ShnoodIHandlerGLES;
 import shnoodI.GLES.Texture;
+import android.view.MotionEvent;
 
 
 public class GameControllerButtonRectangle extends GameControllerButton  implements IDrawMyself, ITouchInput{
