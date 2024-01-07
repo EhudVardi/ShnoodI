@@ -3,10 +3,20 @@ package shnoodI.Logic;
 import java.util.LinkedList;
 import java.util.Vector;
 
+import shnoodI.Common.Ball;
+import shnoodI.Common.BallState;
+import shnoodI.Common.BallType;
+import shnoodI.Common.Collision;
+import shnoodI.Common.Funcs;
+import shnoodI.Common.GamePlayerQueue;
+import shnoodI.Common.GameState;
+import shnoodI.Common.Player;
+import shnoodI.Common.Pot;
+import shnoodI.Common.Wall;
+import shnoodI.Common.vector2d;
 import android.graphics.Color;
 import android.graphics.PointF;
 import android.graphics.Rect;
-import shnoodI.Common.*;
 
 public class ShnoodIFactory {
 
@@ -75,7 +85,7 @@ public class ShnoodIFactory {
 
 
 
-	public static ShnoodIGame initGameObject(int x, int y, int width, int height, int rackSize, int ballSize, String P1Name, String P2Name)
+	public static ShnoodIGame initGameObject(int rackSize, int ballSize, String P1Name, String P2Name)
 	{
 		//double PotSize = (double)ballSize * 1.5f;
 		double friction = 0.025f;

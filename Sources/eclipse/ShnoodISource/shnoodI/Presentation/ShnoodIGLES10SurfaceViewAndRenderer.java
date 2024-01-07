@@ -1,45 +1,11 @@
 package shnoodI.Presentation;
 
-import java.io.IOException;
-import java.util.LinkedList;
-import java.util.Vector;
-
 import javax.microedition.khronos.egl.EGLConfig;
 import javax.microedition.khronos.opengles.GL10;
 
-import shnoodI.Common.Ball;
-import shnoodI.Common.Collision;
-import shnoodI.Common.CollisionBallToBallReaction;
-import shnoodI.Common.CollisionTimeAndIndex;
-import shnoodI.Common.Constants;
-import shnoodI.Common.GamePlayerQueue;
-import shnoodI.Common.GameState;
-import shnoodI.Common.Player;
-import shnoodI.Common.Pot;
 import shnoodI.Common.ShnoodiOptions;
-import shnoodI.Common.Wall;
-import shnoodI.Common.vector2d;
-import shnoodI.GLES.Quad;
-import shnoodI.GLES.ShnoodIHandlerGLES;
-import shnoodI.GLES.TexFont;
-import shnoodI.GLES.Texture;
-import shnoodI.GLES.TextureLoader;
-import shnoodI.Logic.ShnoodIGame;
-import shnoodI.Logic.ShnoodIPhysics;
-import shnoodI.Presentation.R;
-import shnoodI.PresentationLogic.GameController;
-import shnoodI.PresentationLogic.GameControllerButton;
-import shnoodI.PresentationLogic.GameControllerButton;
-import shnoodI.PresentationLogic.GameControllerButtonRectangle;
-import shnoodI.PresentationLogic.GameControllerButtonText;
-import shnoodI.PresentationLogic.GameControllerRuler;
-import shnoodI.PresentationLogic.ShnoodiGameAnimator;
-import shnoodI.Sound.ShnoodIHandlerSoundPool;
+import shnoodI.PresentationLogic.ShnoodiAnimator;
 import android.content.Context;
-import android.content.res.Resources;
-import android.graphics.Color;
-import android.graphics.PointF;
-import android.graphics.Rect;
 import android.media.AudioManager;
 import android.opengl.GLSurfaceView;
 import android.view.MotionEvent;
@@ -52,7 +18,7 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implement
 	private AudioManager mAudioManager;
 
 	
-	ShnoodiGameAnimator gameAnimator;
+	ShnoodiAnimator gameAnimator;
 	
 
 	public ShnoodIGLES10SurfaceViewAndRenderer(Context context, AudioManager audioManager, ShnoodiOptions options)
@@ -66,7 +32,7 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implement
 		setRenderer(this);
 		setRenderMode(GLSurfaceView.RENDERMODE_CONTINUOUSLY);
 		
-		gameAnimator = new ShnoodiGameAnimator();
+		gameAnimator = new ShnoodiAnimator();
 	}
 
 	public void onSurfaceCreated(GL10 gl, EGLConfig config) 

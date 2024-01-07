@@ -3,7 +3,6 @@ package shnoodI.GLES;
 import javax.microedition.khronos.opengles.GL10;
 
 import shnoodI.Common.vector2d;
-
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;

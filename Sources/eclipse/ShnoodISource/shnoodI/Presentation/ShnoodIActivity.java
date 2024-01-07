@@ -1,7 +1,5 @@
 package shnoodI.Presentation;
 
-import shnoodI.Presentation.R;
-import shnoodI.Presentation.R.layout;
 import android.app.Activity;
 import android.os.Bundle;
 import android.view.Window;

@@ -4,11 +4,10 @@ import java.io.IOException;
 
 import javax.microedition.khronos.opengles.GL10;
 
-import android.content.Context;
-import android.graphics.Color;
 import shnoodI.Common.vector2d;
 import shnoodI.Presentation.R;
-import shnoodI.Presentation.R.drawable;
+import android.content.Context;
+import android.graphics.Color;
 
 public class ShnoodIHandlerGLES {
 	//drawables
@@ -77,6 +76,35 @@ public class ShnoodIHandlerGLES {
 	}
 	
 	
+	public void setViewOrthagonal(GL10 gl, int width, int height) {
+		gl.glViewport(0, 0, width, height);
+
+		// Select and reset the projection matrix
+		gl.glMatrixMode(GL10.GL_PROJECTION);
+		gl.glLoadIdentity();
+
+		// We're using an ortho view for now
+		gl.glOrthof(0.0f, (float)width, 0.0f, (float)height, -1.0f, 100.0f); //normal axis
+		//gl.glOrthof(0.0f, (float)width, (float)height, 0.0f, -1.0f, 100.0f); //reversed y axis
+
+		// Select and reset the modelview matrix
+		gl.glMatrixMode(GL10.GL_MODELVIEW);
+		gl.glLoadIdentity();
+	}
+	
+	
+	
+	public void frameInit(GL10 gl, int backgroundColor) {
+		gl.glClear(GL10.GL_COLOR_BUFFER_BIT | GL10.GL_DEPTH_BUFFER_BIT);
+		gl.glClearColor((float)Color.red(backgroundColor) / 255.0f, 
+				(float)Color.green(backgroundColor) / 255.0f, 
+				(float)Color.blue(backgroundColor) / 255.0f,
+				0.7f);
+
+		gl.glMatrixMode(GL10.GL_MODELVIEW);
+		gl.glLoadIdentity();
+	}
+
 	
 	public void drawGLESText(GL10 gl, String text, float scale, int x, int y, int color) {
 

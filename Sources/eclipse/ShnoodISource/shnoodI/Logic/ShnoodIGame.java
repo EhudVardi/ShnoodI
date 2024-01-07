@@ -5,19 +5,15 @@ import java.util.Vector;
 
 import shnoodI.Common.Ball;
 import shnoodI.Common.BallState;
-import shnoodI.Common.BallType;
 import shnoodI.Common.Collision;
 import shnoodI.Common.CollisionBallToBallReaction;
 import shnoodI.Common.Constants;
-import shnoodI.Common.Funcs;
 import shnoodI.Common.GamePlayerQueue;
 import shnoodI.Common.GameState;
 import shnoodI.Common.Player;
 import shnoodI.Common.Pot;
 import shnoodI.Common.Wall;
 import shnoodI.Common.vector2d;
-import android.graphics.Color;
-import android.graphics.PointF;
 import android.graphics.Rect;
 
 
