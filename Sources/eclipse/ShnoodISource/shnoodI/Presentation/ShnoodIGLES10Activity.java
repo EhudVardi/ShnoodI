@@ -13,7 +13,7 @@ import android.view.WindowManager;
 
 public class ShnoodIGLES10Activity extends Activity 
 {
-	private ShnoodIGLES10SurfaceView mGLSurfaceView;
+	private ShnoodIGLES10SurfaceViewAndRenderer mSurfaceViewAndRenderer;
 //	private Bundle mSavedInstanceState;
 	
 	public void onCreate(Bundle savedInstanceState) {
@@ -24,10 +24,10 @@ public class ShnoodIGLES10Activity extends Activity
 		ShnoodiOptions options = new ShnoodiOptions();
 		options.ReadOptions(this);
 
-		mGLSurfaceView = new ShnoodIGLES10SurfaceView(this, (AudioManager)getSystemService(Context.AUDIO_SERVICE), options);
-		setContentView(mGLSurfaceView);
-		mGLSurfaceView.requestFocus();
-		mGLSurfaceView.setFocusableInTouchMode(true);
+		mSurfaceViewAndRenderer = new ShnoodIGLES10SurfaceViewAndRenderer(this, (AudioManager)getSystemService(Context.AUDIO_SERVICE), options);
+		setContentView(mSurfaceViewAndRenderer);
+		mSurfaceViewAndRenderer.requestFocus();
+		mSurfaceViewAndRenderer.setFocusableInTouchMode(true);
 
 //		mSavedInstanceState = savedInstanceState;
 
@@ -36,7 +36,7 @@ public class ShnoodIGLES10Activity extends Activity
 	@Override
 	protected void onPause() {
 		super.onPause();
-		mGLSurfaceView.onPause();
+		mSurfaceViewAndRenderer.onPause();
 
 		GoToInGameMenu();
 //		mSavedInstanceState.putSerializable("laststate", this.mGLSurfaceView.mRenderer.game);
@@ -45,7 +45,7 @@ public class ShnoodIGLES10Activity extends Activity
 
 	protected void onResume() {
 		super.onResume();
-		mGLSurfaceView.onResume();
+		mSurfaceViewAndRenderer.onResume();
 		
 //		if(mSavedInstanceState != null && !mSavedInstanceState.isEmpty()) {
 //			ShnoodIGame restoredGame = (ShnoodIGame)mSavedInstanceState.getSerializable("laststate");

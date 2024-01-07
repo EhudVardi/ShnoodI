@@ -25,10 +25,9 @@ import android.opengl.GLSurfaceView;
 import android.view.MotionEvent;
 import android.view.SurfaceView;
 
-public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
+public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implements GLSurfaceView.Renderer {
 
 	private Context mContext;
-	private SurfaceView mSurfaceView;
 
 	private ShnoodiOptions mOptions;
 
@@ -70,18 +69,24 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 
 	ShnoodISoundHandler SoundHandler;
 
-
-	public ShnoodIGLES10Renderer(Context context, AudioManager audioManager, ShnoodiOptions options, SurfaceView surfaceView)
+	
+	public ShnoodIGLES10SurfaceViewAndRenderer(Context context, AudioManager audioManager, ShnoodiOptions options)
 	{
+		super(context);
+
 		this.mContext = context;
 		this.mOptions = options;
-		this.mSurfaceView = surfaceView;
-
+		
+		
+		setRenderer(this);
+		setRenderMode(GLSurfaceView.RENDERMODE_CONTINUOUSLY);
+		
+		
 		this.qd = new Quad();
 
 		this.SoundHandler = new ShnoodISoundHandler(context, audioManager, new int[] { R.raw.pool_ball_hit_light , R.raw.pool_ball_hit_hard , R.raw.sound_poolshot_hifi});
 	}
-
+	
 	public void InitGameUI(int width, int height) {
 
 
@@ -276,10 +281,10 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		{
 
 			InitGameObject(
-					(int)((float)mSurfaceView.getWidth() * (1 - twtswr)),
-					(int)((float)mSurfaceView.getHeight() * (1 -  thtshr)),
-					(int)((float)mSurfaceView.getWidth() *  twtswr),
-					(int)((float)mSurfaceView.getHeight() *  thtshr),
+					(int)((float)this.getWidth() * (1 - twtswr)),
+					(int)((float)this.getHeight() * (1 -  thtshr)),
+					(int)((float)this.getWidth() *  twtswr),
+					(int)((float)this.getHeight() *  thtshr),
 					mOptions.rackSize,
 					mOptions.ballSize,
 					mOptions.P1Name,
@@ -288,7 +293,7 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		}
 
 		//init game ui
-		InitGameUI(this.mSurfaceView.getWidth(), this.mSurfaceView.getHeight());
+		InitGameUI(this.getWidth(), this.getHeight());
 	}    
 
 	public void onSurfaceChanged(GL10 gl, int width, int height) 
@@ -488,13 +493,13 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		if (players.length == 2)
 		{
 			String player1ScoreText = "--<(" + players[0].getPlayerScoreText() + ")>-- ";
-			int x1 = mSurfaceView.getWidth() / 3 - font.GetTextLength(player1ScoreText) + (int)tableLoc.X;
-			int y1 = mSurfaceView.getHeight() - font.GetTextHeight();
+			int x1 = this.getWidth() / 3 - font.GetTextLength(player1ScoreText) + (int)tableLoc.X;
+			int y1 = this.getHeight() - font.GetTextHeight();
 			DrawGLESText(gl, player1ScoreText, 1.0f, x1, y1, players[0].Color);
 
 			String player2ScoreText = players[1].getPlayerScoreText();
-			int x2 = mSurfaceView.getWidth() / 3 * 2 - font.GetTextLength(player2ScoreText) + (int)tableLoc.X;
-			int y2 = mSurfaceView.getHeight() - font.GetTextHeight();
+			int x2 = this.getWidth() / 3 * 2 - font.GetTextLength(player2ScoreText) + (int)tableLoc.X;
+			int y2 = this.getHeight() - font.GetTextHeight();
 			DrawGLESText(gl, player2ScoreText, 1.0f, x2, y2, players[1].Color);
 
 		}
@@ -512,10 +517,10 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 
 		//draw shani's text
 		String text = "<I Love You Shani>";
-		DrawGLESText(gl, text, 1.0f, mSurfaceView.getWidth() - font.GetTextLength(text),  3 , Color.RED);
+		DrawGLESText(gl, text, 1.0f, this.getWidth() - font.GetTextLength(text),  3 , Color.RED);
 
 		//draw image
-		DrawGLESQuad(gl, new vector2d(mSurfaceView.getWidth() / 2,mSurfaceView.getHeight() / 2), mSurfaceView.getWidth(), mSurfaceView.getHeight(), this.texIDILoveYouShani);
+		DrawGLESQuad(gl, new vector2d(this.getWidth() / 2,this.getHeight() / 2), this.getWidth(), this.getHeight(), this.texIDILoveYouShani);
 	}
 
 
@@ -661,8 +666,8 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 
 	private void DrawGameTableDivision(GL10 gl) {
 
-		DrawGLESLine(gl, new vector2d(0, (1 - thtshr) * this.mSurfaceView.getHeight()), new vector2d(this.mSurfaceView.getWidth(),  (1 - thtshr) * this.mSurfaceView.getHeight()), Color.BLACK);
-		DrawGLESLine(gl, new vector2d((1-twtswr ) * this.mSurfaceView.getWidth(), 0), new vector2d((1-twtswr ) * this.mSurfaceView.getWidth(), this.mSurfaceView.getHeight()), Color.BLACK);
+		DrawGLESLine(gl, new vector2d(0, (1 - thtshr) * this.getHeight()), new vector2d(this.getWidth(),  (1 - thtshr) * this.getHeight()), Color.BLACK);
+		DrawGLESLine(gl, new vector2d((1-twtswr ) * this.getWidth(), 0), new vector2d((1-twtswr ) * this.getWidth(), this.getHeight()), Color.BLACK);
 	}
 
 
@@ -786,12 +791,12 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 
 
 
-	
+	@Override
 	public boolean onTouchEvent(MotionEvent e) {
 
 
 		releaseAllUIControls();
-		vector2d Ct = new vector2d(e.getX(), mSurfaceView.getHeight() - e.getY());
+		vector2d Ct = new vector2d(e.getX(), this.getHeight() - e.getY());
 
 
 		vector2d ditTobuttonShowMenu = inCircleButtonRange(Ct, buttonShowMainMenu);
