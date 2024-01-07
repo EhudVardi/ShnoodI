@@ -66,34 +66,37 @@ public class ShnoodIGLES10Activity extends Activity
 			
 			vector2d Ct = new vector2d(e.getX(), e.getY());
 			
+			Boolean ditTobuttonShowMenu = inCircleButtonRange(e.getX(),e.getY(), mGLSurfaceView.mRenderer.buttonShowMainMenu);
+			
+			
 			if (mGLSurfaceView.mRenderer.game.gameState == GameState.Menu)
 			{
 				
-				Boolean inMenuButtonOption1Range = inSegmentRange(Ct, new vector2d(mGLSurfaceView.mRenderer.buttonMenuOption1.Location.X, mGLSurfaceView.getHeight() - mGLSurfaceView.mRenderer.buttonMenuOption1.Location.Y)  , new vector2d(mGLSurfaceView.mRenderer.buttonMenuOption1.Location.X + mGLSurfaceView.mRenderer.font.GetTextLength(mGLSurfaceView.mRenderer.buttonMenuOption1.Text), mGLSurfaceView.getHeight() - mGLSurfaceView.mRenderer.buttonMenuOption1.Location.Y), (float)mGLSurfaceView.mRenderer.font.GetTextHeight() / 2f);
-				Boolean inMenuButtonOption2Range = inSegmentRange(Ct, new vector2d(mGLSurfaceView.mRenderer.buttonMenuOption2.Location.X, mGLSurfaceView.getHeight() - mGLSurfaceView.mRenderer.buttonMenuOption2.Location.Y)  , new vector2d(mGLSurfaceView.mRenderer.buttonMenuOption2.Location.X + mGLSurfaceView.mRenderer.font.GetTextLength(mGLSurfaceView.mRenderer.buttonMenuOption2.Text), mGLSurfaceView.getHeight() - mGLSurfaceView.mRenderer.buttonMenuOption2.Location.Y), (float)mGLSurfaceView.mRenderer.font.GetTextHeight() / 2f);
-				Boolean inMenuButtonOption3Range = inSegmentRange(Ct, new vector2d(mGLSurfaceView.mRenderer.buttonMenuOption3.Location.X, mGLSurfaceView.getHeight() - mGLSurfaceView.mRenderer.buttonMenuOption3.Location.Y)  , new vector2d(mGLSurfaceView.mRenderer.buttonMenuOption3.Location.X + mGLSurfaceView.mRenderer.font.GetTextLength(mGLSurfaceView.mRenderer.buttonMenuOption3.Text), mGLSurfaceView.getHeight() - mGLSurfaceView.mRenderer.buttonMenuOption3.Location.Y), (float)mGLSurfaceView.mRenderer.font.GetTextHeight() / 2f);
-				Boolean inMenuButtonOption4Range = inSegmentRange(Ct, new vector2d(mGLSurfaceView.mRenderer.buttonMenuOption4.Location.X, mGLSurfaceView.getHeight() - mGLSurfaceView.mRenderer.buttonMenuOption4.Location.Y)  , new vector2d(mGLSurfaceView.mRenderer.buttonMenuOption4.Location.X + mGLSurfaceView.mRenderer.font.GetTextLength(mGLSurfaceView.mRenderer.buttonMenuOption4.Text), mGLSurfaceView.getHeight() - mGLSurfaceView.mRenderer.buttonMenuOption4.Location.Y), (float)mGLSurfaceView.mRenderer.font.GetTextHeight() / 2f);
-				Boolean inMenuButtonOption5Range = inSegmentRange(Ct, new vector2d(mGLSurfaceView.mRenderer.buttonMenuOption5.Location.X, mGLSurfaceView.getHeight() - mGLSurfaceView.mRenderer.buttonMenuOption5.Location.Y)  , new vector2d(mGLSurfaceView.mRenderer.buttonMenuOption5.Location.X + mGLSurfaceView.mRenderer.font.GetTextLength(mGLSurfaceView.mRenderer.buttonMenuOption5.Text), mGLSurfaceView.getHeight() - mGLSurfaceView.mRenderer.buttonMenuOption5.Location.Y), (float)mGLSurfaceView.mRenderer.font.GetTextHeight() / 2f);
+				Boolean inMenuButtonOption1Range = inSegmentRange(Ct, new vector2d(mGLSurfaceView.mRenderer.buttonMenuOption_StartNewGame.Location.X, mGLSurfaceView.getHeight() - mGLSurfaceView.mRenderer.buttonMenuOption_StartNewGame.Location.Y)  , new vector2d(mGLSurfaceView.mRenderer.buttonMenuOption_StartNewGame.Location.X + mGLSurfaceView.mRenderer.font.GetTextLength(mGLSurfaceView.mRenderer.buttonMenuOption_StartNewGame.Text), mGLSurfaceView.getHeight() - mGLSurfaceView.mRenderer.buttonMenuOption_StartNewGame.Location.Y), (float)mGLSurfaceView.mRenderer.font.GetTextHeight() / 2f);
+				Boolean inMenuButtonOption2Range = inSegmentRange(Ct, new vector2d(mGLSurfaceView.mRenderer.buttonMenuOption_ResumeGame.Location.X, mGLSurfaceView.getHeight() - mGLSurfaceView.mRenderer.buttonMenuOption_ResumeGame.Location.Y)  , new vector2d(mGLSurfaceView.mRenderer.buttonMenuOption_ResumeGame.Location.X + mGLSurfaceView.mRenderer.font.GetTextLength(mGLSurfaceView.mRenderer.buttonMenuOption_ResumeGame.Text), mGLSurfaceView.getHeight() - mGLSurfaceView.mRenderer.buttonMenuOption_ResumeGame.Location.Y), (float)mGLSurfaceView.mRenderer.font.GetTextHeight() / 2f);
+				Boolean inMenuButtonOption3Range = inSegmentRange(Ct, new vector2d(mGLSurfaceView.mRenderer.buttonMenuOption_Settings.Location.X, mGLSurfaceView.getHeight() - mGLSurfaceView.mRenderer.buttonMenuOption_Settings.Location.Y)  , new vector2d(mGLSurfaceView.mRenderer.buttonMenuOption_Settings.Location.X + mGLSurfaceView.mRenderer.font.GetTextLength(mGLSurfaceView.mRenderer.buttonMenuOption_Settings.Text), mGLSurfaceView.getHeight() - mGLSurfaceView.mRenderer.buttonMenuOption_Settings.Location.Y), (float)mGLSurfaceView.mRenderer.font.GetTextHeight() / 2f);
+				Boolean inMenuButtonOption4Range = inSegmentRange(Ct, new vector2d(mGLSurfaceView.mRenderer.buttonMenuOption_Credits.Location.X, mGLSurfaceView.getHeight() - mGLSurfaceView.mRenderer.buttonMenuOption_Credits.Location.Y)  , new vector2d(mGLSurfaceView.mRenderer.buttonMenuOption_Credits.Location.X + mGLSurfaceView.mRenderer.font.GetTextLength(mGLSurfaceView.mRenderer.buttonMenuOption_Credits.Text), mGLSurfaceView.getHeight() - mGLSurfaceView.mRenderer.buttonMenuOption_Credits.Location.Y), (float)mGLSurfaceView.mRenderer.font.GetTextHeight() / 2f);
+				Boolean inMenuButtonOption5Range = inSegmentRange(Ct, new vector2d(mGLSurfaceView.mRenderer.buttonMenuOption_Exit.Location.X, mGLSurfaceView.getHeight() - mGLSurfaceView.mRenderer.buttonMenuOption_Exit.Location.Y)  , new vector2d(mGLSurfaceView.mRenderer.buttonMenuOption_Exit.Location.X + mGLSurfaceView.mRenderer.font.GetTextLength(mGLSurfaceView.mRenderer.buttonMenuOption_Exit.Text), mGLSurfaceView.getHeight() - mGLSurfaceView.mRenderer.buttonMenuOption_Exit.Location.Y), (float)mGLSurfaceView.mRenderer.font.GetTextHeight() / 2f);
 				
 				if (inMenuButtonOption1Range)
 				{
-					mGLSurfaceView.mRenderer.buttonMenuOption1.PressButton();
+					mGLSurfaceView.mRenderer.buttonMenuOption_StartNewGame.PressButton();
 				}
 				else if (inMenuButtonOption2Range)
 				{
-					mGLSurfaceView.mRenderer.buttonMenuOption2.PressButton();
+					mGLSurfaceView.mRenderer.buttonMenuOption_ResumeGame.PressButton();
 				}
 				else if (inMenuButtonOption3Range)
 				{
-					mGLSurfaceView.mRenderer.buttonMenuOption3.PressButton();
+					mGLSurfaceView.mRenderer.buttonMenuOption_Settings.PressButton();
 				}
 				else if (inMenuButtonOption4Range)
 				{
-					mGLSurfaceView.mRenderer.buttonMenuOption4.PressButton();
+					mGLSurfaceView.mRenderer.buttonMenuOption_Credits.PressButton();
 				}
 				else if (inMenuButtonOption5Range)
 				{
-					mGLSurfaceView.mRenderer.buttonMenuOption5.PressButton();
+					mGLSurfaceView.mRenderer.buttonMenuOption_Exit.PressButton();
 				}
 				
 			}
@@ -111,7 +114,6 @@ public class ShnoodIGLES10Activity extends Activity
 				Boolean ditTobuttonRotateMediumRight = inCircleButtonRange(e.getX(),e.getY(), mGLSurfaceView.mRenderer.buttonRotateMediumRight);
 				Boolean ditTobuttonRotateStrongRight = inCircleButtonRange(e.getX(),e.getY(), mGLSurfaceView.mRenderer.buttonRotateStrongRight);
 				Boolean ditTobuttonFireCue = inCircleButtonRange(e.getX(),e.getY(), mGLSurfaceView.mRenderer.buttonFireCue);
-				Boolean ditTobuttonShowMenu = inCircleButtonRange(e.getX(),e.getY(), mGLSurfaceView.mRenderer.buttonShowMenu);
 				
 				
 				ControllerRuler ruler = mGLSurfaceView.mRenderer.rulerFireStrength;
@@ -147,11 +149,6 @@ public class ShnoodIGLES10Activity extends Activity
 				{
 					mGLSurfaceView.mRenderer.buttonFireCue.PressButton();
 				}
-				else if (ditTobuttonShowMenu)
-				{
-					mGLSurfaceView.mRenderer.NewGameButtonPressMomentTimeStamp = System.nanoTime();
-					mGLSurfaceView.mRenderer.buttonShowMenu.PressButton();
-				}
 				
 				else if (inRulerRange != -1f)
 				{
@@ -164,8 +161,13 @@ public class ShnoodIGLES10Activity extends Activity
 					mGLSurfaceView.mRenderer.game.pick = new vector2d();
 					mGLSurfaceView.mRenderer.game.release = pickRelease;
 				}
-				
 			}
+			else if (ditTobuttonShowMenu)
+			{
+				mGLSurfaceView.mRenderer.NewGameButtonPressMomentTimeStamp = System.nanoTime();
+				mGLSurfaceView.mRenderer.buttonShowMainMenu.PressButton();
+			}
+			
 		}
 		else if (e.getAction() == MotionEvent.ACTION_UP)
 		{
@@ -243,7 +245,7 @@ public class ShnoodIGLES10Activity extends Activity
 		mGLSurfaceView.mRenderer.buttonRotateMediumRight.ReleaseButton();
 		mGLSurfaceView.mRenderer.buttonRotateStrongRight.ReleaseButton();
 		mGLSurfaceView.mRenderer.buttonFireCue.ReleaseButton();
-		mGLSurfaceView.mRenderer.buttonShowMenu.ReleaseButton();
+		mGLSurfaceView.mRenderer.buttonShowMainMenu.ReleaseButton();
 	}
 
 	

@@ -70,25 +70,20 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 	public int SurfaceWidth;
 	public int SurfaceHeight;
 
-	//	buttonRotateStrongLeft
-	//	buttonRotateStrongRight
-	//	buttonRotateMediumLeft
-	//	buttonRotateMediumRight
-	//	buttonFireCue
-	//  rulerFireStrength	
+	
 	public ControllerButton buttonRotateStrongLeft;
 	public ControllerButton buttonRotateStrongRight;
 	public ControllerButton buttonRotateMediumLeft;
 	public ControllerButton buttonRotateMediumRight;
 	public ControllerButton buttonFireCue;
-	public ControllerButton buttonShowMenu;
+	public ControllerButton buttonShowMainMenu;
 	public ControllerRuler rulerFireStrength;
 
-	public ControllerButton buttonMenuOption1;
-	public ControllerButton buttonMenuOption2;
-	public ControllerButton buttonMenuOption3;
-	public ControllerButton buttonMenuOption4;
-	public ControllerButton buttonMenuOption5;
+	public ControllerButton buttonMenuOption_StartNewGame;
+	public ControllerButton buttonMenuOption_ResumeGame;
+	public ControllerButton buttonMenuOption_Settings;
+	public ControllerButton buttonMenuOption_Credits;
+	public ControllerButton buttonMenuOption_Exit;
 
 	float twtswr = 0.92f; //tableWidthToSurfaceWidthRatio
 	float thtshr = 0.93f; //tableHeightToSurfaceHeightRatio
@@ -98,14 +93,16 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 	double rotateAngleFast = Math.PI / 180;
 
 
-	//MediaPlayer mPlayer;
-
 	public ShnoodIGLES10Renderer(Context context, AudioManager mgr)
 	{
 		this.mContext = context;
 		this.qd = new Quad();
-		this.mgr = mgr;
-		//angle = 180.0f;
+		this.mAudioManager = mgr;
+		
+
+		InitGameObject((int)((float)this.SurfaceWidth * twtswr), (int)((float)this.SurfaceHeight * thtshr));
+
+		game.gameState = GameState.Menu;
 	}
 
 	public void InitGameUI(int width, int height) {
@@ -127,7 +124,7 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		buttonRotateStrongRight = new ControllerButton(buttonRotateStrongRightLocation, maxButtonRadious* 0.8f, Color.YELLOW, Color.DKGRAY, (float)Math.PI, "rotate strong right");
 		int color = Color.argb(64, Color.red(Color.RED), Color.green(Color.RED), Color.blue(Color.RED));
 		int pressedColor = Color.argb(255, Color.red(Color.RED), Color.green(Color.RED), Color.blue(Color.RED));
-		buttonShowMenu = new ControllerButton(buttonShowMenuLocation, maxButtonRadious* 0.5f, pressedColor, color, (float)Math.PI, "menu");
+		buttonShowMainMenu = new ControllerButton(buttonShowMenuLocation, maxButtonRadious* 0.5f, pressedColor, color, (float)Math.PI, "menu");
 
 
 		rulerFireStrength = new ControllerRuler(new vector2d(twtswr * width + (1-twtswr) * width / 2f, thtshr * height - (1-thtshr) * height),
@@ -141,14 +138,14 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 
 
 
-		vector2d center = new vector2d(SurfaceWidth / 2f, SurfaceHeight / 2f);
+		vector2d center = new vector2d(width / 2f, height / 2f);
 
 		float menuButtonHalfSize = 10;
-		buttonMenuOption1 = new ControllerButton(vector2dStatic.Add(center, new vector2d(0,  6*menuButtonHalfSize)),menuButtonHalfSize , Color.YELLOW, Color.DKGRAY, 0f, "option1");
-		buttonMenuOption2 = new ControllerButton(vector2dStatic.Add(center, new vector2d(0,  3*menuButtonHalfSize)),menuButtonHalfSize , Color.YELLOW, Color.DKGRAY, 0f, "option2");
-		buttonMenuOption3 = new ControllerButton(vector2dStatic.Add(center, new vector2d(0,  0*menuButtonHalfSize)),menuButtonHalfSize , Color.YELLOW, Color.DKGRAY, 0f, "option3");
-		buttonMenuOption4 = new ControllerButton(vector2dStatic.Add(center, new vector2d(0, -3*menuButtonHalfSize)),menuButtonHalfSize , Color.YELLOW, Color.DKGRAY, 0f, "option4");
-		buttonMenuOption5 = new ControllerButton(vector2dStatic.Add(center, new vector2d(0, -6*menuButtonHalfSize)),menuButtonHalfSize , Color.YELLOW, Color.DKGRAY, 0f, "option5");
+		buttonMenuOption_StartNewGame = new ControllerButton(vector2dStatic.Add(center, new vector2d(0,  6*menuButtonHalfSize)),menuButtonHalfSize , Color.YELLOW, Color.DKGRAY, 0f, "Start New Game");
+		buttonMenuOption_ResumeGame = new ControllerButton(vector2dStatic.Add(center, new vector2d(0,  3*menuButtonHalfSize)),menuButtonHalfSize , Color.YELLOW, Color.DKGRAY, 0f, "Resume Game");
+		buttonMenuOption_Settings = new ControllerButton(vector2dStatic.Add(center, new vector2d(0,  0*menuButtonHalfSize)),menuButtonHalfSize , Color.YELLOW, Color.DKGRAY, 0f, "Settings");
+		buttonMenuOption_Credits = new ControllerButton(vector2dStatic.Add(center, new vector2d(0, -3*menuButtonHalfSize)),menuButtonHalfSize , Color.YELLOW, Color.DKGRAY, 0f, "Credits");
+		buttonMenuOption_Exit = new ControllerButton(vector2dStatic.Add(center, new vector2d(0, -6*menuButtonHalfSize)),menuButtonHalfSize , Color.YELLOW, Color.DKGRAY, 0f, "Exit");
 
 	}
 
@@ -236,42 +233,42 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 			game.release = new vector2d(cueNewSpeed);
 			game.FireCue();
 		}
-		if (buttonShowMenu.IsPressed)
+		if (buttonShowMainMenu.IsPressed)
 		{
 			if (System.nanoTime() - NewGameButtonPressMomentTimeStamp > 1 * 1000000000.0F )//if pressed the button for 3 seconds
 			{
-				buttonShowMenu.ReleaseButton();
+				buttonShowMainMenu.ReleaseButton();
 				if (game.gameState != GameState.Menu)
 					game.gameState = GameState.Menu;
 			}
 		}
 
-		if (buttonMenuOption1.IsPressed)
+		if (buttonMenuOption_StartNewGame.IsPressed)
 		{
-			//buttonMenuOption1.ReleaseButton();
+			buttonMenuOption_StartNewGame.ReleaseButton();
 
-			//InitGameUI(this.SurfaceWidth, this.SurfaceHeight);
-			//InitGameObject((int)((float)this.SurfaceWidth * twtswr), (int)((float)this.SurfaceHeight * thtshr));
+			InitGameUI(this.SurfaceWidth, this.SurfaceHeight);
+			InitGameObject((int)((float)this.SurfaceWidth * twtswr), (int)((float)this.SurfaceHeight * thtshr));
 		}
-		if (buttonMenuOption2.IsPressed)
+		if (buttonMenuOption_ResumeGame.IsPressed)
 		{
-			//buttonMenuOption2.ReleaseButton();
-
-		}
-		if (buttonMenuOption3.IsPressed)
-		{
-			//buttonMenuOption2.ReleaseButton();
+			buttonMenuOption_ResumeGame.ReleaseButton();
 
 		}
-		if (buttonMenuOption4.IsPressed)
+		if (buttonMenuOption_Settings.IsPressed)
 		{
-			//buttonMenuOption2.ReleaseButton();
+			buttonMenuOption_Settings.ReleaseButton();
 
 		}
-		if (buttonMenuOption5.IsPressed)
+		if (buttonMenuOption_Credits.IsPressed)
 		{
-			//buttonMenuOption2.ReleaseButton();
+			buttonMenuOption_Credits.ReleaseButton();
 
+		}
+		if (buttonMenuOption_Exit.IsPressed)
+		{
+			buttonMenuOption_Exit.ReleaseButton();
+			android.os.Process.killProcess(android.os.Process.myPid());
 		}
 	}
 
@@ -319,8 +316,7 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
         //soundsMap.put(SOUND1, soundPool.load(mContext, R.raw.sound_poolshot_hifi, 1));
         soundsMap.put(SOUND1, soundPool.load(mContext, R.raw.pool_ball_hit_light, 1));
         soundsMap.put(SOUND2, soundPool.load(mContext, R.raw.pool_ball_hit_hard, 1));
-        //soundsMap.put(SOUND2, soundPool.load(mContext, R.raw.sound_pool_hifi, 1));
-		
+        
 	}    
 
 	public void onSurfaceChanged(GL10 gl, int width, int height) 
@@ -341,12 +337,8 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 
 		this.SurfaceWidth = width;
 		this.SurfaceHeight = height;
-
-
+		
 		InitGameUI(this.SurfaceWidth, this.SurfaceHeight);
-
-		InitGameObject((int)((float)this.SurfaceWidth * twtswr), (int)((float)this.SurfaceHeight * thtshr));
-
 	}
 
 	//main loop
@@ -361,7 +353,6 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		if (currCol.closestHitBallIndex != -1 && currCol.hitWithBallWallWalltip == 0)
 		{
 			playSound(SOUND1, 1.0f);
-			//mPlayer.start();
 		}
 		else if (currCol.closestHitBallIndex != -1 && currCol.hitWithBallWallWalltip == 1)
 		{
@@ -422,7 +413,7 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 
 			DrawGameUserInteractionResult(gl, game.bd, game.walls, game.pick, game.release);
 
-			if (buttonShowMenu.IsPressed) DrawShaniText(gl);
+			if (buttonShowMainMenu.IsPressed) DrawShaniText(gl);
 
 			if (game.gameState == GameState.End) DrawGameWinnerText(gl);
 			else DrawGameScoreBoard(gl);
@@ -439,7 +430,7 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 			break;
 		}
 
-		DrawGLESButton(gl, buttonShowMenu, texIDBallPlane);
+		DrawGLESButton(gl, buttonShowMainMenu, texIDBallPlane);
 
 	}
 
@@ -592,8 +583,6 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		for (Integer i = 0; i < pots.size(); i++)
 		{
 			Pot p = pots.get(i);
-			int pColor = color.black;
-
 			DrawGLESCircle(gl, (float)p.Location.X, (float)p.Location.Y,(float)p.Radious, p.Color, texIDBallPlane);
 		}
 	}
@@ -608,11 +597,12 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 	}
 
 	private void DrawGameMenu(GL10 gl, Vector<Ball> bd) {
-		DrawGLESButtonText(gl, buttonMenuOption1);
-		DrawGLESButtonText(gl, buttonMenuOption2);
-		DrawGLESButtonText(gl, buttonMenuOption3);
-		DrawGLESButtonText(gl, buttonMenuOption4);
-		DrawGLESButtonText(gl, buttonMenuOption5);
+		
+		DrawGLESButtonText(gl, buttonMenuOption_StartNewGame);
+		DrawGLESButtonText(gl, buttonMenuOption_ResumeGame);
+		DrawGLESButtonText(gl, buttonMenuOption_Settings);
+		DrawGLESButtonText(gl, buttonMenuOption_Credits);
+		DrawGLESButtonText(gl, buttonMenuOption_Exit);
 
 	}
 
@@ -729,11 +719,11 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
     private HashMap<Integer, Integer> soundsMap;
     int SOUND1=1;
     int SOUND2=2;
-    AudioManager mgr;
+    AudioManager mAudioManager;
     
     public void playSound(int sound, float fSpeed) {
-    	float streamVolumeCurrent = mgr.getStreamVolume(AudioManager.STREAM_MUSIC);
-        float streamVolumeMax = mgr.getStreamMaxVolume(AudioManager.STREAM_MUSIC);
+    	float streamVolumeCurrent = mAudioManager.getStreamVolume(AudioManager.STREAM_MUSIC);
+        float streamVolumeMax = mAudioManager.getStreamMaxVolume(AudioManager.STREAM_MUSIC);
         float volume = streamVolumeCurrent / streamVolumeMax; 
  
         soundPool.play(soundsMap.get(sound), volume, volume, 1, 0, fSpeed);
