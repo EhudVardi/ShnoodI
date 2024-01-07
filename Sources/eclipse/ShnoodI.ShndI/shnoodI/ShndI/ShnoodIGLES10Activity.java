@@ -1,9 +1,12 @@
 package shnoodI.ShndI;
 
+import java.util.Random;
+
 import javax.microedition.khronos.egl.EGLConfig;
 import javax.microedition.khronos.opengles.GL10;
 
 import shnoodI.Common.vector2d;
+import shnoodI.Common.vector2dStatic;
 
 import android.app.Activity;
 import android.content.Context;
@@ -51,48 +54,130 @@ public class ShnoodIGLES10Activity extends Activity
 
 	@Override public boolean onTouchEvent(MotionEvent e) {
 
-		//pick-move-release touch selector
+		//resetAllButtons();
 		
-		//vector2d touchLocation = new vector2d(-e.getX(), e.getY());
-		switch (e.getAction()) {
+		if (e.getAction() == MotionEvent.ACTION_DOWN || e.getAction() == MotionEvent.ACTION_MOVE)
+		{
+			resetAllButtons();
+			if (!mGLSurfaceView.mRenderer.game.IsGameDynamic())
+			{
+				if (vector2dStatic.Length(vector2dStatic.Sub(mGLSurfaceView.mRenderer.game.pick, mGLSurfaceView.mRenderer.game.release)) == 0)
+				{
+					mGLSurfaceView.mRenderer.game.release.X = 0.0f;
+					mGLSurfaceView.mRenderer.game.release.Y = -100.0f;
+				}
 
-		case MotionEvent.ACTION_DOWN:
-			//mGLSurfaceView.game.pick = new vector2d(-e.getX(), e.getY());
-			//mGLSurfaceView.game.release = new vector2d(-e.getX(), e.getY());
-			
-//			mGLSurfaceView.mRenderer.game.pick.X = -e.getX();
-//			mGLSurfaceView.mRenderer.game.pick.Y = -e.getY();
-//			mGLSurfaceView.mRenderer.game.release.X = -e.getX();
-//			mGLSurfaceView.mRenderer.game.release.Y = -e.getY();
-			
-			mGLSurfaceView.mRenderer.game.pick.X = e.getX();
-			mGLSurfaceView.mRenderer.game.pick.Y = e.getY();
-			mGLSurfaceView.mRenderer.game.release.X = e.getX();
-			mGLSurfaceView.mRenderer.game.release.Y = e.getY();
-			
-			break;
+				//double rotateAngleSlow = Math.PI / 16000;
+				double rotateAngleMedium = Math.PI / 1800;
+				double rotateAngleFast = Math.PI / 120;
 
-		case MotionEvent.ACTION_MOVE:
-			//mGLSurfaceView.game.release = new vector2d(-e.getX(), e.getY());
-			
-			//mGLSurfaceView.mRenderer.game.release.X = -e.getX();
-			//mGLSurfaceView.mRenderer.game.release.Y = -e.getY();
-			mGLSurfaceView.mRenderer.game.pick.X = e.getX();
-			mGLSurfaceView.mRenderer.game.pick.Y = e.getY();
-			break;
 
-		case MotionEvent.ACTION_UP:
-			//mGLSurfaceView.mRenderer.game.release = new vector2d(-e.getX(), e.getY());
-			//mGLSurfaceView.mRenderer.game.release.X = -e.getX();
-			//mGLSurfaceView.mRenderer.game.release.Y = -e.getY();
-			mGLSurfaceView.mRenderer.game.pick.X = e.getX();
-			mGLSurfaceView.mRenderer.game.pick.Y = e.getY();
-			
-			mGLSurfaceView.mRenderer.game.FireCue();
-			break;
+				Boolean ditTobuttonRotateStrongLeft = vector2dStatic.Length(new vector2d(e.getX() - mGLSurfaceView.mRenderer.buttonRotateStrongLeft.Location.X, e.getY() - mGLSurfaceView.mRenderer.buttonRotateStrongLeft.Location.Y)) < mGLSurfaceView.mRenderer.buttonRotateStrongLeft.Radious ? true : false;
+				Boolean ditTobuttonRotateMediumLeft = vector2dStatic.Length(new vector2d(e.getX() - mGLSurfaceView.mRenderer.buttonRotateMediumLeft.Location.X, e.getY() - mGLSurfaceView.mRenderer.buttonRotateMediumLeft.Location.Y)) < mGLSurfaceView.mRenderer.buttonRotateMediumLeft.Radious ? true : false;;
+				Boolean ditTobuttonRotateMediumRight = vector2dStatic.Length(new vector2d(e.getX() - mGLSurfaceView.mRenderer.buttonRotateMediumRight.Location.X, e.getY() - mGLSurfaceView.mRenderer.buttonRotateMediumRight.Location.Y)) < mGLSurfaceView.mRenderer.buttonRotateMediumRight.Radious ? true : false;;
+				Boolean ditTobuttonRotateStrongRight = vector2dStatic.Length(new vector2d(e.getX() - mGLSurfaceView.mRenderer.buttonRotateStrongRight.Location.X, e.getY() - mGLSurfaceView.mRenderer.buttonRotateStrongRight.Location.Y)) < mGLSurfaceView.mRenderer.buttonRotateStrongRight.Radious ? true : false;;
+				Boolean ditTobuttonFireCue = vector2dStatic.Length(new vector2d(e.getX() - mGLSurfaceView.mRenderer.buttonFireCue.Location.X, e.getY() - mGLSurfaceView.mRenderer.buttonFireCue.Location.Y)) < mGLSurfaceView.mRenderer.game.pots.get(4).Radious ? true : false;;
+
+
+				//			Boolean ditToPot1 = vector2dStatic.Length(new vector2d(e.getX() - mGLSurfaceView.mRenderer.game.pots.get(0).Location.X, e.getY() - mGLSurfaceView.mRenderer.game.pots.get(0).Location.Y)) < mGLSurfaceView.mRenderer.game.pots.get(0).Radious ? true : false;
+				//			Boolean ditToPot2 = vector2dStatic.Length(new vector2d(e.getX() - mGLSurfaceView.mRenderer.game.pots.get(1).Location.X, e.getY() - mGLSurfaceView.mRenderer.game.pots.get(1).Location.Y)) < mGLSurfaceView.mRenderer.game.pots.get(1).Radious ? true : false;;
+				//			Boolean ditToPot3 = vector2dStatic.Length(new vector2d(e.getX() - mGLSurfaceView.mRenderer.game.pots.get(2).Location.X, e.getY() - mGLSurfaceView.mRenderer.game.pots.get(2).Location.Y)) < mGLSurfaceView.mRenderer.game.pots.get(2).Radious ? true : false;;
+				//			Boolean ditToPot4 = vector2dStatic.Length(new vector2d(e.getX() - mGLSurfaceView.mRenderer.game.pots.get(3).Location.X, e.getY() - mGLSurfaceView.mRenderer.game.pots.get(3).Location.Y)) < mGLSurfaceView.mRenderer.game.pots.get(3).Radious ? true : false;;
+				//			Boolean ditToPot5 = vector2dStatic.Length(new vector2d(e.getX() - mGLSurfaceView.mRenderer.game.pots.get(4).Location.X, e.getY() - mGLSurfaceView.mRenderer.game.pots.get(4).Location.Y)) < mGLSurfaceView.mRenderer.game.pots.get(4).Radious ? true : false;;
+				//			Boolean ditToPot6 = vector2dStatic.Length(new vector2d(e.getX() - mGLSurfaceView.mRenderer.game.pots.get(5).Location.X, e.getY() - mGLSurfaceView.mRenderer.game.pots.get(5).Location.Y)) < mGLSurfaceView.mRenderer.game.pots.get(5).Radious ? true : false;;
+
+				if (ditTobuttonRotateStrongLeft)
+				{
+					//resetAllButtons();
+					mGLSurfaceView.mRenderer.buttonRotateStrongLeft.PressButton();
+					
+					//mGLSurfaceView.mRenderer.game.rotatePickReleaseLeft(rotateAngleFast);
+				}
+				else if (ditTobuttonRotateMediumLeft)
+				{
+					//resetAllButtons();
+					mGLSurfaceView.mRenderer.buttonRotateMediumLeft.PressButton();
+					
+					//mGLSurfaceView.mRenderer.game.rotatePickReleaseLeft(rotateAngleMedium);
+				}
+				else if (ditTobuttonRotateMediumRight)
+				{
+					//resetAllButtons();
+					mGLSurfaceView.mRenderer.buttonRotateMediumRight.PressButton();
+					
+					//mGLSurfaceView.mRenderer.game.rotatePickReleaseRight(rotateAngleMedium);
+				}
+				else if (ditTobuttonRotateStrongRight)
+				{
+					//resetAllButtons();
+					mGLSurfaceView.mRenderer.buttonRotateStrongRight.PressButton();
+					//mGLSurfaceView.mRenderer.game.rotatePickReleaseRight(rotateAngleFast);
+				}
+				else if (ditTobuttonFireCue)
+				{
+					//resetAllButtons();
+					mGLSurfaceView.mRenderer.buttonFireCue.PressButton();
+					//mGLSurfaceView.mRenderer.game.FireCue();
+				}
+			}
+		}
+		else if (e.getAction() == MotionEvent.ACTION_UP)
+		{
+			resetAllButtons();
+
+//			mGLSurfaceView.mRenderer.game.pick.X = mGLSurfaceView.mRenderer.game.bd.get(0).Location.X;
+//			mGLSurfaceView.mRenderer.game.pick.Y = mGLSurfaceView.mRenderer.game.bd.get(0).Location.Y;
+//			mGLSurfaceView.mRenderer.game.release.X = e.getX();
+//			mGLSurfaceView.mRenderer.game.release.Y = e.getY();
+//
+//			vector2d pickRelease = vector2dStatic.Sub(mGLSurfaceView.mRenderer.game.release, mGLSurfaceView.mRenderer.game.pick);
+//			pickRelease.Normal().Scale(100.0f);
+//
+//			mGLSurfaceView.mRenderer.game.release = vector2dStatic.Add(mGLSurfaceView.mRenderer.game.pick,pickRelease );
 
 		}
+
+		//
+		//				//pick-move-release touch selector
+		//				//vector2d touchLocation = new vector2d(-e.getX(), e.getY());
+		//				switch (e.getAction()) {
+		//
+		//				case MotionEvent.ACTION_DOWN:
+		//					//mGLSurfaceView.game.pick = new vector2d(e.getX(), e.getY());
+		//					//mGLSurfaceView.game.release = new vector2d(e.getX(), e.getY());
+		//
+		//					mGLSurfaceView.mRenderer.game.pick.X = e.getX();
+		//					mGLSurfaceView.mRenderer.game.pick.Y = e.getY();
+		//					mGLSurfaceView.mRenderer.game.release.X = e.getX();
+		//					mGLSurfaceView.mRenderer.game.release.Y = e.getY();
+		//
+		//					break;
+		//
+		//				case MotionEvent.ACTION_MOVE:
+		//					//mGLSurfaceView.game.release = new vector2d(e.getX(), e.getY());
+		//
+		//					mGLSurfaceView.mRenderer.game.pick.X = e.getX();
+		//					mGLSurfaceView.mRenderer.game.pick.Y = e.getY();
+		//					break;
+		//
+		//				case MotionEvent.ACTION_UP:
+		//					//mGLSurfaceView.mRenderer.game.release = new vector2d(e.getX(), e.getY());
+		//					mGLSurfaceView.mRenderer.game.pick.X = e.getX();
+		//					mGLSurfaceView.mRenderer.game.pick.Y = e.getY();
+		//
+		//					//mGLSurfaceView.mRenderer.game.FireCue();
+		//					break;
+		//				}
+
 		return true;
+	}
+
+	private void resetAllButtons() {
+		mGLSurfaceView.mRenderer.buttonRotateStrongLeft.ReleaseButton();
+		mGLSurfaceView.mRenderer.buttonRotateMediumLeft.ReleaseButton();
+		mGLSurfaceView.mRenderer.buttonRotateMediumRight.ReleaseButton();
+		mGLSurfaceView.mRenderer.buttonRotateStrongRight.ReleaseButton();
+		mGLSurfaceView.mRenderer.buttonFireCue.ReleaseButton();
 	}
 	//
 	//}

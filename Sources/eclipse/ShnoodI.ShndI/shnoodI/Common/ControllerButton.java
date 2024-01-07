@@ -1,0 +1,39 @@
+package shnoodI.Common;
+
+import android.util.EventLog.Event;
+
+public class ControllerButton {
+
+	public vector2d Location;
+	public float Radious;
+	public float Direction;
+	public int PressedColor;
+	public int ReleasedColor;
+	public Boolean IsPressed;
+	
+	public ControllerButton(vector2d Location, float Radious, int PressedColor, int ReleasedColor, float Direction)
+	{
+		this.Location = Location;
+		this.Radious = Radious;
+		this.PressedColor = PressedColor;
+		this.ReleasedColor = ReleasedColor;
+		this.Direction = Direction;
+		this.IsPressed = false;
+	}
+	
+	public void PressButton()
+	{
+		IsPressed = true;
+	}
+	
+	public void ReleaseButton()
+	{
+		IsPressed = false;
+	}
+	
+	public int getCurrentButtonColor()
+	{
+		if (IsPressed) return PressedColor;
+		else return ReleasedColor;
+	}
+}

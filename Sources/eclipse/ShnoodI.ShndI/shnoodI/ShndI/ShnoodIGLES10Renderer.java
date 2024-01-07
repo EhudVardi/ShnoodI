@@ -1,6 +1,5 @@
 package shnoodI.ShndI;
 
-import back.TexFont2;
 import codehead.cbfg.*;
 
 import java.io.IOException;
@@ -19,6 +18,8 @@ import shnoodI.Common.Collision;
 import shnoodI.Common.CollisionBallToBallReaction;
 import shnoodI.Common.CollisionTimeAndIndex;
 import shnoodI.Common.Constants;
+import shnoodI.Common.ControllerButton;
+import shnoodI.Common.ControllerRuler;
 import shnoodI.Common.GamePlayerTurn;
 import shnoodI.Common.GameState;
 import shnoodI.Common.Player;
@@ -43,8 +44,10 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 	private Quad qd;
 	private int texIDBallPlane;
 	private int texIDQuadPlane;
-	private float angle;
-	private Random rand;
+	private int texIDButtonArrowPlane;
+
+	//private float angle;
+	//private Random rand;
 
 
 	public ShnoodIGame game;
@@ -52,15 +55,27 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 	long LastRenderTimeStamp = 0;
 	Integer mtableColor = Color.rgb(5, 130, 2);
 
-
 	public int SurfaceWidth;
 	public int SurfaceHeight;
 
+//	buttonRotateStrongLeft
+//	buttonRotateStrongRight
+//	buttonRotateMediumLeft
+//	buttonRotateMediumRight
+//	buttonFireCue
+	public ControllerButton buttonRotateStrongLeft;
+	public ControllerButton buttonRotateStrongRight;
+	public ControllerButton buttonRotateMediumLeft;
+	public ControllerButton buttonRotateMediumRight;
+	public ControllerButton buttonFireCue;
+	public ControllerRuler rulerFireStrength;
+	
 	public ShnoodIGLES10Renderer(Context context)
 	{
 		mContext = context;
 		qd = new Quad();
-		angle = 180.0f;
+		
+		//angle = 180.0f;
 	}
 
 	public void onSurfaceCreated(GL10 gl, EGLConfig config) 
@@ -77,7 +92,7 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		fnt = new TexFont2(mContext,gl);
 
 		// Init RNG
-		rand = new Random();
+		//rand = new Random();
 
 
 		// Load font file from Assets
@@ -97,6 +112,9 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		//tex = TextureLoader.loadTexture(gl, mContext, R.drawable.ball_fractal);
 		texIDBallPlane = TextureLoader.loadTexture(gl, mContext, R.drawable.ball_white_highres_x10);
 		texIDQuadPlane = TextureLoader.loadTexture(gl, mContext, R.drawable.background_white);
+		texIDButtonArrowPlane = TextureLoader.loadTexture(gl, mContext, R.drawable.button_arrow);
+		
+		
 	}    
 
 	public void onDrawFrame(GL10 gl) 
@@ -134,6 +152,25 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		{
 			//error
 		}
+		
+		
+		double rotateAngleMedium = Math.PI / 1800;
+		double rotateAngleFast = Math.PI / 120;
+
+		if (buttonRotateStrongLeft.IsPressed) 
+			game.rotatePickReleaseRight(rotateAngleFast);
+		if (buttonRotateMediumLeft.IsPressed) 
+			game.rotatePickReleaseRight(rotateAngleMedium);
+		if (buttonRotateMediumRight.IsPressed) 
+			game.rotatePickReleaseLeft(rotateAngleMedium);
+		if (buttonRotateStrongRight.IsPressed) 
+			game.rotatePickReleaseLeft(rotateAngleFast);
+		if (buttonFireCue.IsPressed)
+		{
+			buttonFireCue.ReleaseButton();
+			game.FireCue();
+		}
+		
 
 	}
 
@@ -302,6 +339,71 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		}
 		
 
+
+		//draw game text
+		fnt.SetScale(1.0f);
+		String text = "I Love You Shani";
+		//fnt.SetCursor((int)bd.get(0).Location.X, game.maxY - (int)bd.get(0).Location.Y);
+		fnt.SetCursor((game.maxX - fnt.GetTextLength(text)) / 2, game.maxY - fnt.GetTextHeight() / 2);
+		fnt.SetPolyColor(1.0f, 0.0f, 0.0f);
+		fnt.Print(gl, text);
+		
+		//draw score board
+		Player[] players = game.turnQueue.getPlayersAsArray();
+		for (int i=0;i<players.length; i++)
+		{
+			String gameScoreText = players[i].getPlayerScoreText();
+			int color = players[i].Color;
+			fnt.SetCursor((game.maxX - fnt.GetTextLength(gameScoreText)) / 2 , game.maxY - (int)((float)fnt.GetTextHeight() * ((float)i+1.5f)));
+			fnt.SetPolyColor((float)Color.red(color) / 255.0f, 
+					 		 (float)Color.green(color) / 255.0f, 
+					 		 (float)Color.blue(color) / 255.0f);
+			fnt.Print(gl, gameScoreText);
+		}
+		
+		
+		
+		
+		//draw game controllers
+		DrawGLESButton(gl, buttonRotateStrongLeft);
+		DrawGLESButton(gl, buttonRotateStrongRight);
+		DrawGLESButton(gl, buttonRotateMediumLeft);
+		DrawGLESButton(gl, buttonRotateMediumRight);
+		DrawGLESButton(gl, buttonFireCue);
+
+		DrawGLESRuler(gl, rulerFireStrength);
+		
+//		String s1 = "<<";
+//		fnt.SetCursor((int)buttonRotateStrongLeft.Location.X, (int)buttonRotateStrongLeft.Location.Y);
+//		fnt.SetPolyColor(1.0f, 0.0f, 1.0f);
+//		fnt.SetScale(buttonRotateStrongLeft.Radious * 0.1f);
+//		fnt.Print(gl, s1);
+//		String s2 = "<";
+//		fnt.SetCursor((int)buttonRotateMediumLeft.Location.X, (int)buttonRotateMediumLeft.Location.Y);
+//		fnt.SetPolyColor(1.0f, 0.0f, 1.0f);
+//		fnt.SetScale(buttonRotateMediumLeft.Radious * 0.1f);
+//		fnt.Print(gl, s2);
+//		String s3 = ">";
+//		fnt.SetCursor((int)buttonRotateMediumRight.Location.X, (int)buttonRotateMediumRight.Location.Y);
+//		fnt.SetPolyColor(1.0f, 0.0f, 1.0f);
+//		fnt.SetScale(buttonRotateMediumRight.Radious * 0.1f);
+//		fnt.Print(gl, s3);
+//		String s4 = ">>";
+//		fnt.SetCursor((int)buttonRotateStrongRight.Location.X, (int)buttonRotateStrongRight.Location.Y);
+//		fnt.SetPolyColor(1.0f, 0.0f, 1.0f);
+//		fnt.SetScale(buttonRotateStrongRight.Radious * 0.1f);
+//		fnt.Print(gl, s4);
+//		String s5 = "O";
+//		fnt.SetCursor((int)buttonFireCue.Location.X, (int)buttonFireCue.Location.Y);
+//		fnt.SetPolyColor(1.0f, 0.0f, 1.0f);
+//		fnt.SetScale(buttonFireCue.Radious * 0.1f);
+//		fnt.Print(gl, s5);
+		
+		
+		
+		
+
+
 		//		float x1 = 0.0f;
 		//		float y1 = 0.0f;
 		//		gl.glLoadIdentity();
@@ -331,18 +433,6 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		//		gl.glColor4f(0.25f, 0.25f, 0.25f, 1.0f);
 		//		//gl.glRotatef(angle,0.0f,0.0f,1.f);
 		//		qd.draw(gl);
-
-
-		String text = "I Love You Shani";
-		//fnt.SetCursor((int)bd.get(0).Location.X, game.maxY - (int)bd.get(0).Location.Y);
-		fnt.SetCursor((game.maxX - fnt.GetTextLength(text)) / 2, game.maxY - fnt.GetTextHeight());
-		fnt.SetPolyColor(1.0f, 0.0f, 0.0f);
-		fnt.Print(gl, text);
-		
-		String gameScoreText = game.getGameScoreText();
-		fnt.SetCursor((game.maxX - fnt.GetTextLength(gameScoreText)) / 2, 0);
-		fnt.SetPolyColor(1.0f, 0.0f, 1.0f);
-		fnt.Print(gl, gameScoreText);
 		
 		//	      gl.glBindTexture(GL10.GL_TEXTURE_2D, tex);
 		//	        
@@ -405,6 +495,51 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		//	      fnt.SetPolyColor(rand.nextFloat(), rand.nextFloat(), rand.nextFloat());
 		//	      fnt.Print(gl, "W");
 
+	}
+
+	private void DrawGLESButton(GL10 gl, ControllerButton button) {
+		gl.glLoadIdentity();
+		gl.glBindTexture(GL10.GL_TEXTURE_2D, texIDButtonArrowPlane);
+		float x = (float)button.Location.X;
+		float y = (float)button.Location.Y;
+		float r = (float)button.Radious;
+		gl.glTranslatef(x, y, 0.0f);
+		
+		//gl.glScalef((float)p.Radious * 0.1f,(float)p.Radious * 0.1f,1.0f);
+		gl.glScalef(r * 0.1f,r * 0.1f,1.0f);
+		
+		int color = button.getCurrentButtonColor();
+		gl.glColor4f((float)Color.red(color) / 255.0f, 
+					 (float)Color.green(color) / 255.0f, 
+					 (float)Color.blue(color) / 255.0f,
+					 (float)Color.alpha(color) / 255.0f);
+		
+		gl.glRotatef(button.Direction / (float)Math.PI * 180f,0.0f,0.0f,1.f);
+		
+		qd.draw(gl);
+		
+	}
+	private void DrawGLESRuler(GL10 gl, ControllerRuler ruler) {
+		gl.glLoadIdentity();
+		gl.glBindTexture(GL10.GL_TEXTURE_2D, texIDButtonArrowPlane);
+		float r = (float)ruler.Position * (float)ruler.Length * 0.1f;
+		float x = (float)(ruler.Location.X + Math.cos(ruler.Direction) * r);
+		float y = (float)(ruler.Location.Y + Math.sin(ruler.Direction) * r);
+		gl.glTranslatef(x, y, 0.0f);
+		
+		//gl.glScalef((float)p.Radious * 0.1f,(float)p.Radious * 0.1f,1.0f);
+		gl.glScalef(1.0f,r * 0.1f,1.0f);
+		
+		int color = ruler.getCurrentRulerColor();
+		gl.glColor4f((float)Color.red(color) / 255.0f, 
+					 (float)Color.green(color) / 255.0f, 
+					 (float)Color.blue(color) / 255.0f,
+					 (float)Color.alpha(color) / 255.0f);
+		
+		gl.glRotatef((float)(ruler.Direction / Math.PI * 180f),0.0f,0.0f,1.f);
+		
+		qd.draw(gl);
+		
 	}
 
 	private void DrawGLESLine(GL10 gl, PointF wP1, PointF wP2, int wColor) {
@@ -472,8 +607,8 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		gl.glLoadIdentity();
 
 		// We're using an ortho view for now
-		//gl.glOrthof(0.0f, 320.0f, 480.0f, 0.0f, -1.0f, 100.0f);
-		gl.glOrthof(0.0f, (float)width, (float)height, 0.0f, -1.0f, 100.0f);
+		//gl.glOrthof(0.0f, (float)width, 0.0f, (float)height, -1.0f, 100.0f); //normal axis
+		gl.glOrthof(0.0f, (float)width, (float)height, 0.0f, -1.0f, 100.0f); //reversed y axis
 
 		// Select and reset the modelview matrix
 		gl.glMatrixMode(GL10.GL_MODELVIEW);
@@ -482,12 +617,43 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		this.SurfaceWidth = width;
 		this.SurfaceHeight = height;
 
-		InitGame();
+		
+		SetGameUI(width, height);
+		
+		
+	}
+
+	private void SetGameUI(int width, int height) {
+		
+		float tableWidthToSurfaceWidthRatio = 0.95f; //tableWidthToSurfaceWidthRatio
+		float tableHeightToSurfaceHeightRatio = 0.95f; //tableHeightToSurfaceHeightRatio
+		
+		float maxButtonRadious = (1f- tableHeightToSurfaceHeightRatio) *  height / 2f;
+		
+		vector2d buttonFireCueLocation =  new vector2d(tableWidthToSurfaceWidthRatio * width / 2 ,height - maxButtonRadious);
+		vector2d buttonRotateStrongLeftLocation =  new vector2d(tableWidthToSurfaceWidthRatio * width / 2 - maxButtonRadious * 7,height - maxButtonRadious);
+		vector2d buttonRotateMediumLeftLocation =  new vector2d(tableWidthToSurfaceWidthRatio * width / 2 - maxButtonRadious * 4.5,height - maxButtonRadious);
+		vector2d buttonRotateMediumRightLocation =  new vector2d(tableWidthToSurfaceWidthRatio * width / 2 + maxButtonRadious * 4.5,height - maxButtonRadious);
+		vector2d buttonRotateStrongRightLocation =  new vector2d(tableWidthToSurfaceWidthRatio * width / 2 + maxButtonRadious * 7,height - maxButtonRadious);
+		
+		buttonRotateStrongLeft = new ControllerButton(buttonRotateStrongLeftLocation, maxButtonRadious * 0.8f, Color.YELLOW, Color.DKGRAY, 0f);
+		buttonRotateMediumLeft = new ControllerButton(buttonRotateMediumLeftLocation, maxButtonRadious* 0.9f, Color.YELLOW, Color.DKGRAY, 0f);
+		buttonFireCue = new ControllerButton(buttonFireCueLocation, maxButtonRadious, Color.YELLOW, Color.DKGRAY, (float)Math.PI / 2f);
+		buttonRotateMediumRight = new ControllerButton(buttonRotateMediumRightLocation, maxButtonRadious* 0.9f, Color.YELLOW, Color.DKGRAY, (float)Math.PI);
+		buttonRotateStrongRight = new ControllerButton(buttonRotateStrongRightLocation, maxButtonRadious* 0.8f, Color.YELLOW, Color.DKGRAY, (float)Math.PI);
+		
+		
+		rulerFireStrength = new ControllerRuler(new vector2d(tableWidthToSurfaceWidthRatio * width,  tableHeightToSurfaceHeightRatio * height),  height * tableHeightToSurfaceHeightRatio, 0.5f, Color.WHITE, Color.BLACK, Math.PI / 2);
+		
+		
+		InitGame((int)((float)width * tableWidthToSurfaceWidthRatio), (int)((float)height * tableHeightToSurfaceHeightRatio));
+		
+		
 	}
 
 
 
-	public void InitGame()
+	public void InitGame(int width, int height)
 	{
 		double ballSize = 10;
 		Integer startHP = 100;
@@ -496,8 +662,8 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		game.friction = 0.01;
 		game.ballPeakHealth = startHP;
 		game.gameTime = 0;
-		game.maxX = this.SurfaceWidth;
-		game.maxY = this.SurfaceHeight;
+		game.maxX = width;
+		game.maxY = height;
 
 		game.currentCollision = new Collision();
 		double PotSize = (double)ballSize * 1.45f;
