@@ -73,6 +73,8 @@ public class ShnoodiGameControllerListener {
 		
 		
 		
+		
+		
 		gameControllers = new Vector<GameController>();
 		gameControllers.add(buttonRotateSlowLeft);
 		gameControllers.add(buttonRotateMediumLeft);
@@ -152,7 +154,7 @@ public class ShnoodiGameControllerListener {
 		if (buttonTableRectanlge.IsPressed) 
 		{
 			game.pick = new vector2d();
-			game.release = vector2d.Sub(lastTouchRealPoint, game.bd.get(0).Location).Normal().Scale(shnoodI.Common.Constants.cueSpeedHintLength);
+			game.release = vector2d.Sub(lastTouchRealPoint, game.balls.get(0).Location).Normal().Scale(shnoodI.Common.Constants.cueSpeedHintLength);
 		}
 
 	}

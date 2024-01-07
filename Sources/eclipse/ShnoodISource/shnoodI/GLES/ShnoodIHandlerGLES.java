@@ -8,6 +8,7 @@ import shnoodI.Common.vector2d;
 import shnoodI.Presentation.R;
 import android.content.Context;
 import android.graphics.Color;
+import android.opengl.GLU;
 
 public class ShnoodIHandlerGLES {
 	//drawables
@@ -69,11 +70,17 @@ public class ShnoodIHandlerGLES {
 		gl.glShadeModel(GL10.GL_SMOOTH);
 		gl.glDisable(GL10.GL_DEPTH_TEST);
 		gl.glEnable(GL10.GL_TEXTURE_2D);
-		gl.glEnable(GL10.GL_CULL_FACE);
+		
+		gl.glDisable(GL10.GL_CULL_FACE);
+		//gl.glEnable(GL10.GL_CULL_FACE);
+		gl.glFrontFace(GL10.GL_CW);
+		//gl.glCullFace(GL10.GL_CCW);
+		 
 	}    
 	public void initDrawableShapes() {
 		quad = new Quad();
 	}
+	
 	
 	
 	public void setViewOrthagonal(GL10 gl, int width, int height) {
@@ -86,11 +93,51 @@ public class ShnoodIHandlerGLES {
 		// We're using an ortho view for now
 		gl.glOrthof(0.0f, (float)width, 0.0f, (float)height, -1.0f, 100.0f); //normal axis
 		//gl.glOrthof(0.0f, (float)width, (float)height, 0.0f, -1.0f, 100.0f); //reversed y axis
-
+		//gl.glOrthof(-1, 1, -1 / ratio, 1 / ratio, 0.01f, 100.0f);
+		
 		// Select and reset the modelview matrix
 		gl.glMatrixMode(GL10.GL_MODELVIEW);
 		gl.glLoadIdentity();
+
 	}
+
+	public void setViewPerspective(GL10 gl, int width, int height) {
+		gl.glMatrixMode(GL10.GL_PROJECTION);
+	    float size = .01f * (float) Math.tan(Math.toRadians(45.0) / 2); 
+	    float ratio = width / height;
+
+	    // perspective:
+	    gl.glFrustumf(-size, size, -size / ratio, size / ratio, -100f, 0.01f);
+	    
+	    gl.glViewport(0, 0, (int) width, (int) height);
+	    gl.glMatrixMode(GL10.GL_MODELVIEW);
+	    gl.glEnable(GL10.GL_DEPTH_TEST);
+	}
+	
+
+	/* Sets the projection to the ortho matrix */
+	public void gluOrtho2D(GL10 gl, int width, int height){
+		GLU.gluOrtho2D( gl, 0, width, 0, height );
+	}
+
+
+	/* Sets the projection to the perspective matrix */
+	public void gluPerspective(GL10 gl, int width, int height, float near, float far){
+		GLU.gluPerspective( gl, 67, width / height, near, far );
+	}
+
+	/* Sets the projection to the model view matrix */
+	public void gluLookAt(GL10 gl, 
+			float positionX, float positionY, float positionZ,
+			float zentrumX, float zentrumY, float zentrumZ,
+			float upX, float upY, float upZ ){
+
+		gl.glMatrixMode( GL10.GL_MODELVIEW );
+		gl.glLoadIdentity();
+		GLU.gluLookAt( gl,positionX, positionY, positionZ, zentrumX, zentrumY, zentrumZ, upX, upY, upZ );
+	}
+	
+	
 	
 	
 	
@@ -105,6 +152,7 @@ public class ShnoodIHandlerGLES {
 		gl.glLoadIdentity();
 	}
 
+	
 	
 	public void drawGLESText(GL10 gl, String text, float scale, int x, int y, int color) {
 

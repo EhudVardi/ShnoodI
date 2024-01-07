@@ -3,17 +3,24 @@ package shnoodI.Common;
 
 public class Constants
 {
-    /* The maximum distance two balls can be apart and still be considered colliding */
+	/* a nano (10e-9) scale unit */
     public static double NANO_EPSILON = 0.000000001;
-    /* The amount of delay between frames */
+    
+    /* used for The maximum distance two balls can be apart and still be considered colliding */
     public static double EPSILON = NANO_EPSILON * 1.0;
     
-    /* The amount of delay between frames */
+    /* a single cue shot rotation level */
     public static double rotateAngleSlow = Math.PI / 40000;
     public static double rotateAngleMedium = Math.PI / 2000;
     public static double rotateAngleFast = Math.PI / 100;
     
+    
+    /* table to ball constant friction */
+    public static final double friction = 0.027;
+	
+    /* table to ball constant friction */
     public static float cueSpeedHintLength = 80f;
     
+    /* table to ball constant friction */
     public static double maxCueHitSpeed = 40f;
 }
