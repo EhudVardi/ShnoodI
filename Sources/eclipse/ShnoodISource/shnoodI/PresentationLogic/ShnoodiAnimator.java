@@ -92,8 +92,15 @@ public class ShnoodiAnimator implements IPlaySound{
 		
 	}
 
+	public void gameTouchInput(MotionEvent e) {
+		
+		lastTouchRealPoint = new vector2d(e.getX(), this.gameRenderer.SurfaceSize.Y - e.getY());
+		touchInput(e);
+	}
 
 
+	
+	
 	//game input listener
 
 	public GameControllerButton buttonRotateSlowLeft;
@@ -169,11 +176,6 @@ public class ShnoodiAnimator implements IPlaySound{
 	
 	
 	
-	public void gameTouchInput(MotionEvent e) {
-		
-		lastTouchRealPoint = new vector2d(e.getX(), this.gameRenderer.SurfaceSize.Y - e.getY());
-		touchInput(e);
-	}
 
 	
 	private void touchInput(MotionEvent e) {
