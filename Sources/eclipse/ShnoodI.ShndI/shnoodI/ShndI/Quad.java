@@ -13,15 +13,16 @@ import javax.microedition.khronos.opengles.GL10;
 public class Quad {
 	// Our vertices.
 	private float vertices[] = {
-		        -10.0f,  -10.0f, 0.0f,  // 0, Top Left
-		        -10.0f,   10.0f, 0.0f,  // 1, Bottom Left
-		         10.0f,    10.0f, 0.0f,  // 2, Bottom Right
-		         10.0f,   -10.0f, 0.0f,  // 3, Top Right
-		};
+			10.0f,   -10.0f, 0.0f,  // 3, Right Bottom 
+			10.0f,    10.0f, 0.0f,  // 2, Right Top
+
+			-10.0f,   10.0f, 0.0f,  // 1, Left Top
+			-10.0f,  -10.0f, 0.0f,  // 0, Left Bottom
+	};
 
 	// The order we like to connect them.
 	private short[] indices = { 0, 1, 2, 0, 2, 3 };
-	
+
 	// tex coords
 	private float[] uvs = {0,0, 0,1, 1,1, 1,0};
 
@@ -30,10 +31,10 @@ public class Quad {
 
 	// Our index buffer.
 	private ShortBuffer indexBuffer;
-	
+
 	// Texture buffer
 	private FloatBuffer texBuffer; 
-	
+
 	public Quad() {
 		// a float is 4 bytes, therefore we multiply the number if
 		// vertices with 4.
@@ -50,36 +51,36 @@ public class Quad {
 		indexBuffer = ibb.asShortBuffer();
 		indexBuffer.put(indices);
 		indexBuffer.position(0);
-		
+
 		// Texture buffer
-        ByteBuffer tbb = ByteBuffer.allocateDirect(4 * 2 * 4);
-        tbb.order(ByteOrder.nativeOrder());
-        texBuffer = tbb.asFloatBuffer();
-        texBuffer.put(uvs);
-        texBuffer.position(0);
-        
+		ByteBuffer tbb = ByteBuffer.allocateDirect(4 * 2 * 4);
+		tbb.order(ByteOrder.nativeOrder());
+		texBuffer = tbb.asFloatBuffer();
+		texBuffer.put(uvs);
+		texBuffer.position(0);
+
 	}
-	
+
 	public void draw(GL10 gl) 
 	{
-	 gl.glDisable(GL10.GL_DEPTH_TEST);
-	 
-	 gl.glEnableClientState(GL10.GL_VERTEX_ARRAY);
-	 gl.glVertexPointer(3, GL10.GL_FLOAT, 0, vertexBuffer);
+		gl.glDisable(GL10.GL_DEPTH_TEST);
 
- 	 // Enable texturing
-     gl.glEnable(GL10.GL_TEXTURE_2D);
-     gl.glEnableClientState(GL10.GL_TEXTURE_COORD_ARRAY);
-     gl.glActiveTexture(GL10.GL_TEXTURE0);
-     gl.glTexCoordPointer(2, GL10.GL_FLOAT, 0, texBuffer);
-        
-     gl.glEnable(GL10.GL_BLEND);
-     gl.glBlendFunc(GL10.GL_SRC_ALPHA, GL10.GL_ONE_MINUS_SRC_ALPHA);
-        
-	 gl.glDrawElements(GL10.GL_TRIANGLES, indices.length, GL10.GL_UNSIGNED_SHORT, indexBuffer);
+		gl.glEnableClientState(GL10.GL_VERTEX_ARRAY);
+		gl.glVertexPointer(3, GL10.GL_FLOAT, 0, vertexBuffer);
 
-	 // Disable the vertex buffer.
-	 gl.glDisableClientState(GL10.GL_VERTEX_ARRAY);
+		// Enable texturing
+		gl.glEnable(GL10.GL_TEXTURE_2D);
+		gl.glEnableClientState(GL10.GL_TEXTURE_COORD_ARRAY);
+		gl.glActiveTexture(GL10.GL_TEXTURE0);
+		gl.glTexCoordPointer(2, GL10.GL_FLOAT, 0, texBuffer);
+
+		gl.glEnable(GL10.GL_BLEND);
+		gl.glBlendFunc(GL10.GL_SRC_ALPHA, GL10.GL_ONE_MINUS_SRC_ALPHA);
+
+		gl.glDrawElements(GL10.GL_TRIANGLES, indices.length, GL10.GL_UNSIGNED_SHORT, indexBuffer);
+
+		// Disable the vertex buffer.
+		gl.glDisableClientState(GL10.GL_VERTEX_ARRAY);
 	}
 
 }
