@@ -21,7 +21,12 @@ public class GameControllerRuler extends GameController{
 		
 	}
 
-
+	public void ReleaseButton()
+	{
+		super.ReleaseButton();
+		this.Position = (float)shnoodI.Common.Constants.NANO_EPSILON;
+	}
+	
 	public int getCurrentRulerColor()
 	{
 		//get average color

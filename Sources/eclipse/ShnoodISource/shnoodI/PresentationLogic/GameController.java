@@ -36,13 +36,22 @@ public class GameController {
 		IsPressed = false;
 	}
 	
+	public Boolean isButtonPressTimeOverMinimum()
+	{
+		//if pressed the button for "pressMinimunTime" nano seconds
+		return (System.nanoTime() - this.MomentTimeStamp > this.pressMinimunTime);
+	}
+	
 	public int getCurrentButtonColor()
 	{
 		if (IsPressed) return PressedColor;
 		else return ReleasedColor;
 	}
 	
+	
 	public void draw() { }
+	
+	
 	
 	
 }
