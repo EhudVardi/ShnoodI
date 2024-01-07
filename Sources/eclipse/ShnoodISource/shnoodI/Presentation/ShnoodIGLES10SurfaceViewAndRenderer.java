@@ -70,8 +70,8 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implement
 	public GameControllerRuler rulerFireStrength;
 
 
-	float twtswr = 0.90f; //tableWidthToSurfaceWidthRatio
-	float thtshr = 0.93f; //tableHeightToSurfaceHeightRatio
+	float twtswr = 0.93f; //tableWidthToSurfaceWidthRatio
+	float thtshr = 0.90f; //tableHeightToSurfaceHeightRatio
 
 	ShnoodISoundPoolHandler SoundHandler;
 	
