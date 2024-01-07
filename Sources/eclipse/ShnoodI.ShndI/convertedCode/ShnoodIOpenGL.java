@@ -6,7 +6,6 @@ import java.nio.FloatBuffer;
 import java.util.List;
 import java.util.Vector;
 
-import javax.microedition.khronos.opengles.GL;
 import javax.microedition.khronos.opengles.GL10;
 
 import shnoodI.Common.Ball;
@@ -15,12 +14,8 @@ import shnoodI.Common.Pot;
 import shnoodI.Common.Wall;
 import shnoodI.Common.vector2d;
 import shnoodI.Logic.ShnoodIGame;
-
 import android.graphics.Color;
 import android.graphics.PointF;
-import android.opengl.GLES20;
-import android.opengl.GLU;
-import android.opengl.GLUtils;
 
 public class ShnoodIOpenGL {
 	

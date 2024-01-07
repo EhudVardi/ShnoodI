@@ -1,5 +1,6 @@
 package shnoodI.Common;
 
+
 public class Collision
 {
 	public int closestHitBallIndex, hitWithBallWallWalltip, targetIndex;
