@@ -253,39 +253,6 @@ public class vector2d
         return this;
     }
 
-    
-    /** returns the Costheta of the dot product of the vectors
-    * @param v1
-    * @param v2
-    * @param angle
-    * @return
-    */
-   public static double Costheta(vector2d v1, vector2d v2)
-   {
-	   return Dot(v1,v2) / (v1.Length() * v2.Length());
-   }
-   /**
-    * returns the Costheta of the dot product of the vectors
-    * @param angle
-    * @return
-    */
-   public double Costheta(vector2d v)
-   {
-	   return Dot(this,v) / (this.Length() * v.Length());
-   }
-
-   
-   public static Boolean vectorInRectangle(vector2d v, vector2d rectLocation, vector2d rectSize)
-   {
-	   return v.X > rectLocation.X && v.X < rectSize.X && v.Y > rectLocation.Y && v.Y < rectSize.Y;
-   }
-   public Boolean vectorInRectangle(vector2d rectLocation, vector2d rectSize)
-   {
-	   return this.X > rectLocation.X && this.X < rectSize.X && this.Y > rectLocation.Y && this.Y < rectSize.Y;
-   }
-
-   
-   
     /**
      * get a pointF object, from this vector
      * @return

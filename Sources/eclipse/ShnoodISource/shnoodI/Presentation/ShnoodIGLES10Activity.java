@@ -11,7 +11,7 @@ import android.os.Bundle;
 import android.view.Window;
 import android.view.WindowManager;
 
-public class ShnoodIGLES10Activity extends ShnoodIActivity 
+public class ShnoodIGLES10Activity extends Activity 
 {
 	private ShnoodIGLES10SurfaceViewAndRenderer mSurfaceViewAndRenderer;
 //	private Bundle mSavedInstanceState;
@@ -19,7 +19,7 @@ public class ShnoodIGLES10Activity extends ShnoodIActivity
 	public void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
 
-		//SetFullScreenMode();
+		SetFullScreenMode();
 
 		ShnoodiOptions options = new ShnoodiOptions();
 		options.ReadOptions(this);
@@ -64,11 +64,23 @@ public class ShnoodIGLES10Activity extends ShnoodIActivity
 	}
 
 	
+	private void SetFullScreenMode() {
+		this.requestWindowFeature(Window.FEATURE_NO_TITLE);
+		getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN);
+	}
+
+	private void SetWindowMode() {
+		this.requestWindowFeature(Window.FEATURE_CUSTOM_TITLE);
+		getWindow().setFlags(WindowManager.LayoutParams.FLAG_FORCE_NOT_FULLSCREEN, WindowManager.LayoutParams.FLAG_FORCE_NOT_FULLSCREEN);
+	}
+
+
 	private void GoToInGameMenu() {
-		Intent InGameMenuIntent = new Intent(ShnoodIGLES10Activity.this,shnoodI.Presentation.ShnoodIMenuActivity.class);
+		Intent InGameMenuIntent = new Intent(ShnoodIGLES10Activity.this,shnoodI.Menu.ShnoodIMenuActivity.class);
 		InGameMenuIntent.putExtra("isInGameMenu", true);
 		InGameMenuIntent.addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP);
 		startActivity(InGameMenuIntent);
+
 	}
 
 
