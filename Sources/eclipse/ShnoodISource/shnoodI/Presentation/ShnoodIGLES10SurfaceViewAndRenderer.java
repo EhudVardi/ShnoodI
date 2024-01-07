@@ -378,7 +378,7 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implement
 	}
 	public void initTextures(GL10 gl) {
 		// Load texture for backgroud quad
-		texIDBallPlane = TextureLoader.loadTexture(gl, mContext, R.drawable.ball_white_highres_x10_full_radious);
+		texIDBallPlane = TextureLoader.loadTexture(gl, mContext, R.drawable.ball_white_highres_x10);
 		texIDHollowThickerBallPlane = TextureLoader.loadTexture(gl, mContext, R.drawable.ball_hollow_white_highres_x10_thicker_ring);
 		texIDHollowEvenThickerBallPlane = TextureLoader.loadTexture(gl, mContext, R.drawable.ball_hollow_white_highres_x10_even_thicker_ring);
 		texIDQuadPlane = TextureLoader.loadTexture(gl, mContext, R.drawable.background_white);
@@ -794,7 +794,7 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implement
 		
 		float x = (float) ((p1.X + p2.X) /  2f);
 		float y = (float) ((p1.Y + p2.Y) /  2f);
-		float angle = (float)Math.atan2(p1.Y - p2.Y, p1.X - p2.X);// * 180.0f / (float)Math.PI; //angle is in degree ?!  i expected it to be in radians;
+		float angle = (float)Math.atan2(p1.Y - p2.Y, p1.X - p2.X); //note: Math.atan2() produces angle in degrees!  i expected it to be in radians;
 		float lineLength = (float)Math.sqrt(Math.pow(p1.X - p2.X, 2) + Math.pow(p1.Y - p2.Y, 2));
 		
 		DrawGLESQuad(gl, x, y, angle, color, lineLength, width, texIDQuadPlane);
