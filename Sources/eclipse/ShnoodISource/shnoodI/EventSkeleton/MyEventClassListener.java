@@ -1,4 +1,4 @@
-package shnoodI.Events;
+package shnoodI.EventSkeleton;
 
 import java.util.EventObject;
 

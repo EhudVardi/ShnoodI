@@ -1,3 +1,4 @@
+package shnoodI.EventSkeleton;
 //How To Create Your Own Events In Java
 //By castever	
 //
@@ -21,17 +22,8 @@
 
 
 
+//The event class will extend java.util.EventObject like this: -> MyEventClass
 
-//The event class will extend java.util.EventObject like this: 
-
-package shnoodI.Events;
-
-public class MyEventClass extends java.util.EventObject {
-	//here's the constructor
-	public MyEventClass(Object source) {
-		super(source);
-	}
-}
 
 //The interface will look something like this:  ->MyEventClassListener
 
