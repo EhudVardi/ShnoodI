@@ -17,10 +17,10 @@ public class GameControllerRuler extends GameController {
 	public float Position; //0.0-1.0
 	
 	
-	public GameControllerRuler(Texture Texture, vector2d Location, float Direction, int PressedColor, int ReleasedColor, long pressMinimunTime, 
+	public GameControllerRuler(GameController parentController, Texture Texture, vector2d Location, float Direction, Boolean isInteractive, int PressedColor, int ReleasedColor, long pressMinimunTime, 
 			float Length, float Width)
 	{
-		super(Texture, Location, Direction, PressedColor, ReleasedColor, pressMinimunTime);
+		super(parentController, Texture, Location, Direction, isInteractive, PressedColor, ReleasedColor, pressMinimunTime);
 		
 		this.Length = Length;
 		this.Width = Width;
@@ -28,7 +28,7 @@ public class GameControllerRuler extends GameController {
 		
 	}
 
-	private void resetRuler() {
+	public void resetRuler() {
 		this.Position = (float)shnoodI.Common.Constants.NANO_EPSILON;
 	}
 
@@ -36,7 +36,7 @@ public class GameControllerRuler extends GameController {
 	public void ReleaseButton() {
 		super.ReleaseButton();
 		
-		resetRuler();
+		//resetRuler();
 	}
 	
 	

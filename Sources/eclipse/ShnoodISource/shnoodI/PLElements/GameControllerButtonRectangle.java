@@ -15,11 +15,11 @@ public class GameControllerButtonRectangle extends GameControllerButton  impleme
 	public vector2d Size;
 	
 	
-	public GameControllerButtonRectangle(Texture Texture, vector2d Location, float Direction, int PressedColor, int ReleasedColor, long pressMinimunTime, 
+	public GameControllerButtonRectangle(GameController parentController, Texture Texture, vector2d Location, float Direction, Boolean isInteractive, int PressedColor, int ReleasedColor, long pressMinimunTime, 
 			float Radious, 
 			vector2d Size)
 	{
-		super(Texture, Location, Direction, PressedColor, ReleasedColor, pressMinimunTime, Radious);
+		super(parentController, Texture, Location, Direction, isInteractive, PressedColor, ReleasedColor, pressMinimunTime, Radious);
 		this.Size = Size;
 	}
 	

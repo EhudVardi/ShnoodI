@@ -66,7 +66,7 @@ public class ShnoodiAnimator implements IEventListenerPlaySound{
 		}
 		
 		Vector<IDrawMyself> mainButton = new Vector<IDrawMyself>();
-		mainButton.add(gameControllerInputListener.buttonMainButton);
+		mainButton.add(gameControllerInputListener.buttonMainMenuButton);
 		
 		gameRenderer.addControllersToLayers(gameDrawableControls, menuDrawableControls, mainButton);
 

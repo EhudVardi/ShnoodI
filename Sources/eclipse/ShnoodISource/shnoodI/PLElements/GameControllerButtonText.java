@@ -10,16 +10,16 @@ import shnoodI.GLES.Texture;
 import shnoodI.Interfaces.ITouchInput;
 
 
-public class GameControllerButtonText extends GameControllerButton implements ITouchInput{
+public class GameControllerButtonText extends GameControllerButton{
 
 	public String Text;
 	
 	ShnoodIHandlerGLES GLESHandler;
 	
-	public GameControllerButtonText(Texture Texture, vector2d Location, float Direction, int PressedColor, int ReleasedColor, long pressMinimunTime, 
+	public GameControllerButtonText(GameController parentController, Texture Texture, vector2d Location, float Direction, Boolean isInteractive, int PressedColor, int ReleasedColor, long pressMinimunTime, 
 			float Radious, String Text, ShnoodIHandlerGLES GLESHandler)
 	{
-		super(Texture, Location, Direction, PressedColor, ReleasedColor, pressMinimunTime, Radious);
+		super(parentController, Texture, Location, Direction, isInteractive, PressedColor, ReleasedColor, pressMinimunTime, Radious);
 		
 		this.Text = Text;
 		this.GLESHandler = GLESHandler;
@@ -41,20 +41,6 @@ public class GameControllerButtonText extends GameControllerButton implements IT
 		}
 	}
 	
-//	public void touchInput(MotionEvent e, vector2d lastTouchRealPoint) {
-//		
-//		if (this.isPointIncontrollerRange(lastTouchRealPoint) != null)
-//		{
-//			if (e.getAction() == MotionEvent.ACTION_DOWN || e.getAction() == MotionEvent.ACTION_MOVE)
-//			{
-//				this.PressButton();
-//			}
-//			else if (e.getAction() == MotionEvent.ACTION_UP)
-//			{
-//				this.ReleaseButton();
-//			}
-//		}
-//	}
 
 	public void draw(GL10 gl, ShnoodIHandlerGLES GLESHandler) 
 	{ 

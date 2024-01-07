@@ -15,10 +15,10 @@ public class GameControllerButton extends GameController implements IDrawMyself,
 	public float Radious;
 	
 	
-	public GameControllerButton(Texture Texture, vector2d Location, float Direction, int PressedColor, int ReleasedColor, long pressMinimunTimeInSeconds, 
+	public GameControllerButton(GameController parentController, Texture Texture, vector2d Location, float Direction, Boolean isInteractive, int PressedColor, int ReleasedColor, long pressMinimunTimeInSeconds, 
 			float Radious)
 	{
-		super(Texture, Location, Direction, PressedColor, ReleasedColor, (long)((double)pressMinimunTimeInSeconds / shnoodI.Common.Constants.NANO_EPSILON));
+		super(parentController ,Texture, Location, Direction, isInteractive, PressedColor, ReleasedColor, (long)((double)pressMinimunTimeInSeconds / shnoodI.Common.Constants.NANO_EPSILON));
 		
 		this.Radious = Radious;
 	}

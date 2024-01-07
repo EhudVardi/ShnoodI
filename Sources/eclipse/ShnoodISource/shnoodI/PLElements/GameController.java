@@ -19,32 +19,43 @@ import shnoodI.Interfaces.ITouchInput;
 import android.view.MotionEvent;
 import android.widget.Button;
 
-public class GameController implements IDrawMyself, ITouchInput{
+public class GameController extends UIElementNode implements IDrawMyself, ITouchInput{
 	
 	//public ShnoodIHandlerGLES GLESHandler;
 	
 	public vector2d Location;
 	public float Direction;
+	
+	public Boolean isInteractive;
 	public Boolean IsPressed;
 	public int PressedColor;
 	public int ReleasedColor;
+	
 	public long pressMinimunTime;
 	public long MomentTimeStamp;
+	
 	public Texture Texture;
 	
 	public vector2d lastTouchPointAtNormalAxisAlign;
 	
-	public GameController(Texture Texture, vector2d Location, float Direction, int PressedColor, int ReleasedColor, long pressMinimunTime)
+	public GameController(GameController parentController, Texture Texture, vector2d Location, float Direction, Boolean isInteractive, int PressedColor, int ReleasedColor, long pressMinimunTime)
 	{
+		super(parentController);
+		
 		this.Location = Location;
 		this.Direction = Direction;
+		
+		this.isInteractive = isInteractive;
+		this.IsPressed = false;
+		
 		this.PressedColor = PressedColor;
 		this.ReleasedColor = ReleasedColor;
-		this.pressMinimunTime = pressMinimunTime;
 		
-		this.IsPressed = false;
+		this.pressMinimunTime = pressMinimunTime;
 		this.MomentTimeStamp = 0;
+		
 		this.Texture = Texture;
+		
 		lastTouchPointAtNormalAxisAlign = new vector2d();
 	}
 	
@@ -79,16 +90,13 @@ public class GameController implements IDrawMyself, ITouchInput{
 		return null;
 	}
 	
-	public void draw(GL10 gl, ShnoodIHandlerGLES GLESHandler) {
-
-	}
 	
-
 	public synchronized vector2d touchInput(MotionEvent e, vector2d touchPointAtNormalAxisAlign) {
 		
 		lastTouchPointAtNormalAxisAlign = touchPointAtNormalAxisAlign;
 		
 		vector2d isPointInControllerRange = isPointIncontrollerRange(touchPointAtNormalAxisAlign);
+		
 		
 		if (e.getAction() == MotionEvent.ACTION_DOWN || e.getAction() == MotionEvent.ACTION_MOVE)
 		{

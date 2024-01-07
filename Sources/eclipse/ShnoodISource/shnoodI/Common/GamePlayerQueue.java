@@ -4,7 +4,7 @@ import java.util.Iterator;
 import java.util.Queue;
 
 
-public class GamePlayerQueue 
+public class GamePlayerQueue
 {
     public Queue<Player> turn;
 
