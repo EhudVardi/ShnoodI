@@ -35,4 +35,12 @@ public class GameControllerRuler extends GameController{
 						 (int)(((float)Color.blue(PressedColor) * Position + (float)Color.blue(ReleasedColor) * (1f- Position)))
 						);
 	}
+	
+	
+	public Boolean isPointIncontrollerRange()
+	{
+		return false;
+	}
+	
+	
 }

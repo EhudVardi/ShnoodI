@@ -16,5 +16,11 @@ public class GameControllerButtonRectangle extends GameControllerButton{
 		
 	}
 	
+	public Boolean isPointIncontrollerRange()
+	{
+		return false;
+	}
+	
+	
 	public void draw() { }
 }

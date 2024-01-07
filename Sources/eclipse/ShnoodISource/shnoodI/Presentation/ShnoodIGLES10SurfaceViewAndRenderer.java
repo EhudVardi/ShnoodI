@@ -273,13 +273,13 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implement
 			vector2d ditTobuttonRotateMediumRight = inCircleButtonRange(Ct, buttonRotateMediumRight);
 			vector2d ditTobuttonRotateStrongRight = inCircleButtonRange(Ct, buttonRotateStrongRight);
 
-			double inRulerRange = InRulerRange(Ct, rulerFireStrength);
+			double inRulerRange = InRulerRange(Ct, rulerFireStrength).X;
 
 			
 			//vector2d location = new vector2d(game.gameViewBounds.left, game.gameViewBounds.top);
 			//vector2d size = new vector2d(game.gameViewBounds.width(), game.gameViewBounds.height());
 			
-			vector2d inGameTableRange = inTableRectangleRange(Ct, new vector2d(game.bd.get(0).Location), buttonTableRectanlge);
+			vector2d inGameTableRange = inRectangleButtonRange(Ct, new vector2d(game.bd.get(0).Location), buttonTableRectanlge);
 
 
 			if (e.getAction() == MotionEvent.ACTION_DOWN || e.getAction() == MotionEvent.ACTION_MOVE)
@@ -752,37 +752,38 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implement
 
 	
 	private vector2d inCircleButtonRange(vector2d Ct, GameControllerButton button) {
-		return button.inCircleRange(Ct, button.Location, button.Radious);
+		return GameController.inCircleRange(Ct, button.Location, button.Radious);
 	}
 
-	private double InRulerRange(vector2d Ct, GameControllerRuler ruler) {
+	private vector2d InRulerRange(vector2d Ct, GameControllerRuler ruler) {
 		vector2d P1 = ruler.Location; 
 		vector2d P2 = new vector2d(ruler.Location.X +  ruler.Length * Math.cos(ruler.Direction), ruler.Location.Y +  ruler.Length * Math.sin(ruler.Direction));
-		return ruler.inSegmentRange(Ct, P1, P2, ruler.Width);
+		return new vector2d(GameController.inSegmentRange(Ct, P1, P2, ruler.Width), 0f);
 	}
 
-	private double inTextButtonRange(vector2d Ct, GameControllerButton button, float textNormalScaleHeight, float textNormalScaleLength) {
+	private vector2d inTextButtonRange(vector2d Ct, GameControllerButton button, float textNormalScaleHeight, float textNormalScaleLength) {
 
-		return button.inSegmentRange(Ct, new vector2d(button.Location.X, button.Location.Y + textNormalScaleHeight / 2f * button.Radious) , new vector2d(button.Location.X + textNormalScaleLength, button.Location.Y + textNormalScaleHeight / 2f), textNormalScaleHeight / 2f);
+		return new vector2d(GameController.inSegmentRange(Ct, new vector2d(button.Location.X, button.Location.Y + textNormalScaleHeight / 2f * button.Radious) , new vector2d(button.Location.X + textNormalScaleLength, button.Location.Y + textNormalScaleHeight / 2f), textNormalScaleHeight / 2f), 0f);
 
 	}
 
 	
-	private vector2d inTableRectangleRange(vector2d Ct, vector2d cueLocation, GameControllerButtonRectangle button) {
+	private vector2d inRectangleButtonRange(vector2d Ct, vector2d cueLocation, GameControllerButtonRectangle button) {
 		
 		vector2d tableButtomLeft = new vector2d(button.Location);
 		vector2d tableTopRight = new vector2d(button.Location).Add(button.Size);
 
-		if (vector2d.vectorInRectangle(Ct, tableButtomLeft, tableTopRight))
+		if (GameController.inRectabgleRange(Ct, cueLocation, tableButtomLeft, tableTopRight))
 		{
-			return vector2d.Sub(Ct, cueLocation.Add(button.Location));
+			return vector2d.Sub(Ct, cueLocation.Add(tableButtomLeft));
 		}
 		else
 		{
 			return null;
 		}
-		
 	}
+
+	
 
 	
 

@@ -15,5 +15,11 @@ public class GameControllerButtonText extends GameControllerButton{
 		this.Text = Text;
 	}
 	
+	public Boolean isPointIncontrollerRange()
+	{
+		return false;
+	}
+	
+	
 	public void draw() { }
 }
