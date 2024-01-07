@@ -1,6 +1,5 @@
 package shnoodI.Logic;
 
-import java.io.Serializable;
 import java.util.Vector;
 
 import shnoodI.Common.Ball;
@@ -19,10 +18,7 @@ import shnoodI.Common.vector2d;
 import android.graphics.Rect;
 
 
-public class ShnoodIGame implements Serializable{
-
-	/* unique id so the state of the game can be saved and restored */
-	private static final long serialVersionUID = 1L;
+public class ShnoodIGame{
 
 	/* A List of the balls */
 	public Vector<Ball> bd;
@@ -125,7 +121,7 @@ public class ShnoodIGame implements Serializable{
 
 
 
-	private void DoGameSound(ShnoodiOptions options) {
+	public void DoGameSound(ShnoodiOptions options) {
 		if (options.SoundsVolume > 0)
 		{
 			if (currentCollision.closestHitBallIndex != -1)
@@ -184,7 +180,7 @@ public class ShnoodIGame implements Serializable{
 
 	
 	
-	private void DoGameLogic()
+	public void DoGameLogic()
 	{
 		//logic -> health loss in case of a collision
 		Collision col = this.currentCollision;
@@ -258,7 +254,7 @@ public class ShnoodIGame implements Serializable{
 
 	
 	
-	private void UpdateBallPhysicsByTTC()
+	public void UpdateBallPhysicsByTTC()
 	{
 		MoveGameByTime(this.currentCollision.TTC);
 
@@ -268,7 +264,7 @@ public class ShnoodIGame implements Serializable{
 	}
 
 
-	private void MoveGameByTime(double time) {
+	public void MoveGameByTime(double time) {
 		for (Integer i = 0; i < bd.size(); i++)
 		{
 			//do move
@@ -281,7 +277,7 @@ public class ShnoodIGame implements Serializable{
 		}
 	}
 	
-	private void DoCollisionReaction(Collision collision) {
+	public void DoCollisionReaction(Collision collision) {
 		if (collision.closestHitBallIndex != -1)
 		{
 			Ball b1 = bd.get(collision.closestHitBallIndex);
@@ -307,7 +303,7 @@ public class ShnoodIGame implements Serializable{
 		}
 	}
 	
-	private void AddFriction() {
+	public void AddFriction() {
 		for (Integer i = 0; i < bd.size(); i++)
 		{
 			//add friction
@@ -330,7 +326,7 @@ public class ShnoodIGame implements Serializable{
 	
 	
 	
-	private Collision CheckForCollisionAndGetTTC()
+	public Collision CheckForCollisionAndGetTTC()
 	{
 		this.currentCollision = ShnoodIPhysics.timeToCollision(bd, walls);
 		if (this.currentCollision.TTC > 1.0)

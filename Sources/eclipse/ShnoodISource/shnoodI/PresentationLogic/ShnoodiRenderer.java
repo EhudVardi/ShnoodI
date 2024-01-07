@@ -74,7 +74,7 @@ public 	class ShnoodiRenderer{
 
 			if (game.gameState == GameState.WaitForPlayerInput)  DrawGameUserInteractionResult(gl, GLESHandler, game);
 
-			if (game.gameState == GameState.End) DrawGameWinnerText(gl, GLESHandler, game); 
+			if (game.gameState == GameState.End) DrawGameEndResultText(gl, GLESHandler, game); 
 		}
 
 
@@ -90,24 +90,24 @@ public 	class ShnoodiRenderer{
 
 
 
-	private void DrawGameUIControllers(GL10 gl, ShnoodIHandlerGLES GLESHandler, List<GameController> gameControllers) {
+	protected void DrawGameUIControllers(GL10 gl, ShnoodIHandlerGLES GLESHandler, List<GameController> gameControllers) {
 		//draw game controllers
 		for (GameController gameController : gameControllers) {
 			gameController.draw(gl, GLESHandler);
 		}
 	}
 
-	private void DrawGameBackgroundImage(GL10 gl, ShnoodIHandlerGLES GLESHandler) {
+	protected void DrawGameBackgroundImage(GL10 gl, ShnoodIHandlerGLES GLESHandler) {
 		GLESHandler.drawGLESQuad(gl, (int)this.SurfaceSize.X / 2f, (int)this.SurfaceSize.Y / 2f, 0f, Color.WHITE, (int)this.SurfaceSize.X, (int)this.SurfaceSize.Y, GLESHandler.texIDGameLayout);
 	}
 
 
-	private void DrawGameMenu(GL10 gl, ShnoodIHandlerGLES GLESHandler, ShnoodIGame game) 
+	protected void DrawGameMenu(GL10 gl, ShnoodIHandlerGLES GLESHandler, ShnoodIGame game) 
 	{
 		DrawShaniText(gl, GLESHandler, game);
 	}
 
-	private void DrawGameScoreBoard(GL10 gl, ShnoodIHandlerGLES GLESHandler, ShnoodIGame game) {
+	protected void DrawGameScoreBoard(GL10 gl, ShnoodIHandlerGLES GLESHandler, ShnoodIGame game) {
 		//draw score board old
 		Player[] players = game.turnQueue.getPlayersAsArray();
 
@@ -127,7 +127,7 @@ public 	class ShnoodiRenderer{
 
 	}
 
-	private void DrawGameWinnerText(GL10 gl, ShnoodIHandlerGLES GLESHandler, ShnoodIGame game) {
+	protected void DrawGameEndResultText(GL10 gl, ShnoodIHandlerGLES GLESHandler, ShnoodIGame game) {
 		//draw winner text
 		Player winner = game.turnQueue.GetWinner();
 		String text = winner.Name + " wins the game!";
@@ -135,7 +135,7 @@ public 	class ShnoodiRenderer{
 		GLESHandler.drawGLESText(gl, text, scale, (int)(((int)this.SurfaceSize.X - (int)(GLESHandler.font.GetTextLength(text) * scale)) / 2), (int)(((int)this.SurfaceSize.Y - (int)(GLESHandler.font.GetTextHeight() * scale)) / 2) , Color.YELLOW);
 	}
 
-	private void DrawShaniText(GL10 gl, ShnoodIHandlerGLES GLESHandler, ShnoodIGame game) {
+	protected void DrawShaniText(GL10 gl, ShnoodIHandlerGLES GLESHandler, ShnoodIGame game) {
 
 		//draw image
 		GLESHandler.drawGLESQuad(gl, (int)this.SurfaceSize.X / 2f, (int)this.SurfaceSize.Y / 2f, 0f, Color.WHITE, (int)this.SurfaceSize.X, (int)this.SurfaceSize.Y, GLESHandler.texIDILoveYouShani);
@@ -145,7 +145,7 @@ public 	class ShnoodiRenderer{
 		GLESHandler.drawGLESText(gl, text, 1.0f, (int)this.SurfaceSize.X - GLESHandler.font.GetTextLength(text),  3 , Color.RED);
 	}
 
-	private void DrawGameUserInteractionResult(GL10 gl, ShnoodIHandlerGLES GLESHandler, ShnoodIGame game) {
+	protected void DrawGameUserInteractionResult(GL10 gl, ShnoodIHandlerGLES GLESHandler, ShnoodIGame game) {
 		//draw user interaction result
 
 		float width = 2f;
@@ -235,7 +235,7 @@ public 	class ShnoodiRenderer{
 		}
 	}
 
-	private void DrawGameWalls(GL10 gl, ShnoodIHandlerGLES GLESHandler, ShnoodIGame game) {
+	protected void DrawGameWalls(GL10 gl, ShnoodIHandlerGLES GLESHandler, ShnoodIGame game) {
 		//draw walls
 		for (Integer i = 0; i < game.walls.size(); i++)
 		{
@@ -245,7 +245,7 @@ public 	class ShnoodiRenderer{
 		}
 	}
 
-	private void DrawGamePots(GL10 gl, ShnoodIHandlerGLES GLESHandler, ShnoodIGame game) {
+	protected void DrawGamePots(GL10 gl, ShnoodIHandlerGLES GLESHandler, ShnoodIGame game) {
 		//draw pots
 		for (Integer i = 0; i < game.pots.size(); i++)
 		{
@@ -254,7 +254,7 @@ public 	class ShnoodiRenderer{
 		}
 	}
 
-	private void DrawGameBalls(GL10 gl, ShnoodIHandlerGLES GLESHandler, ShnoodIGame game) {
+	protected void DrawGameBalls(GL10 gl, ShnoodIHandlerGLES GLESHandler, ShnoodIGame game) {
 		//draw balls
 		for (Integer i = 0; i < game.bd.size(); i++)
 		{
@@ -263,7 +263,7 @@ public 	class ShnoodiRenderer{
 		}
 	}
 
-	private void DrawGameBallsPoints(GL10 gl, ShnoodIHandlerGLES GLESHandler, ShnoodIGame game) {
+	protected void DrawGameBallsPoints(GL10 gl, ShnoodIHandlerGLES GLESHandler, ShnoodIGame game) {
 		//draw balls
 		for (Integer i = 0; i < game.bd.size(); i++)
 		{

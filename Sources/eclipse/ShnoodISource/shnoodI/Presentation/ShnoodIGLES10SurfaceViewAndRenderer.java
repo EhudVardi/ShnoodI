@@ -5,6 +5,7 @@ import javax.microedition.khronos.opengles.GL10;
 
 import shnoodI.Common.ShnoodiOptions;
 import shnoodI.PresentationLogic.ShnoodiAnimator;
+import shnoodI.PresentationLogic.ShnoodiAnimator_SinglePlayerMod;
 import android.content.Context;
 import android.media.AudioManager;
 import android.opengl.GLSurfaceView;
@@ -18,7 +19,7 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implement
 	private AudioManager mAudioManager;
 
 	
-	ShnoodiAnimator gameAnimator;
+	ShnoodiAnimator_SinglePlayerMod gameAnimator;
 	
 
 	public ShnoodIGLES10SurfaceViewAndRenderer(Context context, AudioManager audioManager, ShnoodiOptions options)
@@ -32,7 +33,7 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implement
 		setRenderer(this);
 		//setRenderMode(GLSurfaceView.RENDERMODE_WHEN_DIRTY);
 		
-		gameAnimator = new ShnoodiAnimator();
+		gameAnimator = new ShnoodiAnimator_SinglePlayerMod();
 	}
 
 	public void onSurfaceCreated(GL10 gl, EGLConfig config) 

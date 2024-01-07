@@ -18,6 +18,8 @@ public class ShnoodiAnimator implements IPlaySound{
 
 	public ShnoodIGame game;
 
+	
+	
 	public ShnoodIHandlerSoundPool SoundHandler;
 
 	public ShnoodiRenderer gameRenderer;
@@ -25,10 +27,10 @@ public class ShnoodiAnimator implements IPlaySound{
 	public ShnoodiGameControllerListener gameControllerInputListener;
 	
 	
-	private ShnoodiOptions mOptions;
+	public ShnoodiOptions mOptions;
 
 	long LastRenderTimeStamp = 0;
-	private double fps = 60;
+	protected double fps = 60;
 
 
 	public void gameSurfaceCreated(GL10 gl, Context context,  AudioManager audioManager, ShnoodiOptions options, int width, int height) {
