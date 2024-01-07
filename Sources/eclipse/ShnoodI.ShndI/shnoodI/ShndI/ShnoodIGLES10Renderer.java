@@ -28,6 +28,7 @@ import shnoodI.Common.GamePlayerTurn;
 import shnoodI.Common.GameState;
 import shnoodI.Common.Player;
 import shnoodI.Common.Pot;
+import shnoodI.Common.ShnoodiOptions;
 import shnoodI.Common.Wall;
 import shnoodI.Common.vector2d;
 import shnoodI.Common.vector2dStatic;
@@ -39,6 +40,8 @@ import shnoodI.Menu.R;
 import android.R.color;
 import android.R.string;
 import android.content.Context;
+import android.content.Intent;
+import android.graphics.BitmapFactory.Options;
 import android.graphics.Color;
 import android.graphics.PointF;
 import android.graphics.Rect;
@@ -47,11 +50,18 @@ import android.media.AudioManager;
 import android.media.MediaPlayer;
 import android.media.SoundPool;
 import android.opengl.GLSurfaceView;
+import android.view.SurfaceView;
 
 public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 
-	public TexFont2 font;
 	private Context mContext;
+	private SurfaceView mSurfaceView;
+	
+	private ShnoodiOptions mOptions;
+	//private Intent mIntent;
+	
+	
+	public TexFont2 font;
 	private Quad qd;
 
 	private int texIDBallPlane;
@@ -66,12 +76,8 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 	private double fps = 60;
 
 	long LastRenderTimeStamp = 0;
-	//long NewGameButtonPressMomentTimeStamp = 0;
 
 	Integer mtableColor = Color.rgb(5, 130, 2);
-
-	public int SurfaceWidth;
-	public int SurfaceHeight;
 
 
 	public ControllerButton buttonRotateStrongLeft;
@@ -82,12 +88,14 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 	public ControllerButton buttonShowMainMenu;
 	public ControllerRuler rulerFireStrength;
 
-	public ControllerButton buttonMenuOption_StartNewGame;
-	public ControllerButton buttonMenuOption_ResumeGame;
-	public ControllerButton buttonMenuOption_Settings;
-	public ControllerButton buttonMenuOption_Credits;
-	public ControllerButton buttonMenuOption_Exit;
+//	public ControllerButton buttonMenuOption_StartNewGame;
+//	public ControllerButton buttonMenuOption_ResumeGame;
+//	public ControllerButton buttonMenuOption_Settings;
+//	public ControllerButton buttonMenuOption_Credits;
+//	public ControllerButton buttonMenuOption_Exit;
 
+	
+	
 	float twtswr = 0.92f; //tableWidthToSurfaceWidthRatio
 	float thtshr = 0.93f; //tableHeightToSurfaceHeightRatio
 
@@ -96,21 +104,16 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 	double rotateAngleFast = Math.PI / 180;
 
 
-	public ShnoodIGLES10Renderer(Context context, AudioManager mgr)
+	public ShnoodIGLES10Renderer(Context context, AudioManager mgr, ShnoodiOptions options, SurfaceView surfaceView)
 	{
 		this.mContext = context;
-		this.qd = new Quad();
 		this.mAudioManager = mgr;
-
-
-		InitGameObject(
-				(int)((float)this.SurfaceWidth * (1 - twtswr)),
-				(int)((float)this.SurfaceHeight * (1 - thtshr)),
-				(int)((float)this.SurfaceWidth * twtswr),
-				(int)((float)this.SurfaceHeight * thtshr)
-					   );
-
-		game.gameState = GameState.Menu;
+		//this.mIntent = intent;
+		this.mOptions = options;
+		this.mSurfaceView = surfaceView;
+		
+		this.qd = new Quad();
+		
 	}
 
 	public void InitGameUI(int width, int height) {
@@ -142,13 +145,6 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		buttonShowMainMenu = new ControllerButton(buttonShowMenuLocation, maxButtonRadious* 0.5f, pressedColor, color, (float)Math.PI, "menu", 2000000000);
 
 
-//		rulerFireStrength = new ControllerRuler(new vector2d(twtswr * width + (1-twtswr) * width / 2f, thtshr * height - (1-thtshr) * height),
-//				height * thtshr,
-//				0.5f,
-//				Color.RED,
-//				Color.BLUE,
-//				-Math.PI / 2.0f,
-//				(1-twtswr) * width / 2f);
 		rulerFireStrength = new ControllerRuler(new vector2d((1-twtswr) * width / 2f, (1-thtshr) * height),
 						height * thtshr,
 						0.5f,
@@ -160,24 +156,25 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 
 
 
-		vector2d center = new vector2d(width / 2f, height / 2f);
+//		vector2d center = new vector2d(width / 2f, height / 2f);
+//
+//		float menuButtonHalfSize = font.GetTextHeight();
+//		float scale = menuButtonHalfSize / (font.GetTextHeight() / 2f);
+//		String textStartNewGame = "Start New Game";
+//		String textResumeGame = "Resume Game";
+//		String textSettings = "Settings";
+//		String textCredits = "Credits";
+//		String textExit = "Exit";
+//		buttonMenuOption_StartNewGame = new ControllerButton(vector2dStatic.Add(center, new vector2d(-font.GetTextLength(textStartNewGame),  6*menuButtonHalfSize)),scale , Color.YELLOW, Color.DKGRAY, 0f, textStartNewGame, 0);
+//		buttonMenuOption_ResumeGame = new ControllerButton(vector2dStatic.Add(center, new vector2d(-font.GetTextLength(textResumeGame),  3*menuButtonHalfSize)),scale , Color.YELLOW, Color.DKGRAY, 0f, textResumeGame, 0);
+//		buttonMenuOption_Settings = new ControllerButton(vector2dStatic.Add(center, new vector2d(-font.GetTextLength(textSettings),  0*menuButtonHalfSize)),scale , Color.YELLOW, Color.DKGRAY, 0f, textSettings, 0);
+//		buttonMenuOption_Credits = new ControllerButton(vector2dStatic.Add(center, new vector2d(-font.GetTextLength(textCredits), -3*menuButtonHalfSize)),scale , Color.YELLOW, Color.DKGRAY, 0f, textCredits, 0);
+//		buttonMenuOption_Exit = new ControllerButton(vector2dStatic.Add(center, new vector2d(-font.GetTextLength(textExit), -6*menuButtonHalfSize)),scale , Color.YELLOW, Color.DKGRAY, 0f, textExit, 0);
 
-		float menuButtonHalfSize = font.GetTextHeight();
-		float scale = menuButtonHalfSize / (font.GetTextHeight() / 2f);
-		String textStartNewGame = "Start New Game";
-		String textResumeGame = "Resume Game";
-		String textSettings = "Settings";
-		String textCredits = "Credits";
-		String textExit = "Exit";
-		buttonMenuOption_StartNewGame = new ControllerButton(vector2dStatic.Add(center, new vector2d(-font.GetTextLength(textStartNewGame),  6*menuButtonHalfSize)),scale , Color.YELLOW, Color.DKGRAY, 0f, textStartNewGame, 0);
-		buttonMenuOption_ResumeGame = new ControllerButton(vector2dStatic.Add(center, new vector2d(-font.GetTextLength(textResumeGame),  3*menuButtonHalfSize)),scale , Color.YELLOW, Color.DKGRAY, 0f, textResumeGame, 0);
-		buttonMenuOption_Settings = new ControllerButton(vector2dStatic.Add(center, new vector2d(-font.GetTextLength(textSettings),  0*menuButtonHalfSize)),scale , Color.YELLOW, Color.DKGRAY, 0f, textSettings, 0);
-		buttonMenuOption_Credits = new ControllerButton(vector2dStatic.Add(center, new vector2d(-font.GetTextLength(textCredits), -3*menuButtonHalfSize)),scale , Color.YELLOW, Color.DKGRAY, 0f, textCredits, 0);
-		buttonMenuOption_Exit = new ControllerButton(vector2dStatic.Add(center, new vector2d(-font.GetTextLength(textExit), -6*menuButtonHalfSize)),scale , Color.YELLOW, Color.DKGRAY, 0f, textExit, 0);
-
+		
 	}
 
-	public void InitGameObject(int x, int y, int width, int height)
+	public void InitGameObject(int x, int y, int width, int height, int rackSize, int ballSize, String P1Name, String P2Name)
 	{
 
 		game = new ShnoodIGame();
@@ -194,8 +191,8 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		game.currentCollision = new Collision();
 
 
-		double ballSize = 11;
-		int playerBallRackWidth = 4;
+		//double ballSize = 11;
+		//int rackSize = 4;
 		double PotSize = (double)ballSize * 1.5f;
 		double friction = 0.01f;
 		Integer startHP = 99;
@@ -203,8 +200,8 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 
 
 		Vector<Player> players = new Vector<Player>();
-		players.add(new Player("Shani", 0 , Color.BLUE, null));
-		players.add(new Player("Udi", 0 , Color.RED, null));
+		players.add(new Player(P1Name, 0 , Color.BLUE, null));
+		players.add(new Player(P2Name, 0 , Color.RED, null));
 
 		java.util.Queue<Player> playerQueue = new LinkedList<Player>(players);
 		game.turnQueue = new GamePlayerTurn(playerQueue);
@@ -225,7 +222,7 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 			Player p = (Player)game.turnQueue.turn.toArray()[i];
 
 			PointF location = new PointF(game.gameViewBounds.width() / (game.turnQueue.Count() + 1) * (i + 1) , game.gameViewBounds.height() - 6 * (int)ballSize);
-			Vector<Ball> playerNBalls = game.BallSet_Snooker(playerBallRackWidth, ballSize, startHP, location, p.Color);
+			Vector<Ball> playerNBalls = game.BallSet_Snooker(rackSize, ballSize, startHP, location, p.Color);
 			p.OwnedBalls = playerNBalls;
 
 			game.bd.addAll(playerNBalls);
@@ -276,43 +273,43 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 			}
 		}
 
-		if (buttonMenuOption_StartNewGame.IsPressed)
-		{
-			buttonMenuOption_StartNewGame.ReleaseButton();
-
-			InitGameUI(this.SurfaceWidth, this.SurfaceHeight);
-			InitGameObject(
-					(int)((float)this.SurfaceWidth * (1 - twtswr)),
-					(int)((float)this.SurfaceHeight * (1 - thtshr)),
-					(int)((float)this.SurfaceWidth * twtswr),
-					(int)((float)this.SurfaceHeight * thtshr)
-						   );
-
-		}
-		if (buttonMenuOption_ResumeGame.IsPressed)
-		{
-			buttonMenuOption_ResumeGame.ReleaseButton();
-
-			if (game != null)
-			{
-				game.gameState = GameState.Start;
-			}
-		}
-		if (buttonMenuOption_Settings.IsPressed)
-		{
-			buttonMenuOption_Settings.ReleaseButton();
-
-		}
-		if (buttonMenuOption_Credits.IsPressed)
-		{
-			buttonMenuOption_Credits.ReleaseButton();
-
-		}
-		if (buttonMenuOption_Exit.IsPressed)
-		{
-			buttonMenuOption_Exit.ReleaseButton();
-			android.os.Process.killProcess(android.os.Process.myPid());
-		}
+//		if (buttonMenuOption_StartNewGame.IsPressed)
+//		{
+//			buttonMenuOption_StartNewGame.ReleaseButton();
+//
+//			InitGameUI(this.mSurfaceView.getWidth(), this.mSurfaceView.getHeight());
+//			InitGameObject(
+//					(int)((float)this.mSurfaceView.getWidth() * (1 - twtswr)),
+//					(int)((float)this.mSurfaceView.getHeight() * (1 - thtshr)),
+//					(int)((float)this.mSurfaceView.getWidth() * twtswr),
+//					(int)((float)this.mSurfaceView.getHeight() * thtshr)
+//						   );
+//
+//		}
+//		if (buttonMenuOption_ResumeGame.IsPressed)
+//		{
+//			buttonMenuOption_ResumeGame.ReleaseButton();
+//
+//			if (game != null)
+//			{
+//				game.gameState = GameState.Start;
+//			}
+//		}
+//		if (buttonMenuOption_Settings.IsPressed)
+//		{
+//			buttonMenuOption_Settings.ReleaseButton();
+//
+//		}
+//		if (buttonMenuOption_Credits.IsPressed)
+//		{
+//			buttonMenuOption_Credits.ReleaseButton();
+//
+//		}
+//		if (buttonMenuOption_Exit.IsPressed)
+//		{
+//			buttonMenuOption_Exit.ReleaseButton();
+//			android.os.Process.killProcess(android.os.Process.myPid());
+//		}
 	}
 
 
@@ -363,6 +360,29 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		soundsMap.put(SOUND1, soundPool.load(mContext, R.raw.pool_ball_hit_light, 1));
 		soundsMap.put(SOUND2, soundPool.load(mContext, R.raw.pool_ball_hit_hard, 1));
 
+		
+		
+		//init game 
+		
+		//int rs = this.mIntent.getExtras().getInt("RackSize");
+		//int bs = this.mIntent.getExtras().getInt("BallSize");
+		//String p1n = this.mIntent.getExtras().getString("P1Name");
+		//String p2n = this.mIntent.getExtras().getString("P2Name");
+		
+		
+		InitGameObject(
+				(int)((float)mSurfaceView.getWidth() * (1 - twtswr)),
+				(int)((float)mSurfaceView.getHeight() * (1 -  thtshr)),
+				(int)((float)mSurfaceView.getWidth() *  twtswr),
+				(int)((float)mSurfaceView.getHeight() *  thtshr),
+				mOptions.rackSize,
+				mOptions.ballSize,
+				mOptions.P1Name,
+				mOptions.P2Name
+					   );
+		
+		//init game ui
+		InitGameUI(this.mSurfaceView.getWidth(), this.mSurfaceView.getHeight());
 	}    
 
 	public void onSurfaceChanged(GL10 gl, int width, int height) 
@@ -381,10 +401,9 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		gl.glMatrixMode(GL10.GL_MODELVIEW);
 		gl.glLoadIdentity();
 
-		this.SurfaceWidth = width;
-		this.SurfaceHeight = height;
+		//this.SurfaceWidth = width;
+		//this.SurfaceHeight = height;
 
-		InitGameUI(this.SurfaceWidth, this.SurfaceHeight);
 	}
 
 	//main loop
@@ -503,18 +522,18 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		if (players.length == 2)
 		{
 			String player1ScoreText = players[0].getPlayerScoreText();
-			int x1 = SurfaceWidth / 4 - font.GetTextLength(player1ScoreText);
-			int y1 = SurfaceHeight - font.GetTextHeight();
+			int x1 = mSurfaceView.getWidth() / 3 - font.GetTextLength(player1ScoreText);
+			int y1 = mSurfaceView.getHeight() - font.GetTextHeight();
 			DrawGLESText(gl, player1ScoreText, 1.0f, x1, y1, players[0].Color);
 
 			String player2ScoreText = players[1].getPlayerScoreText();
-			int x2 = SurfaceWidth / 4 * 3 - font.GetTextLength(player1ScoreText);
-			int y2 = SurfaceHeight - font.GetTextHeight();
+			int x2 = mSurfaceView.getWidth() / 3 * 2 - font.GetTextLength(player2ScoreText);
+			int y2 = mSurfaceView.getHeight() - font.GetTextHeight();
 			DrawGLESText(gl, player2ScoreText, 1.0f, x2, y2, players[1].Color);
 
 			String currTurnPunterText = ">>> ";
-			int x3 = SurfaceWidth / 4 - font.GetTextLength(player1ScoreText) - font.GetTextLength(currTurnPunterText) ;
-			int y3 = SurfaceHeight - font.GetTextHeight();
+			int x3 = mSurfaceView.getWidth() / 4 - font.GetTextLength(player1ScoreText) - font.GetTextLength(currTurnPunterText) ;
+			int y3 = mSurfaceView.getHeight() - font.GetTextHeight();
 			DrawGLESText(gl, currTurnPunterText, 1.0f, x3, y3, Color.WHITE);
 
 		}
@@ -677,18 +696,13 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 	
 	private void DrawGameMenu(GL10 gl, Vector<Ball> bd) {
 
-		DrawGLESButtonText(gl, buttonMenuOption_StartNewGame);
-		DrawGLESButtonText(gl, buttonMenuOption_ResumeGame);
-		DrawGLESButtonText(gl, buttonMenuOption_Settings);
-		DrawGLESButtonText(gl, buttonMenuOption_Credits);
-		DrawGLESButtonText(gl, buttonMenuOption_Exit);
 		DrawShaniText(gl);
 	}
 
 	private void DrawGameTableDivision(GL10 gl) {
 
-		DrawGLESLine(gl, new vector2d(0, (1 - thtshr) * this.SurfaceHeight), new vector2d(this.SurfaceWidth,  (1 - thtshr) * this.SurfaceHeight), Color.BLACK);
-		DrawGLESLine(gl, new vector2d((1-twtswr ) * this.SurfaceWidth, 0), new vector2d((1-twtswr ) * this.SurfaceWidth, this.SurfaceHeight), Color.BLACK);
+		DrawGLESLine(gl, new vector2d(0, (1 - thtshr) * this.mSurfaceView.getHeight()), new vector2d(this.mSurfaceView.getWidth(),  (1 - thtshr) * this.mSurfaceView.getHeight()), Color.BLACK);
+		DrawGLESLine(gl, new vector2d((1-twtswr ) * this.mSurfaceView.getWidth(), 0), new vector2d((1-twtswr ) * this.mSurfaceView.getWidth(), this.mSurfaceView.getHeight()), Color.BLACK);
 	}
 
 	
@@ -813,426 +827,4 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		soundPool.play(soundsMap.get(sound), volume, volume, 1, 0, fSpeed);
 	}
 
-	//    // User has clicked "Play" . . .
-	//    public void Audio1ButtonHandler(View target) {
-	//       RadioButton radioSound1 =
-	//             (RadioButton)this.findViewById(R.id.radioSound1);
-	//       RadioButton radioSpeedLo =
-	//             (RadioButton)this.findViewById(R.id.radioSpeedLo);
-	//       RadioButton radioSpeedNorm =
-	//              (RadioButton)this.findViewById(R.id.radioSpeedNorm);
-	//       float fSpeed = 1.0f;
-	//       if (radioSpeedLo.isChecked()) {
-	//           fSpeed = 0.5f;
-	//       }
-	//       else if (radioSpeedNorm.isChecked()) {
-	//           fSpeed = 1.0f;
-	//       }
-	//       else {
-	//           fSpeed = 2.0f;
-	//       }
-	// 
-	//       // select the sound file
-	//       if (radioSound1.isChecked()) {
-	//         playSound(SOUND1, fSpeed);
-	//       }
-	//       else {
-	//         playSound(SOUND2, fSpeed);
-	//       }
-	//    }
-
 }
-
-
-//public void Draw2DScene(GL10 gl, ShnoodIGame game)
-//{
-//	Vector<Ball> bd = game.bd;
-//	Vector<Wall> walls = game.walls;
-//	Vector<Pot> pots = game.pots;
-//	vector2d pick = game.pick;
-//	vector2d release = game.release;
-//	GamePlayerTurn turn = game.turnQueue;
-//
-//	//draw balls
-//	for (Integer i = 0; i < bd.size(); i++)
-//	{
-//		Draw2DCircle(gl, bd.get(i).Location.getPointF(), (float)bd.get(i).Radious, bd.get(i).Color);
-//	}
-//
-//	//draw walls
-//	for (Integer i = 0; i < walls.size(); i++)
-//	{
-//		Draw2DLine(gl, walls.get(i).P1.getPointF(), walls.get(i).P2.getPointF(), Color.BLACK);
-//		//Draw2DArrow(walls[i].P1, walls[i].P2, Color.WhiteSmoke, 10, false, Math.PI / 8.0);
-//	}
-//
-//	//draw pots
-//	for (Integer i = 0; i < pots.size(); i++)
-//	{
-//		Draw2DCircle(gl, pots.get(i).Location.getPointF(), (float)pots.get(i).Radious, pots.get(0).Color);
-//	}
-//
-//
-//	//draw some text
-//	String text = "I Love You Shani";
-//	//mfont.SetCursor(2, 250);
-//	//mfont.SetPolyColor(1.0f, 0.0f, 0.0f);
-//	//mfont.Print(gl, text);
-//
-//
-//
-//	//		String[] scoreStrings = this.game.turnQueue.getGamePlayersScore();
-//	//
-//	//		for (int i=0; i< scoreStrings.length ; i++)
-//	//		{
-//	//			int x = (this.getWidth() - mfont.GetTextLength(scoreStrings[i])) / 2;
-//	//			int y = this.getHeight() - mfont.GetTextHeight() * 2 - i * mfont.GetTextHeight();
-//	//
-//	//			Draw2DText(gl, scoreStrings[i], x, y);
-//	//		}
-//
-//
-//	//draw user interaction result
-//	vector2d pickRelease = vector2d.Sub(release, pick);
-//	if (pickRelease.Length() > Constants.EPSILON)
-//	{
-//		//draw user PickRelease vector
-//		//Draw2DLine(bd[0].Location.getPointF(), vector2d.Add(pickRelease, bd[0].Location).getPointF(), Color.White);
-//		Draw2DArrow(gl, bd.get(0).Location, vector2d.Add(pickRelease, bd.get(0).Location), Color.YELLOW, 0.2, true, Math.PI / 8.0);
-//
-//		//draw predicting hit
-//		vector2d cueSpeedTemp = new vector2d(bd.get(0).Speed);
-//		bd.get(0).Speed = pickRelease;			
-//
-//
-//		CollisionTimeAndIndex colWithBall = ShnoodIPhysics.GetClosestBallIndexAndTTC(bd.get(0), bd);
-//
-//		CollisionTimeAndIndex colBnW = ShnoodIPhysics.GetClosestWallIndexAndTTC(bd.get(0), walls);
-//
-//		CollisionTimeAndIndex colBnWT = ShnoodIPhysics.GetClosestWallTipIndexAndTTC(bd.get(0), walls);
-//
-//
-//		double tt = Math.min(Math.min(colWithBall.TTC, colBnW.TTC), colBnWT.TTC);
-//
-//
-//		if (tt == colWithBall.TTC && tt != Integer.MAX_VALUE)
-//		{
-//			vector2d cuePredictedPosition = vector2d.Add(bd.get(0).Location, vector2dStatic.Scale(pickRelease, tt));
-//
-//			//creating virtual cue ball for the prediction
-//			Ball bb1 = new Ball(bd.get(0)); bb1.Location = cuePredictedPosition;
-//			Ball bb2 = bd.get(colWithBall.CollideWith);
-//
-//			//
-//			//hit with ball Collision reaction
-//			CollisionBallToBallReaction ColBtBR = ShnoodIPhysics.CollisionWithBallReaction(bb1, bb2);
-//			//
-//
-//			//draw the predicted cue position at hit time
-//			//Draw2DCircle(cuePredictedPosition.getPointF(), (float)bd[0].Radious, bd[0].Color);
-//			//- optional- draw a hollow circle on predicted cue and target ball
-//			Draw2DHollowCircle(gl, cuePredictedPosition.getPointF(), (float)bd.get(0).Radious, Color.WHITE);
-//			Draw2DHollowCircle(gl, bb2.Location.getPointF(), (float)bd.get(0).Radious, Color.BLACK);
-//
-//			//draw the cue speed after predicted hit
-//			Draw2DArrow(gl, bb1.Location, vector2d.Add(bb1.Location, ColBtBR.Ball1SpeedAfter.Normal().Scale(bd.get(0).Radious * 6)), Color.YELLOW, 0.2, true, Math.PI / 8.0);
-//			//draw the target ball speed after predicted hit
-//			Draw2DArrow(gl, bb2.Location, vector2d.Add(bb2.Location, ColBtBR.Ball2SpeedAfter.Normal().Scale(bd.get(0).Radious * 6)), game.turnQueue.Current().Color, 0.2, true, Math.PI / 8.0);
-//
-//		}
-//		else if (tt == colBnW.TTC && tt != Integer.MAX_VALUE)
-//		{
-//			vector2d cuePredictedPosition = vector2d.Add(bd.get(0).Location, vector2dStatic.Scale(pickRelease, tt));
-//
-//			//
-//			//hit with wall Collision reaction
-//			Ball bb1 = new Ball(bd.get(0)); bb1.Location = cuePredictedPosition;
-//			Wall w = walls.get(  colBnW.CollideWith);
-//
-//			//hit with wall coliision reaction
-//			vector2d cueSpeedAfter = ShnoodIPhysics.CollisionWithWallReaction(bb1, vector2d.Sub(w.P2, w.P1).Normal());
-//
-//			//draw the predicted cue position at hit time
-//			//Draw2DCircle(cuePredictedPosition.getPointF(), (float)bd[0].Radious, bd[0].Color);
-//			Draw2DHollowCircle(gl, cuePredictedPosition.getPointF(), (float)bd.get(0).Radious, Color.WHITE);
-//
-//			//draw the cue speed after predicted hit
-//			Draw2DArrow(gl, bb1.Location, vector2d.Add(bb1.Location, cueSpeedAfter.Normal().Scale(bd.get(0).Radious * 6)), Color.WHITE, 0.2, true, Math.PI / 8.0);
-//
-//		}
-//		else if (tt == colBnWT.TTC && tt != Integer.MAX_VALUE)
-//		{
-//			vector2d cuePredictedPosition = vector2d.Add(bd.get(0).Location, vector2dStatic.Scale(pickRelease, tt));
-//
-//			//hit with wall Collision reaction
-//			Ball bb1 = new Ball(bd.get(0)); bb1.Location = cuePredictedPosition;
-//			Wall w = walls.get(colBnWT.CollideWith);
-//			vector2d P1Ct = vector2d.Sub(cuePredictedPosition, w.P1);
-//
-//			vector2d cueSpeedAfter = ShnoodIPhysics.CollisionWithPointReaction(bb1, P1Ct);
-//
-//			//draw the predicted cue position at hit time
-//			//Draw2DCircle(gl, cuePredictedPosition.getPointF(), (float)bb1.Radious, bb1.Color);
-//			Draw2DHollowCircle(gl, cuePredictedPosition.getPointF(), (float)bb1.Radious, Color.WHITE);
-//
-//			//draw the cue speed after predicted hit
-//			Draw2DArrow(gl, bb1.Location, vector2d.Add(bb1.Location, cueSpeedAfter.Normal().Scale(bb1.Radious * 6)), Color.WHITE, 0.2, true, Math.PI / 8.0);
-//		}
-//
-//
-//		//restore the original speed of the cue ball.
-//		bd.get(0).Speed = new vector2d(cueSpeedTemp);
-//	}
-//
-//}
-//
-
-//	private void Draw2DText(GL10 gl, String text, int x, int y) {
-//	//mfont.PrintAt(gl, text, x, y);
-//}
-//
-
-//	public static void Draw2DPoint(GL10 gl, PointF p1, Color color)
-//{
-//	//	  	GL.glBegin(GLES20.GL_POINTS);
-//	//	      GL.glColor3ub(color.RED, color.GREEN, color.BLUE);
-//	//	      GL.glVertex2f(p1.x + 0.5f, p1.y + 0.5f);
-//	//	      GL.glEnd();
-//}
-//
-
-//	public static void Draw2DLine(GL10 gl, PointF p1, PointF p2, int color)
-//{
-//	//      GL.glBegin(GL.GL_LINES);
-//	//      GL.glColor3ub(color.RED, color.GREEN, color.BLUE);
-//	//      GL.glVertex2f(p1.x, p1.y); GL.glVertex2f(p2.x, p2.y);
-//	//      GL.glEnd();
-//
-//
-//	FloatBuffer vertexBuffer;
-//	float[] vertices;
-//
-//	//calc vertices of line
-//	List<Float> verticesList = new Vector<Float>(); 
-//
-//	//vertices = new float[(complexity + 1) * 3];
-//
-//	verticesList.add(p1.x); 
-//	verticesList.add(p1.y); 
-//	//verticesList.add(0f);
-//
-//	verticesList.add(p2.x); 
-//	verticesList.add(p2.y); 
-//	//verticesList.add(0f);
-//
-//
-//	vertices = new float[verticesList.size()];
-//
-//	for (Integer i = 0; i < verticesList.size(); i++)
-//	{
-//		vertices[i] = verticesList.get(i);
-//	}
-//
-//	// a float has 4 bytes so we allocate for each coordinate 4 bytes
-//	ByteBuffer vertexByteBuffer = ByteBuffer.allocateDirect(vertices.length * 4);
-//	vertexByteBuffer.order(ByteOrder.nativeOrder());
-//
-//	// allocates the memory from the byte buffer
-//	vertexBuffer = vertexByteBuffer.asFloatBuffer();
-//
-//	// fill the vertexBuffer with the vertices
-//	vertexBuffer.put(vertices);
-//
-//	// set the cursor position to the beginning of the buffer
-//	vertexBuffer.position(0);
-//
-//
-//	gl.glEnableClientState(GL10.GL_VERTEX_ARRAY);
-//
-//	// set the colour for the triangle
-//	gl.glColor4f(Color.red(color), Color.green(color), Color.blue(color), 1.0f);
-//
-//	// Point to our vertex buffer
-//	gl.glVertexPointer(2, GL10.GL_FLOAT, 0, vertexBuffer);
-//
-//	// Draw the vertices as triangle strip
-//	gl.glDrawArrays(GL10.GL_LINE_LOOP, 0, vertices.length / 2);
-//
-//	//Disable the client state before leaving
-//	gl.glDisableClientState(GL10.GL_VERTEX_ARRAY);
-//}
-//
-//
-
-
-
-//	public static void Draw2DArrow(GL10 gl, vector2d p1, vector2d p2, int color, double tipSize, Boolean ratioToLength, double angle)
-//{
-//	Draw2DLine(gl, p1.getPointF(), p2.getPointF(), color);//draw main line
-//	if (ratioToLength)
-//	{
-//		vector2d tipTemplate = vector2d.Sub(p2, p1).Scale(tipSize).RotateLeft(Math.PI);
-//		Draw2DLine(gl, p2.getPointF(), vector2d.Add(p2, vector2d.RotateLeft(tipTemplate, angle)).getPointF(), color);//draw left tip
-//		Draw2DLine(gl, p2.getPointF(), vector2d.Add(p2, vector2d.RotateRight(tipTemplate, angle)).getPointF(), color);//draw left tip
-//	}
-//	else
-//	{
-//		vector2d tipTemplate = vector2d.Sub(p2, p1).Normal().Scale(tipSize).RotateLeft(Math.PI);
-//		Draw2DLine(gl,p2.getPointF(), vector2d.Add(p2, vector2d.RotateLeft(tipTemplate, angle)).getPointF(), color);//draw left tip
-//		Draw2DLine(gl, p2.getPointF(), vector2d.Add(p2, vector2d.RotateRight(tipTemplate, angle)).getPointF(), color);//draw left tip
-//	}
-//}
-//
-
-//	public static void Draw2DRectangle(PointF p1, PointF p2, Color color)
-//{
-//
-//	//        GL.glBegin(GL.GL_QUADS);
-//	//        GL.glColor3ub(color.RED, color.GREEN, color.BLUE);
-//	//        GL.glVertex2f(p1.x, p1.y); GL.glVertex2f(p2.X, p1.Y); GL.glVertex2f(p2.X, p2.Y); GL.glVertex2f(p1.X, p2.Y);
-//	//        GL.glEnd();
-//
-//}
-//
-//public static void Draw2DHollowRectangle(PointF p1, PointF p2, Color color)
-//{
-//	//        GL.glBegin(GL.GL_LINE_LOOP);
-//	//        GL.glColor3ub(color.RED, color.GREEN, color.BLUE);
-//	//        GL.glVertex2f(p1.x, p1.y); GL.glVertex2f(p2.x, p1.y); GL.glVertex2f(p2.x, p2.y); GL.glVertex2f(p1.x, p2.y);
-//	//        GL.glEnd();
-//}
-//
-
-//	public static void Draw2DCircle(GL10 gl, PointF loc, float radious, Integer color)
-//{
-//	Integer complexity = 16;
-//	FloatBuffer vertexBuffer;
-//	float[] vertices;
-//	//calc vertices of circle
-//	List<Float> verticesList = new Vector<Float>(); 
-//
-//	//vertices = new float[(complexity + 1) * 3];
-//
-//	verticesList.add(loc.x); 
-//	verticesList.add(loc.y); 
-//	//verticesList.add(0f);
-//
-//	for (Integer i = 0; i < complexity + 1 ; i++)
-//	{
-//		double angle = (double)i / complexity * Math.PI * 2;
-//
-//		verticesList.add(loc.x + (float)Math.sin(angle) * radious);
-//		verticesList.add(loc.y + (float)Math.cos(angle) * radious);
-//		//verticesList.add(0f);
-//	}
-//
-//	vertices = new float[verticesList.size()];
-//
-//	for (Integer i = 0; i < verticesList.size(); i++)
-//	{
-//		vertices[i] = verticesList.get(i);
-//	}
-//
-//
-//	// a float has 4 bytes so we allocate for each coordinate 4 bytes
-//	ByteBuffer vertexByteBuffer = ByteBuffer.allocateDirect(vertices.length * 4);
-//	vertexByteBuffer.order(ByteOrder.nativeOrder());
-//
-//	// allocates the memory from the byte buffer
-//	vertexBuffer = vertexByteBuffer.asFloatBuffer();
-//
-//	// fill the vertexBuffer with the vertices
-//	vertexBuffer.put(vertices);
-//
-//	// set the cursor position to the beginning of the buffer
-//	vertexBuffer.position(0);
-//
-//
-//	gl.glEnableClientState(GL10.GL_VERTEX_ARRAY);
-//
-//	// set the colour for the triangle
-//	//gl.glColor4f(0.0f, 1.0f, 0.0f, 0.5f);
-//	gl.glColor4f((float)Color.red(color) / 255.0f, 
-//			(float)Color.green(color) / 255.0f, 
-//			(float)Color.blue(color) / 255.0f,
-//			0.5f);
-//
-//	int dimentionCount = 2;
-//
-//	// Point to our vertex buffer
-//	gl.glVertexPointer(dimentionCount, GL10.GL_FLOAT, 0, vertexBuffer);
-//
-//	// Draw the vertices as triangle strip
-//	gl.glDrawArrays(GL10.GL_TRIANGLE_FAN, 0, vertexBuffer.capacity() / dimentionCount);
-//
-//	//Disable the client state before leaving
-//	gl.glDisableClientState(GL10.GL_VERTEX_ARRAY);
-//}
-//
-
-//	public static void Draw2DHollowCircle(GL10 gl, PointF loc, float radious, int color)
-//{
-//	Integer complexity = 16;
-//	FloatBuffer vertexBuffer;
-//	float[] vertices;
-//	//calc vertices of circle
-//	List<Float> verticesList = new Vector<Float>(); 
-//
-//
-//	for (Integer i = 0; i < complexity + 1 ; i++)
-//	{
-//		double angle = (double)i / complexity * Math.PI * 2;
-//
-//		verticesList.add(loc.x + (float)Math.sin(angle) * radious);
-//		verticesList.add(loc.y + (float)Math.cos(angle) * radious);
-//		//verticesList.add(0f);
-//	}
-//
-//	vertices = new float[verticesList.size()];
-//
-//	for (Integer i = 0; i < verticesList.size(); i++)
-//	{
-//		vertices[i] = verticesList.get(i);
-//	}
-//
-//
-//	// a float has 4 bytes so we allocate for each coordinate 4 bytes
-//	ByteBuffer vertexByteBuffer = ByteBuffer.allocateDirect(vertices.length * 4);
-//	vertexByteBuffer.order(ByteOrder.nativeOrder());
-//
-//	// allocates the memory from the byte buffer
-//	vertexBuffer = vertexByteBuffer.asFloatBuffer();
-//
-//	// fill the vertexBuffer with the vertices
-//	vertexBuffer.put(vertices);
-//
-//	// set the cursor position to the beginning of the buffer
-//	vertexBuffer.position(0);
-//
-//
-//	gl.glEnableClientState(GL10.GL_VERTEX_ARRAY);
-//
-//	// set the colour for the triangle
-//	//gl.glColor4f(0.0f, 1.0f, 0.0f, 0.5f);
-//	gl.glColor4f((float)Color.red(color) / 255.0f, 
-//			(float)Color.green(color) / 255.0f, 
-//			(float)Color.blue(color) / 255.0f,
-//			0.5f);
-//
-//	// Point to our vertex buffer
-//	gl.glVertexPointer(2, GL10.GL_FLOAT, 0, vertexBuffer);
-//
-//	// Draw the vertices as triangle strip
-//	gl.glDrawArrays(GL10.GL_LINE_LOOP, 0, vertices.length / 2);
-//
-//	//Disable the client state before leaving
-//	gl.glDisableClientState(GL10.GL_VERTEX_ARRAY);
-//	//        GL.glBegin(GL.GL_LINE_LOOP);
-//	//        GL.glColor3ub(color.RED, color.GREEN, color.BLUE);
-//	//        for (Integer i = 0; i <= 360; i += 5)
-//	//        {
-//	//            double angle = (double)i / 360.0 * Math.PI * 2;
-//	//            GL.glVertex2f(loc.x + (float)Math.sin(angle) * radious, loc.y + (float)Math.cos(angle) * radious);
-//	//        }
-//	//        GL.glEnd();
-//}
