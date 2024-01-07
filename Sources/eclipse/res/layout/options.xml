@@ -6,104 +6,132 @@
 
     <TextView
         android:id="@+id/TextView_OptionsTitle"
-        android:layout_width="match_parent"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Options"
-        android:textSize="30px" />
+        android:textSize="30px" android:layout_gravity="center"/>
 
     <TextView
         android:id="@+id/TextView_RackSize"
-        android:layout_width="match_parent"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="30px"
         android:text="Rack Size"
-        android:textSize="16px" />
+        android:textSize="16px" android:layout_gravity="center"/>
 
     <TextView
         android:id="@+id/TextView_RackSizeValue"
-        android:layout_width="match_parent"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Rack Size Value"
-        android:textSize="16px" />
+        android:textSize="16px" android:layout_gravity="center"/>
 
     <SeekBar
         android:id="@+id/seekBar_RackSize"
         android:layout_width="214dp"
         android:layout_height="wrap_content"
-        android:max="7" />
+        android:max="7" android:layout_gravity="center"/>
 
     <TextView
         android:id="@+id/TextView_BallSize"
-        android:layout_width="match_parent"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="10px"
         android:text="Ball Size"
-        android:textSize="16px" />
+        android:textSize="16px" android:layout_gravity="center"/>
 
     <TextView
         android:id="@+id/TextView_BallSizeValue"
-        android:layout_width="match_parent"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Ball Size Value"
-        android:textSize="16px" />
+        android:textSize="16px" android:layout_gravity="center"/>
 
     
     <SeekBar
         android:id="@+id/SeekBar_BallSize"
         android:layout_width="214dp"
         android:layout_height="wrap_content"
-        android:max="18" />
+        android:max="18" android:layout_gravity="center"/>
 
     <TextView
         android:id="@+id/TextView_P1Name"
-        android:layout_width="match_parent"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="20px"
         android:text="Player 1 Name"
-        android:textSize="16px" />
+        android:textSize="16px" android:layout_gravity="center"/>
 
     <EditText
         android:id="@+id/EditText_P1Name"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:ems="10" >
+        android:ems="10" android:layout_gravity="center">
 
         <requestFocus />
     </EditText>
 
     <TextView
         android:id="@+id/TextView_P2Name"
-        android:layout_width="match_parent"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="10px"
         android:text="Player 2 Name"
-        android:textSize="16px" />
+        android:textSize="16px" android:layout_gravity="center"/>
 
     <EditText
         android:id="@+id/EditText_P2Name"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:ems="10" />
+        android:ems="10" android:layout_gravity="center"/>
 
     <TextView
         android:id="@+id/TextView_PlaySounds"
-        android:layout_width="match_parent"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="10px"
         android:text="Play Sounds"
-        android:textSize="16px" />
+        android:textSize="16px" android:layout_gravity="center"/>
 
     <SeekBar
         android:id="@+id/seekBar_SoundsVolume"
         android:layout_width="218dp"
-        android:layout_height="wrap_content" />
+        android:layout_height="wrap_content" android:layout_gravity="center"/>
 
 	<TextView
         android:id="@+id/TextView_SoundsVolumeValue"
-        android:layout_width="match_parent"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Sounds Volume Value"
-        android:textSize="16px" />
+        android:textSize="16px" android:layout_gravity="center"/>
 
+	<TableLayout
+	    android:layout_width="match_parent"
+	    android:layout_height="wrap_content" >
+
+	    <TableRow
+	        android:id="@+id/tableRow1"
+	        android:layout_width="wrap_content"
+	        android:layout_height="wrap_content" >
+	    </TableRow>
+
+	    <TableRow
+	        android:id="@+id/tableRow2"
+	        android:layout_width="wrap_content"
+	        android:layout_height="wrap_content" >
+	    </TableRow>
+
+	    <TableRow
+	        android:id="@+id/tableRow3"
+	        android:layout_width="wrap_content"
+	        android:layout_height="wrap_content" >
+	    </TableRow>
+
+	    <TableRow
+	        android:id="@+id/tableRow4"
+	        android:layout_width="wrap_content"
+	        android:layout_height="wrap_content" >
+	    </TableRow>
+	</TableLayout>
     
 </LinearLayout>

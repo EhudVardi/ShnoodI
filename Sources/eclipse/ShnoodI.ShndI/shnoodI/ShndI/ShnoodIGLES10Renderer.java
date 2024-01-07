@@ -92,7 +92,7 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 
 
 
-	float twtswr = 0.92f; //tableWidthToSurfaceWidthRatio
+	float twtswr = 0.90f; //tableWidthToSurfaceWidthRatio
 	float thtshr = 0.93f; //tableHeightToSurfaceHeightRatio
 
 	double rotateAngleSlow = Math.PI / 20000;
