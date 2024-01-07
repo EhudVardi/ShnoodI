@@ -7,4 +7,9 @@ public class Constants
     public static double NANO_EPSILON = 0.000000001;
     /* The amount of delay between frames */
     public static double EPSILON = NANO_EPSILON * 1.0;
+    
+    /* The amount of delay between frames */
+    public static double rotateAngleSlow = Math.PI / 20000;
+    public static double rotateAngleMedium = Math.PI / 4000;
+    public static double rotateAngleFast = Math.PI / 180;
 }

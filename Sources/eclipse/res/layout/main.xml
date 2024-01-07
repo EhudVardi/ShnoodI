@@ -1,19 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout
-android:id="@+id/widget32"
-android:layout_width="fill_parent"
-android:layout_height="fill_parent"
-android:background="@drawable/background_green"
-xmlns:android="http://schemas.android.com/apk/res/android"
->
-
-<TableLayout
-    android:id="@+id/widget28"
-    android:layout_width="295px"
-    android:layout_height="wrap_content"
-    android:layout_alignParentTop="true"
-    android:layout_centerHorizontal="true"
-    android:layout_marginTop="97dp"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget32"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent"
+    android:layout_gravity="center"
+    android:background="@drawable/background_green"
+    android:gravity="center"
     android:orientation="vertical" >
 
     <Button
@@ -65,6 +57,5 @@ xmlns:android="http://schemas.android.com/apk/res/android"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:background="@drawable/credits_button" />
-</TableLayout>
 
-</RelativeLayout>
+</LinearLayout>

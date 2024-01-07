@@ -342,8 +342,14 @@ public class ShnoodIGame implements Serializable{
 	}
 
 
-	public void FireCue()
+	public void FireCue(float power)
 	{
+		double maxCueHitSpeed = 400f;
+
+		vector2d cueNewSpeed = vector2d.Scale(vector2d.Sub(this.release, this.pick).Normal(), maxCueHitSpeed * power);
+		this.pick = new vector2d(0,0);
+		this.release = new vector2d(cueNewSpeed);
+		
 		if (gameState != GameState.RunTurn)
 		{
 			bd.get(0).SpeedP = vector2d.Sub(release, pick).Scale(0.1);
