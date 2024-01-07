@@ -250,7 +250,7 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implement
 		releaseAllUIControls();
 		vector2d Ct = new vector2d(e.getX(), this.getHeight() - e.getY());
 
-		vector2d ditTobuttonShowMenu = inCircleButtonRange(Ct, buttonShowMainMenu);
+		vector2d ditTobuttonShowMenu = buttonShowMainMenu.isPointIncontrollerRange(Ct);
 
 		if (ditTobuttonShowMenu != null)
 		{
@@ -267,21 +267,14 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implement
 				game.release.Y = 80.0f;
 			}
 
-
-			vector2d ditTobuttonRotateStrongLeft = inCircleButtonRange(Ct, buttonRotateStrongLeft);
-			vector2d ditTobuttonRotateMediumLeft = inCircleButtonRange(Ct, buttonRotateMediumLeft);
-			vector2d ditTobuttonRotateMediumRight = inCircleButtonRange(Ct, buttonRotateMediumRight);
-			vector2d ditTobuttonRotateStrongRight = inCircleButtonRange(Ct, buttonRotateStrongRight);
-
-			double inRulerRange = InRulerRange(Ct, rulerFireStrength).X;
+			vector2d ditTobuttonRotateStrongLeft = buttonRotateStrongLeft.isPointIncontrollerRange(Ct);
+			vector2d ditTobuttonRotateMediumLeft = buttonRotateMediumLeft.isPointIncontrollerRange(Ct);
+			vector2d ditTobuttonRotateMediumRight = buttonRotateMediumRight.isPointIncontrollerRange(Ct);
+			vector2d ditTobuttonRotateStrongRight = buttonRotateStrongRight.isPointIncontrollerRange(Ct);
+			vector2d inRulerRange = rulerFireStrength.isPointIncontrollerRange(Ct);
+			vector2d inGameTableRange = buttonTableRectanlge.isPointIncontrollerRange(Ct, new vector2d(game.bd.get(0).Location));
 
 			
-			//vector2d location = new vector2d(game.gameViewBounds.left, game.gameViewBounds.top);
-			//vector2d size = new vector2d(game.gameViewBounds.width(), game.gameViewBounds.height());
-			
-			vector2d inGameTableRange = inRectangleButtonRange(Ct, new vector2d(game.bd.get(0).Location), buttonTableRectanlge);
-
-
 			if (e.getAction() == MotionEvent.ACTION_DOWN || e.getAction() == MotionEvent.ACTION_MOVE)
 			{
 				if (ditTobuttonRotateStrongLeft != null)
@@ -301,9 +294,9 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implement
 					buttonRotateStrongRight.PressButton();
 				}
 
-				else if (inRulerRange != -1f)
+				else if (inRulerRange != null)
 				{
-					rulerFireStrength.Position = (float) (inRulerRange / rulerFireStrength.Length);
+					rulerFireStrength.Position = (float) (inRulerRange.X / rulerFireStrength.Length);
 				}
 				else if (inGameTableRange != null)
 				{
@@ -313,7 +306,7 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implement
 			}
 			else if (e.getAction() == MotionEvent.ACTION_UP)
 			{
-				if (inRulerRange != -1f)
+				if (inRulerRange != null)
 				{
 					rulerFireStrength.PressButton();
 				}
@@ -751,37 +744,15 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implement
 	}
 
 	
-	private vector2d inCircleButtonRange(vector2d Ct, GameControllerButton button) {
-		return GameController.inCircleRange(Ct, button.Location, button.Radious);
-	}
-
-	private vector2d InRulerRange(vector2d Ct, GameControllerRuler ruler) {
-		vector2d P1 = ruler.Location; 
-		vector2d P2 = new vector2d(ruler.Location.X +  ruler.Length * Math.cos(ruler.Direction), ruler.Location.Y +  ruler.Length * Math.sin(ruler.Direction));
-		return new vector2d(GameController.inSegmentRange(Ct, P1, P2, ruler.Width), 0f);
-	}
-
-	private vector2d inTextButtonRange(vector2d Ct, GameControllerButton button, float textNormalScaleHeight, float textNormalScaleLength) {
-
-		return new vector2d(GameController.inSegmentRange(Ct, new vector2d(button.Location.X, button.Location.Y + textNormalScaleHeight / 2f * button.Radious) , new vector2d(button.Location.X + textNormalScaleLength, button.Location.Y + textNormalScaleHeight / 2f), textNormalScaleHeight / 2f), 0f);
-
-	}
+//	private vector2d inCircleButtonRange(vector2d Ct, GameControllerButton button) {
+//		return GameController.inCircleRange(Ct, button.Location, button.Radious);
+//	}
 
 	
-	private vector2d inRectangleButtonRange(vector2d Ct, vector2d cueLocation, GameControllerButtonRectangle button) {
-		
-		vector2d tableButtomLeft = new vector2d(button.Location);
-		vector2d tableTopRight = new vector2d(button.Location).Add(button.Size);
 
-		if (GameController.inRectabgleRange(Ct, cueLocation, tableButtomLeft, tableTopRight))
-		{
-			return vector2d.Sub(Ct, cueLocation.Add(tableButtomLeft));
-		}
-		else
-		{
-			return null;
-		}
-	}
+
+	
+	
 
 	
 

@@ -37,9 +37,20 @@ public class GameControllerRuler extends GameController{
 	}
 	
 	
-	public Boolean isPointIncontrollerRange()
+	public vector2d isPointIncontrollerRange(vector2d Ct)
 	{
-		return false;
+		vector2d P1 = this.Location; 
+		vector2d P2 = new vector2d(this.Location.X +  this.Length * Math.cos(this.Direction), this.Location.Y +  this.Length * Math.sin(this.Direction));
+		
+		double asd = inSegmentRange(Ct, P1, P2, this.Width);
+		if (asd != -1)
+		{
+			return new vector2d(asd, 0f);
+		}
+		else
+		{
+			return null;
+		}
 	}
 	
 	

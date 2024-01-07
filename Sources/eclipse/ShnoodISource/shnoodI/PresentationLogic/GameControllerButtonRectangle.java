@@ -16,9 +16,19 @@ public class GameControllerButtonRectangle extends GameControllerButton{
 		
 	}
 	
-	public Boolean isPointIncontrollerRange()
-	{
-		return false;
+	public vector2d isPointIncontrollerRange(vector2d Ct, vector2d cueLocation)
+	{	
+		vector2d tableButtomLeft = new vector2d(this.Location);
+		vector2d tableTopRight = new vector2d(this.Location).Add(this.Size);
+
+		if (GameController.inRectabgleRange(Ct, cueLocation, tableButtomLeft, tableTopRight))
+		{
+			return vector2d.Sub(Ct, cueLocation.Add(tableButtomLeft));
+		}
+		else
+		{
+			return null;
+		}
 	}
 	
 	

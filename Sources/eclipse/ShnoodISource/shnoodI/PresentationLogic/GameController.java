@@ -48,9 +48,9 @@ public class GameController {
 		else return ReleasedColor;
 	}
 	
-	public Boolean isPointIncontrollerRange()
+	public vector2d isPointIncontrollerRange()
 	{
-		return false;
+		return null;
 	}
 	
 	

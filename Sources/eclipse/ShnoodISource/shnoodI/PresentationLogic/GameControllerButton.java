@@ -16,9 +16,9 @@ public class GameControllerButton extends GameController{
 		this.Radious = Radious;
 	}
 	
-	public Boolean isPointIncontrollerRange()
+	public vector2d isPointIncontrollerRange(vector2d Ct)
 	{
-		return false;
+		return GameController.inCircleRange(Ct, this.Location, this.Radious);
 	}
 	
 	
