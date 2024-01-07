@@ -40,7 +40,7 @@ public class ShnoodIGame {
 	public Integer maxX, maxY;
 
 	/* rolling friction  value */
-	public double friction = 0.02;
+	public double friction = 0.015;
 
 	/* a game time counter */
 	public long gameTime;
@@ -69,9 +69,6 @@ public class ShnoodIGame {
 		{
 		case Stop:
 			//gameState = GameState.Initialize;//temporary
-			break;
-
-		case Menu:
 			break;
 
 		case Initialize:
@@ -281,7 +278,7 @@ public class ShnoodIGame {
 			//add friction
 			bd.get(i).SpeedP.Scale(1.0 - friction);
 			//friction threshold ends movement.
-			double speedLowThreshold = 100000000 * Constants.NANO_EPSILON;
+			double speedLowThreshold = 500000000 * Constants.EPSILON;
 			if (bd.get(i).SpeedP.Length() < speedLowThreshold)
 			{
 				bd.get(i).Speed = new vector2d();
