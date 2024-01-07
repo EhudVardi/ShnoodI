@@ -58,23 +58,7 @@ public class ShnoodIGame {
 
 	public ShnoodIGame()
 	{
-		this.bd = new Vector<Ball>();
-		this.walls = new Vector<Wall>();
-		this.pots = new Vector<Pot>();
-		this.pick = new vector2d();
-		this.release = new vector2d();
-
-		gameTime = 0;
-		gameState = GameState.Stop;
-
-
-		Vector<Player> players = new Vector<Player>();
-		players.add(new Player("Udi", 0 , Color.RED, null));
-		players.add(new Player("Shani", 0 , Color.BLUE, null));
-
-		java.util.Queue<Player> playerQueue = new LinkedList<Player>(players);
-		turnQueue = new GamePlayerTurn(playerQueue);
-
+		
 	}
 
 
@@ -246,7 +230,7 @@ public class ShnoodIGame {
 		}
 	}
 
-	public void UpdateBallPhysicsByTTC()
+	private void UpdateBallPhysicsByTTC()
 	{
 		for (Integer i = 0; i < bd.size(); i++)
 		{
@@ -831,35 +815,6 @@ public class ShnoodIGame {
 
 	}
 
-	
-	
-	public Vector<Ball> getGameCurrentPhysicalState()
-	{
-		Vector<Ball> currBallData =  new Vector<Ball>(this.bd.size());
-		currBallData.setSize(this.bd.size());
-		
-		for (int i=0;i<currBallData.size();i++)
-		{
-			currBallData.set(i, new Ball(this.bd.get(i)));
-		}
-		
-		
-		return currBallData;
-		
-	}
-	
-	public void setGameCurrentPhysicalState(Vector<Ball> newBallData)
-	{
-		this.bd = new Vector<Ball>(newBallData.size());
-		this.bd.setSize(newBallData.size());
-		
-		for (int i=0;i<newBallData.size();i++)
-		{
-			this.bd.set(i, new Ball(newBallData.get(i)));
-		}
-		
-	}
-	
 	//}
 
 
