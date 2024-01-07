@@ -2,21 +2,23 @@ package shnoodI.PresentationLogic;
 
 import javax.microedition.khronos.opengles.GL10;
 
+import shnoodI.Common.IDrawMyself;
 import shnoodI.Common.vector2d;
 import shnoodI.GLES.ShnoodIHandlerGLES;
+import shnoodI.GLES.Texture;
 import android.graphics.Color;
 
-public class GameControllerRuler extends GameController{
+public class GameControllerRuler extends GameController implements IDrawMyself{
 
 	public float Length;
 	public float Width;
 	public float Position; //0.0-1.0
 	
 	
-	public GameControllerRuler(ShnoodIHandlerGLES GLESHandler, vector2d Location, float Direction, int PressedColor, int ReleasedColor, long pressMinimunTime, 
+	public GameControllerRuler(vector2d Location, float Direction, int PressedColor, int ReleasedColor, long pressMinimunTime, 
 			float Length, float Width)
 	{
-		super(GLESHandler, Location, Direction, PressedColor, ReleasedColor, pressMinimunTime);
+		super(Location, Direction, PressedColor, ReleasedColor, pressMinimunTime);
 		
 		this.Length = Length;
 		this.Width = Width;
@@ -57,7 +59,7 @@ public class GameControllerRuler extends GameController{
 	}
 	
 	
-	public void draw(GL10 gl)
+	public void draw(GL10 gl, Texture texture, ShnoodIHandlerGLES GLESHandler)
 	{
 		vector2d rv1 = this.Location;
 		vector2d rv2 = (new vector2d(1,0)).RotateLeft(this.Direction).Scale(this.Length * this.Position).Add(rv1);

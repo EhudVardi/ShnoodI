@@ -10,6 +10,7 @@ import shnoodI.Common.CollisionBallToBallReaction;
 import shnoodI.Common.Constants;
 import shnoodI.Common.GamePlayerQueue;
 import shnoodI.Common.GameState;
+import shnoodI.Common.IPlaySound;
 import shnoodI.Common.Player;
 import shnoodI.Common.Pot;
 import shnoodI.Common.ShnoodiOptions;
@@ -63,7 +64,7 @@ public class ShnoodIGame implements Serializable{
 
 
 
-	public void DoGameLoop(ShnoodiOptions options, ShnoodIHandlerSoundPool SoundHandler)
+	public void DoGameLoop(ShnoodiOptions options)
 	{
 		
 		double frameTimeAcc = 0;
@@ -109,7 +110,7 @@ public class ShnoodIGame implements Serializable{
 
 			UpdateBallPhysicsByTTC();
 
-			DoGameSound(options, SoundHandler);
+			DoGameSound(options);
 			DoGameLogic();
 			
 			frameTimeAcc += currentCollision.TTC;
@@ -125,25 +126,28 @@ public class ShnoodIGame implements Serializable{
 
 
 
-	private void DoGameSound(ShnoodiOptions options, ShnoodIHandlerSoundPool SoundHandler) {
+	private void DoGameSound(ShnoodiOptions options) {
 		if (options.SoundsVolume > 0)
 		{
 			if (currentCollision.closestHitBallIndex != -1)
 			{
-				if (currentCollision.hitWithBallWallWalltip == 0)
+				if (currentCollision.hitWithBallWallWalltip == 0 || currentCollision.hitWithBallWallWalltip == 1 || currentCollision.hitWithBallWallWalltip == 2)
 				{
-					SoundHandler.playSound(0, 1.0f, (float)options.SoundsVolume / 100f);
-				}
-				else if (currentCollision.hitWithBallWallWalltip == 1)
-				{
-					SoundHandler.playSound(1, 1.0f, (float)options.SoundsVolume / 100f);
-				}
-				else if (currentCollision.hitWithBallWallWalltip == 2)
-				{
-					SoundHandler.playSound(2, 1.0f, (float)options.SoundsVolume / 100f);
+					requestPlaySound(currentCollision.hitWithBallWallWalltip);
 				}
 			}
 		}
+		
+		
+	}
+	
+	
+	
+	public IPlaySound soundRequestListener;
+	
+	public void requestPlaySound(int soundID) 
+	{
+		soundRequestListener.playSound(soundID);
 	}
 	
 	

@@ -2,22 +2,23 @@ package shnoodI.PresentationLogic;
 
 import javax.microedition.khronos.opengles.GL10;
 
+import shnoodI.Common.IDrawMyself;
 import shnoodI.Common.vector2d;
 import shnoodI.GLES.ShnoodIHandlerGLES;
 import shnoodI.GLES.Texture;
 
 
-public class GameControllerButtonRectangle extends GameControllerButton{
+public class GameControllerButtonRectangle extends GameControllerButton  implements IDrawMyself{
 
 	public vector2d Size;
 	
 	public vector2d LastCueLocToCtLoc;
 	
-	public GameControllerButtonRectangle(ShnoodIHandlerGLES GLESHandler, vector2d Location, float Direction, int PressedColor, int ReleasedColor, long pressMinimunTime, 
+	public GameControllerButtonRectangle(vector2d Location, float Direction, int PressedColor, int ReleasedColor, long pressMinimunTime, 
 			float Radious, 
 			vector2d Size)
 	{
-		super(GLESHandler, Location, Direction, PressedColor, ReleasedColor, pressMinimunTime, Radious);
+		super(Location, Direction, PressedColor, ReleasedColor, pressMinimunTime, Radious);
 		this.Size = Size;
 		LastCueLocToCtLoc = null;
 	}

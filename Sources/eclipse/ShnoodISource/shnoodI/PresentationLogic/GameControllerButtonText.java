@@ -4,16 +4,17 @@ import javax.microedition.khronos.opengles.GL10;
 
 import shnoodI.Common.vector2d;
 import shnoodI.GLES.ShnoodIHandlerGLES;
+import shnoodI.GLES.Texture;
 
 
 public class GameControllerButtonText extends GameControllerButton{
 
 	public String Text;
 	
-	public GameControllerButtonText(ShnoodIHandlerGLES GLESHandler, vector2d Location, float Direction, int PressedColor, int ReleasedColor, long pressMinimunTime, 
+	public GameControllerButtonText(vector2d Location, float Direction, int PressedColor, int ReleasedColor, long pressMinimunTime, 
 			float Radious, String Text)
 	{
-		super(GLESHandler, Location, Direction, PressedColor, ReleasedColor, pressMinimunTime, Radious);
+		super(Location, Direction, PressedColor, ReleasedColor, pressMinimunTime, Radious);
 		
 		this.Text = Text;
 	}
@@ -24,7 +25,7 @@ public class GameControllerButtonText extends GameControllerButton{
 	}
 	
 	
-	public void draw(GL10 gl) 
+	public void draw(GL10 gl, Texture texture, ShnoodIHandlerGLES GLESHandler) 
 	{ 
 		GLESHandler.drawGLESText(gl, this.Text, this.Radious, (int)this.Location.X, (int)this.Location.Y, this.getCurrentButtonColor());
 	}

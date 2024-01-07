@@ -2,20 +2,21 @@ package shnoodI.PresentationLogic;
 
 import javax.microedition.khronos.opengles.GL10;
 
+import shnoodI.Common.IDrawMyself;
 import shnoodI.Common.vector2d;
 import shnoodI.GLES.ShnoodIHandlerGLES;
 import shnoodI.GLES.Texture;
 
 
-public class GameControllerButton extends GameController{
+public class GameControllerButton extends GameController implements IDrawMyself{
 
 	public float Radious;
 	
 	
-	public GameControllerButton(ShnoodIHandlerGLES GLESHandler, vector2d Location, float Direction, int PressedColor, int ReleasedColor, long pressMinimunTimeInSeconds, 
+	public GameControllerButton(vector2d Location, float Direction, int PressedColor, int ReleasedColor, long pressMinimunTimeInSeconds, 
 			float Radious)
 	{
-		super(GLESHandler, Location, Direction, PressedColor, ReleasedColor, (long)((double)pressMinimunTimeInSeconds / shnoodI.Common.Constants.NANO_EPSILON));
+		super(Location, Direction, PressedColor, ReleasedColor, (long)((double)pressMinimunTimeInSeconds / shnoodI.Common.Constants.NANO_EPSILON));
 		
 		this.Radious = Radious;
 	}
@@ -26,7 +27,7 @@ public class GameControllerButton extends GameController{
 	}
 	
 	
-	public void draw(GL10 gl, Texture texture) 
+	public void draw(GL10 gl, Texture texture, ShnoodIHandlerGLES GLESHandler) 
 	{ 
 		GLESHandler.drawGLESQuad(gl, (float)this.Location.X, (float)this.Location.Y, this.Direction, this.getCurrentButtonColor(), this.Radious * 2, this.Radious * 2, texture);
 	}
