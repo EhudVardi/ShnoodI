@@ -75,7 +75,6 @@ public class ShnoodiAnimator implements IPlaySound{
 	}
 
 
-
 	long LastRenderTimeStamp = 0;
 	private double fps = 60;
 
@@ -96,29 +95,6 @@ public class ShnoodiAnimator implements IPlaySound{
 	}
 
 
-	
-	private void DoGameSound(int SoundID) {
-		
-		
-		if (mOptions.SoundsVolume > 0)
-		{
-			if (game.currentCollision.closestHitBallIndex != -1)
-			{
-				if (game.currentCollision.hitWithBallWallWalltip == 0)
-				{
-					SoundHandler.playSound(0, 1.0f, (float)mOptions.SoundsVolume / 100f);
-				}
-				else if (game.currentCollision.hitWithBallWallWalltip == 1)
-				{
-					SoundHandler.playSound(1, 1.0f, (float)mOptions.SoundsVolume / 100f);
-				}
-				else if (game.currentCollision.hitWithBallWallWalltip == 2)
-				{
-					SoundHandler.playSound(2, 1.0f, (float)mOptions.SoundsVolume / 100f);
-				}
-			}
-		}
-	}
 
 	//game input listener
 
