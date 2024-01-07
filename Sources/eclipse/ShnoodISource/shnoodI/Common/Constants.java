@@ -12,4 +12,8 @@ public class Constants
     public static double rotateAngleSlow = Math.PI / 20000;
     public static double rotateAngleMedium = Math.PI / 4000;
     public static double rotateAngleFast = Math.PI / 180;
+    
+    public static float cueSpeedHintLength = 100f;
+    
+    
 }

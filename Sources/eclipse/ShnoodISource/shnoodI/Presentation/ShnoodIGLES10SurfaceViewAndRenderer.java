@@ -26,8 +26,10 @@ import shnoodI.GLES.TextureLoader;
 import shnoodI.Logic.ShnoodIGame;
 import shnoodI.Logic.ShnoodIPhysics;
 import shnoodI.Presentation.R;
+import shnoodI.PresentationLogic.GameController;
 import shnoodI.PresentationLogic.GameControllerButton;
 import shnoodI.PresentationLogic.GameControllerButton;
+import shnoodI.PresentationLogic.GameControllerButtonRectangle;
 import shnoodI.PresentationLogic.GameControllerButtonText;
 import shnoodI.PresentationLogic.GameControllerRuler;
 import shnoodI.PresentationLogic.ShnoodIHandlerGLES;
@@ -48,13 +50,8 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implement
 
 	
 	
-	
-	
 	private Context mContext;
 	private ShnoodiOptions mOptions;
-
-	
-	
 
 	public ShnoodIGame game;
 
@@ -68,6 +65,7 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implement
 	public GameControllerButton buttonRotateMediumRight;
 	public GameControllerButton buttonShowMainMenu;
 	public GameControllerRuler rulerFireStrength;
+	public GameControllerButtonRectangle buttonTableRectanlge;
 
 
 	float twtswr = 0.93f; //tableWidthToSurfaceWidthRatio
@@ -108,7 +106,7 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implement
 	public void onDrawFrame(GL10 gl) 
 	{
 		gameMainLoop_syncToOneFrame(gl);
-		//gameMainLoop_old(gl);
+		//gameMainLoop_stepByStep(gl); 
 	}
 
 	@Override
@@ -259,7 +257,8 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implement
 			buttonShowMainMenu.PressButton();
 		}
 
-		if (!game.IsGameDynamic())
+		
+		if (game.gameState == GameState.WaitForPlayerInput)
 		{
 
 			if (vector2d.Length(vector2d.Sub(game.pick, game.release)) == 0)
@@ -276,9 +275,11 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implement
 
 			double inRulerRange = InRulerRange(Ct, rulerFireStrength);
 
-			vector2d tableP1 = new vector2d((game.gameViewBounds.width() + game.gameViewBounds.left) / 2f, game.gameViewBounds.top);
-			vector2d tableP2 = new vector2d((game.gameViewBounds.width() + game.gameViewBounds.left) / 2f, game.gameViewBounds.bottom);
-			double inGameTableRange = inSegmentRange(Ct,  tableP1, tableP2, game.gameViewBounds.width() /2f);
+			
+			//vector2d location = new vector2d(game.gameViewBounds.left, game.gameViewBounds.top);
+			//vector2d size = new vector2d(game.gameViewBounds.width(), game.gameViewBounds.height());
+			
+			vector2d inGameTableRange = inTableRectangleRange(Ct, new vector2d(game.bd.get(0).Location), buttonTableRectanlge);
 
 
 			if (e.getAction() == MotionEvent.ACTION_DOWN || e.getAction() == MotionEvent.ACTION_MOVE)
@@ -304,12 +305,10 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implement
 				{
 					rulerFireStrength.Position = (float) (inRulerRange / rulerFireStrength.Length);
 				}
-				else if (inGameTableRange != -1f)
+				else if (inGameTableRange != null)
 				{
-					vector2d pickRelease = vector2d.Sub(Ct, vector2d.Add(game.bd.get(0).Location, new vector2d(game.gameViewBounds.left, game.gameViewBounds.top))).Normal().Scale(80f);
-
 					game.pick = new vector2d();
-					game.release = pickRelease;
+					game.release = inGameTableRange.Normal().Scale(shnoodI.Common.Constants.cueSpeedHintLength);
 				}
 			}
 			else if (e.getAction() == MotionEvent.ACTION_UP)
@@ -353,7 +352,11 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implement
 				buttonShowMainMenu.ReleaseButton();
 			}
 		}
-
+		if (buttonTableRectanlge.IsPressed) 
+		{
+			
+		}
+		
 	}
 	
 	
@@ -412,7 +415,7 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implement
 		game.bd.add(0, cue);
 
 		//game.Table_PoolTable(PotSize * 0.6f, PotSize, Color.argb(255, 1, 20, 2), Color.BLACK);
-		game.Table_PoolTable(0, PotSize, Color.argb(255, 1, 20, 2), Color.BLACK);
+		game.Table_PoolTable(PotSize, PotSize, Color.argb(255, 1, 20, 2), Color.BLACK);
 
 		game.gameState = GameState.Initialize;
 	}
@@ -441,6 +444,7 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implement
 		buttonRotateStrongRight = new GameControllerButton(buttonRotateStrongRightLocation, 0f, Color.YELLOW, Color.DKGRAY, 0, maxButtonRadious* 0.8f);
 		buttonShowMainMenu = new GameControllerButton(buttonShowMenuLocation, 0f, Color.argb(255, Color.red(Color.RED), Color.green(Color.RED), Color.blue(Color.RED)), Color.argb(64, Color.red(Color.RED), Color.green(Color.RED), Color.blue(Color.RED)), 2000000000, maxButtonRadious* 0.5f);
 		rulerFireStrength = new GameControllerRuler(rulerFireStrengthLocation, (float)Math.PI / 2.0f, Color.YELLOW, Color.DKGRAY, 0, height * thtshr, (1-twtswr) * width / 2f);
+		buttonTableRectanlge = new GameControllerButtonRectangle(new vector2d(game.gameViewBounds.left, game.gameViewBounds.top), 0f, Color.WHITE, Color.TRANSPARENT, 0, 100f, new vector2d(game.gameViewBounds.width(), game.gameViewBounds.height()));
 	}
 	
 
@@ -520,6 +524,7 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implement
 		DrawControllerButton(gl, buttonRotateMediumRight, GLESHandler.texIDButtonArrowPlane);
 		DrawControllerRuler(gl, rulerFireStrength);
 		DrawControllerButton(gl, buttonShowMainMenu, GLESHandler.texIDBallPlane);
+		DrawControllerButton(gl, buttonTableRectanlge, GLESHandler.texIDBallPlane);
 	}
 
 	private void DrawGameScoreBoard(GL10 gl, vector2d tableLoc) {
@@ -742,57 +747,45 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implement
 		buttonRotateMediumRight.ReleaseButton();
 		buttonRotateStrongRight.ReleaseButton();
 		buttonShowMainMenu.ReleaseButton();
+		buttonTableRectanlge.ReleaseButton();
 	}
 
 	
 	private vector2d inCircleButtonRange(vector2d Ct, GameControllerButton button) {
-		return inCircleRange(Ct, button.Location, button.Radious);
+		return button.inCircleRange(Ct, button.Location, button.Radious);
 	}
 
 	private double InRulerRange(vector2d Ct, GameControllerRuler ruler) {
 		vector2d P1 = ruler.Location; 
 		vector2d P2 = new vector2d(ruler.Location.X +  ruler.Length * Math.cos(ruler.Direction), ruler.Location.Y +  ruler.Length * Math.sin(ruler.Direction));
-		return inSegmentRange(Ct, P1, P2, ruler.Width);
+		return ruler.inSegmentRange(Ct, P1, P2, ruler.Width);
 	}
 
 	private double inTextButtonRange(vector2d Ct, GameControllerButton button, float textNormalScaleHeight, float textNormalScaleLength) {
 
-		return inSegmentRange(Ct, new vector2d(button.Location.X, button.Location.Y + textNormalScaleHeight / 2f * button.Radious) , new vector2d(button.Location.X + textNormalScaleLength, button.Location.Y + textNormalScaleHeight / 2f), textNormalScaleHeight / 2f);
+		return button.inSegmentRange(Ct, new vector2d(button.Location.X, button.Location.Y + textNormalScaleHeight / 2f * button.Radious) , new vector2d(button.Location.X + textNormalScaleLength, button.Location.Y + textNormalScaleHeight / 2f), textNormalScaleHeight / 2f);
 
 	}
 
 	
-	
-	
-	private vector2d inCircleRange(vector2d Ct, vector2d buttonCenter, double radious) {
-		vector2d ans = vector2d.Sub(Ct, buttonCenter);
-		return ans.Length() < radious ? ans : null;
-	}
+	private vector2d inTableRectangleRange(vector2d Ct, vector2d cueLocation, GameControllerButtonRectangle button) {
+		
+		vector2d tableButtomLeft = new vector2d(button.Location);
+		vector2d tableTopRight = new vector2d(button.Location).Add(button.Size);
 
-	private double inSegmentRange(vector2d Ct,vector2d P1,vector2d P2, double segmentWidth) {
-
-		vector2d P1Ct = vector2d.Sub(Ct, P1);
-		vector2d P2Ct = vector2d.Sub(Ct, P2);
-
-		vector2d P1P2n = vector2d.Sub(P2, P1).Normal();
-
-
-		double distFromStartPerp = vector2d.Dot(P1P2n, P1Ct);
-		double distFromEndPerp = vector2d.Dot(P1P2n, P2Ct);
-		double distFromRulerLine = Math.abs(vector2d.Dot(vector2d.LeftPerp(P1P2n), P1Ct));
-		Boolean inSegmentRange = distFromStartPerp > 0.0 && distFromEndPerp < 0.0  &&  distFromRulerLine < segmentWidth;
-
-		if (inSegmentRange)
+		if (vector2d.vectorInRectangle(Ct, tableButtomLeft, tableTopRight))
 		{
-			return distFromStartPerp;
+			return vector2d.Sub(Ct, cueLocation.Add(button.Location));
 		}
 		else
 		{
-			return  -1;
+			return null;
 		}
+		
 	}
 
 	
+
 	
 }
 

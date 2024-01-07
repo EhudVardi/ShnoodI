@@ -54,4 +54,35 @@ public class GameController {
 	
 	
 	
+	
+	public static vector2d inCircleRange(vector2d Ct, vector2d circleCenter, double circleRadious) {
+		vector2d ans = vector2d.Sub(Ct, circleCenter);
+		return ans.Length() < circleRadious ? ans : null;
+	}
+
+	public static double inSegmentRange(vector2d Ct,vector2d P1,vector2d P2, double segmentWidth) {
+
+		vector2d P1Ct = vector2d.Sub(Ct, P1);
+		vector2d P2Ct = vector2d.Sub(Ct, P2);
+
+		vector2d P1P2n = vector2d.Sub(P2, P1).Normal();
+
+
+		double distFromStartPerp = vector2d.Dot(P1P2n, P1Ct);
+		double distFromEndPerp = vector2d.Dot(P1P2n, P2Ct);
+		double distFromRulerLine = Math.abs(vector2d.Dot(vector2d.LeftPerp(P1P2n), P1Ct));
+		Boolean inSegmentRange = distFromStartPerp > 0.0 && distFromEndPerp < 0.0  &&  distFromRulerLine < segmentWidth;
+
+		if (inSegmentRange)
+		{
+			return distFromStartPerp;
+		}
+		else
+		{
+			return  -1;
+		}
+	}
+
+	
+	
 }

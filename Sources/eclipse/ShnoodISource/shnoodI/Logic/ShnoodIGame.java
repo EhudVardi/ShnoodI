@@ -98,7 +98,7 @@ public class ShnoodIGame implements Serializable{
 			else if (!IsGameDynamic())
 			{
 				//if player potted one ball or more
-				if (turnQueue.Current().OwnedBalls.size() > oldNumOfBalls)
+				if (turnQueue.Current().OwnedBalls.size() < oldNumOfBalls)
 				{
 					//stay at current turn
 				}
@@ -690,34 +690,34 @@ public class ShnoodIGame implements Serializable{
 	}
 
 
-	public void Table_PoolTable(double so, double potsRadious, int potsColor, int wallsColor)
+	public void Table_PoolTable(double tableBoundsOffset, double potsRadious, int potsColor, int wallsColor)
 	{
 		//double so = 12;//l1
 		//double pr = 18;//l2
 		
 		//create pots on the table
 		Pot pt1 = new Pot(); 
-		pt1.Location = new vector2d(so + potsRadious, so + potsRadious); 
+		pt1.Location = new vector2d(tableBoundsOffset + potsRadious, tableBoundsOffset + potsRadious); 
 		pt1.Radious = potsRadious;  pt1.Color = potsColor;
 		pt1.Direction = Math.PI / 4.0;
 		Pot pt2 = new Pot(); 
-		pt2.Location = new vector2d((double)gameViewBounds.width() - (so + potsRadious), so + potsRadious); 
+		pt2.Location = new vector2d((double)gameViewBounds.width() - (tableBoundsOffset + potsRadious), tableBoundsOffset + potsRadious); 
 		pt2.Radious = potsRadious;  pt2.Color = potsColor;
 		pt2.Direction = Math.PI / 4.0 * 3;
 		Pot pt3 = new Pot(); 
-		pt3.Location = new vector2d((double)gameViewBounds.width() - (so + potsRadious), (double)gameViewBounds.height() - (so + potsRadious)); 
+		pt3.Location = new vector2d((double)gameViewBounds.width() - (tableBoundsOffset + potsRadious), (double)gameViewBounds.height() - (tableBoundsOffset + potsRadious)); 
 		pt3.Radious = potsRadious;  pt3.Color = potsColor;
 		pt3.Direction = Math.PI / 4.0 * 5;
 		Pot pt4 = new Pot(); 
-		pt4.Location = new vector2d(so + potsRadious, (double)gameViewBounds.height() - (so + potsRadious)); 
+		pt4.Location = new vector2d(tableBoundsOffset + potsRadious, (double)gameViewBounds.height() - (tableBoundsOffset + potsRadious)); 
 		pt4.Radious = potsRadious;  pt4.Color = potsColor;
 		pt4.Direction = Math.PI / 4.0 * 7;
 		Pot pt5 = new Pot(); 
-		pt5.Location = new vector2d((double)gameViewBounds.width() - (so + potsRadious), 0.5 * (double)gameViewBounds.height()); 
+		pt5.Location = new vector2d((double)gameViewBounds.width() - (tableBoundsOffset + potsRadious), 0.5 * (double)gameViewBounds.height()); 
 		pt5.Radious = potsRadious; pt5.Color = potsColor;
 		pt5.Direction = Math.PI;
 		Pot pt6 = new Pot(); 
-		pt6.Location = new vector2d(so + potsRadious, 0.5 * (double)gameViewBounds.height()); 
+		pt6.Location = new vector2d(tableBoundsOffset + potsRadious, 0.5 * (double)gameViewBounds.height()); 
 		pt6.Radious = potsRadious;  pt6.Color = potsColor;
 		pt6.Direction = 0.0;
 
