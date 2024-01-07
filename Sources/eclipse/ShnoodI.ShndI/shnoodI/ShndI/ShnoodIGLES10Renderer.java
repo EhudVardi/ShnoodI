@@ -70,7 +70,7 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 	public int SurfaceWidth;
 	public int SurfaceHeight;
 
-
+	
 	public ControllerButton buttonRotateStrongLeft;
 	public ControllerButton buttonRotateStrongRight;
 	public ControllerButton buttonRotateMediumLeft;
@@ -98,7 +98,7 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		this.mContext = context;
 		this.qd = new Quad();
 		this.mAudioManager = mgr;
-
+		
 
 		InitGameObject((int)((float)this.SurfaceWidth * twtswr), (int)((float)this.SurfaceHeight * thtshr));
 
@@ -140,18 +140,12 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 
 		vector2d center = new vector2d(width / 2f, height / 2f);
 
-		float menuButtonHalfSize = font.GetTextHeight();
-		float scale = menuButtonHalfSize / (font.GetTextHeight() / 2f);
-		String textStartNewGame = "Start New Game";
-		String textResumeGame = "Resume Game";
-		String textSettings = "Settings";
-		String textCredits = "Credits";
-		String textExit = "Exit";
-		buttonMenuOption_StartNewGame = new ControllerButton(vector2dStatic.Add(center, new vector2d(-font.GetTextLength(textStartNewGame),  6*menuButtonHalfSize)),scale , Color.YELLOW, Color.DKGRAY, 0f, textStartNewGame);
-		buttonMenuOption_ResumeGame = new ControllerButton(vector2dStatic.Add(center, new vector2d(-font.GetTextLength(textResumeGame),  3*menuButtonHalfSize)),scale , Color.YELLOW, Color.DKGRAY, 0f, textResumeGame);
-		buttonMenuOption_Settings = new ControllerButton(vector2dStatic.Add(center, new vector2d(-font.GetTextLength(textSettings),  0*menuButtonHalfSize)),scale , Color.YELLOW, Color.DKGRAY, 0f, textSettings);
-		buttonMenuOption_Credits = new ControllerButton(vector2dStatic.Add(center, new vector2d(-font.GetTextLength(textCredits), -3*menuButtonHalfSize)),scale , Color.YELLOW, Color.DKGRAY, 0f, textCredits);
-		buttonMenuOption_Exit = new ControllerButton(vector2dStatic.Add(center, new vector2d(-font.GetTextLength(textExit), -6*menuButtonHalfSize)),scale , Color.YELLOW, Color.DKGRAY, 0f, textExit);
+		float menuButtonHalfSize = font.GetTextHeight() / 2f;
+		buttonMenuOption_StartNewGame = new ControllerButton(vector2dStatic.Add(center, new vector2d(0,  6*menuButtonHalfSize)),menuButtonHalfSize , Color.YELLOW, Color.DKGRAY, 0f, "Start New Game");
+		buttonMenuOption_ResumeGame = new ControllerButton(vector2dStatic.Add(center, new vector2d(0,  3*menuButtonHalfSize)),menuButtonHalfSize , Color.YELLOW, Color.DKGRAY, 0f, "Resume Game");
+		buttonMenuOption_Settings = new ControllerButton(vector2dStatic.Add(center, new vector2d(0,  0*menuButtonHalfSize)),menuButtonHalfSize , Color.YELLOW, Color.DKGRAY, 0f, "Settings");
+		buttonMenuOption_Credits = new ControllerButton(vector2dStatic.Add(center, new vector2d(0, -3*menuButtonHalfSize)),menuButtonHalfSize , Color.YELLOW, Color.DKGRAY, 0f, "Credits");
+		buttonMenuOption_Exit = new ControllerButton(vector2dStatic.Add(center, new vector2d(0, -6*menuButtonHalfSize)),menuButtonHalfSize , Color.YELLOW, Color.DKGRAY, 0f, "Exit");
 
 	}
 
@@ -172,10 +166,10 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		game.currentCollision = new Collision();
 
 
-		double ballSize = 11;
-		int playerBallRackWidth = 4;
-		double PotSize = (double)ballSize * 1.5f;
-		double friction = 0.01f;
+		double ballSize = 9;
+		int playerBallRackWidth = 5;
+		double PotSize = (double)ballSize * 1.45f;
+		double friction = 0.012f;
 		Integer startHP = 100;
 
 
@@ -322,14 +316,14 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		texIDButtonArrowPlane = TextureLoader.loadTexture(gl, mContext, R.drawable.button_arrow);
 
 
-
+		
 		//sound init
 		soundPool = new SoundPool(4, AudioManager.STREAM_MUSIC, 100);
-		soundsMap = new HashMap<Integer, Integer>();
-		//soundsMap.put(SOUND1, soundPool.load(mContext, R.raw.sound_poolshot_hifi, 1));
-		soundsMap.put(SOUND1, soundPool.load(mContext, R.raw.pool_ball_hit_light, 1));
-		soundsMap.put(SOUND2, soundPool.load(mContext, R.raw.pool_ball_hit_hard, 1));
-
+        soundsMap = new HashMap<Integer, Integer>();
+        //soundsMap.put(SOUND1, soundPool.load(mContext, R.raw.sound_poolshot_hifi, 1));
+        soundsMap.put(SOUND1, soundPool.load(mContext, R.raw.pool_ball_hit_light, 1));
+        soundsMap.put(SOUND2, soundPool.load(mContext, R.raw.pool_ball_hit_hard, 1));
+        
 	}    
 
 	public void onSurfaceChanged(GL10 gl, int width, int height) 
@@ -350,7 +344,7 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 
 		this.SurfaceWidth = width;
 		this.SurfaceHeight = height;
-
+		
 		InitGameUI(this.SurfaceWidth, this.SurfaceHeight);
 	}
 
@@ -458,47 +452,23 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 	}
 
 	private void DrawGameScoreBoard(GL10 gl) {
-		//draw score board old
+		//draw score board
 		Player[] players = game.turnQueue.getPlayersAsArray();
-
-		if (players.length == 2)
+		
+		for (int i=0;i<players.length; i++)
 		{
-			String player1ScoreText = players[0].getPlayerScoreText();
-			int x1 = SurfaceWidth / 4 - font.GetTextLength(player1ScoreText);
-			int y1 = SurfaceHeight - font.GetTextHeight();
-			DrawGLESText(gl, player1ScoreText, 1.0f, x1, y1, players[0].Color);
+			String playerScoreText = players[i].getPlayerScoreText();
+			int x = (SurfaceWidth - font.GetTextLength(playerScoreText)) / 2;
+			int y = (SurfaceHeight - font.GetTextHeight() ) / 2 - font.GetTextHeight() * (i + 1);
+			DrawGLESText(gl, playerScoreText, 1.0f, x, y, players[i].Color);
 			
-			String player2ScoreText = players[1].getPlayerScoreText();
-			int x2 = SurfaceWidth / 4 * 3 - font.GetTextLength(player1ScoreText);
-			int y2 = SurfaceHeight - font.GetTextHeight();
-			DrawGLESText(gl, player2ScoreText, 1.0f, x2, y2, players[1].Color);
+			if (i == 0)
+			{
+				String currTurnPunterText = ">>> ";
+				DrawGLESText(gl, currTurnPunterText, 1.0f, x - font.GetTextLength(currTurnPunterText), y, Color.WHITE);
+			}
 			
-			String currTurnPunterText = ">>> ";
-			int x3 = SurfaceWidth / 4 - font.GetTextLength(player1ScoreText) - font.GetTextLength(currTurnPunterText) ;
-			int y3 = SurfaceHeight - font.GetTextHeight();
-			DrawGLESText(gl, currTurnPunterText, 1.0f, x3, y3, Color.WHITE);
-
 		}
-
-
-
-		//		//draw score board old
-		//				Player[] players = game.turnQueue.getPlayersAsArray();
-		//				
-		//				for (int i=0;i<players.length; i++)
-		//				{
-		//					String playerScoreText = players[i].getPlayerScoreText();
-		//					int x = (SurfaceWidth - font.GetTextLength(playerScoreText)) / 2;
-		//					int y = (SurfaceHeight - font.GetTextHeight() ) / 2 - font.GetTextHeight() * (i + 1);
-		//					DrawGLESText(gl, playerScoreText, 1.0f, x, y, players[i].Color);
-		//					
-		//					if (i == 0)
-		//					{
-		//						String currTurnPunterText = ">>> ";
-		//						DrawGLESText(gl, currTurnPunterText, 1.0f, x - font.GetTextLength(currTurnPunterText), y, Color.WHITE);
-		//					}
-		//					
-		//				}
 	}
 
 	private void DrawGameWinnerText(GL10 gl) {
@@ -643,7 +613,7 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 	}
 
 	private void DrawGameMenu(GL10 gl, Vector<Ball> bd) {
-
+		
 		DrawGLESButtonText(gl, buttonMenuOption_StartNewGame);
 		DrawGLESButtonText(gl, buttonMenuOption_ResumeGame);
 		DrawGLESButtonText(gl, buttonMenuOption_Settings);
@@ -679,7 +649,7 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 
 	private void DrawGLESButtonText(GL10 gl, ControllerButton button) {
 
-		DrawGLESText(gl, button.Text, button.Radious, (int)button.Location.X, (int)button.Location.Y, button.getCurrentButtonColor());
+		DrawGLESText(gl, button.Text, 1.0f, (int)button.Location.X, (int)button.Location.Y, button.getCurrentButtonColor());
 	}
 
 	private void DrawGLESRuler(GL10 gl, ControllerRuler ruler) {
@@ -760,49 +730,49 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 
 
 
-
+	
 	private SoundPool soundPool;
-	private HashMap<Integer, Integer> soundsMap;
-	int SOUND1=1;
-	int SOUND2=2;
-	AudioManager mAudioManager;
-
-	public void playSound(int sound, float fSpeed) {
-		float streamVolumeCurrent = mAudioManager.getStreamVolume(AudioManager.STREAM_MUSIC);
-		float streamVolumeMax = mAudioManager.getStreamMaxVolume(AudioManager.STREAM_MUSIC);
-		float volume = streamVolumeCurrent / streamVolumeMax; 
-
-		soundPool.play(soundsMap.get(sound), volume, volume, 1, 0, fSpeed);
-	}
-
-	//    // User has clicked "Play" . . .
-	//    public void Audio1ButtonHandler(View target) {
-	//       RadioButton radioSound1 =
-	//             (RadioButton)this.findViewById(R.id.radioSound1);
-	//       RadioButton radioSpeedLo =
-	//             (RadioButton)this.findViewById(R.id.radioSpeedLo);
-	//       RadioButton radioSpeedNorm =
-	//              (RadioButton)this.findViewById(R.id.radioSpeedNorm);
-	//       float fSpeed = 1.0f;
-	//       if (radioSpeedLo.isChecked()) {
-	//           fSpeed = 0.5f;
-	//       }
-	//       else if (radioSpeedNorm.isChecked()) {
-	//           fSpeed = 1.0f;
-	//       }
-	//       else {
-	//           fSpeed = 2.0f;
-	//       }
-	// 
-	//       // select the sound file
-	//       if (radioSound1.isChecked()) {
-	//         playSound(SOUND1, fSpeed);
-	//       }
-	//       else {
-	//         playSound(SOUND2, fSpeed);
-	//       }
-	//    }
-
+    private HashMap<Integer, Integer> soundsMap;
+    int SOUND1=1;
+    int SOUND2=2;
+    AudioManager mAudioManager;
+    
+    public void playSound(int sound, float fSpeed) {
+    	float streamVolumeCurrent = mAudioManager.getStreamVolume(AudioManager.STREAM_MUSIC);
+        float streamVolumeMax = mAudioManager.getStreamMaxVolume(AudioManager.STREAM_MUSIC);
+        float volume = streamVolumeCurrent / streamVolumeMax; 
+ 
+        soundPool.play(soundsMap.get(sound), volume, volume, 1, 0, fSpeed);
+    }
+ 
+//    // User has clicked "Play" . . .
+//    public void Audio1ButtonHandler(View target) {
+//       RadioButton radioSound1 =
+//             (RadioButton)this.findViewById(R.id.radioSound1);
+//       RadioButton radioSpeedLo =
+//             (RadioButton)this.findViewById(R.id.radioSpeedLo);
+//       RadioButton radioSpeedNorm =
+//              (RadioButton)this.findViewById(R.id.radioSpeedNorm);
+//       float fSpeed = 1.0f;
+//       if (radioSpeedLo.isChecked()) {
+//           fSpeed = 0.5f;
+//       }
+//       else if (radioSpeedNorm.isChecked()) {
+//           fSpeed = 1.0f;
+//       }
+//       else {
+//           fSpeed = 2.0f;
+//       }
+// 
+//       // select the sound file
+//       if (radioSound1.isChecked()) {
+//         playSound(SOUND1, fSpeed);
+//       }
+//       else {
+//         playSound(SOUND2, fSpeed);
+//       }
+//    }
+	
 }
 
 

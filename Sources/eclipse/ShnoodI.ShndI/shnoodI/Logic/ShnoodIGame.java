@@ -1,5 +1,6 @@
 package shnoodI.Logic;
 
+import java.util.LinkedList;
 import java.util.Vector;
 
 import shnoodI.Common.Ball;
@@ -94,12 +95,8 @@ public class ShnoodIGame {
 			}
 			else if (!IsGameDynamic())
 			{
-				// if new score count is larger than the old then the play potted a ball 
-				// OR all remaining balls on the table belong to the current play, so there's no moves for other players to play.
-				// -> must grant the current player the next turn
-				if ((turnQueue.Current().Score > oldScore || turnQueue.Current().OwnedBalls.size() == bd.size()) && turnQueue.Current().OwnedBalls.size() > 0)
+				if (turnQueue.Current().Score > oldScore) // if new score count is larger than the old then the play potted a ball. must grant him another turn
 				{
-					//stay at current turn
 				}
 				else
 				{

@@ -49,27 +49,15 @@ class ShnoodIGLES10SurfaceView extends GLSurfaceView
 			
 			Boolean ditTobuttonShowMenu = inCircleButtonRange(e.getX(),e.getY(), mRenderer.buttonShowMainMenu);
 			
-			if (ditTobuttonShowMenu)
-			{
-				mRenderer.NewGameButtonPressMomentTimeStamp = System.nanoTime();
-				mRenderer.buttonShowMainMenu.PressButton();
-			}
 			
 			if (mRenderer.game.gameState == GameState.Menu)
 			{
 				
-//				Boolean inMenuButtonOption_StartNewGame_Range = inSegmentRange(Ct, new vector2d(mRenderer.buttonMenuOption_StartNewGame.Location.X, getHeight() - (mRenderer.buttonMenuOption_StartNewGame.Location.Y + mRenderer.font.GetTextHeight() / 2f))  , new vector2d(mRenderer.buttonMenuOption_StartNewGame.Location.X + mRenderer.font.GetTextLength(mRenderer.buttonMenuOption_StartNewGame.Text), getHeight() - (mRenderer.buttonMenuOption_StartNewGame.Location.Y + mRenderer.font.GetTextHeight() / 2f)), (float)mRenderer.font.GetTextHeight() / 2f);
-//				Boolean inMenuButtonOption_ResumeGame_Range = inSegmentRange(Ct, new vector2d(mRenderer.buttonMenuOption_ResumeGame.Location.X, getHeight() - (mRenderer.buttonMenuOption_ResumeGame.Location.Y + mRenderer.font.GetTextHeight() / 2f))  , new vector2d(mRenderer.buttonMenuOption_ResumeGame.Location.X + mRenderer.font.GetTextLength(mRenderer.buttonMenuOption_ResumeGame.Text), getHeight() - (mRenderer.buttonMenuOption_ResumeGame.Location.Y + mRenderer.font.GetTextHeight() / 2f)), (float)mRenderer.font.GetTextHeight() / 2f);
-//				Boolean inMenuButtonOption_Settings_Range = inSegmentRange(Ct, new vector2d(mRenderer.buttonMenuOption_Settings.Location.X, getHeight() - (mRenderer.buttonMenuOption_Settings.Location.Y + mRenderer.font.GetTextHeight() / 2f))  , new vector2d(mRenderer.buttonMenuOption_Settings.Location.X + mRenderer.font.GetTextLength(mRenderer.buttonMenuOption_Settings.Text), getHeight() - (mRenderer.buttonMenuOption_Settings.Location.Y + mRenderer.font.GetTextHeight() / 2f)), (float)mRenderer.font.GetTextHeight() / 2f);
-//				Boolean inMenuButtonOption_Credits_Range = inSegmentRange(Ct, new vector2d(mRenderer.buttonMenuOption_Credits.Location.X, getHeight() - (mRenderer.buttonMenuOption_Credits.Location.Y + mRenderer.font.GetTextHeight() / 2f))  , new vector2d(mRenderer.buttonMenuOption_Credits.Location.X + mRenderer.font.GetTextLength(mRenderer.buttonMenuOption_Credits.Text), getHeight() - (mRenderer.buttonMenuOption_Credits.Location.Y + mRenderer.font.GetTextHeight() / 2f)), (float)mRenderer.font.GetTextHeight() / 2f);
-//				Boolean inMenuButtonOption_Exit_Range = inSegmentRange(Ct, new vector2d(mRenderer.buttonMenuOption_Exit.Location.X, getHeight() - (mRenderer.buttonMenuOption_Exit.Location.Y + mRenderer.font.GetTextHeight() / 2f))  , new vector2d(mRenderer.buttonMenuOption_Exit.Location.X + mRenderer.font.GetTextLength(mRenderer.buttonMenuOption_Exit.Text), getHeight() - (mRenderer.buttonMenuOption_Exit.Location.Y + mRenderer.font.GetTextHeight() / 2f)), (float)mRenderer.font.GetTextHeight() / 2f);
-				
-				Boolean inMenuButtonOption_StartNewGame_Range = inTextButtonRange(Ct, mRenderer.buttonMenuOption_StartNewGame, mRenderer.font.GetTextHeight(), mRenderer.font.GetTextLength(mRenderer.buttonMenuOption_StartNewGame.Text)) ;
-				Boolean inMenuButtonOption_ResumeGame_Range = inTextButtonRange(Ct, mRenderer.buttonMenuOption_ResumeGame, mRenderer.font.GetTextHeight(), mRenderer.font.GetTextLength(mRenderer.buttonMenuOption_ResumeGame.Text)) ;
-				Boolean inMenuButtonOption_Settings_Range = inTextButtonRange(Ct, mRenderer.buttonMenuOption_Settings, mRenderer.font.GetTextHeight(), mRenderer.font.GetTextLength(mRenderer.buttonMenuOption_Settings.Text)) ;
-				Boolean inMenuButtonOption_Credits_Range = inTextButtonRange(Ct, mRenderer.buttonMenuOption_Credits, mRenderer.font.GetTextHeight(), mRenderer.font.GetTextLength(mRenderer.buttonMenuOption_Credits.Text)) ;
-				Boolean inMenuButtonOption_Exit_Range = inTextButtonRange(Ct, mRenderer.buttonMenuOption_Exit, mRenderer.font.GetTextHeight(), mRenderer.font.GetTextLength(mRenderer.buttonMenuOption_Exit.Text)) ;
-				
+				Boolean inMenuButtonOption_StartNewGame_Range = inSegmentRange(Ct, new vector2d(mRenderer.buttonMenuOption_StartNewGame.Location.X, getHeight() - mRenderer.buttonMenuOption_StartNewGame.Location.Y)  , new vector2d(mRenderer.buttonMenuOption_StartNewGame.Location.X + mRenderer.font.GetTextLength(mRenderer.buttonMenuOption_StartNewGame.Text), getHeight() - mRenderer.buttonMenuOption_StartNewGame.Location.Y), (float)mRenderer.font.GetTextHeight() / 2f);
+				Boolean inMenuButtonOption_ResumeGame_Range = inSegmentRange(Ct, new vector2d(mRenderer.buttonMenuOption_ResumeGame.Location.X, getHeight() - mRenderer.buttonMenuOption_ResumeGame.Location.Y)  , new vector2d(mRenderer.buttonMenuOption_ResumeGame.Location.X + mRenderer.font.GetTextLength(mRenderer.buttonMenuOption_ResumeGame.Text), getHeight() - mRenderer.buttonMenuOption_ResumeGame.Location.Y), (float)mRenderer.font.GetTextHeight() / 2f);
+				Boolean inMenuButtonOption_Settings_Range = inSegmentRange(Ct, new vector2d(mRenderer.buttonMenuOption_Settings.Location.X, getHeight() - mRenderer.buttonMenuOption_Settings.Location.Y)  , new vector2d(mRenderer.buttonMenuOption_Settings.Location.X + mRenderer.font.GetTextLength(mRenderer.buttonMenuOption_Settings.Text), getHeight() - mRenderer.buttonMenuOption_Settings.Location.Y), (float)mRenderer.font.GetTextHeight() / 2f);
+				Boolean inMenuButtonOption_Credits_Range = inSegmentRange(Ct, new vector2d(mRenderer.buttonMenuOption_Credits.Location.X, getHeight() - mRenderer.buttonMenuOption_Credits.Location.Y)  , new vector2d(mRenderer.buttonMenuOption_Credits.Location.X + mRenderer.font.GetTextLength(mRenderer.buttonMenuOption_Credits.Text), getHeight() - mRenderer.buttonMenuOption_Credits.Location.Y), (float)mRenderer.font.GetTextHeight() / 2f);
+				Boolean inMenuButtonOption_Exit_Range = inSegmentRange(Ct, new vector2d(mRenderer.buttonMenuOption_Exit.Location.X, getHeight() - mRenderer.buttonMenuOption_Exit.Location.Y)  , new vector2d(mRenderer.buttonMenuOption_Exit.Location.X + mRenderer.font.GetTextLength(mRenderer.buttonMenuOption_Exit.Text), getHeight() - mRenderer.buttonMenuOption_Exit.Location.Y), (float)mRenderer.font.GetTextHeight() / 2f);
 				
 				if (inMenuButtonOption_StartNewGame_Range)
 				{
@@ -95,7 +83,6 @@ class ShnoodIGLES10SurfaceView extends GLSurfaceView
 			}
 			else if (!mRenderer.game.IsGameDynamic())
 			{
-
 				if (vector2dStatic.Length(vector2dStatic.Sub(mRenderer.game.pick, mRenderer.game.release)) == 0)
 				{
 					mRenderer.game.release.X = 0.0f;
@@ -158,6 +145,11 @@ class ShnoodIGLES10SurfaceView extends GLSurfaceView
 			}
 			
 
+			if (ditTobuttonShowMenu)
+			{
+				mRenderer.NewGameButtonPressMomentTimeStamp = System.nanoTime();
+				mRenderer.buttonShowMainMenu.PressButton();
+			}
 			
 		}
 		else if (e.getAction() == MotionEvent.ACTION_UP)
@@ -172,12 +164,6 @@ class ShnoodIGLES10SurfaceView extends GLSurfaceView
 
 	private Boolean inCircleButtonRange(float px,float py, ControllerButton button) {
 		return vector2dStatic.Length(new vector2d(px - button.Location.X, py - button.Location.Y)) < button.Radious ? true : false;
-	}
-
-	private Boolean inTextButtonRange(vector2d Ct, ControllerButton b, float textNormalScaleHeight, float textNormalScaleLength) {
-		
-		return inSegmentRange(Ct, new vector2d(b.Location.X, getHeight() - (b.Location.Y + textNormalScaleHeight / 2f * b.Radious))  , new vector2d(b.Location.X + textNormalScaleLength, getHeight() - (b.Location.Y + textNormalScaleHeight / 2f)), textNormalScaleHeight / 2f);
-		
 	}
 
 	private Boolean inSegmentRange(vector2d Ct,vector2d P1,vector2d P2, double segmentWidth) {
@@ -228,12 +214,6 @@ class ShnoodIGLES10SurfaceView extends GLSurfaceView
 		mRenderer.buttonRotateStrongRight.ReleaseButton();
 		mRenderer.buttonFireCue.ReleaseButton();
 		mRenderer.buttonShowMainMenu.ReleaseButton();
-		
-		mRenderer.buttonMenuOption_StartNewGame.ReleaseButton();
-		mRenderer.buttonMenuOption_ResumeGame.ReleaseButton();
-		mRenderer.buttonMenuOption_Settings.ReleaseButton();
-		mRenderer.buttonMenuOption_Credits.ReleaseButton();
-		mRenderer.buttonMenuOption_Exit.ReleaseButton();
 	}
 	
 	
