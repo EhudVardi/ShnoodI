@@ -2,13 +2,13 @@ package shnoodI.PresentationLogic;
 
 import javax.microedition.khronos.opengles.GL10;
 
-import shnoodI.Common.EventListenerPlaySound;
 import shnoodI.Common.ShnoodiOptions;
+import shnoodI.Interfaces.IEventListenerPlaySound;
 import android.content.Context;
 import android.media.AudioManager;
 
 
-public class ShnoodiAnimator_SinglePlayerMod extends ShnoodiAnimator implements EventListenerPlaySound{
+public class ShnoodiAnimator_SinglePlayerMod extends ShnoodiAnimator implements IEventListenerPlaySound{
 
 	
 	public void gameSurfaceCreated(GL10 gl, Context context,  AudioManager audioManager, ShnoodiOptions options, int width, int height) {

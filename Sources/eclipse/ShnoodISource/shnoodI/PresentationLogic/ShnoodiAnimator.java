@@ -5,11 +5,11 @@ import java.util.Vector;
 
 import javax.microedition.khronos.opengles.GL10;
 
-import shnoodI.Common.EventListenerPlaySound;
-import shnoodI.Common.EventClassPlaySound;
-import shnoodI.Common.IDrawMyself;
 import shnoodI.Common.ShnoodiOptions;
 import shnoodI.Common.vector2d;
+import shnoodI.Interfaces.EventClassPlaySound;
+import shnoodI.Interfaces.IDrawMyself;
+import shnoodI.Interfaces.IEventListenerPlaySound;
 import shnoodI.Logic.ShnoodIFactory;
 import shnoodI.Logic.ShnoodIGame;
 import shnoodI.Presentation.R;
@@ -18,7 +18,7 @@ import android.content.Context;
 import android.media.AudioManager;
 import android.view.MotionEvent;
 
-public class ShnoodiAnimator implements EventListenerPlaySound{
+public class ShnoodiAnimator implements IEventListenerPlaySound{
 
 
 	public ShnoodIGame game;
@@ -42,15 +42,39 @@ public class ShnoodiAnimator implements EventListenerPlaySound{
 
 		mOptions = options;
 
-		gameRenderer = new ShnoodiRenderer(gl, context, width, height);
-
+		
 		SoundHandler = new ShnoodIHandlerSoundPool(context, audioManager, new int[] { R.raw.pool_ball_hit_light , R.raw.pool_ball_hit_hard , R.raw.sound_poolshot_hifi});
 
+		
 		if (game == null) this.game = ShnoodIFactory.initGameObject(options.rackSize, options.ballSize, 99, shnoodI.Common.Constants.friction, options.P1Name, options.P2Name, this);
 
+		
+		gameRenderer = new ShnoodiRenderer(gl, context, width, height, game);
+		
 		gameControllerInputListener = new ShnoodiGameControllerListener(gameRenderer.GLESHandler, game);
+		
+		
+		
+		Vector<IDrawMyself> gameDrawableControls = new Vector<IDrawMyself>();
+		for (IDrawMyself iDrawMyself : gameControllerInputListener.gameControllers) {
+			gameDrawableControls.add(iDrawMyself);
+		}
+		
+		Vector<IDrawMyself> menuDrawableControls = new Vector<IDrawMyself>();
+		for (IDrawMyself iDrawMyself : gameControllerInputListener.menuControllers) {
+			menuDrawableControls.add(iDrawMyself);
+		}
+		
+		Vector<IDrawMyself> mainButton = new Vector<IDrawMyself>();
+		mainButton.add(gameControllerInputListener.buttonMainButton);
+		
+		gameRenderer.addControllersToLayers(gameDrawableControls, menuDrawableControls, mainButton);
+
+
 	}
 
+	
+	
 	public void gameSurfaceChanged(GL10 gl, int width, int height) {
 
 		this.gameRenderer.GLESHandler.setViewOrthagonal(gl, width, height);
@@ -70,15 +94,10 @@ public class ShnoodiAnimator implements EventListenerPlaySound{
 		{
 			game.DoGameLoop(mOptions);
 
-			Vector<IDrawMyself> drawableObjects = new Vector<IDrawMyself>();
-			for (GameController controller : gameControllerInputListener.allControllers) {
-				drawableObjects.add(controller);
-			}
-			
-			gameRenderer.drawGLMain(gl, game, mOptions, drawableObjects);
+			gameRenderer.renderScene(gl, game, mOptions);
 			LastRenderTimeStamp = System.nanoTime();
 
-			gameControllerInputListener.controllersInputRespond(game);
+			gameControllerInputListener.controllersGameMainLoopResponse(game);
 		}
 
 	}

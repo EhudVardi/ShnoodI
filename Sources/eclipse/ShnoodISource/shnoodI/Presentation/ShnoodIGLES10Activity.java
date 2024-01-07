@@ -36,7 +36,8 @@ public class ShnoodIGLES10Activity extends ShnoodIActivity
 		super.onPause();
 		mSurfaceViewAndRenderer.onPause();
 
-		GoToInGameMenu();
+		//GoToInGameMenu();
+		
 //		mSavedInstanceState.putSerializable("laststate", this.mGLSurfaceView.mRenderer.game);
 //		onSaveInstanceState(mSavedInstanceState);
 	}
@@ -57,17 +58,17 @@ public class ShnoodIGLES10Activity extends ShnoodIActivity
 		OnClickListener2 dialogClickListener = new OnClickListener2(this);
 
 		AlertDialog.Builder builder = new AlertDialog.Builder(this);
-		builder.setMessage("Are you sure you want to end the game?").setPositiveButton("Yes", dialogClickListener).setNegativeButton("No", dialogClickListener).show();
+		builder.setMessage("Are you sure you want to exit?").setPositiveButton("Yes", dialogClickListener).setNegativeButton("No", dialogClickListener).show();
 
 	}
 
 	
-	private void GoToInGameMenu() {
-		Intent InGameMenuIntent = new Intent(ShnoodIGLES10Activity.this,shnoodI.Presentation.ShnoodIMenuActivity.class);
-		InGameMenuIntent.putExtra("isInGameMenu", true);
-		InGameMenuIntent.addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP);
-		startActivity(InGameMenuIntent);
-	}
+//	private void GoToInGameMenu() {
+//		Intent InGameMenuIntent = new Intent(ShnoodIGLES10Activity.this,shnoodI.Presentation.ShnoodIMenuActivity.class);
+//		InGameMenuIntent.putExtra("isInGameMenu", true);
+//		InGameMenuIntent.addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP);
+//		startActivity(InGameMenuIntent);
+//	}
 
 
 

@@ -7,7 +7,6 @@ import shnoodI.Common.Ball;
 import shnoodI.Common.BallState;
 import shnoodI.Common.BallType;
 import shnoodI.Common.Collision;
-import shnoodI.Common.EventListenerPlaySound;
 import shnoodI.Common.Funcs;
 import shnoodI.Common.GamePlayerQueue;
 import shnoodI.Common.GameState;
@@ -16,6 +15,7 @@ import shnoodI.Common.Pot;
 import shnoodI.Common.Rectangle;
 import shnoodI.Common.Wall;
 import shnoodI.Common.vector2d;
+import shnoodI.Interfaces.IEventListenerPlaySound;
 import android.graphics.Color;
 import android.graphics.PointF;
 
@@ -92,7 +92,7 @@ public class ShnoodIFactory {
 //	}
 	
 	
-	public static ShnoodIGame initGameObject(int rackSize, int ballSize, int unifieldstartHP, double friction, String P1Name, String P2Name, EventListenerPlaySound soundListener)
+	public static ShnoodIGame initGameObject(int rackSize, int ballSize, int unifieldstartHP, double friction, String P1Name, String P2Name, IEventListenerPlaySound soundListener)
 	{
 		
 		ShnoodIGame game = initializeGameObject(unifieldstartHP, friction, soundListener);
@@ -107,14 +107,15 @@ public class ShnoodIFactory {
 		
 		game.balls = initializeGameBalls(rackSize, ballSize, unifieldstartHP, game);
 
-		game.gameState = GameState.Initialize;		
+		game.gameState = GameState.Menu;		
+		//game.gameState = GameState.WaitForPlayerInput;		
 
 		return game;
 	}
 
 
 	
-	private static ShnoodIGame initializeGameObject(int unifieldstartHP, double friction, EventListenerPlaySound soundListener) {
+	private static ShnoodIGame initializeGameObject(int unifieldstartHP, double friction, IEventListenerPlaySound soundListener) {
 		
 		ShnoodIGame game = new ShnoodIGame();
 		game.balls = new Vector<Ball>();

@@ -8,8 +8,6 @@ import shnoodI.Common.BallState;
 import shnoodI.Common.Collision;
 import shnoodI.Common.CollisionBallToBallReaction;
 import shnoodI.Common.Constants;
-import shnoodI.Common.EventListenerPlaySound;
-import shnoodI.Common.EventClassPlaySound;
 import shnoodI.Common.GamePlayerQueue;
 import shnoodI.Common.GameState;
 import shnoodI.Common.Player;
@@ -18,6 +16,8 @@ import shnoodI.Common.Rectangle;
 import shnoodI.Common.ShnoodiOptions;
 import shnoodI.Common.Wall;
 import shnoodI.Common.vector2d;
+import shnoodI.Interfaces.EventClassPlaySound;
+import shnoodI.Interfaces.IEventListenerPlaySound;
 
 
 public class ShnoodIGame{
@@ -421,10 +421,10 @@ public class ShnoodIGame{
 	
 	private Vector<EventListener> _listeners = new Vector<EventListener>();
 	
-	public synchronized void addEventListener(EventListenerPlaySound listener)  {
+	public synchronized void addEventListener(IEventListenerPlaySound listener)  {
 		_listeners.add(listener);
 	}
-	public synchronized void removeEventListener(EventListenerPlaySound listener)   {
+	public synchronized void removeEventListener(IEventListenerPlaySound listener)   {
 		_listeners.remove(listener);
 	}
 
@@ -434,7 +434,7 @@ public class ShnoodIGame{
 		EventClassPlaySound event = new EventClassPlaySound(this, soundID, volume);
 		
 		for (EventListener listener : _listeners) {
-			((EventListenerPlaySound)listener).handlePlaySound(event);
+			((IEventListenerPlaySound)listener).handlePlaySound(event);
 		}
 		
 	}

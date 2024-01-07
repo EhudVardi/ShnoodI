@@ -140,6 +140,15 @@ public class ShnoodIHandlerGLES {
 	
 	
 	
+	public int getFontTextWidth(String text) {
+		return font.GetTextLength(text);
+	}
+		
+	public int getFontTextHeight() {
+		return font.GetTextHeight();
+	}
+	
+
 	
 	public void frameInit(GL10 gl, int backgroundColor) {
 		gl.glClear(GL10.GL_COLOR_BUFFER_BIT | GL10.GL_DEPTH_BUFFER_BIT);
