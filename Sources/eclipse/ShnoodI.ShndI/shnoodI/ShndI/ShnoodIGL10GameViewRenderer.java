@@ -30,8 +30,8 @@ public class ShnoodIGL10GameViewRenderer extends GLSurfaceView implements GLSurf
 	public ShnoodIGame game;
 
 	private double fps = 40;
-	private long ticksAtLastRender = 0;
-	private long timerTicks = 0;
+	//private long ticksAtLastRender = 0;
+	//private long timerTicks = 0;
 
 
 	public ShnoodIGL10GameViewRenderer(Context context) {
@@ -48,35 +48,40 @@ public class ShnoodIGL10GameViewRenderer extends GLSurfaceView implements GLSurf
 
 	public void InitGame()
 	{
+		double ballSize = 9;
+		Integer startHP = 100;
 
 		game = new ShnoodIGame();
-		double ballSize = 8;
-		int startHP = 100;
 		game.friction = 0.01;
+		game.ballPeakHealth = startHP;
+		game.gameTime = 0;
 
-		int PotSize = (int)((double)ballSize * 1.1);
+
+		Integer PotSize = (int)((double)ballSize * 1.35);
 
 		ResizeBoxSize();
+		//		Ball cue = game.BallSet_Single(ballSize, startHP, new PointF(game.maxX / 2, game.maxY - 20 * (int)ballSize), Color.WHITE);
+		//		game.bd.add(cue);
 
 
-		Ball cue = game.BallSet_Single(ballSize, startHP, new PointF(game.maxX / 2, game.maxY - 6 * (int)ballSize), Color.WHITE);
-		game.bd.add(cue);
-		for (int i = 0; i < game.turnQueue.Count(); i++)
+
+		for (Integer i = 0; i < game.turnQueue.Count(); i++)
 		{
 			Player p = (Player)game.turnQueue.turn.toArray()[i];
 
 			PointF location = new PointF(game.maxX / (game.turnQueue.Count() + 1) * (i + 1) , 6 * (int)ballSize);
-			Vector<Ball> playerNBalls = game.BallSet_Snooker(5, ballSize, startHP, location, p.Color);
+			Vector<Ball> playerNBalls = game.BallSet_Snooker(4, ballSize, startHP, location, p.Color);
 			p.OwnedBalls = playerNBalls;
 
 			game.bd.addAll(playerNBalls);
 		}
 
+		Ball cue = game.BallSet_Single(ballSize, startHP, new PointF(game.maxX / 2, game.maxY - 20 * (int)ballSize), Color.WHITE);
+		game.bd.add(cue);
+
 		game.Table_PoolTable((0.6 * (double)PotSize), PotSize);
-		game.ballPeakHealth = startHP;
 
-		game.gameTime = 0;
-
+		cue.SpeedP = new vector2d(-1,-5);
 	}
 
 
@@ -89,81 +94,140 @@ public class ShnoodIGL10GameViewRenderer extends GLSurfaceView implements GLSurf
 	}
 
 
-	@Override
 	public void onSurfaceCreated(GL10 gl, EGLConfig config) {
 		init(gl);
 		InitGame();
 	}
 
-	long framePrevTime = 0;
-	long frameCurrTime = 0;
+	//	long framePrevTime = 0;
+	//	long frameCurrTime = 0;
+	//	//main loop?
+	//	@Override
+	//	public void onDrawFrame(GL10 gl) {
+	//			
+	//		    framePrevTime = frameCurrTime;
+	//			frameCurrTime =  System.nanoTime();
+	//
+	//			long diff = frameCurrTime - framePrevTime
+	//			
+	//			double TimeSpanTicksPerSecond = 100000;
+	//			double TimeSpanTicksPerMilliSecond = 100;
+	//			
+	//		    double elapsed = timerTicks - ticksAtLastRender;
+	//		    //double frameTime = (double)TimeSpan.TicksPerSecond / fps;
+	//		    double frameTime = (double)TimeSpanTicksPerSecond / fps;
+	//
+	//	        game.gameTime += (Integer)elapsed;
+	//
+	//
+	//	        if (elapsed < frameTime)
+	//	        {
+	//	        	
+	//	            //lbl_gameTime.ForeColor = game.turnQueue.Current().Color;
+	//	            if (game.gameState == GameState.End)
+	//	            {
+	//	                Player winner = game.turnQueue.GetWinner();
+	//	                //lbl_gameTime.Text = string.Format("{0} Wins. Score {1}", winner.Name, winner.Score);
+	//	                game.gameState = GameState.Stop;
+	//	            }
+	//	            else
+	//	            {
+	//	                //lbl_gameTime.Text = string.Format("{0}'s Turn. S= {1}", game.turnQueue.Current().Name, game.turnQueue.Current().Score);
+	//	            }
+	//	            ticksAtLastRender = timerTicks;
+	//
+	//	            double ttc = game.DoGameLoop();
+	//
+	//	            drawGLMain(gl);
+	//
+	//
+	//	            
+	//	            //this.view.glDraw();
+	//
+	//	            //Thread.sleep((Integer)((frameTime - elapsed) / (double)TimeSpan.TicksPerMillisecond * ttc));
+	//	            try {
+	//					Thread.sleep((Integer)((frameTime - elapsed) / TimeSpanTicksPerMilliSecond * ttc));
+	//				} catch (InterruptedException e) {
+	//					// TODO Auto-generated catch block
+	//					e.printStackTrace();
+	//				}
+	//		        }
+	//
+	//	        timerTicks++;
+	//		
+	//	        framePrevTime = frameCurrTime;
+	//		
+	//		
+	//
+	//	}
+
+	long LastRenderTimeStamp = 0;
+
 	//main loop?
-	@Override
 	public void onDrawFrame(GL10 gl) {
 
-			frameCurrTime =  System.nanoTime();
-			
-			double TimeSpanTicksPerSecond = 100000;
-			double TimeSpanTicksPerMilliSecond = 100;
-			
-		    double elapsed = timerTicks - ticksAtLastRender;
-		    //double frameTime = (double)TimeSpan.TicksPerSecond / fps;
-		    double frameTime = (double)TimeSpanTicksPerSecond / fps;
+		double ttc = game.DoGameLoop();
 
-	        game.gameTime += (int)elapsed;
+		if (ttc < 0)
+		{
+			//physics error
 
+		}
+		//		while(ttc < shnoodI.Common.Constants.EPSILON)
+		//		{
+		//			ttc = game.DoGameLoop();
+		//		}
 
-	        if (elapsed < frameTime)
-	        {
-	        	
-	            //lbl_gameTime.ForeColor = game.turnQueue.Current().Color;
-	            if (game.gameState == GameState.End)
-	            {
-	                Player winner = game.turnQueue.GetWinner();
-	                //lbl_gameTime.Text = string.Format("{0} Wins. Score {1}", winner.Name, winner.Score);
-	                game.gameState = GameState.Stop;
-	            }
-	            else
-	            {
-	                //lbl_gameTime.Text = string.Format("{0}'s Turn. S= {1}", game.turnQueue.Current().Name, game.turnQueue.Current().Score);
-	            }
-	            ticksAtLastRender = timerTicks;
+		//if ( (double)(System.nanoTime() - LastRenderTimeStamp) > ttc * (1000000000.0 / fps))
+		if ( (double)(System.nanoTime() - LastRenderTimeStamp)  >  ttc / (fps * shnoodI.Common.Constants.EPSILON) )
+		{
+			drawGLMain(gl);
+			LastRenderTimeStamp = System.nanoTime();
 
-	            double ttc = game.DoGameLoop();
+			//display turn state
+			if (game.gameState == GameState.End)
+			{
+				//declare winner
+				Player winner = game.turnQueue.GetWinner();
+				game.gameState = GameState.Stop;
+			}
 
-	            drawGLMain(gl);
-
-
-	            
-	            //this.view.glDraw();
-
-	            //Thread.sleep((int)((frameTime - elapsed) / (double)TimeSpan.TicksPerMillisecond * ttc));
-	            try {
-					Thread.sleep((int)((frameTime - elapsed) / TimeSpanTicksPerMilliSecond * ttc));
-				} catch (InterruptedException e) {
-					// TODO Auto-generated catch block
-					e.printStackTrace();
-				}
-		        }
-
-	        timerTicks++;
-		
-	        framePrevTime = frameCurrTime;
-		
-		
-
+		}
+		else
+		{
+			//error
+		}
 	}
 
+
+	// game.gameTime += (Integer)elapsed;
+
+	//this.view.glDraw();
+
+	//Thread.sleep((Integer)((frameTime - elapsed) / (double)TimeSpan.TicksPerMillisecond * ttc));
+	//	            try {
+	//					Thread.sleep((Integer)((frameTime - elapsed) / TimeSpanTicksPerMilliSecond * ttc));
+	//				} catch (InterruptedException e) {
+	//					// TODO Auto-generated catch block
+	//					e.printStackTrace();
+	//				}
+
+
+	//timerTicks++;
+
+
+
+
 	private void drawGLMain(GL10 gl) {
-		
-		int tableColor = Color.rgb(2, 100, 2);
+
+		Integer tableColor = Color.rgb(5, 100, 2);
 		//Standard
 		gl.glClear( GL10.GL_COLOR_BUFFER_BIT | GL10.GL_DEPTH_BUFFER_BIT );
-		
+
 		gl.glClearColor((float)Color.red(tableColor) / 255.0f, 
-				 		(float)Color.green(tableColor) / 255.0f, 
-				 		(float)Color.blue(tableColor) / 255.0f,
-				 		 0.5f);
+				(float)Color.green(tableColor) / 255.0f, 
+				(float)Color.blue(tableColor) / 255.0f,
+				0.5f);
 
 		gl.glViewport( 0, 0, getWidth(), getHeight() );
 
@@ -191,8 +255,8 @@ public class ShnoodIGL10GameViewRenderer extends GLSurfaceView implements GLSurf
 			//gl.glDisable( GL10.GL_DEPTH_TEST );
 
 			//Set 2D
-			gl.glMatrixMode( GL10.GL_PROJECTION );
-			gl.glLoadIdentity();
+//			gl.glMatrixMode( GL10.GL_PROJECTION );
+//			gl.glLoadIdentity();
 			gluOrtho2D(gl);
 			gl.glMatrixMode( GL10.GL_MODELVIEW );
 			gl.glLoadIdentity();
@@ -201,7 +265,6 @@ public class ShnoodIGL10GameViewRenderer extends GLSurfaceView implements GLSurf
 		}
 	}
 
-	@Override
 	public void onSurfaceChanged(GL10 gl, int width, int height) {
 
 		//		this.ResizeBoxSize();
@@ -227,20 +290,20 @@ public class ShnoodIGL10GameViewRenderer extends GLSurfaceView implements GLSurf
 		GameTurn turn = game.turnQueue;
 
 		//draw balls
-		for (int i = 0; i < bd.size(); i++)
+		for (Integer i = 0; i < bd.size(); i++)
 		{
 			Draw2DCircle(gl, bd.get(i).Location.getPointF(), (float)bd.get(i).Radious, bd.get(i).Color);
 		}
 
-		//        //draw walls
-		//        for (int i = 0; i < walls.size(); i++)
-		//        {
-		//            Draw2DLine(walls.get(i).P1.getPointF(), walls.get(i).P2.getPointF(), Color.WHITE);
-		//            //Draw2DArrow(walls[i].P1, walls[i].P2, Color.WhiteSmoke, 10, false, Math.PI / 8.0);
-		//        }
+		//draw walls
+		for (Integer i = 0; i < walls.size(); i++)
+		{
+			Draw2DLine(gl, walls.get(i).P1.getPointF(), walls.get(i).P2.getPointF(), bd.get(i).Color);
+			//Draw2DArrow(walls[i].P1, walls[i].P2, Color.WhiteSmoke, 10, false, Math.PI / 8.0);
+		}
 
 		//draw pots
-		for (int i = 0; i < pots.size(); i++)
+		for (Integer i = 0; i < pots.size(); i++)
 		{
 			Draw2DCircle(gl, pots.get(i).Location.getPointF(), (float)pots.get(i).Radious, pots.get(0).PotColor);
 		}
@@ -362,69 +425,65 @@ public class ShnoodIGL10GameViewRenderer extends GLSurfaceView implements GLSurf
 		//	      GL.glEnd();
 	}
 
-	public static void Draw2DLine(GL10 gl, PointF p1, PointF p2, Color color)
+	public static void Draw2DLine(GL10 gl, PointF p1, PointF p2, int color)
 	{
 		//      GL.glBegin(GL.GL_LINES);
 		//      GL.glColor3ub(color.RED, color.GREEN, color.BLUE);
 		//      GL.glVertex2f(p1.x, p1.y); GL.glVertex2f(p2.x, p2.y);
 		//      GL.glEnd();
 
-		
-//		FloatBuffer vertexBuffer;
-//		float[] vertices;
-//
-//		//calc vertices of circle
-//		List<Float> verticesList = new Vector<Float>(); 
-//
-//		//vertices = new float[(complexity + 1) * 3];
-//
-//		verticesList.add(loc.x); 
-//		verticesList.add(loc.y); 
-//		//verticesList.add(0f);
-//
-//		for (int i = 0; i < complexity + 1 ; i++)
-//		{
-//			double angle = (double)i / complexity * Math.PI * 2;
-//
-//			verticesList.add(loc.x + (float)Math.sin(angle) * radious);
-//			verticesList.add(loc.y + (float)Math.cos(angle) * radious);
-//			//verticesList.add(0f);
-//		}
-//
-//		vertices = new float[verticesList.size()];
-//
-//		for (int i = 0; i < verticesList.size(); i++)
-//		{
-//			vertices[i] = verticesList.get(i);
-//		}
-//
-//		// a float has 4 bytes so we allocate for each coordinate 4 bytes
-//		ByteBuffer vertexByteBuffer = ByteBuffer.allocateDirect(vertices.length * 4);
-//		vertexByteBuffer.order(ByteOrder.nativeOrder());
-//
-//		// allocates the memory from the byte buffer
-//		vertexBuffer = vertexByteBuffer.asFloatBuffer();
-//
-//		// fill the vertexBuffer with the vertices
-//		vertexBuffer.put(vertices);
-//
-//		// set the cursor position to the beginning of the buffer
-//		vertexBuffer.position(0);
-//
-//
-//		gl.glEnableClientState(GL10.GL_VERTEX_ARRAY);
-//
-//		// set the colour for the triangle
-//		gl.glColor4f(0.0f, 1.0f, 0.0f, 0.5f);
-//
-//		// Point to our vertex buffer
-//		gl.glVertexPointer(2, GL10.GL_FLOAT, 0, vertexBuffer);
-//
-//		// Draw the vertices as triangle strip
-//		gl.glDrawArrays(GL10.GL_LINE_LOOP, 0, vertices.length / 2);
-//
-//		//Disable the client state before leaving
-//		gl.glDisableClientState(GL10.GL_VERTEX_ARRAY);
+
+		FloatBuffer vertexBuffer;
+		float[] vertices;
+
+		//calc vertices of circle
+		List<Float> verticesList = new Vector<Float>(); 
+
+		//vertices = new float[(complexity + 1) * 3];
+
+		verticesList.add(p1.x); 
+		verticesList.add(p1.y); 
+		//verticesList.add(0f);
+
+		verticesList.add(p2.x); 
+		verticesList.add(p2.y); 
+		//verticesList.add(0f);
+
+
+		vertices = new float[verticesList.size()];
+
+		for (Integer i = 0; i < verticesList.size(); i++)
+		{
+			vertices[i] = verticesList.get(i);
+		}
+
+		// a float has 4 bytes so we allocate for each coordinate 4 bytes
+		ByteBuffer vertexByteBuffer = ByteBuffer.allocateDirect(vertices.length * 4);
+		vertexByteBuffer.order(ByteOrder.nativeOrder());
+
+		// allocates the memory from the byte buffer
+		vertexBuffer = vertexByteBuffer.asFloatBuffer();
+
+		// fill the vertexBuffer with the vertices
+		vertexBuffer.put(vertices);
+
+		// set the cursor position to the beginning of the buffer
+		vertexBuffer.position(0);
+
+
+		gl.glEnableClientState(GL10.GL_VERTEX_ARRAY);
+
+		// set the colour for the triangle
+		gl.glColor4f(Color.red(color), Color.green(color), Color.blue(color), 0.5f);
+
+		// Point to our vertex buffer
+		gl.glVertexPointer(2, GL10.GL_FLOAT, 0, vertexBuffer);
+
+		// Draw the vertices as triangle strip
+		gl.glDrawArrays(GL10.GL_LINE_LOOP, 0, vertices.length / 2);
+
+		//Disable the client state before leaving
+		gl.glDisableClientState(GL10.GL_VERTEX_ARRAY);
 	}
 
 	public static void Draw2DArrow(vector2d p1, vector2d p2, Color color, double tipSize, Boolean ratioToLength, double angle)
@@ -462,9 +521,9 @@ public class ShnoodIGL10GameViewRenderer extends GLSurfaceView implements GLSurf
 		//        GL.glEnd();
 	}
 
-	public static void Draw2DCircle(GL10 gl, PointF loc, float radious, int color)
+	public static void Draw2DCircle(GL10 gl, PointF loc, float radious, Integer color)
 	{
-		int complexity = 10;
+		Integer complexity = 10;
 		FloatBuffer vertexBuffer;
 		float[] vertices;
 		//calc vertices of circle
@@ -476,7 +535,7 @@ public class ShnoodIGL10GameViewRenderer extends GLSurfaceView implements GLSurf
 		verticesList.add(loc.y); 
 		//verticesList.add(0f);
 
-		for (int i = 0; i < complexity + 1 ; i++)
+		for (Integer i = 0; i < complexity + 1 ; i++)
 		{
 			double angle = (double)i / complexity * Math.PI * 2;
 
@@ -487,7 +546,7 @@ public class ShnoodIGL10GameViewRenderer extends GLSurfaceView implements GLSurf
 
 		vertices = new float[verticesList.size()];
 
-		for (int i = 0; i < verticesList.size(); i++)
+		for (Integer i = 0; i < verticesList.size(); i++)
 		{
 			vertices[i] = verticesList.get(i);
 		}
@@ -512,9 +571,9 @@ public class ShnoodIGL10GameViewRenderer extends GLSurfaceView implements GLSurf
 		// set the colour for the triangle
 		//gl.glColor4f(0.0f, 1.0f, 0.0f, 0.5f);
 		gl.glColor4f((float)Color.red(color) / 255.0f, 
-					 (float)Color.green(color) / 255.0f, 
-					 (float)Color.blue(color) / 255.0f,
-					 0.5f);
+				(float)Color.green(color) / 255.0f, 
+				(float)Color.blue(color) / 255.0f,
+				0.5f);
 
 		// Point to our vertex buffer
 		gl.glVertexPointer(2, GL10.GL_FLOAT, 0, vertexBuffer);
@@ -530,7 +589,7 @@ public class ShnoodIGL10GameViewRenderer extends GLSurfaceView implements GLSurf
 	{
 		//        GL.glBegin(GL.GL_LINE_LOOP);
 		//        GL.glColor3ub(color.RED, color.GREEN, color.BLUE);
-		//        for (int i = 0; i <= 360; i += 5)
+		//        for (Integer i = 0; i <= 360; i += 5)
 		//        {
 		//            double angle = (double)i / 360.0 * Math.PI * 2;
 		//            GL.glVertex2f(loc.x + (float)Math.sin(angle) * radious, loc.y + (float)Math.cos(angle) * radious);
@@ -543,9 +602,6 @@ public class ShnoodIGL10GameViewRenderer extends GLSurfaceView implements GLSurf
 
 
 	public void draw3D(GL10 gl) { };
-
-
-
 
 
 
@@ -595,5 +651,8 @@ public class ShnoodIGL10GameViewRenderer extends GLSurfaceView implements GLSurf
 		gl.glLoadIdentity();
 		GLU.gluLookAt( gl,positionX, positionY, positionZ, zentrumX, zentrumY, zentrumZ, upX, upY, upZ );
 	}
+
+
+
 }
 

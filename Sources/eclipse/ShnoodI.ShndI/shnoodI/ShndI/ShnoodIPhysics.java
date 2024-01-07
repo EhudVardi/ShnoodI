@@ -24,7 +24,7 @@ public class ShnoodIPhysics {
         hitWithBallWallWalltip = -1; //ball=0|wall=1|walltip=2
         targetIndex = -1;
 
-        for (int i = 0; i < bd.size(); i++)
+        for (Integer i = 0; i < bd.size(); i++)
         {
             Integer closestBallIndex = -1;
             Integer closestWallIndex = -1;
@@ -74,7 +74,7 @@ public class ShnoodIPhysics {
         //calculate time to hit with any wall's first point
         closestWallTipIndex = -1;
         double tttMinWithWallTip = Integer.MAX_VALUE;
-        for (int k = 0; k < walls.size(); k++)
+        for (Integer k = 0; k < walls.size(); k++)
         {
             Wall w = walls.get(k);
 
@@ -139,7 +139,7 @@ public class ShnoodIPhysics {
         closestWallIndex = -1;
         double tttMinWithWall = Integer.MAX_VALUE;
 
-        for (int k = 0; k < walls.size(); k++)
+        for (Integer k = 0; k < walls.size(); k++)
         {
             Wall w = walls.get(k);
             vector2d P1P2n = vector2d.Sub(w.P2, w.P1).Normal();
@@ -197,8 +197,8 @@ public class ShnoodIPhysics {
         closestBallIndex = -1;
         double tttMinWithBall = Integer.MAX_VALUE;
 
-        int i = bd.indexOf(b);
-        for (int j = i + 1; j < bd.size(); j++)
+        Integer i = bd.indexOf(b);
+        for (Integer j = i + 1; j < bd.size(); j++)
         {
             if (j != i)
             {

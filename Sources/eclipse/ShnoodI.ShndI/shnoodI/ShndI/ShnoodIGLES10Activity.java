@@ -60,8 +60,8 @@ public class ShnoodIGLES10Activity extends Activity {
         switch (e.getAction()) {
         
         case MotionEvent.ACTION_MOVE:
-        	if (mGLView.game.pick != null)
-        		mGLView.game.release = new vector2d(e.getX(), e.getX());
+//        	if (mGLView.game.pick != null)
+//        		mGLView.game.release = new vector2d(e.getX(), e.getX());
         	break;
         	
         case MotionEvent.ACTION_DOWN:
@@ -69,6 +69,9 @@ public class ShnoodIGLES10Activity extends Activity {
         	break;
         	
         case MotionEvent.ACTION_UP:
+        	
+        	//if (mGLView.game.pick != null)
+        		mGLView.game.release = new vector2d(e.getX(), e.getX());
         	mGLView.game.FireCue();
         	break;
         	
@@ -78,12 +81,12 @@ public class ShnoodIGLES10Activity extends Activity {
 
 }
   
-class ShnoodIGLES10SurfaceView extends GLSurfaceView {
-
-    public ShnoodIGLES10SurfaceView(Context context){
-        super(context);
-        
-        // Set the Renderer for drawing on the GLSurfaceView
-        setRenderer(new ShnoodIGLES10Renderer());
-    }
-}
+//class ShnoodIGLES10SurfaceView extends GLSurfaceView {
+//
+//    public ShnoodIGLES10SurfaceView(Context context){
+//        super(context);
+//        
+//        // Set the Renderer for drawing on the GLSurfaceView
+//        setRenderer(new ShnoodIGLES10Renderer());
+//    }
+//}

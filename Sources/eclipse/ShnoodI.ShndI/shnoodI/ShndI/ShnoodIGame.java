@@ -38,7 +38,7 @@ public class ShnoodIGame {
     public vector2d pick, release;
     
     /* Dimension of max rendered screen */
-    public int maxX, maxY;
+    public Integer maxX, maxY;
 
     /* rolling friction  value */
     public double friction = 0.004;
@@ -89,7 +89,7 @@ public class ShnoodIGame {
         walls.add(new Wall(new vector2d((maxX / 4 - h), 0), new vector2d((maxX / 2 - h), -(maxY / 2 - h))));
         walls.add(new Wall(new vector2d((maxX / 2 - h), -(maxY / 2 - h)), new vector2d(-(maxX / 2 - h), -(maxY / 2 - h))));
 
-        for (int i = 0; i < walls.size(); i++)
+        for (Integer i = 0; i < walls.size(); i++)
         {
             Wall w = walls.get(i);
             w.P1 = new vector2d(w.P1.X + maxX / 2, w.P1.Y + maxY / 2);
@@ -105,7 +105,7 @@ public class ShnoodIGame {
         walls.add(new Wall(new vector2d(-(maxX / 2 - h), -(maxY / 2 - h)), new vector2d(-(maxX / 4 - h), 0)));
         walls.add(new Wall(new vector2d(-(maxX / 4 - h), 0), new vector2d(-(maxX / 2 - h), -(maxY / 2 - h))));
 
-        for (int i = 0; i < walls.size(); i++)
+        for (Integer i = 0; i < walls.size(); i++)
         {
             Wall w = walls.get(i);
             w.P1 = new vector2d(w.P1.X + maxX / 2, w.P1.Y + maxY / 2);
@@ -121,7 +121,7 @@ public class ShnoodIGame {
         walls.add(new Wall(new vector2d(-(maxX / 2 - h), -(maxY / 2 - h)), new vector2d(-(maxX / 4 - h), 0)));
         walls.add(new Wall(new vector2d(-(maxX / 4 - h), 0), new vector2d(-(maxX / 2 - h), -(maxY / 2 - h))));
 
-        for (int i = 0; i < walls.size(); i++)
+        for (Integer i = 0; i < walls.size(); i++)
         {
             Wall w = walls.get(i);
             w.P1 = new vector2d(w.P1.X + maxX / 2, w.P1.Y + maxY / 2);
@@ -130,7 +130,7 @@ public class ShnoodIGame {
         }
     }
 
-    public void WallSet_Simple(int wallsize)
+    public void WallSet_Simple(Integer wallsize)
     {
         walls = new Vector<Wall>();
         //make simple tilted table with single crossing walls
@@ -140,7 +140,7 @@ public class ShnoodIGame {
         walls.add(new Wall(new vector2d(maxX - wallsize, maxY - wallsize), new vector2d(maxX - wallsize, wallsize)));
         walls.add(new Wall(new vector2d(maxX - wallsize, wallsize), new vector2d(wallsize, wallsize)));
 
-        for (int i = 0; i < walls.size(); i++)
+        for (Integer i = 0; i < walls.size(); i++)
         {
             Wall w = walls.get(i);
             double ph0 = Math.PI / 30;
@@ -253,11 +253,11 @@ public class ShnoodIGame {
     }
 
     
-    public void BallSet_Random(int ballCount, int startHp)
+    public void BallSet_Random(Integer ballCount, Integer startHp)
     {
         bd = new Vector<Ball>();
 
-        for (int i = 0; i < ballCount; i++)
+        for (Integer i = 0; i < ballCount; i++)
         {
             Ball bdi = new Ball();
 
@@ -266,9 +266,9 @@ public class ShnoodIGame {
             bdi.SpeedP = new vector2d(bdi.Speed.X, bdi.Speed.Y);
             bdi.Radious = Funcs.randNext(10, 20);
             bdi.Mass = Math.PI * Funcs.pow2(bdi.Radious);
-            int r = Funcs.rand.nextInt() * 255;
-            int g = Funcs.rand.nextInt() * 255;
-            int b = Funcs.rand.nextInt() * 255;
+            Integer r = Funcs.rand.nextInt() * 255;
+            Integer g = Funcs.rand.nextInt() * 255;
+            Integer b = Funcs.rand.nextInt() * 255;
             bdi.Color = Color.rgb(r, g, b);
             bdi.State = BallState.Alive;
             bdi.Type = BallType.Dynamic;
@@ -279,17 +279,17 @@ public class ShnoodIGame {
         }
     }
 
-    public void BallSet_Triangle(int ballPackSize, int ballSize, int startHp)
+    public void BallSet_Triangle(Integer ballPackSize, Integer ballSize, Integer startHp)
     {
         bd = new Vector<Ball>();
 
         double ballSizeEpsilon = (double)ballSize / 15;
 
-        int xTeta = maxX / 2 - (ballPackSize - 1) * ballSize;
-        int yTeta = 6 * ballSize;
+        Integer xTeta = maxX / 2 - (ballPackSize - 1) * ballSize;
+        Integer yTeta = 6 * ballSize;
 
-        int tempX;
-        int tempY;
+        Integer tempX;
+        Integer tempY;
 
         //set cue ball
         tempX = maxX / 2;
@@ -313,11 +313,11 @@ public class ShnoodIGame {
         //set ball rack;
         tempX = xTeta;
         tempY = yTeta;
-        for (int i = 0; i < ballPackSize; i++)
+        for (Integer i = 0; i < ballPackSize; i++)
         {
             tempX = xTeta + i * ballSize;
             tempY = yTeta + (int)((double)(i * 2 * ballSize) * Math.sin(Math.PI / 3));
-            for (int j = i; j < ballPackSize; j++)
+            for (Integer j = i; j < ballPackSize; j++)
             {
                 Ball bdi = new Ball();
 
@@ -326,9 +326,9 @@ public class ShnoodIGame {
                 bdi.SpeedP = new vector2d(bdi.Speed.X, bdi.Speed.Y);
                 bdi.Radious = ballSize - ballSizeEpsilon;
                 bdi.Mass = Math.PI * Funcs.pow2(bdi.Radious);
-                int r = Funcs.rand.nextInt() * 255;
-                int g = Funcs.rand.nextInt() * 255;
-                int b = Funcs.rand.nextInt() * 255;
+                Integer r = Funcs.rand.nextInt() * 255;
+                Integer g = Funcs.rand.nextInt() * 255;
+                Integer b = Funcs.rand.nextInt() * 255;
                 bdi.Color = Color.rgb(r, g, b);
                 bdc.State = BallState.Alive;
                 bdc.Type = BallType.Dynamic;
@@ -345,7 +345,7 @@ public class ShnoodIGame {
 
     }
 
-    public Ball BallSet_Single(double ballSize, int startHp, PointF Location, int color)
+    public Ball BallSet_Single(double ballSize, Integer startHp, PointF Location, Integer color)
     {
         //set cue ball
         //tempX = maxX / 2;
@@ -368,7 +368,7 @@ public class ShnoodIGame {
         return bdc;
     }
 
-    public Vector<Ball> BallSet_Snooker(int ballPackSize, double ballSize, int startHp, PointF Location, int color)
+    public Vector<Ball> BallSet_Snooker(Integer ballPackSize, double ballSize, Integer startHp, PointF Location, Integer color)
     {
         Vector<Ball> newbd = new Vector<Ball>();
 
@@ -383,11 +383,11 @@ public class ShnoodIGame {
         //set ball rack;
         tempX = xTeta;
         tempY = yTeta;
-        for (int i = 0; i < ballPackSize; i++)
+        for (Integer i = 0; i < ballPackSize; i++)
         {
             tempX = xTeta + i * (int)ballSize;
             tempY = yTeta + (int)((double)(i * 2 * ballSize) * Math.sin(Math.PI / 3));
-            for (int j = i; j < ballPackSize; j++)
+            for (Integer j = i; j < ballPackSize; j++)
             {
                 Ball bdi = new Ball();
 
@@ -413,19 +413,19 @@ public class ShnoodIGame {
 
     }
 
-    public void BallSet_Snooker_With_Pots(int ballPackSize, int ballSize, int tb_startHpValue)
+    public void BallSet_Snooker_With_Pots(Integer ballPackSize, Integer ballSize, Integer tb_startHpValue)
     {
         bd = new Vector<Ball>();
 
-        int startHp = tb_startHpValue;
+        Integer startHp = tb_startHpValue;
 
         double ballSizeEpsilon = (double)ballSize / 15;
 
-        int xTeta = maxX / 2 - (ballPackSize - 1) * ballSize;
-        int yTeta = 6 * ballSize;
+        Integer xTeta = maxX / 2 - (ballPackSize - 1) * ballSize;
+        Integer yTeta = 6 * ballSize;
 
-        int tempX;
-        int tempY;
+        Integer tempX;
+        Integer tempY;
 
         //set cue ball
         tempX = maxX / 2;
@@ -449,11 +449,11 @@ public class ShnoodIGame {
         //set ball rack;
         tempX = xTeta;
         tempY = yTeta;
-        for (int i = 0; i < ballPackSize; i++)
+        for (Integer i = 0; i < ballPackSize; i++)
         {
             tempX = xTeta + i * ballSize;
             tempY = yTeta + (int)((double)(i * 2 * ballSize) * Math.sin(Math.PI / 3));
-            for (int j = i; j < ballPackSize; j++)
+            for (Integer j = i; j < ballPackSize; j++)
             {
                 Ball bdi = new Ball();
 
@@ -477,7 +477,7 @@ public class ShnoodIGame {
 
 
         //set pots
-        int potSize = 5;
+        Integer potSize = 5;
 
 
 
@@ -541,7 +541,7 @@ public class ShnoodIGame {
     public Boolean IsGameDynamic()
     {
     	Boolean anyBallsAreMoving = false;
-    	for (int i=0;i<bd.size();i++)
+    	for (Integer i=0;i<bd.size();i++)
     	{
     		if (bd.get(i).SpeedP.Length() > 0)
     		{
@@ -555,7 +555,7 @@ public class ShnoodIGame {
     public Boolean IsGameEnded()
     {
     	Boolean anyBallsAreAlive = false;
-    	for (int i=0;i<bd.size();i++)
+    	for (Integer i=0;i<bd.size();i++)
     	{
     		if (i != 0) //all but cue ball
     		{
@@ -569,7 +569,7 @@ public class ShnoodIGame {
         return !anyBallsAreAlive;
     }
 
-    private void DoGameLogic(int closestHitBallIndex, int hitWithBallWallWalltip, int targetIndex)
+    private void DoGameLogic(Integer closestHitBallIndex, Integer hitWithBallWallWalltip, Integer targetIndex)
     {
         if (closestHitBallIndex != -1)
         {
@@ -606,12 +606,12 @@ public class ShnoodIGame {
         }
 
 
-        for (int i = 0; i < bd.size(); i++)
+        for (Integer i = 0; i < bd.size(); i++)
         {
             Ball b1 = bd.get(i);
 
             //if hit with any pot then kill the ball and reward player
-            for (int j = 0; j < pots.size(); j++)
+            for (Integer j = 0; j < pots.size(); j++)
             {
                 if (vector2d.Sub(b1.Location, pots.get(j).Location).Length() < pots.get(j).Radious)
                 {
@@ -639,9 +639,9 @@ public class ShnoodIGame {
         }
     }
 
-    private void UpdateBallPhysicsByTTC(int closestHitBallIndex, int hitWithBallWallWalltip, int targetIndex, double ttc)
+    private void UpdateBallPhysicsByTTC(Integer closestHitBallIndex, Integer hitWithBallWallWalltip, Integer targetIndex, double ttc)
     {
-        for (int i = 0; i < bd.size(); i++)
+        for (Integer i = 0; i < bd.size(); i++)
         {
             //do move
             bd.get(i).Location.X += bd.get(i).Speed.X * ttc;
@@ -685,7 +685,7 @@ public class ShnoodIGame {
         }
 
 
-        for (int i = 0; i < bd.size(); i++)
+        for (Integer i = 0; i < bd.size(); i++)
         {
             //add friction
             bd.get(i).SpeedP.Scale(1.0 - friction);
@@ -762,7 +762,7 @@ public class ShnoodIGame {
     {
         if (gameState != GameState.RunTurn)
         {
-            bd.get(0).SpeedP = vector2d.Sub(pick, release).Scale(0.1);
+            bd.get(0).SpeedP = vector2d.Sub(release, pick).Scale(0.1);
             pick = null;
             release = null;
             gameState = GameState.RunTurn;
