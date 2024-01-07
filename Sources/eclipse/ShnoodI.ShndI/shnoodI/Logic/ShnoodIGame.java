@@ -10,13 +10,14 @@ import shnoodI.Common.Collision;
 import shnoodI.Common.CollisionBallToBallReaction;
 import shnoodI.Common.Constants;
 import shnoodI.Common.Funcs;
-import shnoodI.Common.GamePlayerTurn;
 import shnoodI.Common.GameState;
+import shnoodI.Common.GamePlayerTurn;
 import shnoodI.Common.Player;
 import shnoodI.Common.Pot;
 import shnoodI.Common.Wall;
 import shnoodI.Common.vector2d;
 import shnoodI.Common.vector2dStatic;
+
 import android.graphics.Color;
 import android.graphics.PointF;
 import android.graphics.Rect;
@@ -170,20 +171,35 @@ public class ShnoodIGame implements Serializable{
 		if (col.closestHitBallIndex != -1)
 		{
 			Ball b1 = bd.get(col.closestHitBallIndex);
-			
 			if (col.hitWithBallWallWalltip == 0)
 			{
+				if (turnQueue.Current().OwnedBalls.contains(b1))
+				{
+					b1.Health--;
+					//b1.Radious = b1.Radious * (float)b1.Health / ballPeakHealth;
+				}
+				else
+				{
+					b1.Health++;
+					//b1.Radious = b1.Radious * (float)b1.Health / ballPeakHealth;
+				}
+
+
 				Ball b2 = bd.get(col.targetIndex);
-				
-				if (turnQueue.Current().OwnedBalls.contains(b1)) b1.Health--; else b1.Health++;
-				if (turnQueue.Current().OwnedBalls.contains(b2)) b2.Health--; else b2.Health++;
+
+				if (turnQueue.Current().OwnedBalls.contains(b2))
+				{
+					b2.Health--;
+					//b2.Radious = b2.Radious * (float)b2.Health / ballPeakHealth;
+				}
+				else
+				{
+					b2.Health++;
+					//b2.Radious = b2.Radious * (float)b2.Health / ballPeakHealth;
+				}
 
 			}
 
-			else if (col.hitWithBallWallWalltip == 1 || col.hitWithBallWallWalltip == 2)
-			{
-				if (turnQueue.Current().OwnedBalls.contains(b1)) b1.Health--; else b1.Health++;
-			}
 		}
 
 
@@ -257,18 +273,22 @@ public class ShnoodIGame implements Serializable{
 				CollisionBallToBallReaction colBtBR = ShnoodIPhysics.CollisionWithBallReaction(b1, b2);
 				b1.SpeedP = colBtBR.Ball1SpeedAfter;
 				b2.SpeedP = colBtBR.Ball2SpeedAfter;
+				b1.Health--;
+				b2.Health--;
 			}
 			else if (this.currentCollision.hitWithBallWallWalltip == 1)
 			{
 				Wall w = walls.get(this.currentCollision.targetIndex);
 				vector2d ballSpeedAfter = ShnoodIPhysics.CollisionWithWallReaction(b1, vector2d.Sub(w.P2, w.P1).Normal());
 				b1.SpeedP = ballSpeedAfter;
+				b1.Health--;
 			}
 			else //(hitWithBallWallWalltip == 2)
 			{
 				Wall w = walls.get(this.currentCollision.targetIndex);
 				vector2d ballSpeedAfter = ShnoodIPhysics.CollisionWithPointReaction(b1, vector2d.Sub(b1.Location, w.P1));
 				b1.SpeedP = ballSpeedAfter;
+				b1.Health--;
 			}
 		}
 
@@ -278,7 +298,7 @@ public class ShnoodIGame implements Serializable{
 			//add friction
 			bd.get(i).SpeedP.Scale(1.0 - friction);
 			//friction threshold ends movement.
-			double speedLowThreshold = 40000000 * Constants.NANO_EPSILON;
+			double speedLowThreshold = 100000000 * Constants.NANO_EPSILON;
 			if (bd.get(i).SpeedP.Length() < speedLowThreshold)
 			{
 				bd.get(i).Speed = new vector2d();

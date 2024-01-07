@@ -1,165 +1,79 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical" >
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget32"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent" >
 
     <TextView
         android:id="@+id/TextView_OptionsTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="@string/options"
-        android:textSize="20dp" android:layout_gravity="center"/>
-
-	<TableLayout
-	    android:id="@+id/menuItems"
-	    android:layout_width="match_parent"
-	    android:layout_height="wrap_content"
-	    android:layout_marginTop="40px" android:layout_marginRight="10dp" android:layout_marginLeft="10dp">
+        android:text="Options"
+        android:textSize="20px">
+    </TextView>
+
+    <TextView
+        android:id="@+id/TextView_RackSize"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="33dp"
+        android:text="Rack Size"
+        android:textSize="16px" android:layout_above="@id/TextView_OptionsTitle"/>
+
+    <SeekBar
+        android:id="@+id/seekBar_RackSize"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="32dp" />
+
+    <TextView
+        android:id="@+id/TextView_BallSize"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:text="Ball Size"
+        android:textSize="16px" />
+
+    <SeekBar
+        android:id="@+id/SeekBar_BallSize"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentLeft="true"
+        android:layout_marginTop="68dp" />
+
+    <TextView
+        android:id="@+id/TextView_P1Name"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentLeft="true"
+        android:layout_marginTop="133dp"
+        android:text="Player 1 Name"
+        android:textSize="16px" />
+
+    <EditText
+        android:id="@+id/EditText_P1Name"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:ems="10" />
+
+    <TextView
+        android:id="@+id/TextView_P2Name"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentLeft="true"
+        android:layout_marginTop="52dp"
+        android:text="Player 2 Name"
+        android:textSize="16px" />
 
-	    <TableRow
-	        android:id="@+id/tableRow1"
-	        android:layout_width="wrap_content"
-	        android:layout_height="30px" >
+    <EditText
+        android:id="@+id/EditText_P2Name"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentLeft="true"
+        android:layout_below="@+id/TextView02"
+        android:ems="10" >
 
-	        <TextView
-	            android:id="@+id/TextView_RackSize"
-	            android:layout_width="fill_parent"
-	            android:layout_height="fill_parent"
-	            android:text="Rack Size"
-	            android:textSize="20px" android:layout_gravity="center_vertical|center_horizontal"/>
+        <requestFocus />
+    </EditText>
 
-	        <SeekBar
-	            android:id="@+id/seekBar_RackSize"
-	            android:layout_width="150dp"
-	            android:layout_height="wrap_content"
-	            android:max="7" />
-
-	        <TextView
-	            android:id="@+id/TextView_RackSizeValue"
-	            android:layout_width="wrap_content"
-	            android:layout_height="wrap_content"
-	            android:text="Rack Size Value"
-	            android:textSize="20px" />
-
-	    </TableRow>
-
-	    <TableRow
-	        android:id="@+id/tableRow2"
-	        android:layout_width="wrap_content"
-	        android:layout_height="wrap_content" >
-
-	        <TextView
-	            android:id="@+id/TextView_BallSize"
-	            android:layout_width="fill_parent"
-	            android:layout_height="fill_parent"
-	            android:layout_marginTop="10px"
-	            android:text="Ball Size"
-	            android:textSize="20px" android:layout_gravity="center"/>
-
-	        <SeekBar
-	            android:id="@+id/SeekBar_BallSize"
-	            android:layout_width="150dp"
-	            android:layout_height="wrap_content"
-	            android:max="18" />
-
-	        <TextView
-	            android:id="@+id/TextView_BallSizeValue"
-	            android:layout_width="wrap_content"
-	            android:layout_height="wrap_content"
-	            android:text="Ball Size Value"
-	            android:textSize="20px" />
-
-	    </TableRow>
-
-	    <TableRow
-	        android:id="@+id/tableRow3"
-	        android:layout_width="wrap_content"
-	        android:layout_height="wrap_content" >
-
-	        <TextView
-	            android:id="@+id/TextView_P1Name"
-	            android:layout_width="fill_parent"
-	            android:layout_height="fill_parent"
-	            android:layout_marginTop="20px"
-	            android:text="Player 1 Name"
-	            android:textSize="20px" android:layout_gravity="center"/>
-
-	        <EditText
-	            android:id="@+id/EditText_P1Name"
-	            android:layout_width="wrap_content"
-	            android:layout_height="wrap_content"
-	            android:ems="10" android:textSize="16px"/>
-	    </TableRow>
-
-	    <TableRow
-	        android:id="@+id/tableRow4"
-	        android:layout_width="wrap_content"
-	        android:layout_height="wrap_content" >
-
-	        <TextView
-	            android:id="@+id/TextView_P2Name"
-	            android:layout_width="wrap_content"
-	            android:layout_height="wrap_content"
-	            android:layout_marginTop="10px"
-	            android:text="Player 2 Name"
-	            android:textSize="20px" android:layout_gravity="center"/>
-
-	        <EditText
-	            android:id="@+id/EditText_P2Name"
-	            android:layout_width="wrap_content"
-	            android:layout_height="wrap_content"
-	            android:ems="10" android:textSize="16px">
-
-	            <requestFocus />
-	        </EditText>
-	    </TableRow>
-
-	    <TableRow
-	        android:id="@+id/tableRow5"
-	        android:layout_width="wrap_content"
-	        android:layout_height="wrap_content" >
-
-	        <TextView
-	            android:id="@+id/TextView_SoundsVolume"
-	            android:layout_width="wrap_content"
-	            android:layout_height="wrap_content"
-	            android:layout_marginTop="10px"
-	            android:text="Sounds Volume"
-	            android:textSize="20px" android:layout_gravity="center"/>
-
-	        <SeekBar
-	            android:id="@+id/seekBar_SoundsVolume"
-	            android:layout_width="wrap_content"
-	            android:layout_height="wrap_content" />
-
-	        <TextView
-	            android:id="@+id/TextView_SoundsVolumeValue"
-	            android:layout_width="wrap_content"
-	            android:layout_height="wrap_content"
-	            android:text="Sounds Volume Value"
-	            android:textSize="20px" />
-	    </TableRow>
-
-	<TableRow
-	        android:id="@+id/tableRow6"
-	        android:layout_width="wrap_content"
-	        android:layout_height="wrap_content" >
-
-	        <TextView
-	            android:id="@+id/TextView_ShowBallPoints"
-	            android:layout_width="wrap_content"
-	            android:layout_height="wrap_content"
-	            android:layout_marginTop="10px"
-	            android:text="Show Ball Points"
-	            android:textSize="20px" android:layout_gravity="center"/>
-
-	        <CheckBox android:id="@+id/checkbox_ShowBallPoints"
-	            android:layout_width="wrap_content"
-	            android:layout_height="wrap_content" />
-	        
-	    </TableRow>
-
-	</TableLayout>
-    
-</LinearLayout>
+</RelativeLayout>

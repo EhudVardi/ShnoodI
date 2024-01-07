@@ -1,11 +1,20 @@
 package shnoodI.ShndI;
 
+import codehead.cbfg.*;
+
 import java.io.IOException;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.nio.FloatBuffer;
 import java.util.LinkedList;
+import java.util.List;
+import java.util.Random;
 import java.util.Vector;
 
 import javax.microedition.khronos.egl.EGLConfig;
 import javax.microedition.khronos.opengles.GL10;
+
+import org.xml.sax.helpers.ParserFactory;
 
 import shnoodI.Common.Ball;
 import shnoodI.Common.Collision;
@@ -25,15 +34,21 @@ import shnoodI.Common.vector2dStatic;
 import shnoodI.Logic.ShnoodIGame;
 import shnoodI.Logic.ShnoodIPhysics;
 import shnoodI.Menu.R;
+
+//import android.R;
 import android.R.color;
+import android.R.string;
 import android.content.Context;
+import android.content.Intent;
+import android.graphics.BitmapFactory.Options;
 import android.graphics.Color;
 import android.graphics.PointF;
 import android.graphics.Rect;
+import android.graphics.RectF;
 import android.media.AudioManager;
+import android.media.MediaPlayer;
 import android.opengl.GLSurfaceView;
 import android.view.SurfaceView;
-import codehead.cbfg.TextureLoader;
 
 public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 
@@ -50,7 +65,6 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 	private int texIDHollowEvenThickerBallPlane;
 	private int texIDQuadPlane;
 	private int texIDButtonArrowPlane;
-	private int texIDILoveYouShani;
 
 
 	public ShnoodIGame game;
@@ -59,7 +73,7 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 
 	long LastRenderTimeStamp = 0;
 
-	Integer mtableColor = Color.rgb(8, 130, 55);
+	Integer mtableColor = Color.rgb(5, 130, 2);
 
 
 	public ControllerButton buttonRotateStrongLeft;
@@ -78,7 +92,7 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 
 
 
-	float twtswr = 0.90f; //tableWidthToSurfaceWidthRatio
+	float twtswr = 0.92f; //tableWidthToSurfaceWidthRatio
 	float thtshr = 0.93f; //tableHeightToSurfaceHeightRatio
 
 	double rotateAngleSlow = Math.PI / 20000;
@@ -178,7 +192,7 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		//double ballSize = 11;
 		//int rackSize = 4;
 		double PotSize = (double)ballSize * 1.5f;
-		double friction = 0.025f;
+		double friction = 0.01f;
 		Integer startHP = 99;
 
 
@@ -238,7 +252,7 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 			{
 				buttonFireCue.ReleaseButton();
 
-				double maxCueHitSpeed = 400f;
+				double maxCueHitSpeed = 200f;
 
 				vector2d cueNewSpeed = vector2dStatic.Scale(vector2dStatic.Sub(game.release, game.pick).Normal(), maxCueHitSpeed * rulerFireStrength.Position);
 
@@ -254,10 +268,6 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 				buttonShowMainMenu.ReleaseButton();
 				if (game.gameState != GameState.Menu)
 					game.gameState = GameState.Menu;
-				else
-				{
-					game.gameState = GameState.WaitForPlayerInput;
-				}
 			}
 		}
 
@@ -310,7 +320,7 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		gl.glShadeModel(GL10.GL_SMOOTH);
 		gl.glDisable(GL10.GL_DEPTH_TEST);
 		gl.glEnable(GL10.GL_TEXTURE_2D);
-		//gl.glEnable(GL10.GL_CULL_FACE);
+		gl.glEnable(GL10.GL_CULL_FACE);
 
 		//init media player
 		//mPlayer = MediaPlayer.create(mContext, R.raw.sound_poolshot_hifi);
@@ -338,14 +348,12 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		texIDHollowEvenThickerBallPlane = TextureLoader.loadTexture(gl, mContext, R.drawable.ball_hollow_white_highres_x10_even_thicker_ring);
 		texIDQuadPlane = TextureLoader.loadTexture(gl, mContext, R.drawable.background_white);
 		texIDButtonArrowPlane = TextureLoader.loadTexture(gl, mContext, R.drawable.button_arrow);
-		texIDILoveYouShani = TextureLoader.loadTexture(gl, mContext, R.drawable.i_love_u_shani_flip_h);
 
-		//init game object and game ui here because we need the surfaceView to be initialized, so width and height will be noted
-		
-		//init game object
+
+		//init game here because we need the surfaceView to be initialized, so width and height will be noted
 		if (this.game == null)
 		{
-			
+			//init game 
 			InitGameObject(
 				(int)((float)mSurfaceView.getWidth() * (1 - twtswr)),
 				(int)((float)mSurfaceView.getHeight() * (1 -  thtshr)),
@@ -383,8 +391,6 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 
 	}
 
-	
-	
 	//main loop
 	public void onDrawFrame(GL10 gl) 
 	{
@@ -394,17 +400,17 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		Collision currCol = game.currentCollision;
 
 		//playPoolHitSound
-		if (mOptions.SoundsVolume > 0)
+		if (mOptions.PlaySounds)
 		{
 			if (currCol.closestHitBallIndex != -1)
 			{
 				if (currCol.hitWithBallWallWalltip == 0)
 				{
-					SoundHandler.playSound(SoundHandler.SOUND_1_ID, 1.0f, (float)mOptions.SoundsVolume / 100f);
+					SoundHandler.playSound(SoundHandler.SOUND_1_ID, 1.0f);
 				}
 				else
 				{
-					SoundHandler.playSound(SoundHandler.SOUND_2_ID, 1.0f, (float)mOptions.SoundsVolume / 100f);
+					SoundHandler.playSound(SoundHandler.SOUND_2_ID, 1.0f);
 				}
 			}
 		}
@@ -427,7 +433,6 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 
 		RespondToUIInput();
 
-		
 	}
 
 
@@ -487,7 +492,6 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 	private void DrawGameTable(GL10 gl) {
 		vector2d tableLoc = new vector2d(game.gameViewBounds.left, game.gameViewBounds.top);
 		DrawGameBalls(gl, game.bd, tableLoc);
-		if (mOptions.ShowBallPoints) DrawGameBallsPoints(gl, game.bd, tableLoc);
 		DrawGamePots(gl, game.pots, tableLoc);
 		DrawGameWalls(gl, game.walls, tableLoc);
 		DrawGameUserInteractionResult(gl, game.bd, game.walls, game.pick, game.release, tableLoc);
@@ -562,18 +566,10 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 	}
 
 	private void DrawShaniText(GL10 gl) {
-		
-		
-//		//draw shani's text
-//		String text = "<I Love You Shani>";
-//		//DrawGLESText(gl, text, 1.0f, (SurfaceWidth - font.GetTextLength(text) )/ 2,  (int)SurfaceHeight / 8 , Color.RED);
-//		DrawGLESText(gl, text, 1.0f, 3,  3 , Color.RED);
-		
-		DrawGLESQuad(gl, 
-				new vector2d(mSurfaceView.getWidth() / 2,mSurfaceView.getHeight() / 2), 
-				mSurfaceView.getWidth(),
-				mSurfaceView.getHeight(), 
-				this.texIDILoveYouShani);
+		//draw shani's text
+		String text = "<I Love You Shani>";
+		//DrawGLESText(gl, text, 1.0f, (SurfaceWidth - font.GetTextLength(text) )/ 2,  (int)SurfaceHeight / 8 , Color.RED);
+		DrawGLESText(gl, text, 1.0f, 3,  3 , Color.RED);
 	}
 
 
@@ -691,30 +687,14 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		for (Integer i = 0; i < bd.size(); i++)
 		{
 			Ball b = bd.get(i);
-			
 			vector2d v = vector2dStatic.Add(b.Location, tableLoc);
 			DrawGLESCircle(gl, v, (float)b.Radious, b.Color, texIDBallPlane);
+			//String ballHealth = String.valueOf(b.Health);
+			//DrawGLESText(gl, ballHealth, 1.0f, (int)(v.X - (float)font.GetTextLength(ballHealth) / 2f) , (int)(v.Y - (float)font.GetTextHeight() / 2f), Color.WHITE);
 		}
 	}
 
-	private void DrawGameBallsPoints(GL10 gl, Vector<Ball> bd, vector2d tableLoc) {
-		//draw balls
-		for (Integer i = 0; i < bd.size(); i++)
-		{
-			Ball b = bd.get(i);
-			
-			vector2d v = vector2dStatic.Add(b.Location, tableLoc);
-			String ballHealth = String.valueOf(b.Health);
-			float scale = (float)(1.5 * b.Radious) / (float)font.GetTextHeight();
-			int x = (int)(v.X - (float)font.GetTextLength(ballHealth)  * scale / 2.f);
-			int y = (int)(v.Y - (float)font.GetTextHeight() * scale / 2.f);
-			
-			DrawGLESText(gl, ballHealth, scale, x, y, Color.WHITE);
-		}
-	}
-	
-	
-	
+
 	private void DrawGameMenu(GL10 gl, Vector<Ball> bd) {
 
 		DrawShaniText(gl);
@@ -764,25 +744,6 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 	}
 
 
-	private void DrawGLESQuad(GL10 gl, vector2d location, int width, int height, int texID) {
-
-		gl.glLoadIdentity();
-		gl.glBindTexture(GL10.GL_TEXTURE_2D, texID);
-
-		float x = (float) location.X;
-		float y = (float) location.Y;
-		gl.glTranslatef(x, y, 0.0f);
-
-		//gl.glRotatef(animAngle,1.0f,0.0f,0.0f);
-		//gl.glRotatef(180f,1.0f,0.0f,1.0f);
-
-		gl.glScalef((float)width / 20.f, (float)height / 20.f, 1.0f);
-
-		gl.glColor4f(1f,1f,1f,1f);
-
-		qd.draw(gl);
-	}
-	
 	private void DrawGLESLine(GL10 gl, vector2d wP1, vector2d wP2, int wColor) {
 
 		gl.glLoadIdentity();

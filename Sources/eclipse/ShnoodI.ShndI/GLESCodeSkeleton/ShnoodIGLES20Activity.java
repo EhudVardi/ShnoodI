@@ -1,4 +1,3 @@
-
 //package GLESCodeSkeleton;
 //
 //import android.app.Activity;

@@ -7,10 +7,13 @@ import javax.microedition.khronos.opengles.GL10;
 
 import shnoodI.Common.ControllerButton;
 import shnoodI.Common.ControllerRuler;
+import shnoodI.Common.GameState;
 import shnoodI.Common.ShnoodiOptions;
 import shnoodI.Common.vector2d;
 import shnoodI.Common.vector2dStatic;
+
 import android.content.Context;
+import android.content.Intent;
 import android.media.AudioManager;
 import android.opengl.GLSurfaceView;
 import android.view.MotionEvent;

@@ -1,7 +1,6 @@
 package shnoodI.Common;
 
 
-
 public class Pot
 {
     public vector2d Location ;

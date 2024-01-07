@@ -1,6 +1,5 @@
 package shnoodI.Common;
 
-
     public class Ball
     {
         public vector2d Location; 

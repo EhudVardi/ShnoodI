@@ -1,6 +1,5 @@
 package shnoodI.Common;
 
-
 public class vector2dStatic
 {
     public static vector2d Add(vector2d v1, vector2d v2)

@@ -27,13 +27,11 @@ class ShnoodISoundHandler
 		SoundsMap.put(SOUND_2_ID, SoundPool.load(context, R.raw.pool_ball_hit_hard, 1));
 
 	}
-	public void playSound(int soundID, float soundSpeedFactor, float optionsVolumeFactor) {
+	public void playSound(int soundID, float fSpeed) {
 		float streamVolumeCurrent = mAudioManager.getStreamVolume(AudioManager.STREAM_MUSIC);
 		float streamVolumeMax = mAudioManager.getStreamMaxVolume(AudioManager.STREAM_MUSIC);
 		float volume = streamVolumeCurrent / streamVolumeMax; 
-		
-		float volume1 = volume * optionsVolumeFactor;
 
-		SoundPool.play(SoundsMap.get(soundID), volume1, volume1, 1, 0, soundSpeedFactor);
+		SoundPool.play(SoundsMap.get(soundID), volume, volume, 1, 0, fSpeed);
 	}
 }

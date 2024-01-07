@@ -1,6 +1,5 @@
 package shnoodI.Common;
 
-
 public class Wall
 {
     public vector2d P1 ;

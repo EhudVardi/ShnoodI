@@ -1,14 +1,25 @@
 package shnoodI.ShndI;
 
+import java.util.Random;
+
+
+import shnoodI.Common.ControllerButton;
+import shnoodI.Common.ControllerRuler;
+import shnoodI.Common.GameState;
 import shnoodI.Common.ShnoodiOptions;
+import shnoodI.Common.vector2d;
+import shnoodI.Common.vector2dStatic;
 import shnoodI.Logic.ShnoodIGame;
+import shnoodI.Menu.Menu;
+
 import android.app.Activity;
-import android.app.AlertDialog;
 import android.content.Context;
-import android.content.DialogInterface;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.media.AudioManager;
 import android.os.Bundle;
+import android.view.KeyEvent;
+import android.view.MotionEvent;
 import android.view.Window;
 import android.view.WindowManager;
 
@@ -16,25 +27,6 @@ public class ShnoodIGLES10Activity extends Activity
 {
 	private ShnoodIGLES10SurfaceView mGLSurfaceView;
 
-	public void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-
-		SetFullScreenMode();
-		
-		ShnoodiOptions options = new ShnoodiOptions();
-		options.ReadOptions(this);
-		
-		mGLSurfaceView = new ShnoodIGLES10SurfaceView(this, (AudioManager)getSystemService(Context.AUDIO_SERVICE), options);
-		setContentView(mGLSurfaceView);
-		mGLSurfaceView.requestFocus();
-		mGLSurfaceView.setFocusableInTouchMode(true);
-		
-		if(savedInstanceState != null && !savedInstanceState.isEmpty()) {
-            ShnoodIGame restoredGame = (ShnoodIGame) savedInstanceState.getSerializable("laststate");
-            this.mGLSurfaceView.mRenderer.game = restoredGame;
-        }
-             
-    }
 	
 //	@Override
 //	protected void onCreate(Bundle savedInstanceState) {
@@ -66,17 +58,34 @@ public class ShnoodIGLES10Activity extends Activity
 //		mGLSurfaceView.onPause();
 //	}
 
+	public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
 
+		SetFullScreenMode();
+		
+		ShnoodiOptions options = new ShnoodiOptions();
+		options.ReadOptions(this);
+		
+		mGLSurfaceView = new ShnoodIGLES10SurfaceView(this, (AudioManager)getSystemService(Context.AUDIO_SERVICE), options);
+		setContentView(mGLSurfaceView);
+		mGLSurfaceView.requestFocus();
+		mGLSurfaceView.setFocusableInTouchMode(true);
+		
+		if(savedInstanceState != null && !savedInstanceState.isEmpty()) {
+            ShnoodIGame restoredGame = (ShnoodIGame) savedInstanceState.getSerializable("laststate");
+            this.mGLSurfaceView.mRenderer.game = restoredGame;
+        }
+             
+    }
    
     protected void onPause() {
     	
 		super.onPause();
 		mGLSurfaceView.onPause();
 		
-		 GoToInGameMenu();
-//        Bundle b = new Bundle();
-//        b.putSerializable("laststate", this.mGLSurfaceView.mRenderer.game);
-//        onSaveInstanceState(b);
+        Bundle b = new Bundle();
+        b.putSerializable("laststate", this.mGLSurfaceView.mRenderer.game);
+        //onSaveInstanceState(b);
     }
 	
 	private void SetFullScreenMode() {
@@ -94,42 +103,22 @@ public class ShnoodIGLES10Activity extends Activity
 	}
 	
 	
-	@Override
-	public void onBackPressed() {
-		
-		//GoToInGameMenu();
-
-//		DialogInterface.OnClickListener dialogClickListener = new DialogInterface.OnClickListener() {
-//            public void onClick(DialogInterface dialog, int which) {
-//                switch (which){
-//                case DialogInterface.BUTTON_POSITIVE:
-//                    //Yes button clicked
-//                    
-//                	break;
+//	@Override
+//	public void onBackPressed() {
+//		
+//		GoToInGameMenu();
 //
-//                case DialogInterface.BUTTON_NEGATIVE:
-//                	//No button clicked
-//                	dialog.dismiss();
-//                    break;
-//                }
-//            }
-//        };
-		
-		OnClickListener2 dialogClickListener = new OnClickListener2(this);
-
-        AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        builder.setMessage("Are you sure you want to end the game?").setPositiveButton("Yes", dialogClickListener).setNegativeButton("No", dialogClickListener).show();
-        
-	}
+//		//super.onBackPressed();
+//	}
 
 	private void GoToInGameMenu() {
 		Intent InGameMenuIntent = new Intent(ShnoodIGLES10Activity.this,shnoodI.Menu.Menu.class);
 		InGameMenuIntent.putExtra("isInGameMenu", true);
 		InGameMenuIntent.addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP);
-		startActivity(InGameMenuIntent);
+		//startActivity(InGameMenuIntent);
 		
-//		final int request=2;
-//		startActivityForResult(InGameMenuIntent, request);
+		final int request=2;
+		startActivityForResult(InGameMenuIntent, request);
 		
 	}
 
@@ -164,35 +153,4 @@ public class ShnoodIGLES10Activity extends Activity
 	
 }
 
-class OnClickListener2 implements DialogInterface.OnClickListener
-{
-	//Boolean answer;
-	Activity mActivity;
-	
-	public OnClickListener2(Activity activity) {
-		//answer = false;
-		mActivity = activity;
-	}
-	
 
-	 public void onClick(DialogInterface dialog, int which) {
-         switch (which){
-         case DialogInterface.BUTTON_POSITIVE:
-             //Yes button clicked
-        	 //answer = true;
-         	 
-        	 dialog.dismiss();
-         	 
-        	 mActivity.finish();
-        	 break;
-
-         case DialogInterface.BUTTON_NEGATIVE:
-         	//No button clicked
-        	//answer = false;
-         	
-        	 dialog.dismiss();
-         	break;
-         }
-     }
-	
-}

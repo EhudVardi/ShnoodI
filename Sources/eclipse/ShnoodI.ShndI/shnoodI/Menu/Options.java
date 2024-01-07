@@ -2,60 +2,39 @@ package shnoodI.Menu;
 
 import shnoodI.Common.ShnoodiOptions;
 import android.app.Activity;
+import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.view.View;
+import android.view.View.OnClickListener;
+import android.view.View.OnCreateContextMenuListener;
+import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.SeekBar;
-import android.widget.TextView;
 
 public class Options extends Activity {
     /** Called when the activity is first created. */
    
 	public SeekBar mSeekBar_RackSize;
-	public TextView mTextView_RackSizeValue;
-	
 	public SeekBar mSeekBar_BallSize;
-	public TextView mTextView_BallSizeValue;
-	
 	public EditText mEditText_P1Name;
 	public EditText mEditText_P2Name;
-	
-	public SeekBar mSeekBar_SoundVolume;
-	public TextView mTextView_SoundVolumeValue;
-	
-	public CheckBox mCheckbox_ShowBallPoints;
-	
+	public CheckBox mCheckBox_PlaySounds;
 	
 	ShnoodiOptions mOptions;
 	
 	@Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.options);      
+        setContentView(R.layout.options2);      
             
         
-        this.mSeekBar_RackSize = (SeekBar)findViewById(R.id.seekBar_RackSize); 
-        this.mTextView_RackSizeValue = (TextView)findViewById(R.id.TextView_RackSizeValue);
-        this.mSeekBar_BallSize = (SeekBar)findViewById(R.id.SeekBar_BallSize); 
-        this.mTextView_BallSizeValue = (TextView)findViewById(R.id.TextView_BallSizeValue);
-        this.mEditText_P1Name = (EditText)findViewById(R.id.EditText_P1Name);
-        this.mEditText_P2Name = (EditText)findViewById(R.id.EditText_P2Name); 
-        this.mSeekBar_SoundVolume = (SeekBar)findViewById(R.id.seekBar_SoundsVolume); 
-        this.mTextView_SoundVolumeValue = (TextView)findViewById(R.id.TextView_SoundsVolumeValue); 
-        this.mCheckbox_ShowBallPoints = (CheckBox)findViewById(R.id.checkbox_ShowBallPoints); 
-        
-        this.mSeekBar_RackSize.setMax(8);
-        this.mSeekBar_BallSize.setMax(20);
-        this.mEditText_P1Name.setMaxLines(1);
-        this.mEditText_P2Name.setMaxLines(1);
-        this.mSeekBar_SoundVolume.setMax(100);
-        
-        
-        this.mSeekBar_RackSize.setOnSeekBarChangeListener(new OnSeekBarChangeListener1(this.mTextView_RackSizeValue));
-        this.mSeekBar_BallSize.setOnSeekBarChangeListener(new OnSeekBarChangeListener1(this.mTextView_BallSizeValue));
-        this.mSeekBar_SoundVolume.setOnSeekBarChangeListener(new OnSeekBarChangeListener2(this.mTextView_SoundVolumeValue));
-		
-        
+        this.mSeekBar_RackSize = (SeekBar)findViewById(R.id.seekBar_RackSize); this.mSeekBar_RackSize.setMax(8);
+        this.mSeekBar_BallSize = (SeekBar)findViewById(R.id.SeekBar_BallSize); this.mSeekBar_BallSize.setMax(20);
+        this.mEditText_P1Name = (EditText)findViewById(R.id.EditText_P1Name); this.mEditText_P1Name.setMaxLines(1);
+        this.mEditText_P2Name = (EditText)findViewById(R.id.EditText_P2Name); this.mEditText_P2Name.setMaxLines(1);
+        this.mCheckBox_PlaySounds = (CheckBox)findViewById(R.id.checkBox_PlaySounds); 
         
         mOptions = new ShnoodiOptions();
         mOptions.ReadOptions(this);
@@ -64,8 +43,8 @@ public class Options extends Activity {
         this.mSeekBar_BallSize.setProgress(mOptions.ballSize);
         this.mEditText_P1Name.setText(mOptions.P1Name);
         this.mEditText_P2Name.setText(mOptions.P2Name);
-        this.mSeekBar_SoundVolume.setProgress(mOptions.SoundsVolume);
-        this.mCheckbox_ShowBallPoints.setChecked(mOptions.ShowBallPoints);
+        this.mCheckBox_PlaySounds.setChecked(mOptions.PlaySounds);
+        
     }
     
     
@@ -83,8 +62,7 @@ public class Options extends Activity {
     	mOptions.ballSize = this.mSeekBar_BallSize.getProgress();
     	mOptions.P1Name = this.mEditText_P1Name.getText().toString();
     	mOptions.P2Name = this.mEditText_P2Name.getText().toString();
-    	mOptions.SoundsVolume = this.mSeekBar_SoundVolume.getProgress();
-    	mOptions.ShowBallPoints = this.mCheckbox_ShowBallPoints.isChecked();
+    	mOptions.PlaySounds = this.mCheckBox_PlaySounds.isChecked();
     	
     	mOptions.WriteOptions(this);
     	
@@ -110,57 +88,7 @@ public class Options extends Activity {
 
 
 	
-    private class OnSeekBarChangeListener1 implements SeekBar.OnSeekBarChangeListener {
-    	
-    	TextView ProgressValueTextView;
-    	
-    	public OnSeekBarChangeListener1(TextView progressValueTextView)
-    	{
-    		this.ProgressValueTextView = progressValueTextView;
-    	}
-    	
-        public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
-        	ProgressValueTextView.setText(""+progress);
-        }
-
-        public void onStartTrackingTouch(SeekBar seekBar) {}
-
-        public void onStopTrackingTouch(SeekBar seekBar) 
-        {
-        	if (seekBar.getProgress() == 0)
-        	{
-        		seekBar.setProgress(1);
-        	}
-        }
-
-    }
-
     
- private class OnSeekBarChangeListener2 implements SeekBar.OnSeekBarChangeListener {
-    	
-    	TextView ProgressValueTextView;
-    	
-    	public OnSeekBarChangeListener2(TextView progressValueTextView)
-    	{
-    		this.ProgressValueTextView = progressValueTextView;
-    	}
-    	
-        public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
-        	if (progress == 0)
-        	{
-        		ProgressValueTextView.setText("Mute");
-        	}
-        	else
-        	{
-        		ProgressValueTextView.setText(""+progress+"%");
-        	}
-        }
-
-        public void onStartTrackingTouch(SeekBar seekBar) {}
-
-        public void onStopTrackingTouch(SeekBar seekBar) 
-        {
-        }
-
-    }
+	
+	
 }
