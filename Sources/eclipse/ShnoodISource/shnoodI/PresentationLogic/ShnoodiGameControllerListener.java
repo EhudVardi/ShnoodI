@@ -15,6 +15,7 @@ import shnoodI.Interfaces.EventClassGameController;
 import shnoodI.Interfaces.IEventListenerPressButton;
 import shnoodI.Interfaces.IEventListenerPressingButton;
 import shnoodI.Interfaces.IEventListenerReleaseButton;
+import shnoodI.Interfaces.IEventListenerSetAsActiveElement;
 import shnoodI.Logic.ShnoodIFactory;
 import shnoodI.Logic.ShnoodIGame;
 import shnoodI.PLElements.GameController;
@@ -45,7 +46,7 @@ public class ShnoodiGameControllerListener {
 
 	public GameControllerButton buttonMainMenuButton;
 
-	public GameControllerTree treeMenuTree;
+	public GameControllerTree treeMenu;
 
 
 	public GameControllerButtonText buttonMenuStartNewGame;
@@ -142,8 +143,8 @@ public class ShnoodiGameControllerListener {
 		//////construct menu tree controller
 
 		//menu tree
-		treeMenuTree = new GameControllerTree(null, GLESHandler.texIDCirclePlane, new vector2d(20, 150), 0f, true, Color.argb(255, Color.red(Color.RED), Color.green(Color.RED), Color.blue(Color.RED)), Color.argb(64, Color.red(Color.RED), Color.green(Color.RED), Color.blue(Color.RED)), 2, r);
-		treeMenuTree.addEventListenerReleaseButton(new IEventListener_menuNodeListener(game)
+		treeMenu = new GameControllerTree(null, GLESHandler.texIDCirclePlane, new vector2d(20, 150), 0f, true, Color.argb(255, Color.red(Color.RED), Color.green(Color.RED), Color.blue(Color.RED)), Color.argb(64, Color.red(Color.RED), Color.green(Color.RED), Color.blue(Color.RED)), 2, r);
+		treeMenu.addEventListenerReleaseButton(new IEventListener_menuNodeListener(game)
 		{
 			public void handleReleaseButton(EventObject e) {
 				if (gameContextObject.gameState != GameState.Menu) gameContextObject.gameState = GameState.Menu;
@@ -171,7 +172,7 @@ public class ShnoodiGameControllerListener {
 
 		
 		//menu level 1
-		buttonMenuStartNewGame = new GameControllerButtonText(treeMenuTree, GLESHandler.texIDButtonArrowPlane, buttonMenuStartNewGameLocation, (float)Math.PI, true, Color.YELLOW, Color.DKGRAY, 0, r, "Start New Game", GLESHandler);
+		buttonMenuStartNewGame = new GameControllerButtonText(treeMenu, GLESHandler.texIDButtonArrowPlane, buttonMenuStartNewGameLocation, (float)Math.PI, true, Color.YELLOW, Color.DKGRAY, 0, r, "Start New Game", GLESHandler);
 		buttonMenuStartNewGame.addEventListenerReleaseButton(new IEventListener_optionsControllerListener(game, options)
 		{
 			public void handleReleaseButton(EventObject e) {      
@@ -182,30 +183,45 @@ public class ShnoodiGameControllerListener {
 		
 		
 		
-		buttonMenuResumeGame  = new GameControllerButtonText(treeMenuTree, GLESHandler.texIDButtonArrowPlane, buttonMenuResumeGameLocation, (float)Math.PI, true, Color.YELLOW, Color.DKGRAY, 0, r, "Resume Game", GLESHandler);
+		buttonMenuResumeGame  = new GameControllerButtonText(treeMenu, GLESHandler.texIDButtonArrowPlane, buttonMenuResumeGameLocation, (float)Math.PI, true, Color.YELLOW, Color.DKGRAY, 0, r, "Resume Game", GLESHandler);
 		buttonMenuResumeGame.addEventListenerReleaseButton(new IEventListener_menuNodeListener(game));
 		
-		buttonMenuSettings  = new GameControllerButtonText(treeMenuTree, GLESHandler.texIDButtonArrowPlane, buttonMenuSettingsLocation, (float)Math.PI, true, Color.YELLOW, Color.DKGRAY, 0, r, "Settings", GLESHandler);
+		buttonMenuSettings  = new GameControllerButtonText(treeMenu, GLESHandler.texIDButtonArrowPlane, buttonMenuSettingsLocation, (float)Math.PI, true, Color.YELLOW, Color.DKGRAY, 0, r, "Settings", GLESHandler);
 		buttonMenuSettings.addEventListenerReleaseButton(new IEventListener_menuNodeListener(game));
+		buttonMenuSettings.addEventListener_SetAsActiveElement(new IEventListener_menuNodeListener(game)
+		{
+			@Override
+			public void handleSetElementAsActive(EventObject e) {
+				options.ReadOptions();
+				
+				buttonMenuSettingsGameSize.setIndex(options.rackSize);
+				
+				buttonMenuSettingsSoundVolume.setIndex(options.SoundsVolume);
+				
+				buttonMenuSettingsGameMode.setIndex(options.SelectedGameMode == GameMode.Single ? 1 : 2);
+				
+				
+			}
+		});
 		
-		buttonMenuHelp  = new GameControllerButtonText(treeMenuTree, GLESHandler.texIDButtonArrowPlane, buttonMenuHelpLocation, (float)Math.PI, true, Color.YELLOW, Color.DKGRAY, 0, r, "Help", GLESHandler);
+		buttonMenuHelp  = new GameControllerButtonText(treeMenu, GLESHandler.texIDButtonArrowPlane, buttonMenuHelpLocation, (float)Math.PI, true, Color.YELLOW, Color.DKGRAY, 0, r, "Help", GLESHandler);
 		buttonMenuHelp.addEventListenerReleaseButton(new IEventListener_menuNodeListener(game));
 		
-		buttonMenuCredits  = new GameControllerButtonText(treeMenuTree, GLESHandler.texIDButtonArrowPlane, buttonMenuCreditsLocation, (float)Math.PI, true, Color.YELLOW, Color.DKGRAY, 0, r, "Credits", GLESHandler);
+		buttonMenuCredits  = new GameControllerButtonText(treeMenu, GLESHandler.texIDButtonArrowPlane, buttonMenuCreditsLocation, (float)Math.PI, true, Color.YELLOW, Color.DKGRAY, 0, r, "Credits", GLESHandler);
 		buttonMenuCredits.addEventListenerReleaseButton(new IEventListener_menuNodeListener(game));
 		
-		buttonMenuExit  = new GameControllerButtonText(treeMenuTree, GLESHandler.texIDButtonArrowPlane, buttonMenuExitLocation, (float)Math.PI, true, Color.YELLOW, Color.DKGRAY, 0, r, "Exit", GLESHandler);
+		buttonMenuExit  = new GameControllerButtonText(treeMenu, GLESHandler.texIDButtonArrowPlane, buttonMenuExitLocation, (float)Math.PI, true, Color.YELLOW, Color.DKGRAY, 0, r, "Exit", GLESHandler);
 		buttonMenuExit.addEventListenerReleaseButton(new IEventListener_menuNodeListener(game));
 		
 		
 		
 		
-		treeMenuTree.AddChildElement(buttonMenuStartNewGame);
-		treeMenuTree.AddChildElement(buttonMenuResumeGame);
-		treeMenuTree.AddChildElement(buttonMenuSettings);
-		treeMenuTree.AddChildElement(buttonMenuHelp);
-		treeMenuTree.AddChildElement(buttonMenuCredits);
-		treeMenuTree.AddChildElement(buttonMenuExit);
+		treeMenu.AddChildElement(buttonMenuStartNewGame);
+		treeMenu.AddChildElement(buttonMenuResumeGame);
+		treeMenu.AddChildElement(buttonMenuSettings);
+		treeMenu.AddChildElement(buttonMenuHelp);
+		treeMenu.AddChildElement(buttonMenuCredits);
+		treeMenu.AddChildElement(buttonMenuExit);
 
 		
 		//
@@ -220,7 +236,7 @@ public class ShnoodiGameControllerListener {
 
 		
 		//buttonMenuSettings
-		buttonMenuSettingsGameSize = new GameControllerRuler(buttonMenuSettings, GLESHandler.texIDCirclePlane,  new vector2d(buttonMenuStartNewGameLocation), 0f, true, Color.YELLOW, Color.DKGRAY, 0, 150, r, 8);
+		buttonMenuSettingsGameSize = new GameControllerRuler(buttonMenuSettings, GLESHandler.texIDButtonArrowPlane,  new vector2d(buttonMenuStartNewGameLocation), 0f, true, Color.YELLOW, Color.DKGRAY, 0, 150, r, 8);
 		buttonMenuSettings.AddChildElement(buttonMenuSettingsGameSize);
 		buttonMenuSettingsGameSize.addEventListenerReleaseButton(new IEventListener_optionsControllerListener(game, options)
 		{
@@ -232,7 +248,7 @@ public class ShnoodiGameControllerListener {
 			}
 		});
 		
-		buttonMenuSettingsSoundVolume = new GameControllerRuler(buttonMenuSettings, GLESHandler.texIDCirclePlane, new vector2d(buttonMenuResumeGameLocation), 0f, true, Color.YELLOW, Color.DKGRAY, 0, 150, r, 100);
+		buttonMenuSettingsSoundVolume = new GameControllerRuler(buttonMenuSettings, GLESHandler.texIDButtonArrowPlane, new vector2d(buttonMenuResumeGameLocation), 0f, true, Color.YELLOW, Color.DKGRAY, 0, 150, r, 100);
 		buttonMenuSettings.AddChildElement(buttonMenuSettingsSoundVolume);
 		buttonMenuSettingsSoundVolume.addEventListenerReleaseButton(new IEventListener_optionsControllerListener(game, options)
 		{
@@ -278,7 +294,7 @@ public class ShnoodiGameControllerListener {
 		
 		
 		menuControllers = new Vector<GameController>();
-		menuControllers.add(treeMenuTree);
+		menuControllers.add(treeMenu);
 
 
 		gameControllers = new Vector<GameController>();
@@ -304,7 +320,7 @@ public class ShnoodiGameControllerListener {
 		
 		if (game.gameState == GameState.Menu)
 		{
-			treeMenuTree.touchInput(e, lastTouchRealPoint);
+			treeMenu.touchInput(e, lastTouchRealPoint);
 		}
 		else if (game.gameState == GameState.WaitForPlayerInput)
 		{
@@ -361,7 +377,7 @@ class IEventListener_controllerListerer implements IEventListenerPressButton, IE
 
 
 
-class IEventListener_menuNodeListener extends IEventListener_controllerListerer
+class IEventListener_menuNodeListener extends IEventListener_controllerListerer implements IEventListenerSetAsActiveElement
 {
 	
 	public IEventListener_menuNodeListener(ShnoodIGame gameContextObject)
@@ -373,6 +389,9 @@ class IEventListener_menuNodeListener extends IEventListener_controllerListerer
 	{ 
 		((EventClassGameController)e).controller.SetThisAsActive();
 	}
+
+	
+	public void handleSetElementAsActive(EventObject e) { }
 }
 
 

@@ -1,5 +1,6 @@
 package shnoodI.PLElements;
 
+import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.Queue;
 import java.util.Vector;
@@ -15,7 +16,7 @@ import shnoodI.GLES.Texture;
 
 public class GameControllerButtonSwitch extends GameControllerButton {
 
-	public Queue<switchState> switchStateQueue;
+	public Queue<SwitchState> switchStateQueue;
 	
 	
 	public GameControllerButtonSwitch(GameController parentController, Texture Texture, vector2d Location, float Direction, Boolean isInteractive, int PressedColor, int ReleasedColor, long pressMinimunTime, float Radious, 
@@ -23,11 +24,11 @@ public class GameControllerButtonSwitch extends GameControllerButton {
 	{
 		super(parentController ,Texture, Location, Direction, isInteractive, PressedColor, ReleasedColor, pressMinimunTime, Radious);
 		
-		switchStateQueue = new LinkedList<switchState>();
+		switchStateQueue = new LinkedList<SwitchState>();
 		
 		for (int i = 0; i < switchStates.size(); i++) {
 			
-			switchStateQueue.add(new switchState(i, switchStates.get(i)));
+			switchStateQueue.add(new SwitchState(i, switchStates.get(i)));
 		}
 	}
 	
@@ -41,17 +42,36 @@ public class GameControllerButtonSwitch extends GameControllerButton {
 	
 
 
-	public switchState nextState() {
-		switchState p = switchStateQueue.poll();
+	public SwitchState nextState() {
+		SwitchState p = switchStateQueue.poll();
 		switchStateQueue.add(p);
 		return Current();
 	}
 
 
-	private switchState Current() {
+	public SwitchState Current() {
 		return switchStateQueue.peek();
 	}
 	
+	public int getIndex()
+	{
+		return Current().index;
+	}
+	
+	public void setIndex(int newIndex)
+	{
+		
+		Iterator<SwitchState> iterator = switchStateQueue.iterator();
+		while (iterator.hasNext()) {
+			SwitchState next = (SwitchState)iterator.next();
+			if (next.index == newIndex) 
+			{
+				break;
+			}
+		}
+		
+		
+	}
 	
 	@Override
 	protected synchronized void fireEvent_ReleaseButton() {
@@ -70,11 +90,11 @@ public class GameControllerButtonSwitch extends GameControllerButton {
 	}
 	
 	
-	public class switchState{
+	public class SwitchState{
 		public int index;
 		public String name;
 		
-		public switchState(int index, String name)
+		public SwitchState(int index, String name)
 		{
 			this.index = index;
 			this.name = name;

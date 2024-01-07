@@ -70,6 +70,17 @@ public class GameController extends UILayer implements ITouchInput{
 		else return ReleasedColor;
 	}
 	
+
+	public int getIndex()
+	{
+		return -1;
+	}
+	
+	public void setIndex(int newIndex)
+	{
+		
+	}
+	
 	public vector2d isPointIncontrollerRange(vector2d Ct)
 	{
 		return null;
