@@ -6,14 +6,11 @@ import java.util.Random;
 import shnoodI.Common.ControllerButton;
 import shnoodI.Common.ControllerRuler;
 import shnoodI.Common.GameState;
-import shnoodI.Common.ShnoodiOptions;
 import shnoodI.Common.vector2d;
 import shnoodI.Common.vector2dStatic;
 
 import android.app.Activity;
 import android.content.Context;
-import android.content.Intent;
-import android.content.SharedPreferences;
 import android.media.AudioManager;
 import android.os.Bundle;
 import android.view.MotionEvent;
@@ -31,12 +28,7 @@ public class ShnoodIGLES10Activity extends Activity
 
 		SetFullScreenMode();
 		
-		ShnoodiOptions options = new ShnoodiOptions();
-		options.ReadOptions(this);
-		
-		
-		
-		mGLSurfaceView = new ShnoodIGLES10SurfaceView(this, (AudioManager)getSystemService(Context.AUDIO_SERVICE), options);
+		mGLSurfaceView = new ShnoodIGLES10SurfaceView(this, (AudioManager)getSystemService(Context.AUDIO_SERVICE));
 		setContentView(mGLSurfaceView);
 		mGLSurfaceView.requestFocus();
 		mGLSurfaceView.setFocusableInTouchMode(true);
@@ -72,6 +64,10 @@ public class ShnoodIGLES10Activity extends Activity
 		//
 	}
 
+	
+	
+
+	
 	
 
 }

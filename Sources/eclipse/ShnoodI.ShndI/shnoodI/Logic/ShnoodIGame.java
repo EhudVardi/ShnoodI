@@ -66,7 +66,7 @@ public class ShnoodIGame {
 
 
 
-	int oldNumOfBalls;
+	int oldScore;
 	public Collision DoGameLoop()
 	{
 		switch (gameState)
@@ -88,7 +88,7 @@ public class ShnoodIGame {
 			break;
 
 		case WaitForPlayerInput:
-			oldNumOfBalls = turnQueue.Current().OwnedBalls.size(); //save last score
+			oldScore = turnQueue.Current().Score; //save last score
 			break;
 
 		case RunTurn:
@@ -98,8 +98,10 @@ public class ShnoodIGame {
 			}
 			else if (!IsGameDynamic())
 			{
-				//if player potted one ball or more
-				if (turnQueue.Current().OwnedBalls.size() > oldNumOfBalls)
+				// if new score count is larger than the old then the play potted a ball 
+				// OR all remaining balls on the table belong to the current play, so there's no moves for other players to play.
+				// -> must grant the current player the next turn
+				if ((turnQueue.Current().Score > oldScore || turnQueue.Current().OwnedBalls.size() == bd.size()) && turnQueue.Current().OwnedBalls.size() > 0)
 				{
 					//stay at current turn
 				}

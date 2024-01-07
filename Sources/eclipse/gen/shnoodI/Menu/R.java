@@ -44,22 +44,10 @@ public final class R {
     }
     public static final class id {
         public static final int Credits=0x7f060009;
-        public static final int EditText_P1Name=0x7f060010;
-        public static final int EditText_P2Name=0x7f060012;
         public static final int Help=0x7f060005;
         public static final int Options=0x7f060007;
-        public static final int SeekBar_BallSize=0x7f06000e;
         public static final int StartGame=0x7f060003;
         public static final int TextView01=0x7f060001;
-        public static final int TextView02=0x7f060013;
-        public static final int TextView_BallSize=0x7f06000d;
-        public static final int TextView_OptionsTitle=0x7f06000a;
-        public static final int TextView_P1Name=0x7f06000f;
-        public static final int TextView_P2Name=0x7f060011;
-        public static final int TextView_PlaySounds=0x7f060014;
-        public static final int TextView_RackSize=0x7f06000b;
-        public static final int checkBox_PlaySounds=0x7f060015;
-        public static final int seekBar_RackSize=0x7f06000c;
         public static final int widget28=0x7f060002;
         public static final int widget32=0x7f060000;
         public static final int widget34=0x7f060004;
@@ -71,8 +59,7 @@ public final class R {
         public static final int help=0x7f030001;
         public static final int main=0x7f030002;
         public static final int options=0x7f030003;
-        public static final int options2=0x7f030004;
-        public static final int startgame=0x7f030005;
+        public static final int startgame=0x7f030004;
     }
     public static final class raw {
         public static final int pool_ball_hit_hard=0x7f040000;
@@ -81,6 +68,7 @@ public final class R {
     }
     public static final class string {
         public static final int app_name=0x7f050001;
+        public static final int click_start_new_game=0x7f050002;
         public static final int hello=0x7f050000;
     }
 }
