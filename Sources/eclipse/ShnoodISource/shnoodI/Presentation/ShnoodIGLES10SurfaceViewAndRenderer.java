@@ -846,13 +846,15 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implement
 	}
 
 	
-	
+	private vector2d inCircleButtonRange(vector2d Ct, GameControllerButton button) {
+		return inCircleRange(Ct, button.Location, button.Radious);
+	}
+
 	private double InRulerRange(vector2d Ct, GameControllerRuler ruler) {
 		vector2d P1 = ruler.Location; 
 		vector2d P2 = new vector2d(ruler.Location.X +  ruler.Length * Math.cos(ruler.Direction), ruler.Location.Y +  ruler.Length * Math.sin(ruler.Direction));
 		return inSegmentRange(Ct, P1, P2, ruler.Width);
 	}
-
 
 	private double inTextButtonRange(vector2d Ct, GameControllerButton button, float textNormalScaleHeight, float textNormalScaleLength) {
 
@@ -860,11 +862,13 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implement
 
 	}
 
-	private vector2d inCircleButtonRange(vector2d Ct, GameControllerButton button) {
-		vector2d ans = vector2d.Sub(Ct, button.Location);
-		return ans.Length() < button.Radious ? ans : null;
+	
+	
+	
+	private vector2d inCircleRange(vector2d Ct, vector2d buttonCenter, double radious) {
+		vector2d ans = vector2d.Sub(Ct, buttonCenter);
+		return ans.Length() < radious ? ans : null;
 	}
-
 
 	private double inSegmentRange(vector2d Ct,vector2d P1,vector2d P2, double segmentWidth) {
 
