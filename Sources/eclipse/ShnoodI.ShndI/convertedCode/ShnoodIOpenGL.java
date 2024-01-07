@@ -14,7 +14,7 @@ import shnoodI.Common.GamePlayerTurn;
 import shnoodI.Common.Pot;
 import shnoodI.Common.Wall;
 import shnoodI.Common.vector2d;
-import shnoodI.ShndI.ShnoodIGame;
+import shnoodI.Logic.ShnoodIGame;
 
 import android.graphics.Color;
 import android.graphics.PointF;

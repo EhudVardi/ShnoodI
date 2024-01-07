@@ -22,6 +22,7 @@ import shnoodI.Common.Pot;
 import shnoodI.Common.Wall;
 import shnoodI.Common.vector2d;
 import shnoodI.Common.vector2dStatic;
+import shnoodI.Logic.ShnoodIGame;
 
 
 import android.content.Context;
@@ -46,15 +47,14 @@ public class ShnoodIGL10GameViewRenderer extends GLSurfaceView implements GLSurf
 	//private long ticksAtLastRender = 0;
 	//private long timerTicks = 0;
 
-	Integer mtableColor = Color.rgb(5, 100, 2);
+	Integer mtableColor = Color.rgb(5, 130, 2);
 
 
 	public ShnoodIGL10GameViewRenderer(Context context) {
 		super(context);
 		setRenderer(this);
 		mContext = context;
-
-
+		setRenderMode(GLSurfaceView.RENDERMODE_CONTINUOUSLY);
 	}
 
 	public ShnoodIGL10GameViewRenderer(Context context, AttributeSet attrs) {
@@ -119,7 +119,25 @@ public class ShnoodIGL10GameViewRenderer extends GLSurfaceView implements GLSurf
 		init(gl);
 		InitGame();
 	}
+	
+	public void init(GL10 gl)
+	{
+		mfont = new TexFont(mContext, gl);
+		try {
+			//mfont.LoadFontAlt("Colonna MT.bff", gl);
+			//mfont.LoadFont("Colonna MT.bff", gl);
+			mfont.LoadFont("Arial-alpha.bff",gl); 
+		     
+			//mfont.SetScale(0.7f);
+			//mfont.SetPolyColor(Color.red(mtableColor), Color.green(mtableColor) , Color.blue(mtableColor) );
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+	}
 
+	
+	
 	/*
 	//	long framePrevTime = 0;
 	//	long frameCurrTime = 0;
@@ -201,7 +219,7 @@ public class ShnoodIGL10GameViewRenderer extends GLSurfaceView implements GLSurf
 		//			ttc = game.DoGameLoop();
 		//		}
 
-		if ( (double)(System.nanoTime() - LastRenderTimeStamp) > ttc * (1000000000.0 / fps))
+		if ( (double)(System.nanoTime() - LastRenderTimeStamp) > ttc * (1000000000.0F / fps))
 			//if ( (double)(System.nanoTime() - LastRenderTimeStamp)  >  ttc / (fps * shnoodI.Common.Constants.EPSILON) )
 			//if (true)
 		{
@@ -294,18 +312,6 @@ public class ShnoodIGL10GameViewRenderer extends GLSurfaceView implements GLSurf
 		//		InitGame();
 	}
 
-	public void init(GL10 gl)
-	{
-		mfont = new TexFont(mContext, gl);
-		try {
-			mfont.LoadFontAlt("Colonna MT.bff", gl);
-			mfont.SetScale(0.7f);
-			mfont.SetPolyColor(Color.red(mtableColor), Color.green(mtableColor) , Color.blue(mtableColor) );
-		} catch (IOException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
-	}
 
 	public void draw2D(GL10 gl)
 	{
@@ -344,19 +350,22 @@ public class ShnoodIGL10GameViewRenderer extends GLSurfaceView implements GLSurf
 
 
 		//draw some text
-		//String text = "I Love You Shani";
-		//String text = this.game.getGameScoreText();
+		String text = "I Love You Shani";
+		mfont.SetCursor(2, 250);
+		mfont.SetPolyColor(1.0f, 0.0f, 0.0f);
+		mfont.Print(gl, text);
+	      
+		
 
-		String[] scoreStrings = this.game.turnQueue.getGamePlayersScore();
-
-		for (int i=0; i< scoreStrings.length ; i++)
-		{
-			int x = (this.getWidth() - mfont.GetTextLength(scoreStrings[i]) ) / 2;
-			int y = this.getHeight() - mfont.GetTextHeight() * 2 - i * mfont.GetTextHeight();
-
-			Draw2DText(gl, scoreStrings[i], x, y);
-
-		}
+//		String[] scoreStrings = this.game.turnQueue.getGamePlayersScore();
+//
+//		for (int i=0; i< scoreStrings.length ; i++)
+//		{
+//			int x = (this.getWidth() - mfont.GetTextLength(scoreStrings[i])) / 2;
+//			int y = this.getHeight() - mfont.GetTextHeight() * 2 - i * mfont.GetTextHeight();
+//
+//			Draw2DText(gl, scoreStrings[i], x, y);
+//		}
 
 
 		//draw user interaction result

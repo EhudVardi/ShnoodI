@@ -1,4 +1,4 @@
-package shnoodI.ShndI;
+package shnoodI.Logic;
 
 import java.util.LinkedList;
 import java.util.Vector;
@@ -16,6 +16,7 @@ import shnoodI.Common.Player;
 import shnoodI.Common.Pot;
 import shnoodI.Common.Wall;
 import shnoodI.Common.vector2d;
+import shnoodI.ShndI.ShnoodIPhysics;
 
 import android.graphics.Color;
 import android.graphics.PointF;
@@ -53,7 +54,7 @@ public class ShnoodIGame {
     /* the max and initial amount of health the balls are given at game start */
     public double ballPeakHealth ;
 
-    Collision currentCollision;
+    public Collision currentCollision;
     
     public ShnoodIGame()
     {
