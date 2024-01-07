@@ -3,6 +3,7 @@
 	<name>ShnoodI</name>
 	<comment></comment>
 	<projects>
+		<project>ApiDemos</project>
 	</projects>
 	<buildSpec>
 		<buildCommand>
