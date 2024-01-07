@@ -1,4 +1,4 @@
-package shnoodI.ShndI;
+package shnoodI.Common;
 
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;

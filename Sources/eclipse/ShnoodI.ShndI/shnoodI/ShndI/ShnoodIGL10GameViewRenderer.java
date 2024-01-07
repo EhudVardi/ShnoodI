@@ -1,5 +1,6 @@
 package shnoodI.ShndI;
 
+import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.FloatBuffer;
@@ -24,14 +25,24 @@ import shnoodI.Common.vector2dStatic;
 
 
 import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.Paint;
 import android.graphics.PointF;
+import android.graphics.drawable.Drawable;
 import android.opengl.GLSurfaceView;
 import android.opengl.GLU;
+import android.opengl.GLUtils;
 import android.util.AttributeSet;
 
 public class ShnoodIGL10GameViewRenderer extends GLSurfaceView implements GLSurfaceView.Renderer{
 
+	// Get handle on assets
+	Context mContext;
+			
+	TexFont mfont;
+	
 	public ShnoodIGame game;
 
 	private double fps = 40;
@@ -42,12 +53,14 @@ public class ShnoodIGL10GameViewRenderer extends GLSurfaceView implements GLSurf
 	public ShnoodIGL10GameViewRenderer(Context context) {
 		super(context);
 		setRenderer(this);
-
+		mContext = context;
+		
+		
 	}
 
 	public ShnoodIGL10GameViewRenderer(Context context, AttributeSet attrs) {
 		super(context, attrs);
-
+		mContext = context;
 	}
 
 
@@ -87,7 +100,7 @@ public class ShnoodIGL10GameViewRenderer extends GLSurfaceView implements GLSurf
 		Ball cue = game.BallSet_Single(ballSize, startHP, new PointF(game.maxX / 2, game.maxY - 30 * (int)ballSize), Color.WHITE);
 		game.bd.add(0, cue);
 
-		game.Table_PoolTable((0.6 * (double)PotSize), PotSize);
+		game.Table_PoolTable((0.6 * (double)PotSize), PotSize, Color.argb(255, 1, 20, 2));
 
 		//cue.SpeedP = new vector2d(-1,-5);
 		//cue.SpeedP = new vector2d(-10,1);
@@ -284,7 +297,16 @@ public class ShnoodIGL10GameViewRenderer extends GLSurfaceView implements GLSurf
 		//		InitGame();
 	}
 
-	public void init(GL10 gl){}
+	public void init(GL10 gl)
+	{
+		mfont = new TexFont(mContext, gl);
+		try {
+			mfont.LoadFontAlt("Colonna MT.bff", gl);
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+	}
 
 	public void draw2D(GL10 gl)
 	{
@@ -292,8 +314,8 @@ public class ShnoodIGL10GameViewRenderer extends GLSurfaceView implements GLSurf
 	};
 
 
-	//endregion GL shnoodi shapes
-	public static void Draw2DScene(GL10 gl, ShnoodIGame game)
+
+	public void Draw2DScene(GL10 gl, ShnoodIGame game)
 	{
 		Vector<Ball> bd = game.bd;
 		Vector<Wall> walls = game.walls;
@@ -322,6 +344,14 @@ public class ShnoodIGL10GameViewRenderer extends GLSurfaceView implements GLSurf
 		}
 
 
+		//draw some text
+		//String text = "I Love You Shani";
+		String text = this.game.getGameScoreText();
+		int x = (this.getWidth() - mfont.GetTextLength(text) ) / 2;
+		int y = this.getHeight() - mfont.GetTextHeight();
+		Draw2DText(gl, text, x, y);
+		
+		
 		//draw user interaction result
 		vector2d pickRelease = vector2d.Sub(release, pick);
 		if (pickRelease.Length() > Constants.EPSILON)
@@ -333,8 +363,8 @@ public class ShnoodIGL10GameViewRenderer extends GLSurfaceView implements GLSurf
 			//draw predicting hit
 			vector2d cueSpeedTemp = new vector2d(bd.get(0).Speed);
 			bd.get(0).Speed = pickRelease;			
-			
-		
+
+
 			CollisionTimeAndIndex colWithBall = ShnoodIPhysics.GetClosestBallIndexAndTTC(bd.get(0), bd);
 
 			CollisionTimeAndIndex colBnW = ShnoodIPhysics.GetClosestWallIndexAndTTC(bd.get(0), walls);
@@ -362,7 +392,7 @@ public class ShnoodIGL10GameViewRenderer extends GLSurfaceView implements GLSurf
 				//Draw2DCircle(cuePredictedPosition.getPointF(), (float)bd[0].Radious, bd[0].Color);
 				//- optional- draw a hollow circle on predicted cue and target ball
 				Draw2DHollowCircle(gl, cuePredictedPosition.getPointF(), (float)bd.get(0).Radious, Color.WHITE);
-				//Draw2DHollowCircle(gl, bb2.Location.getPointF(), (float)bd.get(0).Radious, Color.BLACK);
+				Draw2DHollowCircle(gl, bb2.Location.getPointF(), (float)bd.get(0).Radious, Color.BLACK);
 
 				//draw the cue speed after predicted hit
 				Draw2DArrow(gl, bb1.Location, vector2d.Add(bb1.Location, ColBtBR.Ball1SpeedAfter.Normal().Scale(bd.get(0).Radious * 6)), Color.YELLOW, 0.2, true, Math.PI / 8.0);
@@ -416,6 +446,9 @@ public class ShnoodIGL10GameViewRenderer extends GLSurfaceView implements GLSurf
 
 	}
 
+	private void Draw2DText(GL10 gl, String text, int x, int y) {
+		mfont.PrintAt(gl, text, x, y);
+	}
 
 	public static void Draw2DPoint(GL10 gl, PointF p1, Color color)
 	{
@@ -576,7 +609,7 @@ public class ShnoodIGL10GameViewRenderer extends GLSurfaceView implements GLSurf
 				0.5f);
 
 		int dimentionCount = 2;
-		
+
 		// Point to our vertex buffer
 		gl.glVertexPointer(dimentionCount, GL10.GL_FLOAT, 0, vertexBuffer);
 
@@ -595,7 +628,7 @@ public class ShnoodIGL10GameViewRenderer extends GLSurfaceView implements GLSurf
 		//calc vertices of circle
 		List<Float> verticesList = new Vector<Float>(); 
 
-		
+
 		for (Integer i = 0; i < complexity + 1 ; i++)
 		{
 			double angle = (double)i / complexity * Math.PI * 2;
@@ -665,8 +698,6 @@ public class ShnoodIGL10GameViewRenderer extends GLSurfaceView implements GLSurf
 
 
 
-
-
 	/**
 	 * Sets the projection to the ortho matrix
 	 */
@@ -708,6 +739,52 @@ public class ShnoodIGL10GameViewRenderer extends GLSurfaceView implements GLSurf
 		gl.glLoadIdentity();
 		GLU.gluLookAt( gl,positionX, positionY, positionZ, zentrumX, zentrumY, zentrumZ, upX, upY, upZ );
 	}
+
+
+
+
+
+//	public void afasf(GL10 gl)
+//	{
+//		// Create an empty, mutable bitmap
+//		Bitmap bitmap = Bitmap.createBitmap(256, 256, Bitmap.Config.ARGB_4444);
+//		// get a canvas to paint over the bitmap
+//		Canvas canvas = new Canvas(bitmap);
+//		bitmap.eraseColor(0);
+//
+//		// get a background image from resources
+//		// note the image format must match the bitmap format
+//		//Drawable background = context.getResources().getDrawable(R.drawable.background);
+//		//background.setBounds(0, 0, 256, 256);
+//		//background.draw(canvas); // draw the background to our bitmap
+//
+//		// Draw the text
+//		Paint textPaint = new Paint();
+//		textPaint.setTextSize(32);
+//		textPaint.setAntiAlias(true);
+//		textPaint.setARGB(0xff, 0x00, 0x00, 0x00);
+//		// draw the text centered
+//		canvas.drawText("Hello World", 16,112, textPaint);
+//
+//		//Generate one texture pointer...
+//		gl.glGenTextures(1, textures, 0);
+//		//...and bind it to our array
+//		gl.glBindTexture(GL10.GL_TEXTURE_2D, textures[0]);
+//
+//		//Create Nearest Filtered Texture
+//		gl.glTexParameterf(GL10.GL_TEXTURE_2D, GL10.GL_TEXTURE_MIN_FILTER, GL10.GL_NEAREST);
+//		gl.glTexParameterf(GL10.GL_TEXTURE_2D, GL10.GL_TEXTURE_MAG_FILTER, GL10.GL_LINEAR);
+//
+//		//Different possible texture parameters, e.g. GL10.GL_CLAMP_TO_EDGE
+//		gl.glTexParameterf(GL10.GL_TEXTURE_2D, GL10.GL_TEXTURE_WRAP_S, GL10.GL_REPEAT);
+//		gl.glTexParameterf(GL10.GL_TEXTURE_2D, GL10.GL_TEXTURE_WRAP_T, GL10.GL_REPEAT);
+//
+//		//Use the Android GLUtils to specify a two-dimensional texture image from our bitmap
+//		GLUtils.texImage2D(GL10.GL_TEXTURE_2D, 0, bitmap, 0);
+//
+//		//Clean up
+//		bitmap.recycle();
+//	}
 
 
 

@@ -43,7 +43,7 @@ public class ShnoodIGame {
     public Integer maxX, maxY;
 
     /* rolling friction  value */
-    public double friction = 0.004;
+    public double friction = 0.015;
 
     /* a game time counter */
     public long gameTime;
@@ -161,19 +161,19 @@ public class ShnoodIGame {
 
 
 
-    public void Table_PoolTable(double so, double pr)
+    public void Table_PoolTable(double so, double pr, int potColor)
     {
         //double so = 12;//l1
         //double pr = 18;//l2
-
-        //create pots on the table
+    	
+    	//create pots on the table
         pots = new Vector<Pot>(); 
-        Pot pt1 = new Pot(); pt1.Location = new vector2d(so + pr, so + pr); pt1.Radious = pr; pots.add(pt1); pt1.PotColor = Color.CYAN;
-        Pot pt2 = new Pot(); pt2.Location = new vector2d((double)maxX - (so + pr), so + pr); pt2.Radious = pr; pots.add(pt2); pt2.PotColor = Color.CYAN;
-        Pot pt3 = new Pot(); pt3.Location = new vector2d((double)maxX - (so + pr), (double)maxY - (so + pr)); pt3.Radious = pr; pots.add(pt3); pt3.PotColor = Color.CYAN;
-        Pot pt4 = new Pot(); pt4.Location = new vector2d(so + pr, (double)maxY - (so + pr)); pt4.Radious = pr; pots.add(pt4); pt4.PotColor = Color.CYAN;
-        Pot pt5 = new Pot(); pt5.Location = new vector2d((double)maxX - (so + pr), 0.5 * (double)maxY); pt5.Radious = pr; pots.add(pt5); pt5.PotColor = Color.CYAN;
-        Pot pt6 = new Pot(); pt6.Location = new vector2d(so + pr, 0.5 * (double)maxY); pt6.Radious = pr; pots.add(pt6); pt6.PotColor = Color.CYAN;
+        Pot pt1 = new Pot(); pt1.Location = new vector2d(so + pr, so + pr); pt1.Radious = pr; pots.add(pt1); pt1.PotColor = potColor;
+        Pot pt2 = new Pot(); pt2.Location = new vector2d((double)maxX - (so + pr), so + pr); pt2.Radious = pr; pots.add(pt2); pt2.PotColor = potColor;
+        Pot pt3 = new Pot(); pt3.Location = new vector2d((double)maxX - (so + pr), (double)maxY - (so + pr)); pt3.Radious = pr; pots.add(pt3); pt3.PotColor = potColor;
+        Pot pt4 = new Pot(); pt4.Location = new vector2d(so + pr, (double)maxY - (so + pr)); pt4.Radious = pr; pots.add(pt4); pt4.PotColor = potColor;
+        Pot pt5 = new Pot(); pt5.Location = new vector2d((double)maxX - (so + pr), 0.5 * (double)maxY); pt5.Radious = pr; pots.add(pt5); pt5.PotColor = potColor;
+        Pot pt6 = new Pot(); pt6.Location = new vector2d(so + pr, 0.5 * (double)maxY); pt6.Radious = pr; pots.add(pt6); pt6.PotColor = potColor;
 
         pt1.Direction = Math.PI / 4.0;
         pt2.Direction = Math.PI / 4.0 * 3;
@@ -529,17 +529,11 @@ public class ShnoodIGame {
         }
 
 
-        //Integer closestHitBallIndex = -1;
-        //Integer hitWithBallWallWalltip = -1;
-        //Integer targetIndex = -1;
 
         this.currentCollision = CheckForCollisionAndGetTTC();
-        //double ttc = CheckForCollisionAndGetTTC(closestHitBallIndex, hitWithBallWallWalltip, targetIndex);
-
-        //UpdateBallPhysicsByTTC(closestHitBallIndex, hitWithBallWallWalltip, targetIndex, ttc);
+        
         UpdateBallPhysicsByTTC();
         
-        //DoGameLogic(closestHitBallIndex, hitWithBallWallWalltip, targetIndex);
         DoGameLogic();
         
         return this.currentCollision;
@@ -774,6 +768,20 @@ public class ShnoodIGame {
         }
     }
 
+    
+    public String getGameScoreText()
+    {
+    	String ScoreText = "";
+    
+    	Player[] Players = new Player[this.turnQueue.turn.size()];
+    	this.turnQueue.turn.toArray(Players); 
+		for (int i=0;i< Players.length; i++)
+    	{
+			ScoreText += Players[i].getPlayerScoreText()+ "  ";Players[i].Score++;
+    	}
+    	
+    	return ScoreText;
+    }
 }
 
 

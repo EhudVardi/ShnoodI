@@ -17,4 +17,9 @@ public class Player
         this.Color = Color;
         this.OwnedBalls = OwnedBalls;
     }
+    
+    public String getPlayerScoreText()
+    {
+    	return this.Name +" "+ this.Score;
+    }
 }

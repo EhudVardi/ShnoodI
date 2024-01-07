@@ -60,14 +60,18 @@ public class ShnoodIGLES10Activity extends Activity {
 		switch (e.getAction()) {
 
 		case MotionEvent.ACTION_DOWN:
-			mGLView.game.pick = new vector2d(-e.getX(), e.getY());
-			//mGLView.game.release = new vector2d();
+			//mGLView.game.pick = new vector2d(-e.getX(), e.getY());
+			mGLView.game.pick.X = -e.getX();
+			mGLView.game.pick.Y = e.getY();
+			mGLView.game.release.X = -e.getX();
+			mGLView.game.release.Y = e.getY();
+
 			break;
 
 		case MotionEvent.ACTION_MOVE:
-			mGLView.game.release = new vector2d(-e.getX(), e.getY());
-			//mGLView.game.release.X = e.getX();
-			//mGLView.game.release.Y = e.getY();
+			//mGLView.game.release = new vector2d(-e.getX(), e.getY());
+			mGLView.game.release.X = -e.getX();
+			mGLView.game.release.Y = e.getY();
 			break;
 
 		case MotionEvent.ACTION_UP:
