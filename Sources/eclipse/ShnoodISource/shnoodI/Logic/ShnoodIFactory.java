@@ -133,7 +133,7 @@ public class ShnoodIFactory {
 		vector2d ptC_loc = new vector2d(737,69);
 		vector2d ptD_loc = new vector2d(61,409);
 		vector2d ptE_loc = new vector2d(399,422);
-		vector2d ptF_loc = new vector2d(737,709);
+		vector2d ptF_loc = new vector2d(737,409);
 
 
 		Vector<Pot> tablePots = new Vector<Pot>();
