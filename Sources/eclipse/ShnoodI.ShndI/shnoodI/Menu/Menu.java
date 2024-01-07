@@ -10,7 +10,7 @@ import android.widget.Button;
 
 public class Menu extends Activity {
 	
-	
+	Intent mStartGameIntent;
 	
 	
     /** Called when the activity is first created. */
@@ -25,8 +25,12 @@ public class Menu extends Activity {
         StartGameButton.setOnClickListener(new OnClickListener() {
         	
         	public void onClick(View v) {
-        		//Intent StartGameIntent = new Intent(Menu.this,StartGame.class);
-        		Intent StartGameIntent = new Intent(Menu.this,shnoodI.ShndI.ShnoodIGLES10Activity.class);
+
+        		if (mStartGameIntent == null)
+        		{
+        			mStartGameIntent = new Intent(Menu.this,shnoodI.ShndI.ShnoodIGLES10Activity.class);
+            		
+        		}
         		
         		//StartGameIntent.putExtra("RackSize", rackSize);
         		//StartGameIntent.putExtra("BallSize", ballSize);
@@ -34,7 +38,7 @@ public class Menu extends Activity {
         		//StartGameIntent.putExtra("P1Name", P1Name);
         		//StartGameIntent.putExtra("P2Name", P2Name);
         		
-        		startActivity(StartGameIntent);
+        		startActivity(mStartGameIntent);
         	}
         });
         
