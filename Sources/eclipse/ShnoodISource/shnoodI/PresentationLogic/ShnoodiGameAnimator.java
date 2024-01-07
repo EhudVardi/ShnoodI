@@ -370,13 +370,12 @@ public class ShnoodiGameAnimator {
 		buttonRotateStrongRight = new GameControllerButton(GLESHandler, buttonRotateStrongRightLocation, 0f, Color.YELLOW, Color.DKGRAY, 0, r);
 		buttonShowMainMenu = new GameControllerButton(GLESHandler, buttonShowMenuLocation, 0f, Color.argb(255, Color.red(Color.RED), Color.green(Color.RED), Color.blue(Color.RED)), Color.argb(64, Color.red(Color.RED), Color.green(Color.RED), Color.blue(Color.RED)), 2, r);
 		buttonTableRectanlge = new GameControllerButtonRectangle(GLESHandler, new vector2d(game.gameViewBounds.left, game.gameViewBounds.top), 0f, Color.WHITE, Color.TRANSPARENT, 0, 100f, new vector2d(game.gameViewBounds.width(), game.gameViewBounds.height()));
-		//buttonTableRectanlge = new GameControllerButtonRectangle(GLESHandler, new vector2d(0,0), 0f, Color.WHITE, Color.TRANSPARENT, 0, 100f, new vector2d(width, height));
+		
 
 
-
-		vector2d rulerFireStrengthLocation =  new vector2d(784,158);
+		vector2d rulerFireStrengthLocation =  new vector2d(784,69);
 		float rulerFireStrengthWidth = 13;
-		float rulerFireStrengthLength = 162;
+		float rulerFireStrengthLength = 344;
 		rulerFireStrength = new GameControllerRuler(GLESHandler, rulerFireStrengthLocation, (float)Math.PI / 2.0f, Color.YELLOW, Color.DKGRAY, 0, rulerFireStrengthLength, rulerFireStrengthWidth);
 
 	}
