@@ -5,7 +5,6 @@ import javax.microedition.khronos.opengles.GL10;
 import shnoodI.Common.IPlaySound;
 import shnoodI.Common.ShnoodiOptions;
 import shnoodI.Common.vector2d;
-import shnoodI.GLES.ShnoodIHandlerGLES;
 import shnoodI.Logic.ShnoodIFactory;
 import shnoodI.Logic.ShnoodIGame;
 import shnoodI.Presentation.R;
@@ -21,11 +20,9 @@ public class ShnoodiAnimator implements IPlaySound{
 
 	public ShnoodIHandlerSoundPool SoundHandler;
 
-	public ShnoodIHandlerGLES GLESHandler;
-
 	public ShnoodiRenderer gameRenderer;
 
-	public ShnoodiControllerInputListener gameControllerInputListener;
+	public ShnoodiGameControllerListener gameControllerInputListener;
 	
 	
 	private ShnoodiOptions mOptions;
@@ -38,27 +35,18 @@ public class ShnoodiAnimator implements IPlaySound{
 
 		mOptions = options;
 		
-		gameRenderer = new ShnoodiRenderer(width, height);
+		gameRenderer = new ShnoodiRenderer(gl, context, width, height);
 		
-		GLESHandler = new ShnoodIHandlerGLES(gl, context);
-
 		SoundHandler = new ShnoodIHandlerSoundPool(context, audioManager, new int[] { R.raw.pool_ball_hit_light , R.raw.pool_ball_hit_hard , R.raw.sound_poolshot_hifi});
 
-
-		//init game object
-		if (this.game == null)
-		{
-			this.game = ShnoodIFactory.initGameObject(options.rackSize, options.ballSize, options.P1Name, options.P2Name);
-			this.game.soundRequestListener = this;
-		}
-
-		//init game ui
-		gameControllerInputListener.initGameControllers(width, height, GLESHandler, game);
+		if (this.game == null) this.game = ShnoodIFactory.initGameObject(options.rackSize, options.ballSize, options.P1Name, options.P2Name, this);
+		
+		gameControllerInputListener = new ShnoodiGameControllerListener(gameRenderer.GLESHandler, game);
 	}
 
 	public void gameSurfaceChanged(GL10 gl, int width, int height) {
 
-		this.GLESHandler.setViewOrthagonal(gl, width, height);
+		this.gameRenderer.GLESHandler.setViewOrthagonal(gl, width, height);
 
 		this.gameRenderer.SurfaceSize = new vector2d(width, height);
 	}
@@ -74,7 +62,7 @@ public class ShnoodiAnimator implements IPlaySound{
 		{
 			game.DoGameLoop(mOptions);
 
-			gameRenderer.drawGLMain(gl, GLESHandler, this.game, mOptions, gameControllerInputListener.allControllers);
+			gameRenderer.drawGLMain(gl, this.game, mOptions, gameControllerInputListener.allControllers);
 			LastRenderTimeStamp = System.nanoTime();
 
 			gameControllerInputListener.gameControllersInputRespond(game);

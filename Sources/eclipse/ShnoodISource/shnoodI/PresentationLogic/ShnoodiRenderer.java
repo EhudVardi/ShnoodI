@@ -18,22 +18,26 @@ import shnoodI.Common.vector2d;
 import shnoodI.GLES.ShnoodIHandlerGLES;
 import shnoodI.Logic.ShnoodIGame;
 import shnoodI.Logic.ShnoodIPhysics;
+import android.content.Context;
 import android.graphics.Color;
 
 public 	class ShnoodiRenderer{
-	//game renderer
+
+	public ShnoodIHandlerGLES GLESHandler;
 
 	int backgroundColor = Color.rgb(8, 130, 55);
 	public vector2d SurfaceSize;
 
-	public ShnoodiRenderer(float width, float height)
+	
+	public ShnoodiRenderer(GL10 gl, Context context, float width, float height)
 	{
+		GLESHandler = new ShnoodIHandlerGLES(gl, context);
 		SurfaceSize = new vector2d(width, height);
 	}
 
 
 
-	public void drawGLMain(GL10 gl, ShnoodIHandlerGLES GLESHandler, ShnoodIGame game, ShnoodiOptions mOptions, Vector<GameController> gameControllers) {
+	public void drawGLMain(GL10 gl, ShnoodIGame game, ShnoodiOptions mOptions, Vector<GameController> gameControllers) {
 
 		GLESHandler.frameInit(gl, backgroundColor);
 
@@ -88,19 +92,9 @@ public 	class ShnoodiRenderer{
 
 	private void DrawGameUIControllers(GL10 gl, ShnoodIHandlerGLES GLESHandler, List<GameController> gameControllers) {
 		//draw game controllers
-for (GameController gameController : gameControllers) {
-	gameController.draw(gl, GLESHandler);
-}
-//		buttonRotateSlowLeft.draw(gl, GLESHandler.texIDButtonArrowPlane, GLESHandler);
-//		buttonRotateMediumLeft.draw(gl, GLESHandler.texIDButtonArrowPlane, GLESHandler);
-//		buttonRotateStrongLeft.draw(gl, GLESHandler.texIDButtonArrowPlane, GLESHandler);
-//		buttonRotateStrongRight.draw(gl, GLESHandler.texIDButtonArrowPlane, GLESHandler);
-//		buttonRotateMediumRight.draw(gl, GLESHandler.texIDButtonArrowPlane, GLESHandler);
-//		buttonRotateSlowRight.draw(gl, GLESHandler.texIDButtonArrowPlane, GLESHandler);
-//
-//		buttonShowMainMenu.draw(gl, GLESHandler.texIDBallPlane, GLESHandler);
-//		rulerFireStrength.draw(gl, GLESHandler.texIDBallPlane, GLESHandler);
-//		//buttonTableRectanlge.draw(gl, GLESHandler.texIDBallPlane);
+		for (GameController gameController : gameControllers) {
+			gameController.draw(gl, GLESHandler);
+		}
 	}
 
 	private void DrawGameBackgroundImage(GL10 gl, ShnoodIHandlerGLES GLESHandler) {

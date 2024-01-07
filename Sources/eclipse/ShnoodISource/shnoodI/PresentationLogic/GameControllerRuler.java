@@ -74,13 +74,12 @@ public class GameControllerRuler extends GameController implements IDrawMyself, 
 	
 	public void touchInput(MotionEvent e, vector2d alignedTouchPosition) {
 		
-		vector2d asd = this.isPointIncontrollerRange(alignedTouchPosition);
-		if (asd != null)
+		vector2d vectorFromRulerStart = this.isPointIncontrollerRange(alignedTouchPosition);
+		if (vectorFromRulerStart != null)
 		{
 			if (e.getAction() == MotionEvent.ACTION_DOWN || e.getAction() == MotionEvent.ACTION_MOVE)
 			{
-				this.ReleaseButton();
-				this.Position = (float) (asd.X / this.Length);
+				this.Position = (float) (vectorFromRulerStart.X / this.Length);
 			}
 			else if (e.getAction() == MotionEvent.ACTION_UP)
 			{

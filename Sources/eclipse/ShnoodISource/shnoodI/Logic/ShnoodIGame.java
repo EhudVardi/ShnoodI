@@ -67,7 +67,7 @@ public class ShnoodIGame implements Serializable{
 	{
 		
 		double frameTimeAcc = 0;
-		int loopCounter = 0;
+		//int loopCounter = 0;
 		
 		while (frameTimeAcc < 1f)
 		{
@@ -113,7 +113,7 @@ public class ShnoodIGame implements Serializable{
 			DoGameLogic();
 			
 			frameTimeAcc += currentCollision.TTC;
-			loopCounter++;
+			//loopCounter++;
 		} 
 
 		//after moved game accumulated above 1.0, need to move the game backwards for the friction time after 1.0 frame, to make the game steps more exact

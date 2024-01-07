@@ -10,6 +10,7 @@ import shnoodI.Common.Collision;
 import shnoodI.Common.Funcs;
 import shnoodI.Common.GamePlayerQueue;
 import shnoodI.Common.GameState;
+import shnoodI.Common.IPlaySound;
 import shnoodI.Common.Player;
 import shnoodI.Common.Pot;
 import shnoodI.Common.Wall;
@@ -85,9 +86,8 @@ public class ShnoodIFactory {
 
 
 
-	public static ShnoodIGame initGameObject(int rackSize, int ballSize, String P1Name, String P2Name)
+	public static ShnoodIGame initGameObject(int rackSize, int ballSize, String P1Name, String P2Name, IPlaySound sound)
 	{
-		//double PotSize = (double)ballSize * 1.5f;
 		double friction = 0.025f;
 		Integer startHP = 99;
 
@@ -101,16 +101,16 @@ public class ShnoodIFactory {
 		game.pick = new vector2d();
 		game.release = new vector2d();
 		game.currentCollision = new Collision();
+		
+		game.soundRequestListener = sound;
 
 		game.friction = friction;
 		game.ballPeakHealth = startHP;
-		//game.gameViewBounds = new Rect(x, y, x + width, y + height);
 		game.gameTime = 0;
 
 		game.gameState = GameState.Stop;
 
-
-
+		
 
 
 		//init game players

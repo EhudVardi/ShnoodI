@@ -10,7 +10,7 @@ import shnoodI.Logic.ShnoodIGame;
 import android.graphics.Color;
 import android.view.MotionEvent;
 
-public class ShnoodiControllerInputListener {
+public class ShnoodiGameControllerListener {
 
 	//game input listener
 
@@ -30,11 +30,21 @@ public class ShnoodiControllerInputListener {
 	Vector<GameController> menuControllers;
 	Vector<GameController> allControllers;
 	
+	
 	vector2d lastTouchRealPoint;
 	
-	public void initGameControllers(int width, int height, ShnoodIHandlerGLES GLESHandler, ShnoodIGame game) {
+	
+	
+	public ShnoodiGameControllerListener(ShnoodIHandlerGLES GLESHandler, ShnoodIGame game) {
+
+		initControllers(GLESHandler, game);
+	}
 
 
+
+
+
+	private void initControllers(ShnoodIHandlerGLES GLESHandler, ShnoodIGame game) {
 		float r = 15;
 		vector2d buttonRotateSlowLeftLocation = new vector2d(148,18);
 		vector2d buttonRotateMediumLeftLocation =   new vector2d(232,18);
@@ -158,7 +168,7 @@ public class ShnoodiControllerInputListener {
 		buttonRotateStrongRight.ReleaseButton();
 		buttonRotateMediumRight.ReleaseButton();
 		buttonRotateSlowRight.ReleaseButton();
-
+		//rulerFireStrength.ReleaseButton();
 		buttonShowMainMenu.ReleaseButton();
 		buttonTableRectanlge.ReleaseButton();
 	}
