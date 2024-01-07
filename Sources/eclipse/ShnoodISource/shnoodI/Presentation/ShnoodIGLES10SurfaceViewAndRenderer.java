@@ -300,8 +300,7 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implement
 				}
 				else if (inGameTableRange != null)
 				{
-					game.pick = new vector2d();
-					game.release = inGameTableRange.Normal().Scale(shnoodI.Common.Constants.cueSpeedHintLength);
+					buttonTableRectanlge.PressButton();
 				}
 			}
 			else if (e.getAction() == MotionEvent.ACTION_UP)
@@ -347,7 +346,8 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implement
 		}
 		if (buttonTableRectanlge.IsPressed) 
 		{
-			
+			game.pick = new vector2d();
+			game.release = new vector2d(buttonTableRectanlge.LastCueLocToCtLoc).Normal().Scale(shnoodI.Common.Constants.cueSpeedHintLength);
 		}
 		
 	}
@@ -517,7 +517,7 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implement
 		DrawControllerButton(gl, buttonRotateMediumRight, GLESHandler.texIDButtonArrowPlane);
 		DrawControllerRuler(gl, rulerFireStrength);
 		DrawControllerButton(gl, buttonShowMainMenu, GLESHandler.texIDBallPlane);
-		DrawControllerButton(gl, buttonTableRectanlge, GLESHandler.texIDBallPlane);
+		DrawControllerButtonRectangle(gl, buttonTableRectanlge, GLESHandler.texIDBallPlane);
 	}
 
 	private void DrawGameScoreBoard(GL10 gl, vector2d tableLoc) {
@@ -703,6 +703,12 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implement
 		GLESHandler.drawGLESQuad(gl, (float)button.Location.X, (float)button.Location.Y, button.Direction, button.getCurrentButtonColor(), button.Radious * 2, button.Radious * 2, texture);
 	}
 
+	private void DrawControllerButtonRectangle(GL10 gl, GameControllerButtonRectangle button, Texture texture) {
+		
+		//GLESHandler.drawGLESQuad(gl, (float)button.Location.X, (float)button.Location.Y, button.Direction, button.getCurrentButtonColor(), button.Radious * 2, button.Radious * 2, texture);
+		//GLESHandler.drawGLESQuad(gl, (float)(button.Location.X + button.Size.X / 2f), (float)(button.Location.Y + button.Size.Y / 2f), button.Direction, button.getCurrentButtonColor(), button.Radious * 2, button.Radious * 2, texture);
+	}
+
 	private void DrawControllerButtonText(GL10 gl, GameControllerButtonText button) {
 
 		GLESHandler.drawGLESText(gl, button.Text, button.Radious, (int)button.Location.X, (int)button.Location.Y, button.getCurrentButtonColor());
@@ -719,20 +725,11 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implement
 	
 	
 	
-	
 
 
 
 
 
-
-
-
-
-	
-
-	
-	
 	
 	private void releaseAllUIControls() {
 		buttonRotateStrongLeft.ReleaseButton();
@@ -744,19 +741,7 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implement
 	}
 
 	
-//	private vector2d inCircleButtonRange(vector2d Ct, GameControllerButton button) {
-//		return GameController.inCircleRange(Ct, button.Location, button.Radious);
-//	}
 
-	
-
-
-	
-	
-
-	
-
-	
 
 	
 }

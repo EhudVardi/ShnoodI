@@ -7,13 +7,15 @@ public class GameControllerButtonRectangle extends GameControllerButton{
 
 	public vector2d Size;
 	
+	public vector2d LastCueLocToCtLoc;
+	
 	public GameControllerButtonRectangle(vector2d Location, float Direction, int PressedColor, int ReleasedColor, long pressMinimunTime, 
 			float Radious, 
 			vector2d Size)
 	{
 		super(Location, Direction, PressedColor, ReleasedColor, pressMinimunTime, Radious);
 		this.Size = Size;
-		
+		LastCueLocToCtLoc = null;
 	}
 	
 	public vector2d isPointIncontrollerRange(vector2d Ct, vector2d cueLocation)
@@ -23,12 +25,14 @@ public class GameControllerButtonRectangle extends GameControllerButton{
 
 		if (GameController.inRectabgleRange(Ct, cueLocation, tableButtomLeft, tableTopRight))
 		{
-			return vector2d.Sub(Ct, cueLocation.Add(tableButtomLeft));
+			LastCueLocToCtLoc = vector2d.Sub(Ct, cueLocation.Add(tableButtomLeft));
 		}
 		else
 		{
-			return null;
+			LastCueLocToCtLoc = null;
 		}
+		
+		return LastCueLocToCtLoc;
 	}
 	
 	
