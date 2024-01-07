@@ -17,6 +17,11 @@ public class vector2d
         this.X = X; this.Y = Y;
     }
 
+    public vector2d(double angle, double length, Boolean a)
+    {
+        this.X = length * Math.cos(angle);  this.Y = length * Math.sin(angle); 
+    }
+
     public vector2d()
     {
         this.X = 0; this.Y = 0;
@@ -110,6 +115,22 @@ public class vector2d
     public double Length()
     {
         return Math.sqrt(shnoodI.Common.Funcs.pow2(this.X) + shnoodI.Common.Funcs.pow2(this.Y));
+    }
+    
+    /**
+     * returns the angle of vector v as scalar
+     * @return
+     */
+    public static double Angle(vector2d v)
+    {
+        return Math.atan2(v.Y, v.X);
+    }
+    /** returns the angle of this vector as a scalar
+     * @return
+     */
+    public double Angle()
+    {
+    	return Math.atan2(this.Y, this.X);
     }
     
     /**

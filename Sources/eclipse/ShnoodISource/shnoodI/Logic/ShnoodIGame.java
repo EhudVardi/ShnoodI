@@ -39,11 +39,8 @@ public class ShnoodIGame implements Serializable{
 	public vector2d pick, release;
 
 	/* Dimension of max rendered screen */
-	//public Integer maxX, maxY;
-
-	/* Dimension of max rendered screen */
 	public Rect gameViewBounds;
-	
+
 	/* rolling friction  value */
 	public double friction = 0.02;
 
@@ -63,7 +60,7 @@ public class ShnoodIGame implements Serializable{
 
 	public ShnoodIGame()
 	{
-		
+
 	}
 
 
@@ -169,11 +166,11 @@ public class ShnoodIGame implements Serializable{
 		if (col.closestHitBallIndex != -1)
 		{
 			Ball b1 = bd.get(col.closestHitBallIndex);
-			
+
 			if (col.hitWithBallWallWalltip == 0)
 			{
 				Ball b2 = bd.get(col.targetIndex);
-				
+
 				if (turnQueue.Current().OwnedBalls.contains(b1)) b1.Health--; else b1.Health++;
 				if (turnQueue.Current().OwnedBalls.contains(b2)) b2.Health--; else b2.Health++;
 
@@ -292,7 +289,6 @@ public class ShnoodIGame implements Serializable{
 	private Collision CheckForCollisionAndGetTTC()
 	{
 		this.currentCollision = ShnoodIPhysics.timeToCollision(bd, walls);
-		//double ttc = ShnoodIPhysics.timeToCollision(bd, walls, this.currentCollision.closestHitBallIndex, this.currentCollision.hitWithBallWallWalltip, this.currentCollision.targetIndex);
 		if (this.currentCollision.TTC > 1.0)
 		{
 			this.currentCollision.closestHitBallIndex = -1;
@@ -814,7 +810,407 @@ public class ShnoodIGame implements Serializable{
 		walls.add(pt6_pt1);
 
 	}
+	
+	
+	/*
+	public void Table_PoolTable111(double tableBoundOffset, double potsRadious, int potsColor, int wallsColor)
+	{
 
+
+		double middlePotOpenAngle = Math.PI / 12;
+
+
+
+		//create pots on the table
+		Pot pt_left_bottom = new Pot(); 
+		Pot pt_right_bottom = new Pot(); 
+		Pot pt_right_top = new Pot(); 
+		Pot pt_left_top = new Pot(); 
+		Pot pt_right_middle = new Pot(); 
+		Pot pt_left_middle = new Pot(); 
+
+		pt_left_bottom.Location = new vector2d(tableBoundOffset + potsRadious, tableBoundOffset + potsRadious); 
+		pt_right_bottom.Location = new vector2d((double)gameViewBounds.width() - (tableBoundOffset + potsRadious), tableBoundOffset + potsRadious); 
+		pt_right_top.Location = new vector2d((double)gameViewBounds.width() - (tableBoundOffset + potsRadious), (double)gameViewBounds.height() - (tableBoundOffset + potsRadious)); 
+		pt_left_top.Location = new vector2d(tableBoundOffset + potsRadious, (double)gameViewBounds.height() - (tableBoundOffset + potsRadious)); 
+		pt_right_middle.Location = new vector2d((double)gameViewBounds.width() - (tableBoundOffset + potsRadious), 0.5 * (double)gameViewBounds.height()); 
+		pt_left_middle.Location = new vector2d(tableBoundOffset + potsRadious, 0.5 * (double)gameViewBounds.height()); 
+
+		pt_left_bottom.Radious = potsRadious;  pt_left_bottom.Color = potsColor;
+		pt_right_bottom.Radious = potsRadious;  pt_right_bottom.Color = potsColor;
+		pt_right_top.Radious = potsRadious;  pt_right_top.Color = potsColor;
+		pt_left_top.Radious = potsRadious;  pt_left_top.Color = potsColor;
+		pt_right_middle.Radious = potsRadious; pt_right_middle.Color = potsColor;
+		pt_left_middle.Radious = potsRadious;  pt_left_middle.Color = potsColor;
+
+		pt_left_bottom.Direction = Math.PI / 4.0;
+		pt_right_bottom.Direction = Math.PI / 4.0 * 3;
+		pt_right_top.Direction = Math.PI / 4.0 * 5;
+		pt_left_top.Direction = Math.PI / 4.0 * 7;
+		pt_right_middle.Direction = Math.PI;
+		pt_left_middle.Direction = 0.0;
+
+		pots = new Vector<Pot>(); 
+		pots.add(pt_left_bottom);
+		pots.add(pt_right_bottom);
+		pots.add(pt_right_top);
+		pots.add(pt_left_top);
+		pots.add(pt_right_middle);
+		pots.add(pt_left_middle);
+
+
+		vector2d protoVec = new vector2d(1 * potsRadious , 0);
+
+		pt_right_middle.Location.Sub(new vector2d(protoVec).RotateLeft(pt_right_middle.Direction).Scale(0.5));
+		pt_left_middle.Location.Sub(new vector2d(protoVec).RotateLeft(pt_left_middle.Direction).Scale(0.5));
+
+
+		Wall protoWall1 = new Wall(new vector2d(0, potsRadious), 
+				new vector2d(0, potsRadious).Add(protoVec), 
+				wallsColor);
+		Wall protoWall2 = new Wall(new vector2d(0, -potsRadious).Add(protoVec), 
+				new vector2d(0, -potsRadious), 
+				wallsColor);
+
+		double middlePotsRaysCommonLength = protoVec.Length() / Math.cos(middlePotOpenAngle);
+
+
+
+		Wall protoMiddleWall1 = new Wall(new vector2d(0, potsRadious), 
+				new vector2d(protoVec).RotateLeft(middlePotOpenAngle).Normal().Scale(middlePotsRaysCommonLength).Add(new vector2d(0, potsRadious)),
+				wallsColor);
+		Wall protoMiddleWall2 = new Wall(new vector2d(protoVec).RotateRight(middlePotOpenAngle).Normal().Scale(middlePotsRaysCommonLength).Add(new vector2d(0, -potsRadious)),
+				new vector2d(0, -potsRadious), 
+				wallsColor);
+
+
+
+		Wall pt1w1 = new Wall(vector2d.RotateLeft(protoWall1.P1, pt_left_bottom.Direction).Add(pt_left_bottom.Location)
+				, vector2d.RotateLeft(protoWall1.P2, pt_left_bottom.Direction).Add(pt_left_bottom.Location)
+				, wallsColor);
+		Wall pt1w2 = new Wall(vector2d.RotateLeft(protoWall2.P1, pt_left_bottom.Direction).Add(pt_left_bottom.Location)
+				, vector2d.RotateLeft(protoWall2.P2, pt_left_bottom.Direction).Add(pt_left_bottom.Location)
+				, wallsColor);
+		Wall pt1w3 = new Wall(new vector2d(pt1w2.P2),
+				new vector2d(pt1w1.P1),
+				wallsColor);
+
+		Wall pt2w1 = new Wall(vector2d.RotateLeft(protoWall1.P1, pt_right_bottom.Direction).Add(pt_right_bottom.Location)
+				, vector2d.RotateLeft(protoWall1.P2, pt_right_bottom.Direction).Add(pt_right_bottom.Location)
+				, wallsColor);
+		Wall pt2w2 = new Wall(vector2d.RotateLeft(protoWall2.P1, pt_right_bottom.Direction).Add(pt_right_bottom.Location)
+				, vector2d.RotateLeft(protoWall2.P2, pt_right_bottom.Direction).Add(pt_right_bottom.Location)
+				, wallsColor);
+		Wall pt2w3 = new Wall(new vector2d(pt2w2.P2),
+				new vector2d(pt2w1.P1),
+				wallsColor);
+
+		Wall pt3w1 = new Wall(vector2d.RotateLeft(protoWall1.P1, pt_right_top.Direction).Add(pt_right_top.Location)
+				, vector2d.RotateLeft(protoWall1.P2, pt_right_top.Direction).Add(pt_right_top.Location)
+				, wallsColor);
+		Wall pt3w2 = new Wall(vector2d.RotateLeft(protoWall2.P1, pt_right_top.Direction).Add(pt_right_top.Location)
+				, vector2d.RotateLeft(protoWall2.P2, pt_right_top.Direction).Add(pt_right_top.Location)
+				, wallsColor);
+		Wall pt3w3 = new Wall(new vector2d(pt3w2.P2),
+				new vector2d(pt3w1.P1),
+				wallsColor);
+
+		Wall pt4w1 = new Wall(vector2d.RotateLeft(protoWall1.P1, pt_left_top.Direction).Add(pt_left_top.Location)
+				, vector2d.RotateLeft(protoWall1.P2, pt_left_top.Direction).Add(pt_left_top.Location)
+				, wallsColor);
+		Wall pt4w2 = new Wall(vector2d.RotateLeft(protoWall2.P1, pt_left_top.Direction).Add(pt_left_top.Location)
+				, vector2d.RotateLeft(protoWall2.P2, pt_left_top.Direction).Add(pt_left_top.Location)
+				, wallsColor);
+		Wall pt4w3 = new Wall(new vector2d(pt4w2.P2),
+				new vector2d(pt4w1.P1),
+				wallsColor);
+
+
+		//		Wall pt5w1 = new Wall(new vector2d(protoWall1.P1).RotateLeft(middlePotOpenAngle).Normal().Scale(middlePotsRaysCommonLength).RotateLeft(pt_right_middle.Direction).Add(pt_right_middle.Location), 
+		//				  new vector2d(protoWall1.P2).RotateLeft(middlePotOpenAngle).Normal().Scale(middlePotsRaysCommonLength).RotateLeft(pt_right_middle.Direction).Add(pt_right_middle.Location),
+		//				  wallsColor);
+		//Wall pt5w2 = new Wall(new vector2d(protoWall2.P1).RotateRight(middlePotOpenAngle).Normal().Scale(middlePotsRaysCommonLength).RotateLeft(pt_right_middle.Direction).Add(pt_right_middle.Location),
+		//				  new vector2d(protoWall2.P2).RotateRight(middlePotOpenAngle).Normal().Scale(middlePotsRaysCommonLength).RotateLeft(pt_right_middle.Direction).Add(pt_right_middle.Location),
+		//				  wallsColor);
+		//Wall pt5w3 = new Wall(new vector2d(pt5w2.P2),
+		//		 		  new vector2d(pt5w1.P1),
+		//		 		  wallsColor);
+		//
+		//Wall pt6w1 = new Wall(new vector2d(protoWall1.P1).RotateLeft(middlePotOpenAngle).Normal().Scale(middlePotsRaysCommonLength).RotateLeft(pt_left_middle.Direction).Add(pt_left_middle.Location),
+		//				  new vector2d(protoWall1.P2).RotateLeft(middlePotOpenAngle).Normal().Scale(middlePotsRaysCommonLength).RotateLeft(pt_left_middle.Direction).Add(pt_left_middle.Location),
+		//				  wallsColor);
+		//Wall pt6w2 = new Wall(new vector2d(protoWall2.P1).RotateRight(middlePotOpenAngle).Normal().Scale(middlePotsRaysCommonLength).RotateLeft(pt_left_middle.Direction).Add(pt_left_middle.Location),
+		//				  new vector2d(protoWall2.P2).RotateRight(middlePotOpenAngle).Normal().Scale(middlePotsRaysCommonLength).RotateLeft(pt_left_middle.Direction).Add(pt_left_middle.Location),
+		//				  wallsColor);
+		//Wall pt6w3 = new Wall(new vector2d(pt6w2.P2),
+		//	 			  new vector2d(pt6w1.P1),
+		//	 			  wallsColor);
+
+		Wall pt5w1 = new Wall(new vector2d(protoMiddleWall1.P1).RotateLeft(pt_right_middle.Direction).Add(pt_right_middle.Location), 
+				new vector2d(protoMiddleWall1.P2).RotateLeft(pt_right_middle.Direction).Add(pt_right_middle.Location),
+				wallsColor);
+		Wall pt5w2 = new Wall(new vector2d(protoMiddleWall2.P1).RotateLeft(pt_right_middle.Direction).Add(pt_right_middle.Location),
+				new vector2d(protoMiddleWall2.P2).RotateLeft(pt_right_middle.Direction).Add(pt_right_middle.Location),
+				wallsColor);
+		Wall pt5w3 = new Wall(new vector2d(pt5w2.P2),
+				new vector2d(pt5w1.P1),
+				wallsColor);
+
+		Wall pt6w1 = new Wall(new vector2d(protoMiddleWall1.P1).RotateLeft(pt_left_middle.Direction).Add(pt_left_middle.Location),
+				new vector2d(protoMiddleWall1.P2).RotateLeft(pt_left_middle.Direction).Add(pt_left_middle.Location),
+				wallsColor);
+		Wall pt6w2 = new Wall(new vector2d(protoMiddleWall2.P1).RotateLeft(pt_left_middle.Direction).Add(pt_left_middle.Location),
+				new vector2d(protoMiddleWall2.P2).RotateLeft(pt_left_middle.Direction).Add(pt_left_middle.Location),
+				wallsColor);
+		Wall pt6w3 = new Wall(new vector2d(pt6w2.P2),
+				new vector2d(pt6w1.P1),
+				wallsColor);
+
+
+		Wall pt1_pt2 = new Wall(new vector2d(pt2w1.P2), new vector2d(pt1w2.P1), wallsColor);
+		Wall pt2_pt5 = new Wall(new vector2d(pt5w1.P2), new vector2d(pt2w2.P1), wallsColor);
+		Wall pt5_pt3 = new Wall(new vector2d(pt3w1.P2), new vector2d(pt5w2.P1), wallsColor);
+		Wall pt3_pt4 = new Wall(new vector2d(pt4w1.P2), new vector2d(pt3w2.P1), wallsColor);
+		Wall pt4_pt6 = new Wall(new vector2d(pt6w1.P2), new vector2d(pt4w2.P1), wallsColor);
+		Wall pt6_pt1 = new Wall(new vector2d(pt1w1.P2), new vector2d(pt6w2.P1), wallsColor);
+
+
+		walls = new Vector<Wall>();
+
+		walls.add(pt1w1);
+		walls.add(pt1w2);
+		walls.add(pt1w3);
+
+		walls.add(pt2w1);
+		walls.add(pt2w2);
+		walls.add(pt2w3);
+
+		walls.add(pt3w1);
+		walls.add(pt3w2);
+		walls.add(pt3w3);
+
+		walls.add(pt4w1);
+		walls.add(pt4w2);
+		walls.add(pt4w3);
+
+		walls.add(pt5w1);
+		walls.add(pt5w2);
+		walls.add(pt5w3);
+
+		walls.add(pt6w1);
+		walls.add(pt6w2);
+		walls.add(pt6w3);
+
+		walls.add(pt1_pt2);
+		walls.add(pt2_pt5);
+		walls.add(pt5_pt3);
+		walls.add(pt3_pt4);
+		walls.add(pt4_pt6);
+		walls.add(pt6_pt1);
+
+		//test code //vector2d intersect = Wall.WallLinesIntersectionPoint(pt1w2, new Wall(new vector2d(pt1w2.P1), new vector2d(pt2w1.P2), Color.BLACK));
+	}
+
+
+	public void Table_PoolTable222(double potsRadious, int potsColor, int wallsColor)
+	{
+		
+		double middlePotOpenAngle = Math.PI / 12;
+
+
+
+		//create pots on the table
+		Pot pt_left_bottom = new Pot(); 
+		Pot pt_right_bottom = new Pot(); 
+		Pot pt_right_top = new Pot(); 
+		Pot pt_left_top = new Pot(); 
+		Pot pt_right_middle = new Pot(); 
+		Pot pt_left_middle = new Pot(); 
+
+		
+		
+		pt_left_bottom.Location 	= new vector2d(potsRadious								     , potsRadious									  ); 
+		pt_right_bottom.Location 	= new vector2d((double)gameViewBounds.width() - potsRadious  , potsRadious									  ); 
+		pt_right_top.Location 		= new vector2d((double)gameViewBounds.width() - potsRadious	 , (double)gameViewBounds.height() - potsRadious  ); 
+		pt_left_top.Location 		= new vector2d(potsRadious									 , (double)gameViewBounds.height() - potsRadious  ); 
+		pt_right_middle.Location 	= new vector2d((double)gameViewBounds.width() - potsRadious  , (double)gameViewBounds.height() * 0.5  		  ); 
+		pt_left_middle.Location 	= new vector2d(potsRadious									 , (double)gameViewBounds.height() * 0.5		  ); 
+
+		pt_left_bottom.Radious = potsRadious;  pt_left_bottom.Color = potsColor;
+		pt_right_bottom.Radious = potsRadious;  pt_right_bottom.Color = potsColor;
+		pt_right_top.Radious = potsRadious;  pt_right_top.Color = potsColor;
+		pt_left_top.Radious = potsRadious;  pt_left_top.Color = potsColor;
+		pt_right_middle.Radious = potsRadious; pt_right_middle.Color = potsColor;
+		pt_left_middle.Radious = potsRadious;  pt_left_middle.Color = potsColor;
+
+		pt_left_bottom.Direction = Math.PI / 4.0;
+		pt_right_bottom.Direction = Math.PI / 4.0 * 3;
+		pt_right_top.Direction = Math.PI / 4.0 * 5;
+		pt_left_top.Direction = Math.PI / 4.0 * 7;
+		pt_right_middle.Direction = Math.PI;
+		pt_left_middle.Direction = 0.0;
+
+		pots = new Vector<Pot>(); 
+		pots.add(pt_left_bottom);
+		pots.add(pt_right_bottom);
+		pots.add(pt_right_top);
+		pots.add(pt_left_top);
+		pots.add(pt_right_middle);
+		pots.add(pt_left_middle);
+
+
+		vector2d protoVec = new vector2d(1 * potsRadious , 0);
+
+		pt_right_middle.Location.Sub(new vector2d(protoVec).RotateLeft(pt_right_middle.Direction).Scale(0.5));
+		pt_left_middle.Location.Sub(new vector2d(protoVec).RotateLeft(pt_left_middle.Direction).Scale(0.5));
+
+
+		Wall protoWall1 = new Wall(new vector2d(0, potsRadious), 
+				new vector2d(0, potsRadious).Add(protoVec), 
+				wallsColor);
+		Wall protoWall2 = new Wall(new vector2d(0, -potsRadious).Add(protoVec), 
+				new vector2d(0, -potsRadious), 
+				wallsColor);
+
+		double middlePotsRaysCommonLength = protoVec.Length() / Math.cos(middlePotOpenAngle);
+
+
+
+		Wall protoMiddleWall1 = new Wall(new vector2d(0, potsRadious), 
+				new vector2d(protoVec).RotateLeft(middlePotOpenAngle).Normal().Scale(middlePotsRaysCommonLength).Add(new vector2d(0, potsRadious)),
+				wallsColor);
+		Wall protoMiddleWall2 = new Wall(new vector2d(protoVec).RotateRight(middlePotOpenAngle).Normal().Scale(middlePotsRaysCommonLength).Add(new vector2d(0, -potsRadious)),
+				new vector2d(0, -potsRadious), 
+				wallsColor);
+
+
+
+		Wall pt1w1 = new Wall(vector2d.RotateLeft(protoWall1.P1, pt_left_bottom.Direction).Add(pt_left_bottom.Location)
+				, vector2d.RotateLeft(protoWall1.P2, pt_left_bottom.Direction).Add(pt_left_bottom.Location)
+				, wallsColor);
+		Wall pt1w2 = new Wall(vector2d.RotateLeft(protoWall2.P1, pt_left_bottom.Direction).Add(pt_left_bottom.Location)
+				, vector2d.RotateLeft(protoWall2.P2, pt_left_bottom.Direction).Add(pt_left_bottom.Location)
+				, wallsColor);
+		Wall pt1w3 = new Wall(new vector2d(pt1w2.P2),
+				new vector2d(pt1w1.P1),
+				wallsColor);
+
+		Wall pt2w1 = new Wall(vector2d.RotateLeft(protoWall1.P1, pt_right_bottom.Direction).Add(pt_right_bottom.Location)
+				, vector2d.RotateLeft(protoWall1.P2, pt_right_bottom.Direction).Add(pt_right_bottom.Location)
+				, wallsColor);
+		Wall pt2w2 = new Wall(vector2d.RotateLeft(protoWall2.P1, pt_right_bottom.Direction).Add(pt_right_bottom.Location)
+				, vector2d.RotateLeft(protoWall2.P2, pt_right_bottom.Direction).Add(pt_right_bottom.Location)
+				, wallsColor);
+		Wall pt2w3 = new Wall(new vector2d(pt2w2.P2),
+				new vector2d(pt2w1.P1),
+				wallsColor);
+
+		Wall pt3w1 = new Wall(vector2d.RotateLeft(protoWall1.P1, pt_right_top.Direction).Add(pt_right_top.Location)
+				, vector2d.RotateLeft(protoWall1.P2, pt_right_top.Direction).Add(pt_right_top.Location)
+				, wallsColor);
+		Wall pt3w2 = new Wall(vector2d.RotateLeft(protoWall2.P1, pt_right_top.Direction).Add(pt_right_top.Location)
+				, vector2d.RotateLeft(protoWall2.P2, pt_right_top.Direction).Add(pt_right_top.Location)
+				, wallsColor);
+		Wall pt3w3 = new Wall(new vector2d(pt3w2.P2),
+				new vector2d(pt3w1.P1),
+				wallsColor);
+
+		Wall pt4w1 = new Wall(vector2d.RotateLeft(protoWall1.P1, pt_left_top.Direction).Add(pt_left_top.Location)
+				, vector2d.RotateLeft(protoWall1.P2, pt_left_top.Direction).Add(pt_left_top.Location)
+				, wallsColor);
+		Wall pt4w2 = new Wall(vector2d.RotateLeft(protoWall2.P1, pt_left_top.Direction).Add(pt_left_top.Location)
+				, vector2d.RotateLeft(protoWall2.P2, pt_left_top.Direction).Add(pt_left_top.Location)
+				, wallsColor);
+		Wall pt4w3 = new Wall(new vector2d(pt4w2.P2),
+				new vector2d(pt4w1.P1),
+				wallsColor);
+
+
+		//		Wall pt5w1 = new Wall(new vector2d(protoWall1.P1).RotateLeft(middlePotOpenAngle).Normal().Scale(middlePotsRaysCommonLength).RotateLeft(pt_right_middle.Direction).Add(pt_right_middle.Location), 
+		//				  new vector2d(protoWall1.P2).RotateLeft(middlePotOpenAngle).Normal().Scale(middlePotsRaysCommonLength).RotateLeft(pt_right_middle.Direction).Add(pt_right_middle.Location),
+		//				  wallsColor);
+		//Wall pt5w2 = new Wall(new vector2d(protoWall2.P1).RotateRight(middlePotOpenAngle).Normal().Scale(middlePotsRaysCommonLength).RotateLeft(pt_right_middle.Direction).Add(pt_right_middle.Location),
+		//				  new vector2d(protoWall2.P2).RotateRight(middlePotOpenAngle).Normal().Scale(middlePotsRaysCommonLength).RotateLeft(pt_right_middle.Direction).Add(pt_right_middle.Location),
+		//				  wallsColor);
+		//Wall pt5w3 = new Wall(new vector2d(pt5w2.P2),
+		//		 		  new vector2d(pt5w1.P1),
+		//		 		  wallsColor);
+		//
+		//Wall pt6w1 = new Wall(new vector2d(protoWall1.P1).RotateLeft(middlePotOpenAngle).Normal().Scale(middlePotsRaysCommonLength).RotateLeft(pt_left_middle.Direction).Add(pt_left_middle.Location),
+		//				  new vector2d(protoWall1.P2).RotateLeft(middlePotOpenAngle).Normal().Scale(middlePotsRaysCommonLength).RotateLeft(pt_left_middle.Direction).Add(pt_left_middle.Location),
+		//				  wallsColor);
+		//Wall pt6w2 = new Wall(new vector2d(protoWall2.P1).RotateRight(middlePotOpenAngle).Normal().Scale(middlePotsRaysCommonLength).RotateLeft(pt_left_middle.Direction).Add(pt_left_middle.Location),
+		//				  new vector2d(protoWall2.P2).RotateRight(middlePotOpenAngle).Normal().Scale(middlePotsRaysCommonLength).RotateLeft(pt_left_middle.Direction).Add(pt_left_middle.Location),
+		//				  wallsColor);
+		//Wall pt6w3 = new Wall(new vector2d(pt6w2.P2),
+		//	 			  new vector2d(pt6w1.P1),
+		//	 			  wallsColor);
+
+		Wall pt5w1 = new Wall(new vector2d(protoMiddleWall1.P1).RotateLeft(pt_right_middle.Direction).Add(pt_right_middle.Location), 
+				new vector2d(protoMiddleWall1.P2).RotateLeft(pt_right_middle.Direction).Add(pt_right_middle.Location),
+				wallsColor);
+		Wall pt5w2 = new Wall(new vector2d(protoMiddleWall2.P1).RotateLeft(pt_right_middle.Direction).Add(pt_right_middle.Location),
+				new vector2d(protoMiddleWall2.P2).RotateLeft(pt_right_middle.Direction).Add(pt_right_middle.Location),
+				wallsColor);
+		Wall pt5w3 = new Wall(new vector2d(pt5w2.P2),
+				new vector2d(pt5w1.P1),
+				wallsColor);
+
+		Wall pt6w1 = new Wall(new vector2d(protoMiddleWall1.P1).RotateLeft(pt_left_middle.Direction).Add(pt_left_middle.Location),
+				new vector2d(protoMiddleWall1.P2).RotateLeft(pt_left_middle.Direction).Add(pt_left_middle.Location),
+				wallsColor);
+		Wall pt6w2 = new Wall(new vector2d(protoMiddleWall2.P1).RotateLeft(pt_left_middle.Direction).Add(pt_left_middle.Location),
+				new vector2d(protoMiddleWall2.P2).RotateLeft(pt_left_middle.Direction).Add(pt_left_middle.Location),
+				wallsColor);
+		Wall pt6w3 = new Wall(new vector2d(pt6w2.P2),
+				new vector2d(pt6w1.P1),
+				wallsColor);
+
+
+		Wall pt1_pt2 = new Wall(new vector2d(pt2w1.P2), new vector2d(pt1w2.P1), wallsColor);
+		Wall pt2_pt5 = new Wall(new vector2d(pt5w1.P2), new vector2d(pt2w2.P1), wallsColor);
+		Wall pt5_pt3 = new Wall(new vector2d(pt3w1.P2), new vector2d(pt5w2.P1), wallsColor);
+		Wall pt3_pt4 = new Wall(new vector2d(pt4w1.P2), new vector2d(pt3w2.P1), wallsColor);
+		Wall pt4_pt6 = new Wall(new vector2d(pt6w1.P2), new vector2d(pt4w2.P1), wallsColor);
+		Wall pt6_pt1 = new Wall(new vector2d(pt1w1.P2), new vector2d(pt6w2.P1), wallsColor);
+
+
+		walls = new Vector<Wall>();
+
+		walls.add(pt1w1);
+		walls.add(pt1w2);
+		walls.add(pt1w3);
+
+		walls.add(pt2w1);
+		walls.add(pt2w2);
+		walls.add(pt2w3);
+
+		walls.add(pt3w1);
+		walls.add(pt3w2);
+		walls.add(pt3w3);
+
+		walls.add(pt4w1);
+		walls.add(pt4w2);
+		walls.add(pt4w3);
+
+		walls.add(pt5w1);
+		walls.add(pt5w2);
+		walls.add(pt5w3);
+
+		walls.add(pt6w1);
+		walls.add(pt6w2);
+		walls.add(pt6w3);
+
+		walls.add(pt1_pt2);
+		walls.add(pt2_pt5);
+		walls.add(pt5_pt3);
+		walls.add(pt3_pt4);
+		walls.add(pt4_pt6);
+		walls.add(pt6_pt1);
+
+		//test code //vector2d intersect = Wall.WallLinesIntersectionPoint(pt1w2, new Wall(new vector2d(pt1w2.P1), new vector2d(pt2w1.P2), Color.BLACK));
+	}
+*/
 	//}
 
 

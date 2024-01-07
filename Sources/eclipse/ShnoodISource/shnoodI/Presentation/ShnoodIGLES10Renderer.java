@@ -9,11 +9,11 @@ import javax.microedition.khronos.opengles.GL10;
 
 import shnoodI.Common.*;
 import shnoodI.GLES.*;
-import shnoodI.Logic.*;
-import shnoodI.PresentationLogic.ControllerButton;
-import shnoodI.PresentationLogic.ControllerRuler;
-import shnoodI.Sound.*;
 
+import shnoodI.Logic.ShnoodIGame;
+import shnoodI.Logic.ShnoodIPhysics;
+
+import shnoodI.PresentationLogic.*;
 import shnoodI.Menu.R;
 
 import android.content.Context;
@@ -67,9 +67,9 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 	double rotateAngleMedium = Math.PI / 4000;
 	double rotateAngleFast = Math.PI / 180;
 
-	
+
 	ShnoodISoundHandler SoundHandler;
-	
+
 
 	public ShnoodIGLES10Renderer(Context context, AudioManager audioManager, ShnoodiOptions options, SurfaceView surfaceView)
 	{
@@ -114,8 +114,8 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		rulerFireStrength = new ControllerRuler(new vector2d((1-twtswr) * width / 2f, (1-thtshr) * height),
 				height * thtshr,
 				0.5f,
-				Color.RED,
-				Color.BLUE,
+				Color.YELLOW, 
+				Color.DKGRAY,
 				Math.PI / 2.0f,
 				(1-twtswr) * width / 2f);
 
@@ -173,7 +173,8 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		Ball cue = game.BallSet_Single(ballSize, startHP, new PointF(game.gameViewBounds.width() / 2, 6 * (int)ballSize), Color.WHITE);
 		game.bd.add(0, cue);
 
-		game.Table_PoolTable(PotSize * 0.6f, PotSize, Color.argb(255, 1, 20, 2), Color.BLACK);
+		//game.Table_PoolTable(PotSize * 0.6f, PotSize, Color.argb(255, 1, 20, 2), Color.BLACK);
+		game.Table_PoolTable(0, PotSize, Color.argb(255, 1, 20, 2), Color.BLACK);
 
 		game.gameState = GameState.Initialize;
 	}
@@ -253,25 +254,25 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 			e.printStackTrace();
 		}
 
-		
+
 		//init game object and game ui here because we need the surfaceView to be initialized, so width and height will be noted
-		
+
 		//init game object
 		if (this.game == null)
 		{
-			
+
 			InitGameObject(
-				(int)((float)mSurfaceView.getWidth() * (1 - twtswr)),
-				(int)((float)mSurfaceView.getHeight() * (1 -  thtshr)),
-				(int)((float)mSurfaceView.getWidth() *  twtswr),
-				(int)((float)mSurfaceView.getHeight() *  thtshr),
-				mOptions.rackSize,
-				mOptions.ballSize,
-				mOptions.P1Name,
-				mOptions.P2Name
-				);
+					(int)((float)mSurfaceView.getWidth() * (1 - twtswr)),
+					(int)((float)mSurfaceView.getHeight() * (1 -  thtshr)),
+					(int)((float)mSurfaceView.getWidth() *  twtswr),
+					(int)((float)mSurfaceView.getHeight() *  thtshr),
+					mOptions.rackSize,
+					mOptions.ballSize,
+					mOptions.P1Name,
+					mOptions.P2Name
+					);
 		}
-		
+
 		//init game ui
 		InitGameUI(this.mSurfaceView.getWidth(), this.mSurfaceView.getHeight());
 	}    
@@ -294,10 +295,63 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 
 	}
 
-	
-	
+
+
 	//main loop
 	public void onDrawFrame(GL10 gl) 
+	{
+
+		double elapsed = System.nanoTime() - LastRenderTimeStamp;
+		double frameTime = 1.0 / (fps * shnoodI.Common.Constants.NANO_EPSILON) ;
+
+		if (elapsed > frameTime)
+		{
+			double timeCounter = 0;
+
+			do 
+			{
+				//run a step in the game
+				game.DoGameLoop();
+				Collision currCol = game.currentCollision;
+
+				//playPoolHitSound
+				if (mOptions.SoundsVolume > 0)
+				{
+					if (currCol.closestHitBallIndex != -1)
+					{
+						if (currCol.hitWithBallWallWalltip == 0)
+						{
+							SoundHandler.playSound(0, 1.0f, (float)mOptions.SoundsVolume / 100f);
+						}
+						else if (currCol.hitWithBallWallWalltip == 1)
+						{
+							SoundHandler.playSound(1, 1.0f, (float)mOptions.SoundsVolume / 100f);
+						}
+						else if (currCol.hitWithBallWallWalltip == 2)
+						{
+							SoundHandler.playSound(2, 1.0f, (float)mOptions.SoundsVolume / 100f);
+						}
+
+					}
+				}
+
+				timeCounter += currCol.TTC;
+			} 
+			while (timeCounter < 1f);
+
+
+			drawGLMain(gl);
+			LastRenderTimeStamp = System.nanoTime();
+
+
+			RespondToUIInput();
+		}
+
+
+	}
+
+	//main loop
+	public void onDrawFrame_OLD(GL10 gl) 
 	{
 
 		//run a step in the game
@@ -338,10 +392,8 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 
 		RespondToUIInput();
 
-		
+
 	}
-
-
 
 	private void drawGLMain(GL10 gl) {
 
@@ -444,11 +496,11 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 	}
 
 	private void DrawShaniText(GL10 gl) {
-		
+
 		//draw shani's text
 		String text = "<I Love You Shani>";
 		DrawGLESText(gl, text, 1.0f, mSurfaceView.getWidth() - font.GetTextLength(text),  3 , Color.RED);
-		
+
 		//draw image
 		DrawGLESQuad(gl, new vector2d(mSurfaceView.getWidth() / 2,mSurfaceView.getHeight() / 2), mSurfaceView.getWidth(), mSurfaceView.getHeight(), this.texIDILoveYouShani);
 	}
@@ -547,7 +599,7 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		{
 			Wall w = walls.get(i);
 			DrawGLESLine(gl, vector2d.Add(w.P1, tableLoc), vector2d.Add(w.P2, tableLoc), w.color);
-			//DrawGLESArrow(gl, vector2d.Add(w.P1, tableLoc), vector2d.Add(w.P2, tableLoc), 5f, Color.BLUE, false, 0.5);
+			//DrawGLESArrow(gl, vector2d.Add(w.P1, tableLoc), vector2d.Add(w.P2, tableLoc), 10f, Color.BLUE, false, 0.5);
 		}
 	}
 
@@ -565,7 +617,7 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		for (Integer i = 0; i < bd.size(); i++)
 		{
 			Ball b = bd.get(i);
-			
+
 			vector2d v = vector2d.Add(b.Location, tableLoc);
 			DrawGLESCircle(gl, v, (float)b.Radious, b.Color, texIDBallPlane);
 		}
@@ -576,19 +628,19 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		for (Integer i = 0; i < bd.size(); i++)
 		{
 			Ball b = bd.get(i);
-			
+
 			vector2d v = vector2d.Add(b.Location, tableLoc);
 			String ballHealth = String.valueOf(b.Health);
 			float scale = (float)(1.5 * b.Radious) / (float)font.GetTextHeight();
 			int x = (int)(v.X - (float)font.GetTextLength(ballHealth)  * scale / 2.f);
 			int y = (int)(v.Y - (float)font.GetTextHeight() * scale / 2.f);
-			
+
 			DrawGLESText(gl, ballHealth, scale, x, y, Color.WHITE);
 		}
 	}
-	
-	
-	
+
+
+
 	private void DrawGameMenu(GL10 gl, Vector<Ball> bd) {
 
 		DrawShaniText(gl);
@@ -645,14 +697,14 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		float x = (float) location.X;
 		float y = (float) location.Y;
 		gl.glTranslatef(x, y, 0.0f);
-		
+
 		gl.glScalef((float)width / 20.f, (float)height / 20.f, 1.0f);
 
 		gl.glColor4f(1f,1f,1f,1f);
 
 		qd.draw(gl);
 	}
-	
+
 	private void DrawGLESLine(GL10 gl, vector2d wP1, vector2d wP2, int wColor) {
 
 		gl.glLoadIdentity();
@@ -667,7 +719,7 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 
 		double lineLength = Math.sqrt(Math.pow(wP1.X - wP2.X, 2) + Math.pow(wP1.Y - wP2.Y, 2));
 		gl.glScalef((float)lineLength / 20.f, 0.1f, 1.0f);
-		
+
 		gl.glColor4f((float)Color.red(wColor) / 255.0f, 
 				(float)Color.green(wColor) / 255.0f, 
 				(float)Color.blue(wColor) / 255.0f,
@@ -683,7 +735,7 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		gl.glTranslatef((float)loc.X, (float)loc.Y, 0.0f);
 
 		gl.glScalef(r * 0.1f,r * 0.1f,1.0f);
-		
+
 		gl.glColor4f((float)Color.red(color) / 255.0f, 
 				(float)Color.green(color) / 255.0f, 
 				(float)Color.blue(color) / 255.0f,

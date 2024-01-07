@@ -7,8 +7,8 @@ import javax.microedition.khronos.opengles.GL10;
 
 import shnoodI.Common.ShnoodiOptions;
 import shnoodI.Common.vector2d;
-import shnoodI.PresentationLogic.ControllerButton;
-import shnoodI.PresentationLogic.ControllerRuler;
+import shnoodI.PresentationLogic.*;
+
 import android.content.Context;
 import android.media.AudioManager;
 import android.opengl.GLSurfaceView;
