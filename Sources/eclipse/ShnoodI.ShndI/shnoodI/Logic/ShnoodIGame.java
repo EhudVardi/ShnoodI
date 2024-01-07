@@ -19,7 +19,6 @@ import shnoodI.Common.vector2dStatic;
 
 import android.graphics.Color;
 import android.graphics.PointF;
-import android.graphics.Rect;
 
 
 public class ShnoodIGame {
@@ -37,11 +36,8 @@ public class ShnoodIGame {
 	public vector2d pick, release;
 
 	/* Dimension of max rendered screen */
-	//public Integer maxX, maxY;
+	public Integer maxX, maxY;
 
-	/* Dimension of max rendered screen */
-	public Rect gameViewBounds;
-	
 	/* rolling friction  value */
 	public double friction = 0.02;
 
@@ -613,7 +609,7 @@ public class ShnoodIGame {
 		for (Integer i = 0; i < ballPackSize; i++)
 		{
 			tempX = xTeta + i * (int)ballSize;
-			tempY = yTeta - (int)((double)(i * 2 * ballSize) * Math.sin(Math.PI / 3));
+			tempY = yTeta + (int)((double)(i * 2 * ballSize) * Math.sin(Math.PI / 3));
 			for (Integer j = i; j < ballPackSize; j++)
 			{
 				Ball bdi = new Ball();
@@ -711,30 +707,30 @@ public class ShnoodIGame {
 	{
 		//double so = 12;//l1
 		//double pr = 18;//l2
-		
+
 		//create pots on the table
 		Pot pt1 = new Pot(); 
 		pt1.Location = new vector2d(so + potsRadious, so + potsRadious); 
 		pt1.Radious = potsRadious;  pt1.Color = potsColor;
 		pt1.Direction = Math.PI / 4.0;
 		Pot pt2 = new Pot(); 
-		pt2.Location = new vector2d((double)gameViewBounds.width() - (so + potsRadious), so + potsRadious); 
+		pt2.Location = new vector2d((double)maxX - (so + potsRadious), so + potsRadious); 
 		pt2.Radious = potsRadious;  pt2.Color = potsColor;
 		pt2.Direction = Math.PI / 4.0 * 3;
 		Pot pt3 = new Pot(); 
-		pt3.Location = new vector2d((double)gameViewBounds.width() - (so + potsRadious), (double)gameViewBounds.height() - (so + potsRadious)); 
+		pt3.Location = new vector2d((double)maxX - (so + potsRadious), (double)maxY - (so + potsRadious)); 
 		pt3.Radious = potsRadious;  pt3.Color = potsColor;
 		pt3.Direction = Math.PI / 4.0 * 5;
 		Pot pt4 = new Pot(); 
-		pt4.Location = new vector2d(so + potsRadious, (double)gameViewBounds.height() - (so + potsRadious)); 
+		pt4.Location = new vector2d(so + potsRadious, (double)maxY - (so + potsRadious)); 
 		pt4.Radious = potsRadious;  pt4.Color = potsColor;
 		pt4.Direction = Math.PI / 4.0 * 7;
 		Pot pt5 = new Pot(); 
-		pt5.Location = new vector2d((double)gameViewBounds.width() - (so + potsRadious), 0.5 * (double)gameViewBounds.height()); 
+		pt5.Location = new vector2d((double)maxX - (so + potsRadious), 0.5 * (double)maxY); 
 		pt5.Radious = potsRadious; pt5.Color = potsColor;
 		pt5.Direction = Math.PI;
 		Pot pt6 = new Pot(); 
-		pt6.Location = new vector2d(so + potsRadious, 0.5 * (double)gameViewBounds.height()); 
+		pt6.Location = new vector2d(so + potsRadious, 0.5 * (double)maxY); 
 		pt6.Radious = potsRadious;  pt6.Color = potsColor;
 		pt6.Direction = 0.0;
 

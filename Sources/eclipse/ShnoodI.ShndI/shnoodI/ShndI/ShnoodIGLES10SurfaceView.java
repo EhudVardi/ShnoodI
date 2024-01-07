@@ -29,31 +29,7 @@ class ShnoodIGLES10SurfaceView extends GLSurfaceView
 		setRenderMode(GLSurfaceView.RENDERMODE_CONTINUOUSLY);
 	}
 
-	public void onSurfaceCreated(GL10 gl, EGLConfig config) 
-	{
-
-//		gl.glDisable(GL10.GL_DITHER);
-//		gl.glHint(GL10.GL_PERSPECTIVE_CORRECTION_HINT, GL10.GL_FASTEST);
-//
-//		gl.glClearColor(1,1,1,1);
-//		gl.glEnable(GL10.GL_CULL_FACE);
-//		gl.glShadeModel(GL10.GL_SMOOTH);
-//		gl.glEnable(GL10.GL_DEPTH_TEST);
-		
-	}
-
-	public void onSurfaceChanged(GL10 gl, int width, int height) 
-	{
-//		gl.glViewport(0, 0, width, height);
-//
-//		float ratio = (float) width / height;
-//		gl.glMatrixMode(GL10.GL_PROJECTION);
-//		gl.glLoadIdentity();
-//		gl.glFrustumf(-ratio, ratio, -1, 1, 1, 10);
-//
-//		this.mRenderer.SurfaceWidth = width;
-//		this.mRenderer.SurfaceHeight = height;
-	}
+	
 	
 	@Override 
 	public boolean onTrackballEvent(MotionEvent e) {
@@ -63,21 +39,30 @@ class ShnoodIGLES10SurfaceView extends GLSurfaceView
 	@Override 
 	public boolean onTouchEvent(MotionEvent e) {
 
+		//resetAllButtons();
+
 		if (e.getAction() == MotionEvent.ACTION_DOWN || e.getAction() == MotionEvent.ACTION_MOVE)
 		{
 			releaseAllUIControls();
-			vector2d Ct = new vector2d(e.getX(), getHeight() - e.getY());
 			
+			vector2d Ct = new vector2d(e.getX(), e.getY());
 			
-			Boolean ditTobuttonShowMenu = inCircleButtonRange(Ct, mRenderer.buttonShowMainMenu);
+			Boolean ditTobuttonShowMenu = inCircleButtonRange(e.getX(),e.getY(), mRenderer.buttonShowMainMenu);
 			
 			if (ditTobuttonShowMenu)
 			{
+				mRenderer.NewGameButtonPressMomentTimeStamp = System.nanoTime();
 				mRenderer.buttonShowMainMenu.PressButton();
 			}
 			
 			if (mRenderer.game.gameState == GameState.Menu)
 			{
+				
+//				Boolean inMenuButtonOption_StartNewGame_Range = inSegmentRange(Ct, new vector2d(mRenderer.buttonMenuOption_StartNewGame.Location.X, getHeight() - (mRenderer.buttonMenuOption_StartNewGame.Location.Y + mRenderer.font.GetTextHeight() / 2f))  , new vector2d(mRenderer.buttonMenuOption_StartNewGame.Location.X + mRenderer.font.GetTextLength(mRenderer.buttonMenuOption_StartNewGame.Text), getHeight() - (mRenderer.buttonMenuOption_StartNewGame.Location.Y + mRenderer.font.GetTextHeight() / 2f)), (float)mRenderer.font.GetTextHeight() / 2f);
+//				Boolean inMenuButtonOption_ResumeGame_Range = inSegmentRange(Ct, new vector2d(mRenderer.buttonMenuOption_ResumeGame.Location.X, getHeight() - (mRenderer.buttonMenuOption_ResumeGame.Location.Y + mRenderer.font.GetTextHeight() / 2f))  , new vector2d(mRenderer.buttonMenuOption_ResumeGame.Location.X + mRenderer.font.GetTextLength(mRenderer.buttonMenuOption_ResumeGame.Text), getHeight() - (mRenderer.buttonMenuOption_ResumeGame.Location.Y + mRenderer.font.GetTextHeight() / 2f)), (float)mRenderer.font.GetTextHeight() / 2f);
+//				Boolean inMenuButtonOption_Settings_Range = inSegmentRange(Ct, new vector2d(mRenderer.buttonMenuOption_Settings.Location.X, getHeight() - (mRenderer.buttonMenuOption_Settings.Location.Y + mRenderer.font.GetTextHeight() / 2f))  , new vector2d(mRenderer.buttonMenuOption_Settings.Location.X + mRenderer.font.GetTextLength(mRenderer.buttonMenuOption_Settings.Text), getHeight() - (mRenderer.buttonMenuOption_Settings.Location.Y + mRenderer.font.GetTextHeight() / 2f)), (float)mRenderer.font.GetTextHeight() / 2f);
+//				Boolean inMenuButtonOption_Credits_Range = inSegmentRange(Ct, new vector2d(mRenderer.buttonMenuOption_Credits.Location.X, getHeight() - (mRenderer.buttonMenuOption_Credits.Location.Y + mRenderer.font.GetTextHeight() / 2f))  , new vector2d(mRenderer.buttonMenuOption_Credits.Location.X + mRenderer.font.GetTextLength(mRenderer.buttonMenuOption_Credits.Text), getHeight() - (mRenderer.buttonMenuOption_Credits.Location.Y + mRenderer.font.GetTextHeight() / 2f)), (float)mRenderer.font.GetTextHeight() / 2f);
+//				Boolean inMenuButtonOption_Exit_Range = inSegmentRange(Ct, new vector2d(mRenderer.buttonMenuOption_Exit.Location.X, getHeight() - (mRenderer.buttonMenuOption_Exit.Location.Y + mRenderer.font.GetTextHeight() / 2f))  , new vector2d(mRenderer.buttonMenuOption_Exit.Location.X + mRenderer.font.GetTextLength(mRenderer.buttonMenuOption_Exit.Text), getHeight() - (mRenderer.buttonMenuOption_Exit.Location.Y + mRenderer.font.GetTextHeight() / 2f)), (float)mRenderer.font.GetTextHeight() / 2f);
 				
 				Boolean inMenuButtonOption_StartNewGame_Range = inTextButtonRange(Ct, mRenderer.buttonMenuOption_StartNewGame, mRenderer.font.GetTextHeight(), mRenderer.font.GetTextLength(mRenderer.buttonMenuOption_StartNewGame.Text)) ;
 				Boolean inMenuButtonOption_ResumeGame_Range = inTextButtonRange(Ct, mRenderer.buttonMenuOption_ResumeGame, mRenderer.font.GetTextHeight(), mRenderer.font.GetTextLength(mRenderer.buttonMenuOption_ResumeGame.Text)) ;
@@ -118,11 +103,11 @@ class ShnoodIGLES10SurfaceView extends GLSurfaceView
 				}
 
 				
-				Boolean ditTobuttonRotateStrongLeft = inCircleButtonRange(Ct, mRenderer.buttonRotateStrongLeft);
-				Boolean ditTobuttonRotateMediumLeft = inCircleButtonRange(Ct, mRenderer.buttonRotateMediumLeft);
-				Boolean ditTobuttonRotateMediumRight = inCircleButtonRange(Ct, mRenderer.buttonRotateMediumRight);
-				Boolean ditTobuttonRotateStrongRight = inCircleButtonRange(Ct, mRenderer.buttonRotateStrongRight);
-				Boolean ditTobuttonFireCue = inCircleButtonRange(Ct, mRenderer.buttonFireCue);
+				Boolean ditTobuttonRotateStrongLeft = inCircleButtonRange(e.getX(),e.getY(), mRenderer.buttonRotateStrongLeft);
+				Boolean ditTobuttonRotateMediumLeft = inCircleButtonRange(e.getX(),e.getY(), mRenderer.buttonRotateMediumLeft);
+				Boolean ditTobuttonRotateMediumRight = inCircleButtonRange(e.getX(),e.getY(), mRenderer.buttonRotateMediumRight);
+				Boolean ditTobuttonRotateStrongRight = inCircleButtonRange(e.getX(),e.getY(), mRenderer.buttonRotateStrongRight);
+				Boolean ditTobuttonFireCue = inCircleButtonRange(e.getX(),e.getY(), mRenderer.buttonFireCue);
 				
 				
 				ControllerRuler ruler = mRenderer.rulerFireStrength;
@@ -132,9 +117,9 @@ class ShnoodIGLES10SurfaceView extends GLSurfaceView
 
 				double inRulerRange = inRulerRange(Ct, P1, P2, ruler.Width);
 
-				vector2d tableP1 = new vector2d((mRenderer.game.gameViewBounds.width() + mRenderer.game.gameViewBounds.left) / 2f, mRenderer.game.gameViewBounds.top);
-				vector2d tableP2 = new vector2d((mRenderer.game.gameViewBounds.width() + mRenderer.game.gameViewBounds.left) / 2f, mRenderer.game.gameViewBounds.bottom);
-				Boolean inGameTableRange = inSegmentRange(Ct,  tableP1, tableP2, mRenderer.game.gameViewBounds.width() /2f);
+				vector2d tableP1 = new vector2d(mRenderer.game.maxX / 2f, 0);
+				vector2d tableP2 = new vector2d(mRenderer.game.maxX / 2f, mRenderer.game.maxY);
+				Boolean inGameTableRange = inSegmentRange(Ct,  tableP1, tableP2, mRenderer.game.maxX /2f);
 
 				
 				
@@ -165,7 +150,7 @@ class ShnoodIGLES10SurfaceView extends GLSurfaceView
 				}
 				else if (inGameTableRange)
 				{
-					vector2d pickRelease = vector2dStatic.Sub(Ct, vector2dStatic.Add(mRenderer.game.bd.get(0).Location, new vector2d(mRenderer.game.gameViewBounds.left, mRenderer.game.gameViewBounds.top))).Normal().Scale(80f);
+					vector2d pickRelease = vector2dStatic.Sub(Ct, mRenderer.game.bd.get(0).Location).Normal().Scale(80f);
 					
 					mRenderer.game.pick = new vector2d();
 					mRenderer.game.release = pickRelease;
@@ -185,13 +170,13 @@ class ShnoodIGLES10SurfaceView extends GLSurfaceView
 
 	
 
-	private Boolean inCircleButtonRange(vector2d Ct, ControllerButton button) {
-		return vector2dStatic.Length( vector2dStatic.Sub(Ct, button.Location)) < button.Radious ? true : false;
+	private Boolean inCircleButtonRange(float px,float py, ControllerButton button) {
+		return vector2dStatic.Length(new vector2d(px - button.Location.X, py - button.Location.Y)) < button.Radious ? true : false;
 	}
 
-	private Boolean inTextButtonRange(vector2d Ct, ControllerButton button, float textNormalScaleHeight, float textNormalScaleLength) {
+	private Boolean inTextButtonRange(vector2d Ct, ControllerButton b, float textNormalScaleHeight, float textNormalScaleLength) {
 		
-		return inSegmentRange(Ct, new vector2d(button.Location.X, button.Location.Y + textNormalScaleHeight / 2f * button.Radious) , new vector2d(button.Location.X + textNormalScaleLength, button.Location.Y + textNormalScaleHeight / 2f), textNormalScaleHeight / 2f);
+		return inSegmentRange(Ct, new vector2d(b.Location.X, getHeight() - (b.Location.Y + textNormalScaleHeight / 2f * b.Radious))  , new vector2d(b.Location.X + textNormalScaleLength, getHeight() - (b.Location.Y + textNormalScaleHeight / 2f)), textNormalScaleHeight / 2f);
 		
 	}
 
@@ -211,23 +196,17 @@ class ShnoodIGLES10SurfaceView extends GLSurfaceView
 		return inSegmentRange;
 	}
 
-//	private Boolean inRectangleRange(vector2d Ct,vector2d loc,vector2d size) {
-//
-//		return Ct.X > 
-//	}
-
-	
 	private double inRulerRange(vector2d Ct,vector2d P1,vector2d P2, double segmentWidth) {
 
-		vector2d P1Ct = vector2dStatic.Sub(Ct, P1);
-		vector2d P2Ct = vector2dStatic.Sub(Ct, P2);
+		vector2d P1Ct = vector2d.Sub(Ct, P1);
+		vector2d P2Ct = vector2d.Sub(Ct, P2);
 
-		vector2d P1P2n = vector2dStatic.Sub(P2, P1).Normal();
+		vector2d P1P2n = vector2d.Sub(P2, P1).Normal();
 
 
-		double distFromStartPerp = vector2dStatic.Dot(P1P2n, P1Ct);
-		double distFromEndPerp = vector2dStatic.Dot(P1P2n, P2Ct);
-		double distFromRulerLine = Math.abs(vector2dStatic.Dot(vector2dStatic.LeftPerp(P1P2n), P1Ct));
+		double distFromStartPerp = vector2d.Dot(P1P2n, P1Ct);
+		double distFromEndPerp = vector2d.Dot(P1P2n, P2Ct);
+		double distFromRulerLine = Math.abs(vector2dStatic.Dot(vector2dStatic.LeftPerp(P1P2n), P2Ct));
 		Boolean inSegmentRange = distFromStartPerp > 0.0 && distFromEndPerp < 0.0  &&  distFromRulerLine < segmentWidth;
 
 		if (inSegmentRange)
@@ -294,6 +273,30 @@ class ShnoodIGLES10SurfaceView extends GLSurfaceView
 	
 	
 	
+	public void onSurfaceCreated(GL10 gl, EGLConfig config) 
+	{
 
+//		gl.glDisable(GL10.GL_DITHER);
+//		gl.glHint(GL10.GL_PERSPECTIVE_CORRECTION_HINT, GL10.GL_FASTEST);
+//
+//		gl.glClearColor(1,1,1,1);
+//		gl.glEnable(GL10.GL_CULL_FACE);
+//		gl.glShadeModel(GL10.GL_SMOOTH);
+//		gl.glEnable(GL10.GL_DEPTH_TEST);
+		
+	}
+
+	public void onSurfaceChanged(GL10 gl, int width, int height) 
+	{
+//		gl.glViewport(0, 0, width, height);
+//
+//		float ratio = (float) width / height;
+//		gl.glMatrixMode(GL10.GL_PROJECTION);
+//		gl.glLoadIdentity();
+//		gl.glFrustumf(-ratio, ratio, -1, 1, 1, 10);
+//
+//		this.mRenderer.SurfaceWidth = width;
+//		this.mRenderer.SurfaceHeight = height;
+	}
 
 }

@@ -33,7 +33,6 @@ import shnoodI.Common.vector2d;
 import shnoodI.Common.vector2dStatic;
 import shnoodI.Logic.ShnoodIGame;
 import shnoodI.Logic.ShnoodIPhysics;
-import shnoodI.Menu.R;
 
 //import android.R;
 import android.R.color;
@@ -41,8 +40,6 @@ import android.R.string;
 import android.content.Context;
 import android.graphics.Color;
 import android.graphics.PointF;
-import android.graphics.Rect;
-import android.graphics.RectF;
 import android.media.AudioManager;
 import android.media.MediaPlayer;
 import android.media.SoundPool;
@@ -66,7 +63,7 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 	private double fps = 60;
 
 	long LastRenderTimeStamp = 0;
-	//long NewGameButtonPressMomentTimeStamp = 0;
+	long NewGameButtonPressMomentTimeStamp = 0;
 
 	Integer mtableColor = Color.rgb(5, 130, 2);
 
@@ -103,12 +100,7 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		this.mAudioManager = mgr;
 
 
-		InitGameObject(
-				(int)((float)this.SurfaceWidth * (1 - twtswr)),
-				(int)((float)this.SurfaceHeight * (1 - thtshr)),
-				(int)((float)this.SurfaceWidth * twtswr),
-				(int)((float)this.SurfaceHeight * thtshr)
-					   );
+		InitGameObject((int)((float)this.SurfaceWidth * twtswr), (int)((float)this.SurfaceHeight * thtshr));
 
 		game.gameState = GameState.Menu;
 	}
@@ -118,44 +110,30 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 
 		float maxButtonRadious = (1f- thtshr) *  height / 2f;
 
-		
-		vector2d loc = new vector2d((1f - twtswr) * width, 0f);
-		vector2d size = new vector2d(twtswr * width, (1-thtshr) * height);
-		
-		float buttonEqualDistDivision = (float)size.X / 6f;
-		
-		vector2d buttonFireCueLocation =  new vector2d(loc).Add(new vector2d(size).Scale(0.5));
-		vector2d buttonRotateStrongLeftLocation =  new vector2d(buttonFireCueLocation).Add(new vector2d(- 1 * buttonEqualDistDivision, 0));
-		vector2d buttonRotateMediumLeftLocation =  new vector2d(buttonFireCueLocation).Add(new vector2d(- 2 * buttonEqualDistDivision, 0));
-		vector2d buttonRotateMediumRightLocation =  new vector2d(buttonFireCueLocation).Add(new vector2d( 2 * buttonEqualDistDivision, 0));
-		vector2d buttonRotateStrongRightLocation =  new vector2d(buttonFireCueLocation).Add(new vector2d( 1 * buttonEqualDistDivision, 0));
-		
-		vector2d buttonShowMenuLocation =  new vector2d((1 - twtswr) * width / 2,(1 - thtshr) * height / 2);
+		vector2d buttonFireCueLocation =  new vector2d(twtswr * width / 2 ,height - maxButtonRadious);
+		vector2d buttonRotateStrongLeftLocation =  new vector2d(twtswr * width / 2 - maxButtonRadious * 5.5,height - maxButtonRadious);
+		vector2d buttonRotateMediumLeftLocation =  new vector2d(twtswr * width / 2 - maxButtonRadious * 3.5,height - maxButtonRadious);
+		vector2d buttonRotateMediumRightLocation =  new vector2d(twtswr * width / 2 + maxButtonRadious * 3.5,height - maxButtonRadious);
+		vector2d buttonRotateStrongRightLocation =  new vector2d(twtswr * width / 2 + maxButtonRadious * 5.5,height - maxButtonRadious);
+		vector2d buttonShowMenuLocation =  new vector2d(twtswr * width + (1 - twtswr) * width / 2,height - maxButtonRadious);
 
-		buttonRotateStrongLeft = new ControllerButton(buttonRotateStrongLeftLocation, maxButtonRadious * 0.8f, Color.YELLOW, Color.DKGRAY, (float)Math.PI, "rotate strong left", 0);
-		buttonRotateMediumLeft = new ControllerButton(buttonRotateMediumLeftLocation, maxButtonRadious* 0.9f, Color.YELLOW, Color.DKGRAY, (float)Math.PI, "rotate medium left", 0);
-		buttonFireCue = new ControllerButton(buttonFireCueLocation, maxButtonRadious, Color.YELLOW, Color.DKGRAY, (float)Math.PI * 0.5f, "fire cue", 1000000000);
-		buttonRotateMediumRight = new ControllerButton(buttonRotateMediumRightLocation, maxButtonRadious* 0.9f, Color.YELLOW, Color.DKGRAY, 0f, "rotate medium right", 0);
-		buttonRotateStrongRight = new ControllerButton(buttonRotateStrongRightLocation, maxButtonRadious* 0.8f, Color.YELLOW, Color.DKGRAY, 0f, "rotate strong right", 0);
+		buttonRotateStrongLeft = new ControllerButton(buttonRotateStrongLeftLocation, maxButtonRadious * 0.8f, Color.YELLOW, Color.DKGRAY, 0f, "rotate strong left");
+		buttonRotateMediumLeft = new ControllerButton(buttonRotateMediumLeftLocation, maxButtonRadious* 0.9f, Color.YELLOW, Color.DKGRAY, 0f, "rotate medium left");
+		buttonFireCue = new ControllerButton(buttonFireCueLocation, maxButtonRadious, Color.YELLOW, Color.DKGRAY, (float)Math.PI / 2f, "fire cue");
+		buttonRotateMediumRight = new ControllerButton(buttonRotateMediumRightLocation, maxButtonRadious* 0.9f, Color.YELLOW, Color.DKGRAY, (float)Math.PI, "rotate medium right");
+		buttonRotateStrongRight = new ControllerButton(buttonRotateStrongRightLocation, maxButtonRadious* 0.8f, Color.YELLOW, Color.DKGRAY, (float)Math.PI, "rotate strong right");
 		int color = Color.argb(64, Color.red(Color.RED), Color.green(Color.RED), Color.blue(Color.RED));
 		int pressedColor = Color.argb(255, Color.red(Color.RED), Color.green(Color.RED), Color.blue(Color.RED));
-		buttonShowMainMenu = new ControllerButton(buttonShowMenuLocation, maxButtonRadious* 0.5f, pressedColor, color, (float)Math.PI, "menu", 2000000000);
+		buttonShowMainMenu = new ControllerButton(buttonShowMenuLocation, maxButtonRadious* 0.5f, pressedColor, color, (float)Math.PI, "menu");
 
 
-//		rulerFireStrength = new ControllerRuler(new vector2d(twtswr * width + (1-twtswr) * width / 2f, thtshr * height - (1-thtshr) * height),
-//				height * thtshr,
-//				0.5f,
-//				Color.RED,
-//				Color.BLUE,
-//				-Math.PI / 2.0f,
-//				(1-twtswr) * width / 2f);
-		rulerFireStrength = new ControllerRuler(new vector2d((1-twtswr) * width / 2f, (1-thtshr) * height),
-						height * thtshr,
-						0.5f,
-						Color.RED,
-						Color.BLUE,
-						Math.PI / 2.0f,
-						(1-twtswr) * width / 2f);
+		rulerFireStrength = new ControllerRuler(new vector2d(twtswr * width + (1-twtswr) * width / 2f, thtshr * height - (1-thtshr) * height),
+				height * thtshr,
+				0.5f,
+				Color.RED,
+				Color.BLUE,
+				-Math.PI / 2.0f,
+				(1-twtswr) * width / 2f);
 
 
 
@@ -169,15 +147,15 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		String textSettings = "Settings";
 		String textCredits = "Credits";
 		String textExit = "Exit";
-		buttonMenuOption_StartNewGame = new ControllerButton(vector2dStatic.Add(center, new vector2d(-font.GetTextLength(textStartNewGame),  6*menuButtonHalfSize)),scale , Color.YELLOW, Color.DKGRAY, 0f, textStartNewGame, 0);
-		buttonMenuOption_ResumeGame = new ControllerButton(vector2dStatic.Add(center, new vector2d(-font.GetTextLength(textResumeGame),  3*menuButtonHalfSize)),scale , Color.YELLOW, Color.DKGRAY, 0f, textResumeGame, 0);
-		buttonMenuOption_Settings = new ControllerButton(vector2dStatic.Add(center, new vector2d(-font.GetTextLength(textSettings),  0*menuButtonHalfSize)),scale , Color.YELLOW, Color.DKGRAY, 0f, textSettings, 0);
-		buttonMenuOption_Credits = new ControllerButton(vector2dStatic.Add(center, new vector2d(-font.GetTextLength(textCredits), -3*menuButtonHalfSize)),scale , Color.YELLOW, Color.DKGRAY, 0f, textCredits, 0);
-		buttonMenuOption_Exit = new ControllerButton(vector2dStatic.Add(center, new vector2d(-font.GetTextLength(textExit), -6*menuButtonHalfSize)),scale , Color.YELLOW, Color.DKGRAY, 0f, textExit, 0);
+		buttonMenuOption_StartNewGame = new ControllerButton(vector2dStatic.Add(center, new vector2d(-font.GetTextLength(textStartNewGame),  6*menuButtonHalfSize)),scale , Color.YELLOW, Color.DKGRAY, 0f, textStartNewGame);
+		buttonMenuOption_ResumeGame = new ControllerButton(vector2dStatic.Add(center, new vector2d(-font.GetTextLength(textResumeGame),  3*menuButtonHalfSize)),scale , Color.YELLOW, Color.DKGRAY, 0f, textResumeGame);
+		buttonMenuOption_Settings = new ControllerButton(vector2dStatic.Add(center, new vector2d(-font.GetTextLength(textSettings),  0*menuButtonHalfSize)),scale , Color.YELLOW, Color.DKGRAY, 0f, textSettings);
+		buttonMenuOption_Credits = new ControllerButton(vector2dStatic.Add(center, new vector2d(-font.GetTextLength(textCredits), -3*menuButtonHalfSize)),scale , Color.YELLOW, Color.DKGRAY, 0f, textCredits);
+		buttonMenuOption_Exit = new ControllerButton(vector2dStatic.Add(center, new vector2d(-font.GetTextLength(textExit), -6*menuButtonHalfSize)),scale , Color.YELLOW, Color.DKGRAY, 0f, textExit);
 
 	}
 
-	public void InitGameObject(int x, int y, int width, int height)
+	public void InitGameObject(int width, int height)
 	{
 
 		game = new ShnoodIGame();
@@ -198,7 +176,7 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		int playerBallRackWidth = 4;
 		double PotSize = (double)ballSize * 1.5f;
 		double friction = 0.01f;
-		Integer startHP = 99;
+		Integer startHP = 100;
 
 
 
@@ -212,10 +190,8 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		game.friction = friction;
 		game.ballPeakHealth = startHP;
 		game.gameTime = 0;
-
-		//game.maxX = width;
-		//game.maxY = height;
-		game.gameViewBounds = new Rect(x, y, x + width, y + height);
+		game.maxX = width;
+		game.maxY = height;
 
 		game.currentCollision = new Collision();
 
@@ -224,15 +200,15 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		{
 			Player p = (Player)game.turnQueue.turn.toArray()[i];
 
-			PointF location = new PointF(game.gameViewBounds.width() / (game.turnQueue.Count() + 1) * (i + 1) , game.gameViewBounds.height() - 6 * (int)ballSize);
+			PointF location = new PointF(game.maxX / (game.turnQueue.Count() + 1) * (i + 1) , 6 * (int)ballSize);
 			Vector<Ball> playerNBalls = game.BallSet_Snooker(playerBallRackWidth, ballSize, startHP, location, p.Color);
 			p.OwnedBalls = playerNBalls;
 
 			game.bd.addAll(playerNBalls);
 		}
 
-		//Ball cue = game.BallSet_Single(ballSize, startHP, new PointF(game.gameViewBounds.width() / 2, game.maxY - 30 * (int)ballSize), Color.WHITE);
-		Ball cue = game.BallSet_Single(ballSize, startHP, new PointF(game.gameViewBounds.width() / 2, 6 * (int)ballSize), Color.WHITE);
+		//Ball cue = game.BallSet_Single(ballSize, startHP, new PointF(game.maxX / 2, game.maxY - 30 * (int)ballSize), Color.WHITE);
+		Ball cue = game.BallSet_Single(ballSize, startHP, new PointF(game.maxX / 2, game.maxY - 12 * (int)ballSize), Color.WHITE);
 		game.bd.add(0, cue);
 
 		game.Table_PoolTable(PotSize * 0.6f, PotSize, Color.argb(255, 1, 20, 2), color.black);
@@ -253,22 +229,19 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 			game.rotatePickReleaseLeft(rotateAngleMedium);
 		if (buttonFireCue.IsPressed)
 		{
-			if (System.nanoTime() - buttonFireCue.MomentTimeStamp > buttonFireCue.pressMinimunTime )//if pressed the button for "pressMinimunTime" nano seconds
-			{
-				buttonFireCue.ReleaseButton();
+			buttonFireCue.ReleaseButton();
 
-				double maxCueHitSpeed = 200f;
+			double maxCueHitSpeed = 200f;
 
-				vector2d cueNewSpeed = vector2dStatic.Scale(vector2dStatic.Sub(game.release, game.pick).Normal(), maxCueHitSpeed * rulerFireStrength.Position);
+			vector2d cueNewSpeed = vector2dStatic.Scale(vector2dStatic.Sub(game.release, game.pick).Normal(), maxCueHitSpeed * rulerFireStrength.Position);
 
-				game.pick = new vector2d(0,0);
-				game.release = new vector2d(cueNewSpeed);
-				game.FireCue();
-			}
+			game.pick = new vector2d(0,0);
+			game.release = new vector2d(cueNewSpeed);
+			game.FireCue();
 		}
 		if (buttonShowMainMenu.IsPressed)
 		{
-			if (System.nanoTime() - buttonShowMainMenu.MomentTimeStamp > buttonShowMainMenu.pressMinimunTime )//if pressed the button for "pressMinimunTime" nano seconds
+			if (System.nanoTime() - NewGameButtonPressMomentTimeStamp > 1 * 1000000000.0F )//if pressed the button for 3 seconds
 			{
 				buttonShowMainMenu.ReleaseButton();
 				if (game.gameState != GameState.Menu)
@@ -281,13 +254,7 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 			buttonMenuOption_StartNewGame.ReleaseButton();
 
 			InitGameUI(this.SurfaceWidth, this.SurfaceHeight);
-			InitGameObject(
-					(int)((float)this.SurfaceWidth * (1 - twtswr)),
-					(int)((float)this.SurfaceHeight * (1 - thtshr)),
-					(int)((float)this.SurfaceWidth * twtswr),
-					(int)((float)this.SurfaceHeight * thtshr)
-						   );
-
+			InitGameObject((int)((float)this.SurfaceWidth * twtswr), (int)((float)this.SurfaceHeight * thtshr));
 		}
 		if (buttonMenuOption_ResumeGame.IsPressed)
 		{
@@ -325,7 +292,7 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		gl.glShadeModel(GL10.GL_SMOOTH);
 		gl.glDisable(GL10.GL_DEPTH_TEST);
 		gl.glEnable(GL10.GL_TEXTURE_2D);
-		//gl.glEnable(GL10.GL_CULL_FACE);
+		gl.glEnable(GL10.GL_CULL_FACE);
 
 		//init media player
 		//mPlayer = MediaPlayer.create(mContext, R.raw.sound_poolshot_hifi);
@@ -374,8 +341,8 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		gl.glLoadIdentity();
 
 		// We're using an ortho view for now
-		gl.glOrthof(0.0f, (float)width, 0.0f, (float)height, -1.0f, 100.0f); //normal axis
-		//gl.glOrthof(0.0f, (float)width, (float)height, 0.0f, -1.0f, 100.0f); //reversed y axis
+		//gl.glOrthof(0.0f, (float)width, 0.0f, (float)height, -1.0f, 100.0f); //normal axis
+		gl.glOrthof(0.0f, (float)width, (float)height, 0.0f, -1.0f, 100.0f); //reversed y axis
 
 		// Select and reset the modelview matrix
 		gl.glMatrixMode(GL10.GL_MODELVIEW);
@@ -453,13 +420,15 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		case WaitForPlayerInput:
 		case RunTurn:
 
-			DrawGameTable(gl);
+			DrawGameBalls(gl, game.bd);
+			DrawGamePots(gl, game.pots);
+			DrawGameWalls(gl, game.walls);
+
+			DrawGameUserInteractionResult(gl, game.bd, game.walls, game.pick, game.release);
 
 			DrawGameScoreBoard(gl);
 
 			DrawGameUIControllers(gl);
-			
-			DrawGameTableDivision(gl);
 
 			break;
 
@@ -474,14 +443,6 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 
 		DrawGLESButton(gl, buttonShowMainMenu, texIDBallPlane);
 
-	}
-
-	private void DrawGameTable(GL10 gl) {
-		vector2d tableLoc = new vector2d(game.gameViewBounds.left, game.gameViewBounds.top);
-		DrawGameBalls(gl, game.bd, tableLoc);
-		DrawGamePots(gl, game.pots, tableLoc);
-		DrawGameWalls(gl, game.walls, tableLoc);
-		DrawGameUserInteractionResult(gl, game.bd, game.walls, game.pick, game.release, tableLoc);
 	}
 
 
@@ -506,12 +467,12 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 			int x1 = SurfaceWidth / 4 - font.GetTextLength(player1ScoreText);
 			int y1 = SurfaceHeight - font.GetTextHeight();
 			DrawGLESText(gl, player1ScoreText, 1.0f, x1, y1, players[0].Color);
-
+			
 			String player2ScoreText = players[1].getPlayerScoreText();
 			int x2 = SurfaceWidth / 4 * 3 - font.GetTextLength(player1ScoreText);
 			int y2 = SurfaceHeight - font.GetTextHeight();
 			DrawGLESText(gl, player2ScoreText, 1.0f, x2, y2, players[1].Color);
-
+			
 			String currTurnPunterText = ">>> ";
 			int x3 = SurfaceWidth / 4 - font.GetTextLength(player1ScoreText) - font.GetTextLength(currTurnPunterText) ;
 			int y3 = SurfaceHeight - font.GetTextHeight();
@@ -544,7 +505,7 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		//draw winner text
 		Player winner = game.turnQueue.GetWinner();
 		String text = winner.Name + " wins the game!";
-		DrawGLESText(gl, text, 1.0f, (game.gameViewBounds.width() - font.GetTextLength(text) )/ 2, (game.gameViewBounds.height() - font.GetTextHeight() )/ 2 , Color.YELLOW);
+		DrawGLESText(gl, text, 1.0f, (game.maxX - font.GetTextLength(text) )/ 2, (game.maxY - font.GetTextHeight() )/ 2 , Color.YELLOW);
 	}
 
 	private void DrawShaniText(GL10 gl) {
@@ -554,8 +515,8 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		DrawGLESText(gl, text, 1.0f, 3,  3 , Color.RED);
 	}
 
-	
-	private void DrawGameUserInteractionResult(GL10 gl, Vector<Ball> bd, Vector<Wall> walls, vector2d pick, vector2d release, vector2d tableLoc) {
+	private void DrawGameUserInteractionResult(GL10 gl, Vector<Ball> bd,
+			Vector<Wall> walls, vector2d pick, vector2d release) {
 		//draw user interaction result
 		vector2d pickRelease = vector2d.Sub(release, pick);
 		if (pickRelease.Length() > Constants.EPSILON)
@@ -563,12 +524,12 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 			int cuePredColor = Color.argb(127, 255, 255, 255);
 
 			//draw user PickRelease vector
-			//DrawGLESLine(gl, vector2dStatic.Add(bd.get(0).Location,tableLoc), vector2dStatic.Add(pickRelease, bd.get(0).Location).Add(tableLoc), Color.WHITE);
-			DrawGLESArrow(gl, vector2dStatic.Add(bd.get(0).Location,tableLoc), vector2dStatic.Add(pickRelease, bd.get(0).Location).Add(tableLoc), 0.2f, cuePredColor, true, Math.PI / 8.0);
+			//Draw2DLine(bd[0].Location.getPointF(), vector2d.Add(pickRelease, bd[0].Location).getPointF(), Color.White);
+			DrawGLESArrow(gl, bd.get(0).Location, vector2dStatic.Add(pickRelease, bd.get(0).Location), 0.2f, cuePredColor, true, Math.PI / 8.0);
 
 			//draw predicting hit
 			vector2d cueSpeedTemp = new vector2d(bd.get(0).Speed);
-			bd.get(0).Speed = pickRelease;
+			bd.get(0).Speed = pickRelease;			
 
 
 			CollisionTimeAndIndex colWithBall = ShnoodIPhysics.GetClosestBallIndexAndTTC(bd.get(0), bd);
@@ -580,12 +541,12 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 
 			double tt = Math.min(Math.min(colWithBall.TTC, colBnW.TTC), colBnWT.TTC);
 
-			
-			vector2d cuePredictedPosition = vector2dStatic.Add(bd.get(0).Location, vector2dStatic.Scale(pickRelease, tt));
+
 
 			if (tt == colWithBall.TTC && tt != Integer.MAX_VALUE)
 			{
-				
+				vector2d cuePredictedPosition = vector2dStatic.Add(bd.get(0).Location, vector2dStatic.Scale(pickRelease, tt));
+
 				//creating virtual cue ball for the prediction
 				Ball bb1 = new Ball(bd.get(0)); bb1.Location = cuePredictedPosition;
 				Ball bb2 = bd.get(colWithBall.CollideWith);
@@ -594,49 +555,55 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 				//hit with ball Collision reaction
 				CollisionBallToBallReaction ColBtBR = ShnoodIPhysics.CollisionWithBallReaction(bb1, bb2);
 				//
-				
+
 				//draw the predicted cue position at hit time
-				DrawGLESCircle(gl, vector2dStatic.Add(cuePredictedPosition, tableLoc), (float)bb1.Radious, cuePredColor, texIDBallPlane);
+				DrawGLESCircle(gl, cuePredictedPosition.getPointF().x, cuePredictedPosition.getPointF().y, (float)bb1.Radious, cuePredColor, texIDBallPlane);
 				//- optional- draw a hollow circle on target ball
-				//DrawGLESCircle(gl, bb2.Location.getPointF().x + (float)tableLoc.X, bb2.Location.getPointF().y + (float)tableLoc.Y, (float)bb2.Radious, cuePredColor, texIDHollowEvenThickerBallPlane);
+				DrawGLESCircle(gl, bb2.Location.getPointF().x, bb2.Location.getPointF().y, (float)bb2.Radious, cuePredColor, texIDHollowEvenThickerBallPlane);
 
 				//draw the cue speed after predicted hit
-				DrawGLESArrow(gl, vector2dStatic.Add(bb1.Location, tableLoc), vector2dStatic.Add(bb1.Location, tableLoc).Add(ColBtBR.Ball1SpeedAfter.Normal().Scale(bd.get(0).Radious * 6)), 0.2f, cuePredColor, true, Math.PI / 8.0);
+				DrawGLESArrow(gl, bb1.Location, vector2dStatic.Add(bb1.Location, ColBtBR.Ball1SpeedAfter.Normal().Scale(bd.get(0).Radious * 6)), 0.2f, cuePredColor, true, Math.PI / 8.0);
 				//draw the target ball speed after predicted hit
-				DrawGLESArrow(gl, vector2dStatic.Add(bb2.Location, tableLoc), vector2dStatic.Add(bb2.Location, tableLoc).Add(ColBtBR.Ball2SpeedAfter.Normal().Scale(bd.get(0).Radious * 6)), 0.2f, game.turnQueue.Current().Color, true, Math.PI / 8.0);
+				DrawGLESArrow(gl, bb2.Location, vector2dStatic.Add(bb2.Location, ColBtBR.Ball2SpeedAfter.Normal().Scale(bd.get(0).Radious * 6)), 0.2f, game.turnQueue.Current().Color, true, Math.PI / 8.0);
 
 			}
 			else if (tt == colBnW.TTC && tt != Integer.MAX_VALUE)
 			{
+				vector2d cuePredictedPosition = vector2dStatic.Add(bd.get(0).Location, vector2dStatic.Scale(pickRelease, tt));
+
 				//
 				//hit with wall Collision reaction
 				Ball bb1 = new Ball(bd.get(0)); bb1.Location = cuePredictedPosition;
 				Wall w = walls.get(  colBnW.CollideWith);
 
 				//hit with wall coliision reaction
-				vector2d cueSpeedAfter = ShnoodIPhysics.CollisionWithWallReaction(bb1, vector2dStatic.Sub(w.P2, w.P1).Normal());
+				vector2d cueSpeedAfter = ShnoodIPhysics.CollisionWithWallReaction(bb1, vector2d.Sub(w.P2, w.P1).Normal());
 
 				//draw the predicted cue position at hit time
-				DrawGLESCircle(gl, vector2dStatic.Add(cuePredictedPosition, tableLoc), (float)bd.get(0).Radious, cuePredColor, texIDBallPlane);
+				//Draw2DCircle(cuePredictedPosition.getPointF(), (float)bd[0].Radious, bd[0].Color);
+				DrawGLESCircle(gl, cuePredictedPosition.getPointF().x, cuePredictedPosition.getPointF().y, (float)bd.get(0).Radious, cuePredColor, texIDBallPlane);
 
 				//draw the cue speed after predicted hit
-				DrawGLESArrow(gl, vector2dStatic.Add(bb1.Location, tableLoc), vector2dStatic.Add(bb1.Location, tableLoc).Add(cueSpeedAfter.Normal().Scale(bd.get(0).Radious * 6)), 0.2f, cuePredColor, true, Math.PI / 8.0);
+				DrawGLESArrow(gl, bb1.Location, vector2dStatic.Add(bb1.Location, cueSpeedAfter.Normal().Scale(bd.get(0).Radious * 6)), 0.2f, cuePredColor, true, Math.PI / 8.0);
 
 			}
 			else if (tt == colBnWT.TTC && tt != Integer.MAX_VALUE)
 			{
+				vector2d cuePredictedPosition = vector2dStatic.Add(bd.get(0).Location, vector2dStatic.Scale(pickRelease, tt));
+
 				//hit with wall Collision reaction
 				Ball bb1 = new Ball(bd.get(0)); bb1.Location = cuePredictedPosition;
 				Wall w = walls.get(colBnWT.CollideWith);
-				vector2d P1Ct = vector2dStatic.Sub(cuePredictedPosition, w.P1);
+				vector2d P1Ct = vector2d.Sub(cuePredictedPosition, w.P1);
 
 				vector2d cueSpeedAfter = ShnoodIPhysics.CollisionWithPointReaction(bb1, P1Ct);
 
 				//draw the predicted cue position at hit time
-				DrawGLESCircle(gl, vector2dStatic.Add(cuePredictedPosition, tableLoc), (float)bb1.Radious, cuePredColor, texIDBallPlane);
+				//Draw2DCircle(gl, cuePredictedPosition.getPointF(), (float)bb1.Radious, bb1.Color);
+				DrawGLESCircle(gl, cuePredictedPosition.getPointF().x, cuePredictedPosition.getPointF().y, (float)bb1.Radious, cuePredColor, texIDBallPlane);
 
 				//draw the cue speed after predicted hit
-				DrawGLESArrow(gl, vector2dStatic.Add(bb1.Location, tableLoc), vector2dStatic.Add(bb1.Location, tableLoc).Add(cueSpeedAfter.Normal().Scale(bb1.Radious * 6)), 0.2f, cuePredColor,  true, Math.PI / 8.0);
+				DrawGLESArrow(gl, bb1.Location, vector2dStatic.Add(bb1.Location, cueSpeedAfter.Normal().Scale(bb1.Radious * 6)), 0.2f, cuePredColor,  true, Math.PI / 8.0);
 			}
 
 
@@ -645,36 +612,36 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		}
 	}
 
-	private void DrawGameWalls(GL10 gl, Vector<Wall> walls, vector2d tableLoc) {
+	private void DrawGameWalls(GL10 gl, Vector<Wall> walls) {
 		//draw walls
 		for (Integer i = 0; i < walls.size(); i++)
 		{
 			Wall w = walls.get(i);
-			DrawGLESLine(gl, vector2dStatic.Add(w.P1, tableLoc), vector2dStatic.Add(w.P2, tableLoc), w.color);
-			//DrawGLESArrow(gl, vector2dStatic.Add(w.P1, tableLoc), vector2dStatic.Add(w.P2, tableLoc), 5f, Color.BLUE, false, 0.5);
+			int wColor = w.color;
+
+			DrawGLESLine(gl, w.P1.getPointF(), w.P2.getPointF(), wColor);
+			//DrawGLESArrow(gl, w.P1, w.P2, 10, w.color, false, 0.5);
 		}
 	}
 
-	private void DrawGamePots(GL10 gl, Vector<Pot> pots, vector2d tableLoc) {
+	private void DrawGamePots(GL10 gl, Vector<Pot> pots) {
 		//draw pots
 		for (Integer i = 0; i < pots.size(); i++)
 		{
 			Pot p = pots.get(i);
-			DrawGLESCircle(gl, vector2dStatic.Add(p.Location, tableLoc),(float)p.Radious, p.Color, texIDBallPlane);
+			DrawGLESCircle(gl, (float)p.Location.X, (float)p.Location.Y,(float)p.Radious, p.Color, texIDBallPlane);
 		}
 	}
 
-	private void DrawGameBalls(GL10 gl, Vector<Ball> bd, vector2d tableLoc) {
+	private void DrawGameBalls(GL10 gl, Vector<Ball> bd) {
 		//draw balls
 		for (Integer i = 0; i < bd.size(); i++)
 		{
 			Ball b = bd.get(i);
-			DrawGLESCircle(gl, vector2dStatic.Add(b.Location, tableLoc), (float)b.Radious, b.Color, texIDBallPlane);
-			//DrawGLESText(gl, "99", 1.0f, (int)b.Location.X, (int)b.Location.Y, b.Color);
+			DrawGLESCircle(gl, (float)b.Location.X, (float)b.Location.Y,(float)b.Radious, b.Color, texIDBallPlane);
 		}
 	}
 
-	
 	private void DrawGameMenu(GL10 gl, Vector<Ball> bd) {
 
 		DrawGLESButtonText(gl, buttonMenuOption_StartNewGame);
@@ -685,13 +652,8 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		DrawShaniText(gl);
 	}
 
-	private void DrawGameTableDivision(GL10 gl) {
 
-		DrawGLESLine(gl, new vector2d(0, (1 - thtshr) * this.SurfaceHeight), new vector2d(this.SurfaceWidth,  (1 - thtshr) * this.SurfaceHeight), Color.BLACK);
-		DrawGLESLine(gl, new vector2d((1-twtswr ) * this.SurfaceWidth, 0), new vector2d((1-twtswr ) * this.SurfaceWidth, this.SurfaceHeight), Color.BLACK);
-	}
 
-	
 	private void DrawGLESButton(GL10 gl, ControllerButton button, int texID) {
 		gl.glLoadIdentity();
 		gl.glBindTexture(GL10.GL_TEXTURE_2D, texID);
@@ -729,19 +691,19 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 	}
 
 
-	private void DrawGLESLine(GL10 gl, vector2d wP1, vector2d wP2, int wColor) {
+	private void DrawGLESLine(GL10 gl, PointF wP1, PointF wP2, int wColor) {
 
 		gl.glLoadIdentity();
 		gl.glBindTexture(GL10.GL_TEXTURE_2D, texIDQuadPlane);
 
-		float x = (float) ((wP1.X + wP2.X) /  2f);
-		float y = (float) ((wP1.Y + wP2.Y) /  2f);
+		float x = (float) ((wP1.x + wP2.x) /  2f);
+		float y = (float) ((wP1.y + wP2.y) /  2f);
 		gl.glTranslatef(x, y, 0.0f);
 
-		float angle = (float)Math.atan2(wP1.Y - wP2.Y, wP1.X - wP2.X) * 180.0f / (float)Math.PI; //angle is in degree ?!  i expected it to be in radians;
+		float angle = (float)Math.atan2(wP1.y - wP2.y, wP1.x - wP2.x) * 180.0f / (float)Math.PI; //angle is in degree ?!  i expected it to be in radians;
 		gl.glRotatef(angle,0.0f,0.0f,1.0f);
 
-		double lineLength = Math.sqrt(Math.pow(wP1.X - wP2.X, 2) + Math.pow(wP1.Y - wP2.Y, 2));
+		double lineLength = Math.sqrt(Math.pow(wP1.x - wP2.x, 2) + Math.pow(wP1.y - wP2.y, 2));
 		gl.glScalef((float)lineLength / 20.f, 0.1f, 1.0f);
 		//gl.glScalef(1.0f, 0.5f, 1.0f);
 
@@ -753,12 +715,12 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		qd.draw(gl);
 	}
 
-	private void DrawGLESCircle(GL10 gl, vector2d loc, float r, int color, int texID) {
+	private void DrawGLESCircle(GL10 gl, float x, float y, float r, int color, int texID) {
 		gl.glLoadIdentity();
 		gl.glBindTexture(GL10.GL_TEXTURE_2D, texID);
 		//float x = (float)p.Location.X;
 		//float y = (float)p.Location.Y;
-		gl.glTranslatef((float)loc.X, (float)loc.Y, 0.0f);
+		gl.glTranslatef(x, y, 0.0f);
 		//gl.glScalef((float)p.Radious * 0.1f,(float)p.Radious * 0.1f,1.0f);
 		gl.glScalef(r * 0.1f,r * 0.1f,1.0f);
 		gl.glColor4f((float)Color.red(color) / 255.0f, 
@@ -770,18 +732,18 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 	}
 
 	private void DrawGLESArrow(GL10 gl, vector2d p1, vector2d p2, float tipSize, int color, Boolean ratioToLength, double arrowTipOpenAngle) {
-		DrawGLESLine(gl, p1, p2, color);//draw main line
+		DrawGLESLine(gl, p1.getPointF(), p2.getPointF(), color);//draw main line
 		if (ratioToLength)
 		{
-			vector2d tipTemplate = vector2dStatic.Sub(p2, p1).Scale(tipSize).RotateLeft(Math.PI);
-			DrawGLESLine(gl, p2, vector2dStatic.Add(p2, vector2dStatic.RotateLeft(tipTemplate, arrowTipOpenAngle)), color);//draw left tip
-			DrawGLESLine(gl, p2, vector2dStatic.Add(p2, vector2dStatic.RotateRight(tipTemplate, arrowTipOpenAngle)), color);//draw left tip
+			vector2d tipTemplate = vector2d.Sub(p2, p1).Scale(tipSize).RotateLeft(Math.PI);
+			DrawGLESLine(gl, p2.getPointF(), vector2d.Add(p2, vector2d.RotateLeft(tipTemplate, arrowTipOpenAngle)).getPointF(), color);//draw left tip
+			DrawGLESLine(gl, p2.getPointF(), vector2d.Add(p2, vector2d.RotateRight(tipTemplate, arrowTipOpenAngle)).getPointF(), color);//draw left tip
 		}
 		else
 		{
-			vector2d tipTemplate = vector2dStatic.Sub(p2, p1).Normal().Scale(tipSize).RotateLeft(Math.PI);
-			DrawGLESLine(gl,p2, vector2dStatic.Add(p2, vector2dStatic.RotateLeft(tipTemplate, arrowTipOpenAngle)), color);//draw left tip
-			DrawGLESLine(gl, p2, vector2dStatic.Add(p2, vector2dStatic.RotateRight(tipTemplate, arrowTipOpenAngle)), color);//draw left tip
+			vector2d tipTemplate = vector2d.Sub(p2, p1).Normal().Scale(tipSize).RotateLeft(Math.PI);
+			DrawGLESLine(gl,p2.getPointF(), vector2d.Add(p2, vector2d.RotateLeft(tipTemplate, arrowTipOpenAngle)).getPointF(), color);//draw left tip
+			DrawGLESLine(gl, p2.getPointF(), vector2d.Add(p2, vector2d.RotateRight(tipTemplate, arrowTipOpenAngle)).getPointF(), color);//draw left tip
 		}
 	}
 
