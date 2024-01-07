@@ -20,7 +20,7 @@
 		<activity android:name=".ShnoodIOptionsActivity" android:screenOrientation="portrait"> </activity>
 		<activity android:name=".ShnoodICreditsActivity" android:screenOrientation="portrait"> </activity>
 		
-        <activity android:name="shnoodI.ShndI.ShnoodIGLES10Activity" android:screenOrientation="portrait"> </activity>
+        <activity android:name="shnoodI.Presentation.ShnoodIGLES10Activity" android:screenOrientation="portrait"> </activity>
         
     </application>
 
