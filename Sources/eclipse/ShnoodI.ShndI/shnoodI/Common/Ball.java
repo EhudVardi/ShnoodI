@@ -19,7 +19,7 @@ import android.graphics.*;
 
         public Boolean IsInvincible; 
 
-        Ball(Ball b)
+        public Ball(Ball b)
         {
             this.Location = new vector2d(b.Location);
             this.Speed = new vector2d(b.Speed);

@@ -10,12 +10,17 @@ import javax.microedition.khronos.egl.EGLConfig;
 import javax.microedition.khronos.opengles.GL10;
 
 import shnoodI.Common.Ball;
+import shnoodI.Common.Collision;
+import shnoodI.Common.CollisionBallToBallReaction;
+import shnoodI.Common.CollisionTimeAndIndex;
+import shnoodI.Common.Constants;
 import shnoodI.Common.GameState;
 import shnoodI.Common.GameTurn;
 import shnoodI.Common.Player;
 import shnoodI.Common.Pot;
 import shnoodI.Common.Wall;
 import shnoodI.Common.vector2d;
+import shnoodI.Common.vector2dStatic;
 
 
 import android.content.Context;
@@ -56,8 +61,8 @@ public class ShnoodIGL10GameViewRenderer extends GLSurfaceView implements GLSurf
 		game.ballPeakHealth = startHP;
 		game.gameTime = 0;
 
-
-		Integer PotSize = (int)((double)ballSize * 1.35);
+		game.currentCollision = new Collision();
+		Integer PotSize = (int)((double)ballSize * 1.30);
 
 		ResizeBoxSize();
 		//		Ball cue = game.BallSet_Single(ballSize, startHP, new PointF(game.maxX / 2, game.maxY - 20 * (int)ballSize), Color.WHITE);
@@ -76,12 +81,16 @@ public class ShnoodIGL10GameViewRenderer extends GLSurfaceView implements GLSurf
 			game.bd.addAll(playerNBalls);
 		}
 
-		Ball cue = game.BallSet_Single(ballSize, startHP, new PointF(game.maxX / 2, game.maxY - 20 * (int)ballSize), Color.WHITE);
-		game.bd.add(cue);
+		//Ball cue = game.BallSet_Single(ballSize, startHP, new PointF(game.maxX / 2, game.maxY - 20 * (int)ballSize), Color.WHITE);
+		//Ball cue = game.BallSet_Single(ballSize, startHP, new PointF(game.maxX / 2, 20 * (int)ballSize), Color.WHITE);
+		//Ball cue = game.BallSet_Single(ballSize, startHP, new PointF(game.maxX / 4, 20 * (int)ballSize), Color.WHITE);
+		Ball cue = game.BallSet_Single(ballSize, startHP, new PointF(game.maxX / 2, game.maxY - 30 * (int)ballSize), Color.WHITE);
+		game.bd.add(0, cue);
 
 		game.Table_PoolTable((0.6 * (double)PotSize), PotSize);
 
-		cue.SpeedP = new vector2d(-1,-5);
+		//cue.SpeedP = new vector2d(-1,-5);
+		//cue.SpeedP = new vector2d(-10,1);
 	}
 
 
@@ -99,6 +108,7 @@ public class ShnoodIGL10GameViewRenderer extends GLSurfaceView implements GLSurf
 		InitGame();
 	}
 
+	/*
 	//	long framePrevTime = 0;
 	//	long frameCurrTime = 0;
 	//	//main loop?
@@ -160,13 +170,15 @@ public class ShnoodIGL10GameViewRenderer extends GLSurfaceView implements GLSurf
 	//		
 	//
 	//	}
+	 */
 
-	long LastRenderTimeStamp = 0;
 
 	//main loop?
+	long LastRenderTimeStamp = 0;
 	public void onDrawFrame(GL10 gl) {
 
-		double ttc = game.DoGameLoop();
+		Collision currCol = game.DoGameLoop();
+		double ttc = currCol.TTC;
 
 		if (ttc < 0)
 		{
@@ -178,8 +190,9 @@ public class ShnoodIGL10GameViewRenderer extends GLSurfaceView implements GLSurf
 		//			ttc = game.DoGameLoop();
 		//		}
 
-		//if ( (double)(System.nanoTime() - LastRenderTimeStamp) > ttc * (1000000000.0 / fps))
-		if ( (double)(System.nanoTime() - LastRenderTimeStamp)  >  ttc / (fps * shnoodI.Common.Constants.EPSILON) )
+		if ( (double)(System.nanoTime() - LastRenderTimeStamp) > ttc * (1000000000.0 / fps))
+			//if ( (double)(System.nanoTime() - LastRenderTimeStamp)  >  ttc / (fps * shnoodI.Common.Constants.EPSILON) )
+			//if (true)
 		{
 			drawGLMain(gl);
 			LastRenderTimeStamp = System.nanoTime();
@@ -255,8 +268,8 @@ public class ShnoodIGL10GameViewRenderer extends GLSurfaceView implements GLSurf
 			//gl.glDisable( GL10.GL_DEPTH_TEST );
 
 			//Set 2D
-//			gl.glMatrixMode( GL10.GL_PROJECTION );
-//			gl.glLoadIdentity();
+			//			gl.glMatrixMode( GL10.GL_PROJECTION );
+			//			gl.glLoadIdentity();
 			gluOrtho2D(gl);
 			gl.glMatrixMode( GL10.GL_MODELVIEW );
 			gl.glLoadIdentity();
@@ -298,7 +311,7 @@ public class ShnoodIGL10GameViewRenderer extends GLSurfaceView implements GLSurf
 		//draw walls
 		for (Integer i = 0; i < walls.size(); i++)
 		{
-			Draw2DLine(gl, walls.get(i).P1.getPointF(), walls.get(i).P2.getPointF(), bd.get(i).Color);
+			Draw2DLine(gl, walls.get(i).P1.getPointF(), walls.get(i).P2.getPointF(), Color.BLACK);
 			//Draw2DArrow(walls[i].P1, walls[i].P2, Color.WhiteSmoke, 10, false, Math.PI / 8.0);
 		}
 
@@ -309,110 +322,101 @@ public class ShnoodIGL10GameViewRenderer extends GLSurfaceView implements GLSurf
 		}
 
 
-		//        //draw user interaction result
-		//        vector2d pickRelease = vector2d.Sub(pick, release);
-		//        if (pickRelease.Length() > Constants.EPSILON)
-		//        {
-		//            //draw user PickRelease vector
-		//            //Draw2DLine(bd[0].Location.getPointF(), vector2d.Add(pickRelease, bd[0].Location).getPointF(), Color.White);
-		//            Draw2DArrow(bd.get(0).Location, vector2d.Add(pickRelease, bd.get(0).Location), Color.YELLOW, 0.2, true, Math.PI / 8.0);
-		//
-		//            //draw predicting hit
-		//            vector2d cueSpeedTemp = new vector2d(bd.get(0).Speed);
-		//            bd.get(0).Speed = pickRelease;
-		//
-		//
-		//            Integer closestBallIndex;
-		//            double tttMinWithBall = ShnoodIPhysics.GetClosestBallIndexAndTTC(bd.get(0), bd, closestBallIndex);
-		//
-		//
-		//            Integer closestWallIndex;
-		//            double tttMinWithWall = ShnoodIPhysics.GetClosestWallIndexAndTTC(bd.get(0), walls, closestWallIndex);
-		//
-		//
-		//            Integer closestWallTipIndex;
-		//            double tttMinWithWallTip = ShnoodIPhysics.GetClosestWallTipIndexAndTTC(bd.get(0), walls, closestWallTipIndex);
-		//
-		//            double tt = Math.min(Math.min(tttMinWithBall, tttMinWithWall), tttMinWithWallTip);
-		//
-		//
-		//            //done calculating min time with each ball, wall, and walltip, conserving their index.
-		//
-		//            if (tt == tttMinWithBall && tt != Integer.MAX_VALUE)
-		//            {
-		//                vector2d cuePredictedPosition = vector2d.Add(bd.get(0).Location, vector2dStatic.Scale(pickRelease, tt));
-		//
-		//                //creating virtual cue ball for the prediction
-		//                BallData bb1 = new BallData(bd.get(0)); bb1.Location = cuePredictedPosition;
-		//                BallData bb2 = bd.get(closestBallIndex);
-		//
-		//                //
-		//                //hit with ball Collision reaction
-		//                vector2d cueSpeedAfter;
-		//                vector2d targetSpeedAfter;
-		//                ShnoodIPhysics.CollisionWithBallReaction(bb1, bb2, cueSpeedAfter, targetSpeedAfter);
-		//                //
-		//
-		//                //draw the predicted cue position at hit time
-		//                //Draw2DCircle(cuePredictedPosition.getPointF(), (float)bd[0].Radious, bd[0].Color);
-		//                //- optional- draw a hollow circle on predicted cue and target ball
-		//                Draw2DHollowCircle(cuePredictedPosition.getPointF(), (float)bd.get(0).Radious, Color.WHITE);
-		//                Draw2DHollowCircle(bb2.Location.getPointF(), (float)bd.get(0).Radious, Color.BLACK);
-		//
-		//                //draw the cue speed after predicted hit
-		//                Draw2DArrow(bb1.Location, vector2d.Add(bb1.Location, cueSpeedAfter.Normal().Scale(bd.get(0).Radious * 6)), Color.YELLOW, 0.2, true, Math.PI / 8.0);
-		//                //draw the target ball speed after predicted hit
-		//                Draw2DArrow(bb2.Location, vector2d.Add(bb2.Location, targetSpeedAfter.Normal().Scale(bd.get(0).Radious * 6)), game.turnQueue.Current().Color, 0.2, true, Math.PI / 8.0);
-		//
-		//            }
-		//            else if (tt == tttMinWithWall && tt != Integer.MAX_VALUE)
-		//            {
-		//                vector2d cuePredictedPosition = vector2d.Add(bd.get(0).Location, vector2dStatic.Scale(pickRelease, tt));
-		//
-		//                //
-		//                //hit with wall Collision reaction
-		//                BallData bb1 = new BallData(bd.get(0)); bb1.Location = cuePredictedPosition;
-		//                Wall w = walls.get(closestWallIndex);
-		//
-		//                //hit with wall coliision reaction
-		//                vector2d cueSpeedAfter;
-		//                ShnoodIPhysics.CollisionWithWallReaction(bb1, vector2d.Sub(w.P2, w.P1).Normal(), cueSpeedAfter);
-		//
-		//                //draw the predicted cue position at hit time
-		//                //Draw2DCircle(cuePredictedPosition.getPointF(), (float)bd[0].Radious, bd[0].Color);
-		//                Draw2DHollowCircle(cuePredictedPosition.getPointF(), (float)bd.get(0).Radious, Color.WHITE);
-		//
-		//                //draw the cue speed after predicted hit
-		//                Draw2DArrow(bb1.Location, vector2d.Add(bb1.Location, cueSpeedAfter.Normal().Scale(bd.get(0).Radious * 6)), Color.WHITE, 0.2, true, Math.PI / 8.0);
-		//
-		//            }
-		//            else if (tt == tttMinWithWallTip && tt != Integer.MAX_VALUE)
-		//            {
-		//                vector2d cuePredictedPosition = vector2d.Add(bd.get(0).Location, vector2dStatic.Scale(pickRelease, tt));
-		//
-		//                //
-		//                //hit with wall Collision reaction
-		//                BallData bb1 = new BallData(bd.get(0)); bb1.Location = cuePredictedPosition;
-		//                Wall w = walls.get(closestWallTipIndex);
-		//                vector2d P1Ct = vector2d.Sub(cuePredictedPosition, w.P1);
-		//
-		//                vector2d cueSpeedAfter = null;
-		//                ShnoodIPhysics.CollisionWithPointReaction(bb1, P1Ct, cueSpeedAfter);
-		//
-		//                //draw the predicted cue position at hit time
-		//                //Draw2DCircle(cuePredictedPosition.getPointF(), (float)bb1.Radious, bb1.Color);
-		//                Draw2DHollowCircle(cuePredictedPosition.getPointF(), (float)bb1.Radious, Color.WHITE);
-		//
-		//                //draw the cue speed after predicted hit
-		//                Draw2DArrow(bb1.Location, vector2d.Add(bb1.Location, cueSpeedAfter.Normal().Scale(bb1.Radious * 6)), Color.WHITE, 0.2, true, Math.PI / 8.0);
-		//            }
-		//
-		//
-		//
-		//
-		//            //restore the original speed of the cue ball.
-		//            bd.get(0).Speed = new vector2d(cueSpeedTemp);
-		//        }
+//		//draw user interaction result
+//		vector2d pickRelease = vector2d.Sub(pick, release);
+//		if (pickRelease.Length() > Constants.EPSILON)
+//		{
+//			//draw user PickRelease vector
+//			//Draw2DLine(bd[0].Location.getPointF(), vector2d.Add(pickRelease, bd[0].Location).getPointF(), Color.White);
+//			Draw2DArrow(gl, bd.get(0).Location, vector2d.Add(pickRelease, bd.get(0).Location), Color.YELLOW, 0.2, true, Math.PI / 8.0);
+//
+//			//draw predicting hit
+//			vector2d cueSpeedTemp = new vector2d(bd.get(0).Speed);
+//			bd.get(0).Speed = pickRelease;			
+//			
+//		
+//			CollisionTimeAndIndex colWithBall = ShnoodIPhysics.GetClosestBallIndexAndTTC(bd.get(0), bd);
+//
+//			CollisionTimeAndIndex colBnW = ShnoodIPhysics.GetClosestWallIndexAndTTC(bd.get(0), walls);
+//
+//			CollisionTimeAndIndex colBnWT = ShnoodIPhysics.GetClosestWallTipIndexAndTTC(bd.get(0), walls);
+//
+//
+//			double tt = Math.min(Math.min(colWithBall.TTC, colBnW.TTC), colBnWT.TTC);
+//
+//
+//			//done calculating min time with each ball, wall, and walltip, conserving their index.
+//
+//			if (tt == colWithBall.TTC && tt != Integer.MAX_VALUE)
+//			{
+////				vector2d cuePredictedPosition = vector2d.Add(bd.get(0).Location, vector2dStatic.Scale(pickRelease, tt));
+////
+////				//creating virtual cue ball for the prediction
+////				Ball bb1 = new Ball(bd.get(0)); bb1.Location = cuePredictedPosition;
+////				Ball bb2 = bd.get(colWithBall.CollideWith);
+////
+////				//
+////				//hit with ball Collision reaction
+////				CollisionBallToBallReaction ColBtBR = ShnoodIPhysics.CollisionWithBallReaction(bb1, bb2);
+////				//
+////
+////				//draw the predicted cue position at hit time
+////				//Draw2DCircle(cuePredictedPosition.getPointF(), (float)bd[0].Radious, bd[0].Color);
+////				//- optional- draw a hollow circle on predicted cue and target ball
+////				//Draw2DHollowCircle(gl, cuePredictedPosition.getPointF(), (float)bd.get(0).Radious, Color.WHITE);
+////				//Draw2DHollowCircle(gl, bb2.Location.getPointF(), (float)bd.get(0).Radious, Color.BLACK);
+////
+////				//draw the cue speed after predicted hit
+////				Draw2DArrow(gl, bb1.Location, vector2d.Add(bb1.Location, ColBtBR.Ball1SpeedAfter.Normal().Scale(bd.get(0).Radious * 6)), Color.YELLOW, 0.2, true, Math.PI / 8.0);
+////				//draw the target ball speed after predicted hit
+////				Draw2DArrow(gl, bb2.Location, vector2d.Add(bb2.Location, ColBtBR.Ball2SpeedAfter.Normal().Scale(bd.get(0).Radious * 6)), game.turnQueue.Current().Color, 0.2, true, Math.PI / 8.0);
+//
+//			}
+//			else if (tt == colBnW.TTC && tt != Integer.MAX_VALUE)
+//			{
+////				vector2d cuePredictedPosition = vector2d.Add(bd.get(0).Location, vector2dStatic.Scale(pickRelease, tt));
+////
+////				//
+////				//hit with wall Collision reaction
+////				Ball bb1 = new Ball(bd.get(0)); bb1.Location = cuePredictedPosition;
+////				Wall w = walls.get(  colBnW.CollideWith);
+////
+////				//hit with wall coliision reaction
+////				vector2d cueSpeedAfter = ShnoodIPhysics.CollisionWithWallReaction(bb1, vector2d.Sub(w.P2, w.P1).Normal());
+////
+////				//draw the predicted cue position at hit time
+////				//Draw2DCircle(cuePredictedPosition.getPointF(), (float)bd[0].Radious, bd[0].Color);
+////				//Draw2DHollowCircle(gl, cuePredictedPosition.getPointF(), (float)bd.get(0).Radious, Color.WHITE);
+////
+////				//draw the cue speed after predicted hit
+////				Draw2DArrow(gl, bb1.Location, vector2d.Add(bb1.Location, cueSpeedAfter.Normal().Scale(bd.get(0).Radious * 6)), Color.WHITE, 0.2, true, Math.PI / 8.0);
+//
+//			}
+//			else if (tt == colBnWT.TTC && tt != Integer.MAX_VALUE)
+//			{
+////				vector2d cuePredictedPosition = vector2d.Add(bd.get(0).Location, vector2dStatic.Scale(pickRelease, tt));
+////
+////				//
+////				//hit with wall Collision reaction
+////				Ball bb1 = new Ball(bd.get(0)); bb1.Location = cuePredictedPosition;
+////				Wall w = walls.get(colBnWT.CollideWith);
+////				vector2d P1Ct = vector2d.Sub(cuePredictedPosition, w.P1);
+////
+////				vector2d cueSpeedAfter = ShnoodIPhysics.CollisionWithPointReaction(bb1, P1Ct);
+////
+////				//draw the predicted cue position at hit time
+////				Draw2DCircle(gl, cuePredictedPosition.getPointF(), (float)bb1.Radious, bb1.Color);
+////				//Draw2DHollowCircle(cuePredictedPosition.getPointF(), (float)bb1.Radious, Color.WHITE);
+////
+////				//draw the cue speed after predicted hit
+////				Draw2DArrow(gl, bb1.Location, vector2d.Add(bb1.Location, cueSpeedAfter.Normal().Scale(bb1.Radious * 6)), Color.WHITE, 0.2, true, Math.PI / 8.0);
+////			}
+
+
+
+//			//restore the original speed of the cue ball.
+//			bd.get(0).Speed = new vector2d(cueSpeedTemp);
+//		}
 
 	}
 
@@ -436,7 +440,7 @@ public class ShnoodIGL10GameViewRenderer extends GLSurfaceView implements GLSurf
 		FloatBuffer vertexBuffer;
 		float[] vertices;
 
-		//calc vertices of circle
+		//calc vertices of line
 		List<Float> verticesList = new Vector<Float>(); 
 
 		//vertices = new float[(complexity + 1) * 3];
@@ -486,21 +490,21 @@ public class ShnoodIGL10GameViewRenderer extends GLSurfaceView implements GLSurf
 		gl.glDisableClientState(GL10.GL_VERTEX_ARRAY);
 	}
 
-	public static void Draw2DArrow(vector2d p1, vector2d p2, Color color, double tipSize, Boolean ratioToLength, double angle)
+	public static void Draw2DArrow(GL10 gl, vector2d p1, vector2d p2, int color, double tipSize, Boolean ratioToLength, double angle)
 	{
-		//      Draw2DLine(p1.getPointF(), p2.getPointF(), color);//draw main line
-		//      if (ratioToLength)
-		//      {
-		//          vector2d tipTemplate = vector2d.Sub(p2, p1).Scale(tipSize).RotateLeft(Math.PI);
-		//          Draw2DLine(p2.getPointF(), vector2d.Add(p2, vector2d.RotateLeft(tipTemplate, angle)).getPointF(), color);//draw left tip
-		//          Draw2DLine(p2.getPointF(), vector2d.Add(p2, vector2d.RotateRight(tipTemplate, angle)).getPointF(), color);//draw left tip
-		//      }
-		//      else
-		//      {
-		//          vector2d tipTemplate = vector2d.Sub(p2, p1).Normal().Scale(tipSize).RotateLeft(Math.PI);
-		//          Draw2DLine(p2.getPointF(), vector2d.Add(p2, vector2d.RotateLeft(tipTemplate, angle)).getPointF(), color);//draw left tip
-		//          Draw2DLine(p2.getPointF(), vector2d.Add(p2, vector2d.RotateRight(tipTemplate, angle)).getPointF(), color);//draw left tip
-		//      }
+		Draw2DLine(gl, p1.getPointF(), p2.getPointF(), color);//draw main line
+		if (ratioToLength)
+		{
+			vector2d tipTemplate = vector2d.Sub(p2, p1).Scale(tipSize).RotateLeft(Math.PI);
+			Draw2DLine(gl, p2.getPointF(), vector2d.Add(p2, vector2d.RotateLeft(tipTemplate, angle)).getPointF(), color);//draw left tip
+			Draw2DLine(gl, p2.getPointF(), vector2d.Add(p2, vector2d.RotateRight(tipTemplate, angle)).getPointF(), color);//draw left tip
+		}
+		else
+		{
+			vector2d tipTemplate = vector2d.Sub(p2, p1).Normal().Scale(tipSize).RotateLeft(Math.PI);
+			Draw2DLine(gl,p2.getPointF(), vector2d.Add(p2, vector2d.RotateLeft(tipTemplate, angle)).getPointF(), color);//draw left tip
+			Draw2DLine(gl, p2.getPointF(), vector2d.Add(p2, vector2d.RotateRight(tipTemplate, angle)).getPointF(), color);//draw left tip
+		}
 	}
 
 	public static void Draw2DRectangle(PointF p1, PointF p2, Color color)
@@ -523,7 +527,7 @@ public class ShnoodIGL10GameViewRenderer extends GLSurfaceView implements GLSurf
 
 	public static void Draw2DCircle(GL10 gl, PointF loc, float radious, Integer color)
 	{
-		Integer complexity = 10;
+		Integer complexity = 16;
 		FloatBuffer vertexBuffer;
 		float[] vertices;
 		//calc vertices of circle
