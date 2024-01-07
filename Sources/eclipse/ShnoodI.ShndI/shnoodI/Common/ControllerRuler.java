@@ -1,5 +1,6 @@
 package shnoodI.Common;
 
+import android.R.color;
 import android.graphics.Color;
 
 public class ControllerRuler {
@@ -38,12 +39,15 @@ public class ControllerRuler {
 
 	public int getCurrentRulerColor()
 	{
-		//get average color
+		
 		return Color.rgb((int)((float)Color.red(MaxPositionColor) * Position + (float)Color.red(MinPositionColor) * (1f- Position)),
 						 (int)(((float)Color.green(MaxPositionColor) * Position + (float)Color.green(MinPositionColor) * (1f- Position))),
 						 (int)(((float)Color.blue(MaxPositionColor) * Position + (float)Color.blue(MinPositionColor) * (1f- Position)))
 						);
 		
+		//return (int)((MaxPositionColor * Position + MinPositionColor * (1f-Position))/2);
 		
+		//if (IsPressed) return MaxPositionColor;
+		//else return MinPosition;
 	}
 }

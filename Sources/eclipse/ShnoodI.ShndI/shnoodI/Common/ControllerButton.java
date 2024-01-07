@@ -10,9 +10,8 @@ public class ControllerButton {
 	public int PressedColor;
 	public int ReleasedColor;
 	public Boolean IsPressed;
-	public String Text;
 	
-	public ControllerButton(vector2d Location, float Radious, int PressedColor, int ReleasedColor, float Direction, String Text)
+	public ControllerButton(vector2d Location, float Radious, int PressedColor, int ReleasedColor, float Direction)
 	{
 		this.Location = Location;
 		this.Radious = Radious;
@@ -20,7 +19,6 @@ public class ControllerButton {
 		this.ReleasedColor = ReleasedColor;
 		this.Direction = Direction;
 		this.IsPressed = false;
-		this.Text = Text;
 	}
 	
 	public void PressButton()

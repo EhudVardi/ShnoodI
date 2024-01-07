@@ -1,5 +1,6 @@
 package shnoodI.Logic;
 
+import java.util.LinkedList;
 import java.util.Vector;
 
 import shnoodI.Common.Ball;
@@ -39,7 +40,7 @@ public class ShnoodIGame {
 	public Integer maxX, maxY;
 
 	/* rolling friction  value */
-	public double friction = 0.02;
+	public double friction = 0.015;
 
 	/* a game time counter */
 	public long gameTime;
@@ -53,7 +54,7 @@ public class ShnoodIGame {
 	/* the max and initial amount of health the balls are given at game start */
 	public double ballPeakHealth ;
 
-	public Collision returnedCollision;
+	public Collision currentCollision;
 
 	public ShnoodIGame()
 	{
@@ -62,16 +63,12 @@ public class ShnoodIGame {
 
 
 
-	int oldScore;
 	public Collision DoGameLoop()
 	{
 		switch (gameState)
 		{
 		case Stop:
 			//gameState = GameState.Initialize;//temporary
-			break;
-
-		case Menu:
 			break;
 
 		case Initialize:
@@ -84,7 +81,6 @@ public class ShnoodIGame {
 			break;
 
 		case WaitForPlayerInput:
-			oldScore = turnQueue.Current().Score; //save last score
 			break;
 
 		case RunTurn:
@@ -94,13 +90,7 @@ public class ShnoodIGame {
 			}
 			else if (!IsGameDynamic())
 			{
-				if (turnQueue.Current().Score > oldScore) // if new score count is larger than the old then the play potted a ball. must grant him another turn
-				{
-				}
-				else
-				{
-					turnQueue.Next();
-				}
+				turnQueue.Next();
 				gameState = GameState.WaitForPlayerInput;
 			}
 			break;
@@ -114,13 +104,13 @@ public class ShnoodIGame {
 
 
 
-		this.returnedCollision = CheckForCollisionAndGetTTC();
+		this.currentCollision = CheckForCollisionAndGetTTC();
 
 		UpdateBallPhysicsByTTC();
 
 		DoGameLogic();
 
-		return this.returnedCollision;
+		return this.currentCollision;
 	}
 
 	public Boolean IsGameDynamic()
@@ -157,7 +147,7 @@ public class ShnoodIGame {
 	private void DoGameLogic()
 	{
 		//logic -> health loss in case of a collision
-		Collision col = this.returnedCollision;
+		Collision col = this.currentCollision;
 		if (col.closestHitBallIndex != -1)
 		{
 			Ball b1 = bd.get(col.closestHitBallIndex);
@@ -246,36 +236,36 @@ public class ShnoodIGame {
 		for (Integer i = 0; i < bd.size(); i++)
 		{
 			//do move
-			bd.get(i).Location.X += bd.get(i).Speed.X * this.returnedCollision.TTC;
-			bd.get(i).Location.Y += bd.get(i).Speed.Y * this.returnedCollision.TTC;
+			bd.get(i).Location.X += bd.get(i).Speed.X * this.currentCollision.TTC;
+			bd.get(i).Location.Y += bd.get(i).Speed.Y * this.currentCollision.TTC;
 
 			////addetive randomize speed
 			//bd[i].SpeedP.X += (Funcs.rand.NextDouble() - 0.5) * Constants.EPSILON * 100;
 			//bd[i].SpeedP.Y += (Funcs.rand.NextDouble() - 0.5) * Constants.EPSILON * 100;
 		}
 
-		if (this.returnedCollision.closestHitBallIndex != -1)
+		if (this.currentCollision.closestHitBallIndex != -1)
 		{
-			Ball b1 = bd.get(this.returnedCollision.closestHitBallIndex);
-			if (this.returnedCollision.hitWithBallWallWalltip == 0)
+			Ball b1 = bd.get(this.currentCollision.closestHitBallIndex);
+			if (this.currentCollision.hitWithBallWallWalltip == 0)
 			{
-				Ball b2 = bd.get(this.returnedCollision.targetIndex);
+				Ball b2 = bd.get(this.currentCollision.targetIndex);
 				CollisionBallToBallReaction colBtBR = ShnoodIPhysics.CollisionWithBallReaction(b1, b2);
 				b1.SpeedP = colBtBR.Ball1SpeedAfter;
 				b2.SpeedP = colBtBR.Ball2SpeedAfter;
 				b1.Health--;
 				b2.Health--;
 			}
-			else if (this.returnedCollision.hitWithBallWallWalltip == 1)
+			else if (this.currentCollision.hitWithBallWallWalltip == 1)
 			{
-				Wall w = walls.get(this.returnedCollision.targetIndex);
+				Wall w = walls.get(this.currentCollision.targetIndex);
 				vector2d ballSpeedAfter = ShnoodIPhysics.CollisionWithWallReaction(b1, vector2d.Sub(w.P2, w.P1).Normal());
 				b1.SpeedP = ballSpeedAfter;
 				b1.Health--;
 			}
 			else //(hitWithBallWallWalltip == 2)
 			{
-				Wall w = walls.get(this.returnedCollision.targetIndex);
+				Wall w = walls.get(this.currentCollision.targetIndex);
 				vector2d ballSpeedAfter = ShnoodIPhysics.CollisionWithPointReaction(b1, vector2d.Sub(b1.Location, w.P1));
 				b1.SpeedP = ballSpeedAfter;
 				b1.Health--;
@@ -288,7 +278,7 @@ public class ShnoodIGame {
 			//add friction
 			bd.get(i).SpeedP.Scale(1.0 - friction);
 			//friction threshold ends movement.
-			double speedLowThreshold = 100000000 * Constants.NANO_EPSILON;
+			double speedLowThreshold = 500000000 * Constants.EPSILON;
 			if (bd.get(i).SpeedP.Length() < speedLowThreshold)
 			{
 				bd.get(i).Speed = new vector2d();
@@ -300,42 +290,16 @@ public class ShnoodIGame {
 		}
 	}
 
-	
-	
-	
-	public Boolean IsPhysicsStateDirty = true;
-	public Collision nextCollision;
 	private Collision CheckForCollisionAndGetTTC()
 	{
-		if (IsPhysicsStateDirty)
-		{
-			this.nextCollision = ShnoodIPhysics.timeToCollision(bd, walls);
-			
-		}
-		
+		this.currentCollision = ShnoodIPhysics.timeToCollision(bd, walls);
 		//double ttc = ShnoodIPhysics.timeToCollision(bd, walls, this.currentCollision.closestHitBallIndex, this.currentCollision.hitWithBallWallWalltip, this.currentCollision.targetIndex);
-		if (this.nextCollision.TTC > 1.0)
+		if (this.currentCollision.TTC > 1.0)
 		{
-			this.nextCollision.TTC -= 1.0;
-			
-			this.returnedCollision.closestHitBallIndex = -1;
-			this.returnedCollision.hitWithBallWallWalltip = -1;
-			this.returnedCollision.targetIndex = -1;
-			this.returnedCollision.TTC = 1.0;
+			this.currentCollision.closestHitBallIndex = -1;
+			this.currentCollision.TTC = 1.0;
 		}
-		else
-		{
-			this.returnedCollision.TTC = this.nextCollision.TTC;
-			
-			this.returnedCollision.closestHitBallIndex = this.nextCollision.closestHitBallIndex;
-			this.returnedCollision.hitWithBallWallWalltip = this.nextCollision.hitWithBallWallWalltip;
-			this.returnedCollision.targetIndex = this.nextCollision.targetIndex;
-			this.returnedCollision.TTC = this.nextCollision.TTC;
-		
-			IsPhysicsStateDirty = true;
-		}
-		
-		return this.returnedCollision;
+		return this.currentCollision;
 	}
 
 
