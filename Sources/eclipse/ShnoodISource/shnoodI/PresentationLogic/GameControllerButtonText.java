@@ -2,12 +2,13 @@ package shnoodI.PresentationLogic;
 
 import javax.microedition.khronos.opengles.GL10;
 
+import shnoodI.Common.ITouchInput;
 import shnoodI.Common.vector2d;
 import shnoodI.GLES.ShnoodIHandlerGLES;
 import shnoodI.GLES.Texture;
 
 
-public class GameControllerButtonText extends GameControllerButton{
+public class GameControllerButtonText extends GameControllerButton implements ITouchInput{
 
 	public String Text;
 	
@@ -29,4 +30,6 @@ public class GameControllerButtonText extends GameControllerButton{
 	{ 
 		GLESHandler.drawGLESText(gl, this.Text, this.Radious, (int)this.Location.X, (int)this.Location.Y, this.getCurrentButtonColor());
 	}
+	
+	
 }

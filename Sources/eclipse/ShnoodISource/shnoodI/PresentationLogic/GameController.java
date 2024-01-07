@@ -2,12 +2,15 @@ package shnoodI.PresentationLogic;
 
 import javax.microedition.khronos.opengles.GL10;
 
+import android.view.MotionEvent;
+
 import shnoodI.Common.IDrawMyself;
+import shnoodI.Common.ITouchInput;
 import shnoodI.Common.vector2d;
 import shnoodI.GLES.ShnoodIHandlerGLES;
 import shnoodI.GLES.Texture;
 
-public class GameController implements IDrawMyself{
+public class GameController implements IDrawMyself, ITouchInput{
 	
 	//public ShnoodIHandlerGLES GLESHandler;
 	
@@ -66,6 +69,16 @@ public class GameController implements IDrawMyself{
 
 	}
 	
+
+	public void touchInput(MotionEvent e, vector2d alignedTouchPosition) {
+		
+	}
+	
+	
+	
+	
+	//static geometric methods
+	
 	public static vector2d inCircleRange(vector2d Ct, vector2d circleCenter, double circleRadious) {
 		vector2d ans = vector2d.Sub(Ct, circleCenter);
 		return ans.Length() < circleRadious ? ans : null;
@@ -97,6 +110,8 @@ public class GameController implements IDrawMyself{
 	public static Boolean inRectabgleRange(vector2d Ct, vector2d tableButtomLeft, vector2d tableTopRight) {
 		return vector2d.vectorInRectangle(Ct, tableButtomLeft, tableTopRight);
 	}
+
+	//
 
 
 	

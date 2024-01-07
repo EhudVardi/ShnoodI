@@ -87,7 +87,7 @@ public class ShnoodiAnimator implements IPlaySound{
 			gameRenderer.drawGLMain(gl, GLESHandler, this.game, mOptions, gameControllers);
 			LastRenderTimeStamp = System.nanoTime();
 
-			gameControllersInputRespond();
+			gameControllersInputRespond(game);
 		}
 		
 	}
@@ -110,6 +110,7 @@ public class ShnoodiAnimator implements IPlaySound{
 
 	Vector<GameController> gameControllers;
 	
+	vector2d lastTouchRealPoint;
 	
 	public void initGameControllers(int width, int height) {
 
@@ -143,16 +144,7 @@ public class ShnoodiAnimator implements IPlaySound{
 		float rulerFireStrengthLength = 344;
 		rulerFireStrength = new GameControllerRuler(GLESHandler.texIDBallPlane, rulerFireStrengthLocation, (float)Math.PI / 2.0f, Color.YELLOW, Color.DKGRAY, 0, rulerFireStrengthLength, rulerFireStrengthWidth);
 		
-//		buttonRotateSlowLeft.draw(gl, GLESHandler.texIDButtonArrowPlane, GLESHandler);
-//		buttonRotateMediumLeft.draw(gl, GLESHandler.texIDButtonArrowPlane, GLESHandler);
-//		buttonRotateStrongLeft.draw(gl, GLESHandler.texIDButtonArrowPlane, GLESHandler);
-//		buttonRotateStrongRight.draw(gl, GLESHandler.texIDButtonArrowPlane, GLESHandler);
-//		buttonRotateMediumRight.draw(gl, GLESHandler.texIDButtonArrowPlane, GLESHandler);
-//		buttonRotateSlowRight.draw(gl, GLESHandler.texIDButtonArrowPlane, GLESHandler);
-//
-//		buttonShowMainMenu.draw(gl, GLESHandler.texIDBallPlane, GLESHandler);
-//		rulerFireStrength.draw(gl, GLESHandler.texIDBallPlane, GLESHandler);
-//		//buttonTableRectanlge.draw(gl, GLESHandler.texIDBallPlane);
+		
 		
 		gameControllers = new Vector<GameController>();
 		gameControllers.add(buttonRotateSlowLeft);
@@ -166,16 +158,22 @@ public class ShnoodiAnimator implements IPlaySound{
 		gameControllers.add(rulerFireStrength);
 
 	}
+	
+	
+	
 	public void gameTouchInput(MotionEvent e) {
-		releaseAllUIControls();
-		vector2d Ct = new vector2d(e.getX(), this.gameRenderer.SurfaceSize.Y - e.getY());
+		
+		lastTouchRealPoint = new vector2d(e.getX(), this.gameRenderer.SurfaceSize.Y - e.getY());
+		touchInput(e);
+	}
 
-		vector2d ditTobuttonShowMenu = buttonShowMainMenu.isPointIncontrollerRange(Ct);
-
-		if (ditTobuttonShowMenu != null)
-		{
-			buttonShowMainMenu.PressButton();
-		}
+	
+	private void touchInput(MotionEvent e) {
+		
+		//releaseAllUIControls();
+		
+		
+		buttonShowMainMenu.touchInput(e, lastTouchRealPoint);
 
 
 		if (game.gameState == GameState.WaitForPlayerInput)
@@ -186,72 +184,24 @@ public class ShnoodiAnimator implements IPlaySound{
 				game.release.X = 80.0f;
 				game.release.Y = 0.0f;
 			}
-
-			vector2d ditTobuttonRotateSlowLeft = buttonRotateSlowLeft.isPointIncontrollerRange(Ct);
-			vector2d ditTobuttonRotateMediumLeft = buttonRotateMediumLeft.isPointIncontrollerRange(Ct);
-			vector2d ditTobuttonRotateStrongLeft = buttonRotateStrongLeft.isPointIncontrollerRange(Ct);
-			vector2d ditTobuttonRotateStrongRight = buttonRotateStrongRight.isPointIncontrollerRange(Ct);
-			vector2d ditTobuttonRotateMediumRight = buttonRotateMediumRight.isPointIncontrollerRange(Ct);
-			vector2d ditTobuttonRotateSlowRight = buttonRotateSlowRight.isPointIncontrollerRange(Ct);
-
-			vector2d inRulerRange = rulerFireStrength.isPointIncontrollerRange(Ct);
-			vector2d inGameTableRange = buttonTableRectanlge.isPointIncontrollerRange(Ct, new vector2d(game.bd.get(0).Location));
-
-
-
-			if (e.getAction() == MotionEvent.ACTION_DOWN || e.getAction() == MotionEvent.ACTION_MOVE)
-			{
-				if (ditTobuttonRotateSlowLeft != null)
-				{
-					buttonRotateSlowLeft.PressButton();
-				}
-				else if (ditTobuttonRotateMediumLeft != null)
-				{
-					buttonRotateMediumLeft.PressButton();
-				}
-				else if (ditTobuttonRotateStrongLeft != null)
-				{
-					buttonRotateStrongLeft.PressButton();
-				}
-				else if (ditTobuttonRotateStrongRight != null)
-				{
-					buttonRotateStrongRight.PressButton();
-				}
-				else if (ditTobuttonRotateMediumRight != null)
-				{
-					buttonRotateMediumRight.PressButton();
-				}
-				else if (ditTobuttonRotateSlowRight != null)
-				{
-					buttonRotateSlowRight.PressButton();
-				}
-
-
-				else if (inRulerRange != null)
-				{
-					rulerFireStrength.Position = (float) (inRulerRange.X / rulerFireStrength.Length);
-				}
-				else if (inGameTableRange != null)
-				{
-					buttonTableRectanlge.PressButton();
-				}
-				else if (inRulerRange == null)
-				{
-					rulerFireStrength.ReleaseButton();
-				}
-			}
-			else if (e.getAction() == MotionEvent.ACTION_UP)
-			{
-				if (inRulerRange != null)
-				{
-					rulerFireStrength.PressButton();
-				}
-			}
-
+			
+			buttonRotateSlowLeft.touchInput(e, lastTouchRealPoint);
+			buttonRotateMediumLeft.touchInput(e, lastTouchRealPoint);
+			buttonRotateStrongLeft.touchInput(e, lastTouchRealPoint);
+			buttonRotateStrongRight.touchInput(e, lastTouchRealPoint);
+			buttonRotateMediumRight.touchInput(e, lastTouchRealPoint);
+			buttonRotateSlowRight.touchInput(e, lastTouchRealPoint);
+			
+			rulerFireStrength.touchInput(e, lastTouchRealPoint);
+			buttonTableRectanlge.touchInput(e, lastTouchRealPoint);
 		}
 	}
 
-	public void gameControllersInputRespond() {
+	
+	
+	public void gameControllersInputRespond(ShnoodIGame game) {
+		
+		
 		//respond to ui button presses, given in the activity touch  listener
 		if (buttonRotateSlowLeft.IsPressed) game.rotatePickReleaseLeft(Constants.rotateAngleSlow);
 		if (buttonRotateMediumLeft.IsPressed) game.rotatePickReleaseLeft(Constants.rotateAngleMedium);
@@ -259,7 +209,6 @@ public class ShnoodiAnimator implements IPlaySound{
 		if (buttonRotateStrongRight.IsPressed)  game.rotatePickReleaseRight(Constants.rotateAngleFast);
 		if (buttonRotateMediumRight.IsPressed) game.rotatePickReleaseRight(Constants.rotateAngleMedium);
 		if (buttonRotateSlowRight.IsPressed) game.rotatePickReleaseRight(Constants.rotateAngleSlow);
-
 
 		if (rulerFireStrength.IsPressed)
 		{
@@ -282,7 +231,7 @@ public class ShnoodiAnimator implements IPlaySound{
 		if (buttonTableRectanlge.IsPressed) 
 		{
 			game.pick = new vector2d();
-			game.release = new vector2d(buttonTableRectanlge.LastCueLocToCtLoc).Normal().Scale(shnoodI.Common.Constants.cueSpeedHintLength);
+			game.release = vector2d.Sub(lastTouchRealPoint, game.bd.get(0).Location).Normal().Scale(shnoodI.Common.Constants.cueSpeedHintLength);
 		}
 
 	}

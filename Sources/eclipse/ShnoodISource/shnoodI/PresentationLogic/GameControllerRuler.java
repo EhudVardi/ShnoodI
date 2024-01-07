@@ -3,12 +3,14 @@ package shnoodI.PresentationLogic;
 import javax.microedition.khronos.opengles.GL10;
 
 import shnoodI.Common.IDrawMyself;
+import shnoodI.Common.ITouchInput;
 import shnoodI.Common.vector2d;
 import shnoodI.GLES.ShnoodIHandlerGLES;
 import shnoodI.GLES.Texture;
 import android.graphics.Color;
+import android.view.MotionEvent;
 
-public class GameControllerRuler extends GameController implements IDrawMyself{
+public class GameControllerRuler extends GameController implements IDrawMyself, ITouchInput{
 
 	public float Length;
 	public float Width;
@@ -69,4 +71,21 @@ public class GameControllerRuler extends GameController implements IDrawMyself{
 		
 	}
 	
+	
+	public void touchInput(MotionEvent e, vector2d alignedTouchPosition) {
+		
+		vector2d asd = this.isPointIncontrollerRange(alignedTouchPosition);
+		if (asd != null)
+		{
+			if (e.getAction() == MotionEvent.ACTION_DOWN || e.getAction() == MotionEvent.ACTION_MOVE)
+			{
+				this.ReleaseButton();
+				this.Position = (float) (asd.X / this.Length);
+			}
+			else if (e.getAction() == MotionEvent.ACTION_UP)
+			{
+				this.PressButton();
+			}
+		}
+	}
 }
