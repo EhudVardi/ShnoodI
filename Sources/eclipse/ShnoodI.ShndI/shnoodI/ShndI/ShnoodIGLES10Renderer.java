@@ -350,10 +350,12 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		texIDButtonArrowPlane = TextureLoader.loadTexture(gl, mContext, R.drawable.button_arrow);
 
 
-		//init game here because we need the surfaceView to be initialized, so width and height will be noted
+		//init game object and game ui here because we need the surfaceView to be initialized, so width and height will be noted
+		
+		//init game object
 		if (this.game == null)
 		{
-			//init game 
+			
 			InitGameObject(
 				(int)((float)mSurfaceView.getWidth() * (1 - twtswr)),
 				(int)((float)mSurfaceView.getHeight() * (1 -  thtshr)),
@@ -400,17 +402,17 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		Collision currCol = game.currentCollision;
 
 		//playPoolHitSound
-		if (mOptions.PlaySounds)
+		if (mOptions.SoundsVolume > 0)
 		{
 			if (currCol.closestHitBallIndex != -1)
 			{
 				if (currCol.hitWithBallWallWalltip == 0)
 				{
-					SoundHandler.playSound(SoundHandler.SOUND_1_ID, 1.0f);
+					SoundHandler.playSound(SoundHandler.SOUND_1_ID, 1.0f, (float)mOptions.SoundsVolume / 100f);
 				}
 				else
 				{
-					SoundHandler.playSound(SoundHandler.SOUND_2_ID, 1.0f);
+					SoundHandler.playSound(SoundHandler.SOUND_2_ID, 1.0f, (float)mOptions.SoundsVolume / 100f);
 				}
 			}
 		}

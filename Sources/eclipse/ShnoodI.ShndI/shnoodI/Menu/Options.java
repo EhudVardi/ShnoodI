@@ -20,21 +20,21 @@ public class Options extends Activity {
 	public SeekBar mSeekBar_BallSize;
 	public EditText mEditText_P1Name;
 	public EditText mEditText_P2Name;
-	public CheckBox mCheckBox_PlaySounds;
+	public SeekBar mSeekBar_SoundVolume;
 	
 	ShnoodiOptions mOptions;
 	
 	@Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.options2);      
+        setContentView(R.layout.options);      
             
         
         this.mSeekBar_RackSize = (SeekBar)findViewById(R.id.seekBar_RackSize); this.mSeekBar_RackSize.setMax(8);
         this.mSeekBar_BallSize = (SeekBar)findViewById(R.id.SeekBar_BallSize); this.mSeekBar_BallSize.setMax(20);
         this.mEditText_P1Name = (EditText)findViewById(R.id.EditText_P1Name); this.mEditText_P1Name.setMaxLines(1);
         this.mEditText_P2Name = (EditText)findViewById(R.id.EditText_P2Name); this.mEditText_P2Name.setMaxLines(1);
-        this.mCheckBox_PlaySounds = (CheckBox)findViewById(R.id.checkBox_PlaySounds); 
+        this.mSeekBar_SoundVolume = (SeekBar)findViewById(R.id.seekBar_SoundsVolume); this.mSeekBar_SoundVolume.setMax(100);
         
         mOptions = new ShnoodiOptions();
         mOptions.ReadOptions(this);
@@ -43,8 +43,7 @@ public class Options extends Activity {
         this.mSeekBar_BallSize.setProgress(mOptions.ballSize);
         this.mEditText_P1Name.setText(mOptions.P1Name);
         this.mEditText_P2Name.setText(mOptions.P2Name);
-        this.mCheckBox_PlaySounds.setChecked(mOptions.PlaySounds);
-        
+        this.mSeekBar_SoundVolume.setProgress(mOptions.SoundsVolume);
     }
     
     
@@ -62,7 +61,7 @@ public class Options extends Activity {
     	mOptions.ballSize = this.mSeekBar_BallSize.getProgress();
     	mOptions.P1Name = this.mEditText_P1Name.getText().toString();
     	mOptions.P2Name = this.mEditText_P2Name.getText().toString();
-    	mOptions.PlaySounds = this.mCheckBox_PlaySounds.isChecked();
+    	mOptions.SoundsVolume = this.mSeekBar_SoundVolume.getProgress();
     	
     	mOptions.WriteOptions(this);
     	

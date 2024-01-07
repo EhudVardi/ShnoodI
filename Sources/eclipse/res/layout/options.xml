@@ -1,79 +1,82 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/widget32"
-    android:layout_width="fill_parent"
-    android:layout_height="fill_parent" >
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical" >
 
     <TextView
         android:id="@+id/TextView_OptionsTitle"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Options"
-        android:textSize="20px">
-    </TextView>
+        android:textSize="30px"/>
 
     <TextView
         android:id="@+id/TextView_RackSize"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="33dp"
         android:text="Rack Size"
-        android:textSize="16px" android:layout_above="@id/TextView_OptionsTitle"/>
-
+        android:textSize="16px" android:layout_marginTop="30px"/>
+
     <SeekBar
         android:id="@+id/seekBar_RackSize"
-        android:layout_width="match_parent"
+        android:layout_width="214dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="32dp" />
+        android:max="7" />
 
     <TextView
         android:id="@+id/TextView_BallSize"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="18dp"
         android:text="Ball Size"
-        android:textSize="16px" />
-
+        android:textSize="16px" android:layout_marginTop="10px"/>
+
     <SeekBar
         android:id="@+id/SeekBar_BallSize"
-        android:layout_width="match_parent"
+        android:layout_width="214dp"
         android:layout_height="wrap_content"
-        android:layout_alignParentLeft="true"
-        android:layout_marginTop="68dp" />
-
+        android:max="18" />
+
     <TextView
         android:id="@+id/TextView_P1Name"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_alignParentLeft="true"
-        android:layout_marginTop="133dp"
         android:text="Player 1 Name"
-        android:textSize="16px" />
+        android:textSize="16px" android:layout_marginTop="20px"/>
 
     <EditText
         android:id="@+id/EditText_P1Name"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:ems="10" />
-
-    <TextView
-        android:id="@+id/TextView_P2Name"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_alignParentLeft="true"
-        android:layout_marginTop="52dp"
-        android:text="Player 2 Name"
-        android:textSize="16px" />
-
-    <EditText
-        android:id="@+id/EditText_P2Name"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_alignParentLeft="true"
-        android:layout_below="@+id/TextView02"
         android:ems="10" >
 
         <requestFocus />
     </EditText>
 
-</RelativeLayout>
+    <TextView
+        android:id="@+id/TextView_P2Name"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Player 2 Name"
+        android:textSize="16px" android:layout_marginTop="10px"/>
+
+    <EditText
+        android:id="@+id/EditText_P2Name"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:ems="10" />
+
+    <TextView
+        android:id="@+id/TextView_PlaySounds"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10px"
+        android:text="Play Sounds"
+        android:textSize="16px" />
+
+    <SeekBar
+        android:id="@+id/seekBar_SoundsVolume"
+        android:layout_width="218dp"
+        android:layout_height="wrap_content" />
+
+</LinearLayout>
