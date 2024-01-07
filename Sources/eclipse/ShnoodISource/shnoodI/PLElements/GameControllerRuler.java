@@ -13,19 +13,32 @@ public class GameControllerRuler extends GameController {
 	public float Length;
 	public float Width;
 	public float Position; //0.0-1.0
+	public int maxIndex; //describes a series of N numbers for 0 to maxIndex
 	
 	
 	public GameControllerRuler(GameController parentController, Texture Texture, vector2d Location, float Direction, Boolean isInteractive, int PressedColor, int ReleasedColor, long pressMinimunTime, 
-			float Length, float Width)
+			float Length, float Width, int maxIndex)
 	{
 		super(parentController, Texture, Location, Direction, isInteractive, PressedColor, ReleasedColor, pressMinimunTime);
 		
 		this.Length = Length;
 		this.Width = Width;
+		this.maxIndex = maxIndex;
 		resetRuler();
 		
 	}
 
+	public int getIndex()
+	{
+		return (int)(Position * (float)maxIndex);
+	}
+	
+	public void setIndex(int newIndex)
+	{
+		//must be below maxIndex
+		Position = (float)newIndex / (float)maxIndex;
+	}
+	
 	public void resetRuler() {
 		this.Position = (float)shnoodI.Common.Constants.NANO_EPSILON;
 	}
@@ -77,7 +90,7 @@ public class GameControllerRuler extends GameController {
 
 		vector2d center = findCenterOfRuler();
 		
-		GLESHandler.drawGLESQuad(gl, (float)center.X, (float)center.Y, this.Direction, this.ReleasedColor, this.Length, this.Width, this.Texture);
+		GLESHandler.drawGLESQuad(gl, (float)center.X, (float)center.Y, this.Length, this.Width, this.Direction, this.ReleasedColor, this.Texture);
 		GLESHandler.drawGLESArrowUsingLine(gl, rv1, rv2, 4f, this.getCurrentRulerColor(), this.Width, false, 0.5f);
 		
 	}

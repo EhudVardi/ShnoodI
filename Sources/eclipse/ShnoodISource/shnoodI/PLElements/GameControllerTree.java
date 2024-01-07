@@ -19,7 +19,7 @@ import android.view.MotionEvent;
 
 public class GameControllerTree extends GameControllerButton implements IEventListenerSetAsActiveElement, IDrawMyself{
 
-	private UIElementNode current;
+	private UILayer current;
 
 	private GameControllerButton backButton;
 	
@@ -27,13 +27,13 @@ public class GameControllerTree extends GameControllerButton implements IEventLi
 		super(parentController, Texture, Location, Direction, isInteractive, PressedColor, ReleasedColor, pressMinimunTime, Radious);
 
 		current = this;
-		this.children = new Vector<UIElementNode>();
+		this.children = new Vector<UILayer>();
 		this.backButton = new GameControllerButton(this, Texture, Location, Direction, isInteractive, PressedColor, ReleasedColor, pressMinimunTime, Radious);
 		backButton.addEventListenerReleaseButton(new IEventListener_backButton(this));
 	}
 
 	
-	public void SetElementAsActiveElement(UIElementNode element)
+	public void SetElementAsActiveElement(UILayer element)
 	{
 		current = element;
 	}
@@ -43,7 +43,12 @@ public class GameControllerTree extends GameControllerButton implements IEventLi
 		return current;
 	}
 
-
+	public void AddChildElement(UILayer childElement)
+	{
+		super.AddChildElement(childElement);
+		childElement.addEventListener_SetAsActiveElement(this);
+	}
+	
 	public void GoBack()
 	{
 		if (current.parent != null)

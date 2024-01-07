@@ -41,7 +41,7 @@ public class GameControllerButtonText extends GameControllerButton{
 
 	public void draw(GL10 gl, ShnoodIHandlerGLES GLESHandler) 
 	{ 
-		GLESHandler.drawGLESText(gl, this.Text, 1.0f, (int)(this.Location.X - GLESHandler.getFontTextWidth(Text) / 2f), (int)(this.Location.Y - GLESHandler.getFontTextHeight() / 2f),  this.getCurrentButtonColor());
+		GLESHandler.drawGLESText(gl, (int)(this.Location.X - GLESHandler.getFontTextWidth(Text) / 2f), (int)(this.Location.Y - GLESHandler.getFontTextHeight() / 2f), this.Text, 1.0f,  this.getCurrentButtonColor());
 	}
 	
 

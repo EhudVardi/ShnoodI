@@ -20,9 +20,9 @@ public class ShnoodIHandlerGLES {
 	
 	
 	//textures
-	public Texture texIDBallPlane;
+	public Texture texIDCirclePlane;
 	public Texture texIDHollowThickerBallPlane;
-	public Texture texIDHollowEvenThickerBallPlane;
+	//public Texture texIDHollowEvenThickerBallPlane;
 	public Texture texIDQuadPlane;
 	public Texture texIDButtonArrowPlane;
 	public Texture texIDILoveYouShani;
@@ -54,9 +54,9 @@ public class ShnoodIHandlerGLES {
 	}
 	public void initTextures(GL10 gl, Context context) {
 		// Loading textures
-		texIDBallPlane = TextureLoader.loadTexture(gl, context, R.drawable.ball_white_highres_x10);
-		texIDHollowThickerBallPlane = TextureLoader.loadTexture(gl, context, R.drawable.ball_hollow_white_highres_x10_thicker_ring);
-		texIDHollowEvenThickerBallPlane = TextureLoader.loadTexture(gl, context, R.drawable.ball_hollow_white_highres_x10_even_thicker_ring);
+		texIDCirclePlane = TextureLoader.loadTexture(gl, context, R.drawable.texture_circle_white_300x300);
+		texIDHollowThickerBallPlane = TextureLoader.loadTexture(gl, context, R.drawable.texture_thick_hollow_circle_white_300x300);
+		//texIDHollowEvenThickerBallPlane = TextureLoader.loadTexture(gl, context, R.drawable.ball_hollow_white_highres_x10_even_thicker_ring);
 		texIDQuadPlane = TextureLoader.loadTexture(gl, context, R.drawable.background_white);
 		texIDButtonArrowPlane = TextureLoader.loadTexture(gl, context, R.drawable.button_arrow);
 		texIDILoveYouShani = TextureLoader.loadTexture(gl, context, R.drawable.i_love_u_shani_flip_h);
@@ -163,7 +163,7 @@ public class ShnoodIHandlerGLES {
 
 	
 	
-	public void drawGLESText(GL10 gl, String text, float scale, int x, int y, int color) {
+	public void drawGLESText(GL10 gl, int x, int y, String text, float scale, int color) {
 
 		font.SetScale(scale);
 		font.SetCursor(x,y);
@@ -174,7 +174,7 @@ public class ShnoodIHandlerGLES {
 		font.SetScale(1.0f);
 	}
 	
-	public void drawGLESQuad(GL10 gl, float x, float y, float angle, int color, float width, float height, Texture texture) {
+	public void drawGLESQuad(GL10 gl, float x, float y, float width, float height, float angle, int color, Texture texture) {
 
 		gl.glLoadIdentity();
 		gl.glBindTexture(GL10.GL_TEXTURE_2D, texture.texID);
@@ -202,12 +202,12 @@ public class ShnoodIHandlerGLES {
 		float angle = (float)Math.atan2(p1.Y - p2.Y, p1.X - p2.X); //note: Math.atan2() produces angle in degrees!  i expected it to be in radians;
 		float lineLength = (float)Math.sqrt(Math.pow(p1.X - p2.X, 2) + Math.pow(p1.Y - p2.Y, 2));
 		
-		drawGLESQuad(gl, x, y, angle, color, lineLength, width, texIDQuadPlane);
+		drawGLESQuad(gl, x, y, lineLength, width, angle, color, texIDQuadPlane);
 	}
 
 	public void drawGLESCircle_UsingQuadTex(GL10 gl, vector2d loc, float r, int color, Texture texture) {
 		
-		drawGLESQuad(gl, (float)loc.X, (float)loc.Y, 0f, color, r * 2f, r * 2f, texture);
+		drawGLESQuad(gl, (float)loc.X, (float)loc.Y, r * 2f, r * 2f, 0f, color, texture);
 	}
 
 	

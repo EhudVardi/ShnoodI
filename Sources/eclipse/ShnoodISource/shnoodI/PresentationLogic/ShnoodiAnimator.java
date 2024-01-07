@@ -5,13 +5,14 @@ import java.util.Vector;
 
 import javax.microedition.khronos.opengles.GL10;
 
-import shnoodI.Common.ShnoodiOptions;
+import shnoodI.Common.ShnoodIOptions;
 import shnoodI.Common.vector2d;
 import shnoodI.Interfaces.EventClassPlaySound;
 import shnoodI.Interfaces.IEventListenerPlaySound;
 import shnoodI.Logic.ShnoodIFactory;
 import shnoodI.Logic.ShnoodIGame;
 import shnoodI.PLElements.UIElementNode;
+import shnoodI.PLElements.UILayer;
 import shnoodI.Presentation.R;
 import shnoodI.Sound.ShnoodIHandlerSoundPool;
 import android.content.Context;
@@ -31,13 +32,13 @@ public class ShnoodiAnimator implements IEventListenerPlaySound{
 
 	public ShnoodiGameControllerListener gameControllerInputListener;
 
-	public ShnoodiOptions mOptions;
+	public ShnoodIOptions mOptions;
 
 	long LastRenderTimeStamp = 0;
 	protected double fps = 60;
 
 
-	public void gameSurfaceCreated(GL10 gl, Context context,  AudioManager audioManager, ShnoodiOptions options, int width, int height) {
+	public void gameSurfaceCreated(GL10 gl, Context context,  AudioManager audioManager, ShnoodIOptions options, int width, int height) {
 
 		mOptions = options;
 
@@ -45,26 +46,29 @@ public class ShnoodiAnimator implements IEventListenerPlaySound{
 		SoundHandler = new ShnoodIHandlerSoundPool(context, audioManager, new int[] { R.raw.pool_ball_hit_light , R.raw.pool_ball_hit_hard , R.raw.sound_poolshot_hifi});
 
 		
-		if (game == null) this.game = ShnoodIFactory.createGameObject(options.rackSize, options.ballSize, 99, shnoodI.Common.Constants.friction, options.P1Name, options.P2Name, this);
-
+		if (game == null) {
+			//this.game = .createGameObject(options.rackSize, options.ballSize, 99, shnoodI.Common.Constants.friction, options.P1Name, options.P2Name, this, options.SelectedGameMode);
+			this.game = ShnoodIFactory.initializeGameLogicObject(99, shnoodI.Common.Constants.friction, this);
+			this.game = ShnoodIFactory.initializeGameObjects(options.rackSize, options.ballSize, 99, options.P1Name, options.P2Name, game, options.SelectedGameMode);
+		}
 		
 		gameRenderer = new ShnoodiRenderer(gl, context, width, height, game);
 		
-		gameControllerInputListener = new ShnoodiGameControllerListener(gameRenderer.GLESHandler, game);
+		gameControllerInputListener = new ShnoodiGameControllerListener(gameRenderer.GLESHandler, game, options);
 		
 		
 		
-		Vector<UIElementNode> gameDrawableControls = new Vector<UIElementNode>();
-		for (UIElementNode iDrawMyself : gameControllerInputListener.gameControllers) {
-			gameDrawableControls.add(iDrawMyself);
+		Vector<UILayer> gameDrawableControls = new Vector<UILayer>();
+		for (UILayer layer : gameControllerInputListener.gameControllers) {
+			gameDrawableControls.add(layer);
 		}
 		
-		Vector<UIElementNode> menuDrawableControls = new Vector<UIElementNode>();
-		for (UIElementNode iDrawMyself : gameControllerInputListener.menuControllers) {
-			menuDrawableControls.add(iDrawMyself);
+		Vector<UILayer> menuDrawableControls = new Vector<UILayer>();
+		for (UILayer layer : gameControllerInputListener.menuControllers) {
+			menuDrawableControls.add(layer);
 		}
 		
-		Vector<UIElementNode> mainButton = new Vector<UIElementNode>();
+		Vector<UILayer> mainButton = new Vector<UILayer>();
 		mainButton.add(gameControllerInputListener.buttonMainMenuButton);
 		
 		gameRenderer.addControllersToLayers(gameDrawableControls, menuDrawableControls, mainButton);

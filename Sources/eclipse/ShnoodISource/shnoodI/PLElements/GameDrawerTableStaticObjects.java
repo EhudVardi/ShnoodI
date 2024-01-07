@@ -8,7 +8,7 @@ import shnoodI.Logic.ShnoodIGame;
 
 public class GameDrawerTableStaticObjects extends GameDrawer{
 
-	public GameDrawerTableStaticObjects(UIElementNode parentController, vector2d Location, float Direction, ShnoodIGame game, vector2d surfaceSize)
+	public GameDrawerTableStaticObjects(UILayer parentController, vector2d Location, float Direction, ShnoodIGame game, vector2d surfaceSize)
 	{
 		super(parentController, Location, Direction, game, surfaceSize);
 	}

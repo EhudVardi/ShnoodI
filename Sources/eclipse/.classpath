@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <classpath>
-	<classpathentry excluding="GLESCodeSkeleton/|convertedCode/|back/|shnoodI/EventSkeleton/|EventSkeleton/" kind="src" path="ShnoodISource"/>
+	<classpathentry excluding="GLESCodeSkeleton/|convertedCode/|back/|shnoodI/EventSkeleton/|EventSkeleton/|shnoodI/PresentationLogic/ShnoodiAnimator_SinglePlayerMod.java" kind="src" path="ShnoodISource"/>
 	<classpathentry exported="true" kind="con" path="com.android.ide.eclipse.adt.ANDROID_FRAMEWORK"/>
 	<classpathentry exported="true" kind="con" path="com.android.ide.eclipse.adt.LIBRARIES"/>
 	<classpathentry kind="src" path="gen"/>

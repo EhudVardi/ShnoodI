@@ -8,7 +8,7 @@ import shnoodI.Logic.ShnoodIGame;
 
 public class GameDrawerMenu extends GameDrawer{
 
-	public GameDrawerMenu(UIElementNode parentController, vector2d Location, float Direction, ShnoodIGame game, vector2d surfaceSize)
+	public GameDrawerMenu(UILayer parentController, vector2d Location, float Direction, ShnoodIGame game, vector2d surfaceSize)
 	{
 		super(parentController, Location, Direction, game, surfaceSize);
 	}

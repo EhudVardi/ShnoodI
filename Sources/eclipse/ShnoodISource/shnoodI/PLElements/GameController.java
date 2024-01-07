@@ -12,7 +12,7 @@ import shnoodI.Interfaces.IEventListenerReleaseButton;
 import shnoodI.Interfaces.ITouchInput;
 import android.view.MotionEvent;
 
-public class GameController extends UIElementNode implements ITouchInput{
+public class GameController extends UILayer implements ITouchInput{
 	
 	public Boolean isInteractive;
 	public Boolean IsPressed;

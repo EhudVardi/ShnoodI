@@ -1,7 +1,7 @@
 package shnoodI.Presentation;
 
 import shnoodI.Common.GameMode;
-import shnoodI.Common.ShnoodiOptions;
+import shnoodI.Common.ShnoodIOptions;
 import android.os.Bundle;
 import android.widget.CheckBox;
 import android.widget.EditText;
@@ -29,7 +29,7 @@ public class ShnoodIOptionsActivity extends ShnoodIActivity {
 	public RadioButton mRadioButton_GameMode_Single;
 	public RadioButton mRadioButton_GameMode_Multi;
 	
-	ShnoodiOptions mOptions;
+	ShnoodIOptions mOptions;
 	
 	@Override
     public void onCreate(Bundle savedInstanceState) {
@@ -62,8 +62,8 @@ public class ShnoodIOptionsActivity extends ShnoodIActivity {
         this.mSeekBar_SoundVolume.setOnSeekBarChangeListener(new OnSeekBarChangeListener2(this.mTextView_SoundVolumeValue));
 		
         
-        mOptions = new ShnoodiOptions();
-        mOptions.ReadOptions(this);
+        mOptions = new ShnoodIOptions(this);
+        mOptions.ReadOptions();
         
         this.mSeekBar_RackSize.setProgress(mOptions.rackSize);
         this.mSeekBar_BallSize.setProgress(mOptions.ballSize);
@@ -103,7 +103,7 @@ public class ShnoodIOptionsActivity extends ShnoodIActivity {
     	if (this.mRadioButton_GameMode_Single.isChecked()) mOptions.SelectedGameMode = GameMode.Single;
     	else mOptions.SelectedGameMode = GameMode.Multi;
     	
-    	mOptions.WriteOptions(this);
+    	mOptions.WriteOptions();
     	
     	setResult(RESULT_OK);
     	finish();

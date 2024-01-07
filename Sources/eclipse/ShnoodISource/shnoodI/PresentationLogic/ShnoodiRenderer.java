@@ -4,10 +4,10 @@ import java.util.Vector;
 
 import javax.microedition.khronos.opengles.GL10;
 
-import shnoodI.Common.ShnoodiOptions;
 import shnoodI.Common.vector2d;
 import shnoodI.GLES.ShnoodIHandlerGLES;
 import shnoodI.Logic.ShnoodIGame;
+import shnoodI.PLElements.GameDrawer;
 import shnoodI.PLElements.GameDrawerBackgroundImage;
 import shnoodI.PLElements.GameDrawerEndGameMessage;
 import shnoodI.PLElements.GameDrawerInteractionResult;
@@ -17,26 +17,12 @@ import shnoodI.PLElements.GameDrawerTableStaticObjects;
 import shnoodI.PLElements.UIElementNode;
 import shnoodI.PLElements.UILayer;
 import android.content.Context;
-import android.graphics.Color;
 
-public 	class ShnoodiRenderer{
+public 	class ShnoodiRenderer extends GameDrawer{
 
 	public ShnoodIHandlerGLES GLESHandler;
 	public vector2d SurfaceSize;
 
-	int backgroundColor = Color.rgb(8, 130, 55);
-	
-	
-
-	GameDrawerBackgroundImage drawerBackgroundImage;
-	GameDrawerTableStaticObjects drawerTableStaticObjects;
-	GameDrawerTableDynamicObjects drawerTableDynamicObjects;
-	GameDrawerInteractionResult drawerInteractionResult;
-	GameDrawerScoreBoard drawerScoreBoard;
-	GameDrawerEndGameMessage drawerEndGameMessage;
-	
-	
-	 
 	
 	private UILayer layerMainButton;
 	
@@ -48,21 +34,26 @@ public 	class ShnoodiRenderer{
 	
 	
 	
-	
-	
 	public ShnoodiRenderer(GL10 gl, Context context, float width, float height, ShnoodIGame game)
 	{
+		super(null, null, 0, game, null);
 		GLESHandler = new ShnoodIHandlerGLES(gl, context);
 		SurfaceSize = new vector2d(width, height);
 		
 		
+		createLayers(game);
+	}
+
+
+
+	private void createLayers(ShnoodIGame game) {
 		//drawers
-		drawerBackgroundImage = new GameDrawerBackgroundImage(drawerBackgroundImage, SurfaceSize, height, game, SurfaceSize);
-		drawerTableStaticObjects  = new GameDrawerTableStaticObjects(drawerBackgroundImage, SurfaceSize, height, game, SurfaceSize);
-		drawerTableDynamicObjects  = new GameDrawerTableDynamicObjects(drawerBackgroundImage, SurfaceSize, height, game, SurfaceSize);
-		drawerInteractionResult  = new GameDrawerInteractionResult(drawerBackgroundImage, SurfaceSize, height, game, SurfaceSize);
-		drawerScoreBoard  = new GameDrawerScoreBoard(drawerBackgroundImage, SurfaceSize, height, game, SurfaceSize);
-		drawerEndGameMessage  = new GameDrawerEndGameMessage(drawerBackgroundImage, SurfaceSize, height, game, SurfaceSize);
+		GameDrawerBackgroundImage drawerBackgroundImage = new GameDrawerBackgroundImage(null, SurfaceSize, 0, game, SurfaceSize);
+		GameDrawerTableStaticObjects drawerTableStaticObjects = new GameDrawerTableStaticObjects(null, SurfaceSize, 0, game, SurfaceSize);
+		GameDrawerTableDynamicObjects drawerTableDynamicObjects = new GameDrawerTableDynamicObjects(null, SurfaceSize, 0, game, SurfaceSize);
+		GameDrawerInteractionResult drawerInteractionResult = new GameDrawerInteractionResult(null, SurfaceSize, 0, game, SurfaceSize);
+		GameDrawerScoreBoard drawerScoreBoard = new GameDrawerScoreBoard(null, SurfaceSize, 0, game, SurfaceSize);
+		GameDrawerEndGameMessage drawerEndGameMessage = new GameDrawerEndGameMessage(null, SurfaceSize, 0, game, SurfaceSize);
 		
 		
 		
@@ -75,36 +66,34 @@ public 	class ShnoodiRenderer{
 		
 		
 		layerWaitForPlayerInput = new UILayer(null,null,0f);
-		layerWaitForPlayerInput.addElementToLayer(drawerBackgroundImage);
-		layerWaitForPlayerInput.addElementToLayer(drawerTableDynamicObjects);
-		layerWaitForPlayerInput.addElementToLayer(drawerInteractionResult);
-		layerWaitForPlayerInput.addElementToLayer(drawerScoreBoard);
+		layerWaitForPlayerInput.AddChildElement(drawerBackgroundImage);
+		layerWaitForPlayerInput.AddChildElement(drawerTableDynamicObjects);
+		layerWaitForPlayerInput.AddChildElement(drawerInteractionResult);
+		layerWaitForPlayerInput.AddChildElement(drawerScoreBoard);
 		
 		layerRunTurn= new UILayer(null,null,0f);
-		layerRunTurn.addElementToLayer(drawerBackgroundImage);
-		layerRunTurn.addElementToLayer(drawerTableDynamicObjects);
-		layerRunTurn.addElementToLayer(drawerScoreBoard);
+		layerRunTurn.AddChildElement(drawerBackgroundImage);
+		layerRunTurn.AddChildElement(drawerTableDynamicObjects);
+		layerRunTurn.AddChildElement(drawerScoreBoard);
 		
 		layerEnd = new UILayer(null,null,0f);
-		layerEnd.addElementToLayer(drawerBackgroundImage);
-		layerEnd.addElementToLayer(drawerTableStaticObjects);
-		layerEnd.addElementToLayer(drawerTableDynamicObjects);
-		layerEnd.addElementToLayer(drawerEndGameMessage);
-		
-		
-		
+		layerEnd.AddChildElement(drawerBackgroundImage);
+		layerEnd.AddChildElement(drawerTableStaticObjects);
+		layerEnd.AddChildElement(drawerTableDynamicObjects);
+		layerEnd.AddChildElement(drawerEndGameMessage);
 	}
 
 
 	
-	public void addControllersToLayers(Vector<UIElementNode> gameControllers, Vector<UIElementNode> menuControllers, Vector<UIElementNode> mainButton)
+	public void addControllersToLayers(Vector<UILayer> gameControllers, Vector<UILayer> menuControllers, Vector<UILayer> mainButton)
 	{
-		layerWaitForPlayerInput.addAllElementsToLayer(gameControllers);
-		layerRunTurn.addAllElementsToLayer(gameControllers);
-		layerEnd.addAllElementsToLayer(gameControllers);
+		layerWaitForPlayerInput.AddAllChildElements(gameControllers);
+		layerRunTurn.AddAllChildElements(gameControllers);
+		layerEnd.AddAllChildElements(gameControllers);
 		
-		layerMenuTree.addAllElementsToLayer(menuControllers);
-		layerMainButton.addAllElementsToLayer(mainButton);
+		layerMenuTree.AddAllChildElements(menuControllers);
+		
+		layerMainButton.AddAllChildElements(mainButton);
 	}
 	
 	
@@ -113,7 +102,7 @@ public 	class ShnoodiRenderer{
 
 	public void renderScene(GL10 gl, ShnoodIGame game) {
 
-		GLESHandler.frameInit(gl, backgroundColor);
+		GLESHandler.frameInit(gl, game.table.color);
 
 		
 		switch (game.gameState)
@@ -126,7 +115,7 @@ public 	class ShnoodiRenderer{
 			layerMenuTree.draw(gl, GLESHandler);
 			
 			break;
-		case Initialize:
+		case Initialized:
 
 			break;
 		case Start:

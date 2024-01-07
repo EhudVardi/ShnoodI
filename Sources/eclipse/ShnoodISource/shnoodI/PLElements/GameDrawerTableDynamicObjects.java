@@ -8,7 +8,7 @@ import shnoodI.Logic.ShnoodIGame;
 
 public class GameDrawerTableDynamicObjects extends GameDrawer{
 
-	public GameDrawerTableDynamicObjects(UIElementNode parentController, vector2d Location, float Direction, ShnoodIGame game, vector2d surfaceSize)
+	public GameDrawerTableDynamicObjects(UILayer parentController, vector2d Location, float Direction, ShnoodIGame game, vector2d surfaceSize)
 	{
 		super(parentController, Location, Direction, game, surfaceSize);
 	}

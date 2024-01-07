@@ -30,7 +30,7 @@ public class GameControllerButton extends GameController implements IDrawMyself,
 	
 	public void draw(GL10 gl, ShnoodIHandlerGLES GLESHandler) 
 	{ 
-		GLESHandler.drawGLESQuad(gl, (float)this.Location.X, (float)this.Location.Y, this.Direction, this.getCurrentButtonColor(), this.Radious * 2, this.Radious * 2, this.Texture);
+		GLESHandler.drawGLESQuad(gl, (float)this.Location.X, (float)this.Location.Y, this.Radious * 2, this.Radious * 2, this.Direction, this.getCurrentButtonColor(), this.Texture);
 	}
 	
 	

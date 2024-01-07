@@ -1,6 +1,6 @@
 package shnoodI.Presentation;
 
-import shnoodI.Common.ShnoodiOptions;
+import shnoodI.Common.ShnoodIOptions;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Context;
@@ -18,8 +18,8 @@ public class ShnoodIGLES10Activity extends ShnoodIActivity
 
 		//SetFullScreenMode();
 
-		ShnoodiOptions options = new ShnoodiOptions();
-		options.ReadOptions(this);
+		ShnoodIOptions options = new ShnoodIOptions(this);
+		options.ReadOptions();
 
 		mSurfaceViewAndRenderer = new ShnoodIGLES10SurfaceViewAndRenderer(this, (AudioManager)getSystemService(Context.AUDIO_SERVICE), options);
 		setContentView(mSurfaceViewAndRenderer);

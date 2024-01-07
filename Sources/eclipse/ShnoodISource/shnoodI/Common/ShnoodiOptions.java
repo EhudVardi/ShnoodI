@@ -4,7 +4,7 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.SharedPreferences;
 
-public class ShnoodiOptions {
+public class ShnoodIOptions {
 	
 	public int rackSize; 
 	public int ballSize;
@@ -24,8 +24,14 @@ public class ShnoodiOptions {
 	
 	public static String FILE_NAME = "GameOptions";
 	
-    public ShnoodiOptions(int rackSize, int ballSize, String P1Name, String P2Name, int SoundsVolume, Boolean ShowBallPoints, GameMode gameMode)
+	
+	public Activity activityContextObject;
+	
+	
+    public ShnoodIOptions(Activity activityContextObject, int rackSize, int ballSize, String P1Name, String P2Name, int SoundsVolume, Boolean ShowBallPoints, GameMode gameMode)
     {
+    	this.activityContextObject = activityContextObject;	
+    	
     	this.rackSize = rackSize;
     	this.ballSize = ballSize;
     	this.P1Name = P1Name;
@@ -35,8 +41,10 @@ public class ShnoodiOptions {
     	this.SelectedGameMode = gameMode;
     }
     
-    public ShnoodiOptions()
+    public ShnoodIOptions(Activity activityContextObject)
     {
+    	this.activityContextObject = activityContextObject;	
+    	
     	RestoreDefaults();
     }
 
@@ -52,8 +60,8 @@ public class ShnoodiOptions {
     
     
     
-    public void WriteOptions(Activity activity) {
-		SharedPreferences.Editor ed = activity.getSharedPreferences(ShnoodiOptions.FILE_NAME, Context.MODE_WORLD_WRITEABLE).edit();
+    public void WriteOptions() {
+		SharedPreferences.Editor ed = activityContextObject.getSharedPreferences(ShnoodIOptions.FILE_NAME, Context.MODE_WORLD_WRITEABLE).edit();
 		
         ed.putInt("RackSize", this.rackSize);
         ed.putInt("BallSize", this.ballSize);
@@ -66,9 +74,9 @@ public class ShnoodiOptions {
 	}
     
     
-    public void ReadOptions(Activity activity)
+    public void ReadOptions()
     {
-    	SharedPreferences mPrefs = activity.getSharedPreferences(ShnoodiOptions.FILE_NAME, Context.MODE_WORLD_READABLE);
+    	SharedPreferences mPrefs = activityContextObject.getSharedPreferences(ShnoodIOptions.FILE_NAME, Context.MODE_WORLD_READABLE);
     	
     	this.rackSize = mPrefs.getInt("RackSize", defaultRackSize);
     	this.ballSize = mPrefs.getInt("BallSize", defaultBallSize);

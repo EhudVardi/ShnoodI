@@ -8,7 +8,7 @@ import shnoodI.Logic.ShnoodIGame;
 
 public class GameDrawerInteractionResult extends GameDrawer{
 
-	public GameDrawerInteractionResult(UIElementNode parentController, vector2d Location, float Direction, ShnoodIGame game, vector2d surfaceSize)
+	public GameDrawerInteractionResult(UILayer parentController, vector2d Location, float Direction, ShnoodIGame game, vector2d surfaceSize)
 	{
 		super(parentController, Location, Direction, game, surfaceSize);
 	}
