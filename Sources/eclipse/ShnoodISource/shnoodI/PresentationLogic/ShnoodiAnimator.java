@@ -306,7 +306,7 @@ public class ShnoodiAnimator {
 		vector2d buttonRotateStrongLeftLocation =  new vector2d(232,18);
 		vector2d buttonRotateMediumLeftLocation =  new vector2d(315,18);
 		vector2d buttonRotateMediumRightLocation =  new vector2d(484,18);
-		vector2d buttonRotateStrongRightLocation =  new vector2d(548,18);
+		vector2d buttonRotateStrongRightLocation =  new vector2d(567,18);
 		vector2d buttonShowMenuLocation =  new vector2d(19,445);
 
 		buttonRotateStrongLeft = new GameControllerButton(GLESHandler, buttonRotateStrongLeftLocation, (float)Math.PI, Color.YELLOW, Color.DKGRAY, 0, r);
