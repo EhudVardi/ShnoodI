@@ -1,5 +1,8 @@
 package shnoodI.Logic;
 
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
 import java.util.Vector;
 
 import shnoodI.Common.Ball;
@@ -7,9 +10,10 @@ import shnoodI.Common.BallState;
 import shnoodI.Common.Collision;
 import shnoodI.Common.CollisionBallToBallReaction;
 import shnoodI.Common.Constants;
+import shnoodI.Common.EventListenerPlaySound;
+import shnoodI.Common.EventPlaySound;
 import shnoodI.Common.GamePlayerQueue;
 import shnoodI.Common.GameState;
-import shnoodI.Common.IPlaySound;
 import shnoodI.Common.Player;
 import shnoodI.Common.Pot;
 import shnoodI.Common.ShnoodiOptions;
@@ -128,7 +132,7 @@ public class ShnoodIGame{
 			{
 				if (currentCollision.hitWithBallWallWalltip == 0 || currentCollision.hitWithBallWallWalltip == 1 || currentCollision.hitWithBallWallWalltip == 2)
 				{
-					requestPlaySound(currentCollision.hitWithBallWallWalltip);
+					fireEvent(currentCollision.hitWithBallWallWalltip);
 				}
 			}
 		}
@@ -138,13 +142,7 @@ public class ShnoodIGame{
 	
 	
 	
-	public IPlaySound soundRequestListener;
-	
-	public void requestPlaySound(int soundID) 
-	{
-		soundRequestListener.playSound(soundID);
-	}
-	
+
 	
 
 	public Boolean IsGameDynamic()
@@ -414,7 +412,27 @@ public class ShnoodIGame{
 	}
 
 
+	
+	
+	
+	
+	private List _listeners = new ArrayList();
+	public synchronized void addEventListener(EventListenerPlaySound listener)  {
+		_listeners.add(listener);
+	}
+	public synchronized void removeEventListener(EventListenerPlaySound listener)   {
+		_listeners.remove(listener);
+	}
 
+	// call this method whenever you want to notify
+	//the event listeners of the particular event
+	private synchronized void fireEvent(int soundID) {
+		EventPlaySound event = new EventPlaySound(this, soundID);
+		Iterator i = _listeners.iterator();
+		while(i.hasNext())  {
+			((EventListenerPlaySound) i.next()).handlePlaySound(event);
+		}
+	}
 }
 
 

@@ -2,9 +2,7 @@ package shnoodI.PresentationLogic;
 
 import javax.microedition.khronos.opengles.GL10;
 
-import shnoodI.Common.Player;
 import shnoodI.Common.PlayerSingle;
-import shnoodI.Common.vector2d;
 import shnoodI.GLES.ShnoodIHandlerGLES;
 import shnoodI.Logic.ShnoodIGame;
 import android.content.Context;

@@ -1,7 +1,10 @@
 package shnoodI.PresentationLogic;
 
+import java.util.EventObject;
+
 import javax.microedition.khronos.opengles.GL10;
 
+import shnoodI.Common.EventListenerPlaySound;
 import shnoodI.Common.ShnoodiOptions;
 import shnoodI.Common.vector2d;
 import shnoodI.Logic.ShnoodIFactory;
@@ -12,7 +15,7 @@ import android.media.AudioManager;
 import android.view.MotionEvent;
 
 
-public class ShnoodiAnimator_SinglePlayerMod extends ShnoodiAnimator{
+public class ShnoodiAnimator_SinglePlayerMod extends ShnoodiAnimator implements EventListenerPlaySound{
 
 	
 	public ShnoodiRenderer_SinglePlayerMod gameRenderer;
@@ -26,7 +29,7 @@ public class ShnoodiAnimator_SinglePlayerMod extends ShnoodiAnimator{
 		
 		SoundHandler = new ShnoodIHandlerSoundPool(context, audioManager, new int[] { R.raw.pool_ball_hit_light , R.raw.pool_ball_hit_hard , R.raw.sound_poolshot_hifi});
 
-		if (this.game == null) this.game = ShnoodIFactory.initGameObject(options.rackSize, options.ballSize, options.P1Name, options.P2Name, this);
+		if (game == null) game = ShnoodIFactory.initGameObject(options.rackSize, options.ballSize, options.P1Name, options.P2Name, this);
 		
 		gameControllerInputListener = new ShnoodiGameControllerListener(gameRenderer.GLESHandler, game);
 	}
@@ -49,7 +52,7 @@ public class ShnoodiAnimator_SinglePlayerMod extends ShnoodiAnimator{
 		{
 			game.DoGameLoop(mOptions);
 
-			gameRenderer.drawGLMain(gl, this.game, mOptions, gameControllerInputListener.allControllers);
+			gameRenderer.drawGLMain(gl, game, mOptions, gameControllerInputListener.allControllers);
 			LastRenderTimeStamp = System.nanoTime();
 
 			gameControllerInputListener.controllersInputRespond(game);
@@ -59,17 +62,17 @@ public class ShnoodiAnimator_SinglePlayerMod extends ShnoodiAnimator{
 
 	public void gameTouchInput(MotionEvent e) {
 		
-		gameControllerInputListener.controllerTouchInput(e, new vector2d(e.getX(), this.gameRenderer.SurfaceSize.Y - e.getY()), game);
+		gameControllerInputListener.controllerTouchInput(e, new vector2d(e.getX(), gameRenderer.SurfaceSize.Y - e.getY()), game);
 	}
 
 
 
-
-
-
-
-	public void playSound(int soundID) {
-		SoundHandler.playSound(soundID, 1.0f, (float)mOptions.SoundsVolume / 100f);
-	}
 	
+	//implement the required method(s) of the interface
+	public void handlePlaySound(EventObject e)    {
+		// handle the event any way you see fit
+		SoundHandler.playSound(((shnoodI.Common.EventPlaySound)e).soundID, 1.0f, (float)mOptions.SoundsVolume / 100f);
+		
+	}
+
 }

@@ -1,6 +1,5 @@
 package shnoodI.Common;
 
-import java.util.Vector;
 
 
 public class PlayerSingle extends Player
