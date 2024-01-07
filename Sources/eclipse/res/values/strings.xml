@@ -3,5 +3,6 @@
 
     <string name="hello">Hello World, ShnoodIActivity!</string>
     <string name="app_name">ShnoodI</string>
+    <string name="click_start_new_game">click_start_new_game</string>
 
 </resources>

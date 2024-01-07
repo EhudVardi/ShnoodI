@@ -1,38 +1,29 @@
 package shnoodI.ShndI;
 
-import java.io.Serializable;
-
 import javax.microedition.khronos.egl.EGLConfig;
 import javax.microedition.khronos.opengles.GL10;
 
 import shnoodI.Common.ControllerButton;
 import shnoodI.Common.ControllerRuler;
 import shnoodI.Common.GameState;
-import shnoodI.Common.ShnoodiOptions;
 import shnoodI.Common.vector2d;
 import shnoodI.Common.vector2dStatic;
 
 import android.content.Context;
-import android.content.Intent;
 import android.media.AudioManager;
 import android.opengl.GLSurfaceView;
 import android.view.MotionEvent;
 
-class ShnoodIGLES10SurfaceView extends GLSurfaceView implements Serializable
+class ShnoodIGLES10SurfaceView extends GLSurfaceView 
 {
-	private static final long serialVersionUID = 3L;
-	
 	public ShnoodIGLES10Renderer mRenderer;
 	public Context mContext;
-	//public Intent mIntent;
 
-	public ShnoodIGLES10SurfaceView(Context context, AudioManager amr, ShnoodiOptions options) 
+	public ShnoodIGLES10SurfaceView(Context context, AudioManager amr) 
 	{
 		super(context);
-		
-		this.mContext = context;
-		//mIntent = intent;
-		this.mRenderer = new ShnoodIGLES10Renderer(mContext, amr, options, this);
+		mContext = context;
+		mRenderer = new ShnoodIGLES10Renderer(mContext, amr);
 
 		setRenderer(mRenderer);
 		setRenderMode(GLSurfaceView.RENDERMODE_CONTINUOUSLY);
@@ -40,12 +31,28 @@ class ShnoodIGLES10SurfaceView extends GLSurfaceView implements Serializable
 
 	public void onSurfaceCreated(GL10 gl, EGLConfig config) 
 	{
+
+//		gl.glDisable(GL10.GL_DITHER);
+//		gl.glHint(GL10.GL_PERSPECTIVE_CORRECTION_HINT, GL10.GL_FASTEST);
+//
+//		gl.glClearColor(1,1,1,1);
+//		gl.glEnable(GL10.GL_CULL_FACE);
+//		gl.glShadeModel(GL10.GL_SMOOTH);
+//		gl.glEnable(GL10.GL_DEPTH_TEST);
 		
 	}
 
 	public void onSurfaceChanged(GL10 gl, int width, int height) 
 	{
-
+//		gl.glViewport(0, 0, width, height);
+//
+//		float ratio = (float) width / height;
+//		gl.glMatrixMode(GL10.GL_PROJECTION);
+//		gl.glLoadIdentity();
+//		gl.glFrustumf(-ratio, ratio, -1, 1, 1, 10);
+//
+//		this.mRenderer.SurfaceWidth = width;
+//		this.mRenderer.SurfaceHeight = height;
 	}
 	
 	@Override 
@@ -69,7 +76,39 @@ class ShnoodIGLES10SurfaceView extends GLSurfaceView implements Serializable
 				mRenderer.buttonShowMainMenu.PressButton();
 			}
 			
-			if (!mRenderer.game.IsGameDynamic())
+			if (mRenderer.game.gameState == GameState.Menu)
+			{
+				
+				Boolean inMenuButtonOption_StartNewGame_Range = inTextButtonRange(Ct, mRenderer.buttonMenuOption_StartNewGame, mRenderer.font.GetTextHeight(), mRenderer.font.GetTextLength(mRenderer.buttonMenuOption_StartNewGame.Text)) ;
+				Boolean inMenuButtonOption_ResumeGame_Range = inTextButtonRange(Ct, mRenderer.buttonMenuOption_ResumeGame, mRenderer.font.GetTextHeight(), mRenderer.font.GetTextLength(mRenderer.buttonMenuOption_ResumeGame.Text)) ;
+				Boolean inMenuButtonOption_Settings_Range = inTextButtonRange(Ct, mRenderer.buttonMenuOption_Settings, mRenderer.font.GetTextHeight(), mRenderer.font.GetTextLength(mRenderer.buttonMenuOption_Settings.Text)) ;
+				Boolean inMenuButtonOption_Credits_Range = inTextButtonRange(Ct, mRenderer.buttonMenuOption_Credits, mRenderer.font.GetTextHeight(), mRenderer.font.GetTextLength(mRenderer.buttonMenuOption_Credits.Text)) ;
+				Boolean inMenuButtonOption_Exit_Range = inTextButtonRange(Ct, mRenderer.buttonMenuOption_Exit, mRenderer.font.GetTextHeight(), mRenderer.font.GetTextLength(mRenderer.buttonMenuOption_Exit.Text)) ;
+				
+				
+				if (inMenuButtonOption_StartNewGame_Range)
+				{
+					mRenderer.buttonMenuOption_StartNewGame.PressButton();
+				}
+				else if (inMenuButtonOption_ResumeGame_Range)
+				{
+					mRenderer.buttonMenuOption_ResumeGame.PressButton();
+				}
+				else if (inMenuButtonOption_Settings_Range)
+				{
+					mRenderer.buttonMenuOption_Settings.PressButton();
+				}
+				else if (inMenuButtonOption_Credits_Range)
+				{
+					mRenderer.buttonMenuOption_Credits.PressButton();
+				}
+				else if (inMenuButtonOption_Exit_Range)
+				{
+					mRenderer.buttonMenuOption_Exit.PressButton();
+				}
+				
+			}
+			else if (!mRenderer.game.IsGameDynamic())
 			{
 
 				if (vector2dStatic.Length(vector2dStatic.Sub(mRenderer.game.pick, mRenderer.game.release)) == 0)
@@ -172,7 +211,12 @@ class ShnoodIGLES10SurfaceView extends GLSurfaceView implements Serializable
 		return inSegmentRange;
 	}
 
+//	private Boolean inRectangleRange(vector2d Ct,vector2d loc,vector2d size) {
+//
+//		return Ct.X > 
+//	}
 
+	
 	private double inRulerRange(vector2d Ct,vector2d P1,vector2d P2, double segmentWidth) {
 
 		vector2d P1Ct = vector2dStatic.Sub(Ct, P1);
@@ -205,6 +249,12 @@ class ShnoodIGLES10SurfaceView extends GLSurfaceView implements Serializable
 		mRenderer.buttonRotateStrongRight.ReleaseButton();
 		mRenderer.buttonFireCue.ReleaseButton();
 		mRenderer.buttonShowMainMenu.ReleaseButton();
+		
+		mRenderer.buttonMenuOption_StartNewGame.ReleaseButton();
+		mRenderer.buttonMenuOption_ResumeGame.ReleaseButton();
+		mRenderer.buttonMenuOption_Settings.ReleaseButton();
+		mRenderer.buttonMenuOption_Credits.ReleaseButton();
+		mRenderer.buttonMenuOption_Exit.ReleaseButton();
 	}
 	
 	
