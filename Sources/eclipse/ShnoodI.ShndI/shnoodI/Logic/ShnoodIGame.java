@@ -63,6 +63,7 @@ public class ShnoodIGame {
 
 
 
+	int oldScore;
 	public Collision DoGameLoop()
 	{
 		switch (gameState)
@@ -84,6 +85,7 @@ public class ShnoodIGame {
 			break;
 
 		case WaitForPlayerInput:
+			oldScore = turnQueue.Current().Score; //save last score
 			break;
 
 		case RunTurn:
@@ -93,7 +95,13 @@ public class ShnoodIGame {
 			}
 			else if (!IsGameDynamic())
 			{
-				turnQueue.Next();
+				if (turnQueue.Current().Score > oldScore) // if new score count is larger than the old then the play potted a ball. must grant him another turn
+				{
+				}
+				else
+				{
+					turnQueue.Next();
+				}
 				gameState = GameState.WaitForPlayerInput;
 			}
 			break;

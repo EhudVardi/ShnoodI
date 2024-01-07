@@ -111,10 +111,10 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		float maxButtonRadious = (1f- thtshr) *  height / 2f;
 
 		vector2d buttonFireCueLocation =  new vector2d(twtswr * width / 2 ,height - maxButtonRadious);
-		vector2d buttonRotateStrongLeftLocation =  new vector2d(twtswr * width / 2 - maxButtonRadious * 7,height - maxButtonRadious);
-		vector2d buttonRotateMediumLeftLocation =  new vector2d(twtswr * width / 2 - maxButtonRadious * 4.5,height - maxButtonRadious);
-		vector2d buttonRotateMediumRightLocation =  new vector2d(twtswr * width / 2 + maxButtonRadious * 4.5,height - maxButtonRadious);
-		vector2d buttonRotateStrongRightLocation =  new vector2d(twtswr * width / 2 + maxButtonRadious * 7,height - maxButtonRadious);
+		vector2d buttonRotateStrongLeftLocation =  new vector2d(twtswr * width / 2 - maxButtonRadious * 5.5,height - maxButtonRadious);
+		vector2d buttonRotateMediumLeftLocation =  new vector2d(twtswr * width / 2 - maxButtonRadious * 3.5,height - maxButtonRadious);
+		vector2d buttonRotateMediumRightLocation =  new vector2d(twtswr * width / 2 + maxButtonRadious * 3.5,height - maxButtonRadious);
+		vector2d buttonRotateStrongRightLocation =  new vector2d(twtswr * width / 2 + maxButtonRadious * 5.5,height - maxButtonRadious);
 		vector2d buttonShowMenuLocation =  new vector2d(twtswr * width + (1 - twtswr) * width / 2,height - maxButtonRadious);
 
 		buttonRotateStrongLeft = new ControllerButton(buttonRotateStrongLeftLocation, maxButtonRadious * 0.8f, Color.YELLOW, Color.DKGRAY, 0f, "rotate strong left");
@@ -140,7 +140,7 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 
 		vector2d center = new vector2d(width / 2f, height / 2f);
 
-		float menuButtonHalfSize = 10;
+		float menuButtonHalfSize = font.GetTextHeight() / 2f;
 		buttonMenuOption_StartNewGame = new ControllerButton(vector2dStatic.Add(center, new vector2d(0,  6*menuButtonHalfSize)),menuButtonHalfSize , Color.YELLOW, Color.DKGRAY, 0f, "Start New Game");
 		buttonMenuOption_ResumeGame = new ControllerButton(vector2dStatic.Add(center, new vector2d(0,  3*menuButtonHalfSize)),menuButtonHalfSize , Color.YELLOW, Color.DKGRAY, 0f, "Resume Game");
 		buttonMenuOption_Settings = new ControllerButton(vector2dStatic.Add(center, new vector2d(0,  0*menuButtonHalfSize)),menuButtonHalfSize , Color.YELLOW, Color.DKGRAY, 0f, "Settings");
@@ -254,6 +254,10 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		{
 			buttonMenuOption_ResumeGame.ReleaseButton();
 
+			if (game != null)
+			{
+				game.gameState = GameState.Start;
+			}
 		}
 		if (buttonMenuOption_Settings.IsPressed)
 		{
@@ -295,6 +299,9 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		{
 			// Note, this is an 8bit BFF file and will be used as alpha channel only
 			font.LoadFont("Arial-alpha.bff",gl); 
+			//font.LoadFont("Brush Script MT Italic.bff",gl); 
+			//font.LoadFont("Brush Script MT Italic2.bff",gl);
+			//font.LoadFont("Colonna MT.bff",gl);
 		} 
 		catch (IOException e) 
 		{
@@ -413,10 +420,7 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 
 			DrawGameUserInteractionResult(gl, game.bd, game.walls, game.pick, game.release);
 
-			if (buttonShowMainMenu.IsPressed) DrawShaniText(gl);
-
-			if (game.gameState == GameState.End) DrawGameWinnerText(gl);
-			else DrawGameScoreBoard(gl);
+			DrawGameScoreBoard(gl);
 
 			DrawGameUIControllers(gl);
 
@@ -424,6 +428,7 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 
 		case End:
 			DrawGameWinnerText(gl);
+			DrawGameScoreBoard(gl);
 			break;
 
 		default:
@@ -449,10 +454,20 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 	private void DrawGameScoreBoard(GL10 gl) {
 		//draw score board
 		Player[] players = game.turnQueue.getPlayersAsArray();
+		
 		for (int i=0;i<players.length; i++)
 		{
 			String playerScoreText = players[i].getPlayerScoreText();
-			DrawGLESText(gl, playerScoreText, 1.0f, (game.maxX - font.GetTextLength(playerScoreText)) / 2, (game.maxY - font.GetTextHeight() ) / 2 - font.GetTextHeight() * (i + 1), players[i].Color);
+			int x = (SurfaceWidth - font.GetTextLength(playerScoreText)) / 2;
+			int y = (SurfaceHeight - font.GetTextHeight() ) / 2 - font.GetTextHeight() * (i + 1);
+			DrawGLESText(gl, playerScoreText, 1.0f, x, y, players[i].Color);
+			
+			if (i == 0)
+			{
+				String currTurnPunterText = ">>> ";
+				DrawGLESText(gl, currTurnPunterText, 1.0f, x - font.GetTextLength(currTurnPunterText), y, Color.WHITE);
+			}
+			
 		}
 	}
 
@@ -466,7 +481,8 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 	private void DrawShaniText(GL10 gl) {
 		//draw shani's text
 		String text = "<I Love You Shani>";
-		DrawGLESText(gl, text, 1.0f, (game.maxX - font.GetTextLength(text) )/ 2, game.maxY , Color.RED);
+		//DrawGLESText(gl, text, 1.0f, (SurfaceWidth - font.GetTextLength(text) )/ 2,  (int)SurfaceHeight / 8 , Color.RED);
+		DrawGLESText(gl, text, 1.0f, 3,  3 , Color.RED);
 	}
 
 	private void DrawGameUserInteractionResult(GL10 gl, Vector<Ball> bd,
@@ -603,7 +619,7 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		DrawGLESButtonText(gl, buttonMenuOption_Settings);
 		DrawGLESButtonText(gl, buttonMenuOption_Credits);
 		DrawGLESButtonText(gl, buttonMenuOption_Exit);
-
+		DrawShaniText(gl);
 	}
 
 
