@@ -6,6 +6,7 @@ import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.FloatBuffer;
+import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Random;
@@ -39,99 +40,120 @@ import android.R.string;
 import android.content.Context;
 import android.graphics.Color;
 import android.graphics.PointF;
+import android.media.AudioManager;
 import android.media.MediaPlayer;
+import android.media.SoundPool;
 import android.opengl.GLSurfaceView;
 
 public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 
-	private TexFont2 font;
+	public TexFont2 font;
 	private Context mContext;
 	private Quad qd;
-	
+
 	private int texIDBallPlane;
 	private int texIDHollowThickerBallPlane;
 	private int texIDHollowEvenThickerBallPlane;
 	private int texIDQuadPlane;
 	private int texIDButtonArrowPlane;
 
-	
+
 	public ShnoodIGame game;
-	private double fps = 40;
+
+	private double fps = 60;
+
 	long LastRenderTimeStamp = 0;
-	long OnPressNewGameTime = 0;
+	long NewGameButtonPressMomentTimeStamp = 0;
+
 	Integer mtableColor = Color.rgb(5, 130, 2);
 
 	public int SurfaceWidth;
 	public int SurfaceHeight;
 
-//	buttonRotateStrongLeft
-//	buttonRotateStrongRight
-//	buttonRotateMediumLeft
-//	buttonRotateMediumRight
-//	buttonFireCue
-//  rulerFireStrength	
+	
 	public ControllerButton buttonRotateStrongLeft;
 	public ControllerButton buttonRotateStrongRight;
 	public ControllerButton buttonRotateMediumLeft;
 	public ControllerButton buttonRotateMediumRight;
 	public ControllerButton buttonFireCue;
-	public ControllerButton buttonShowMenu;
+	public ControllerButton buttonShowMainMenu;
 	public ControllerRuler rulerFireStrength;
-	
+
+	public ControllerButton buttonMenuOption_StartNewGame;
+	public ControllerButton buttonMenuOption_ResumeGame;
+	public ControllerButton buttonMenuOption_Settings;
+	public ControllerButton buttonMenuOption_Credits;
+	public ControllerButton buttonMenuOption_Exit;
+
 	float twtswr = 0.92f; //tableWidthToSurfaceWidthRatio
 	float thtshr = 0.93f; //tableHeightToSurfaceHeightRatio
-	
-	MediaPlayer mPlayer;
-	
-	public ShnoodIGLES10Renderer(Context context)
+
+	double rotateAngleSlow = Math.PI / 20000;
+	double rotateAngleMedium = Math.PI / 4000;
+	double rotateAngleFast = Math.PI / 180;
+
+
+	public ShnoodIGLES10Renderer(Context context, AudioManager mgr)
 	{
-		mContext = context;
-		qd = new Quad();
+		this.mContext = context;
+		this.qd = new Quad();
+		this.mAudioManager = mgr;
 		
-		//angle = 180.0f;
+
+		InitGameObject((int)((float)this.SurfaceWidth * twtswr), (int)((float)this.SurfaceHeight * thtshr));
+
+		game.gameState = GameState.Menu;
 	}
 
 	public void InitGameUI(int width, int height) {
-		
-		
+
+
 		float maxButtonRadious = (1f- thtshr) *  height / 2f;
-		
+
 		vector2d buttonFireCueLocation =  new vector2d(twtswr * width / 2 ,height - maxButtonRadious);
-		vector2d buttonRotateStrongLeftLocation =  new vector2d(twtswr * width / 2 - maxButtonRadious * 7,height - maxButtonRadious);
-		vector2d buttonRotateMediumLeftLocation =  new vector2d(twtswr * width / 2 - maxButtonRadious * 4.5,height - maxButtonRadious);
-		vector2d buttonRotateMediumRightLocation =  new vector2d(twtswr * width / 2 + maxButtonRadious * 4.5,height - maxButtonRadious);
-		vector2d buttonRotateStrongRightLocation =  new vector2d(twtswr * width / 2 + maxButtonRadious * 7,height - maxButtonRadious);
+		vector2d buttonRotateStrongLeftLocation =  new vector2d(twtswr * width / 2 - maxButtonRadious * 5.5,height - maxButtonRadious);
+		vector2d buttonRotateMediumLeftLocation =  new vector2d(twtswr * width / 2 - maxButtonRadious * 3.5,height - maxButtonRadious);
+		vector2d buttonRotateMediumRightLocation =  new vector2d(twtswr * width / 2 + maxButtonRadious * 3.5,height - maxButtonRadious);
+		vector2d buttonRotateStrongRightLocation =  new vector2d(twtswr * width / 2 + maxButtonRadious * 5.5,height - maxButtonRadious);
 		vector2d buttonShowMenuLocation =  new vector2d(twtswr * width + (1 - twtswr) * width / 2,height - maxButtonRadious);
-		
-		buttonRotateStrongLeft = new ControllerButton(buttonRotateStrongLeftLocation, maxButtonRadious * 0.8f, Color.YELLOW, Color.DKGRAY, 0f);
-		buttonRotateMediumLeft = new ControllerButton(buttonRotateMediumLeftLocation, maxButtonRadious* 0.9f, Color.YELLOW, Color.DKGRAY, 0f);
-		buttonFireCue = new ControllerButton(buttonFireCueLocation, maxButtonRadious, Color.YELLOW, Color.DKGRAY, (float)Math.PI / 2f);
-		buttonRotateMediumRight = new ControllerButton(buttonRotateMediumRightLocation, maxButtonRadious* 0.9f, Color.YELLOW, Color.DKGRAY, (float)Math.PI);
-		buttonRotateStrongRight = new ControllerButton(buttonRotateStrongRightLocation, maxButtonRadious* 0.8f, Color.YELLOW, Color.DKGRAY, (float)Math.PI);
+
+		buttonRotateStrongLeft = new ControllerButton(buttonRotateStrongLeftLocation, maxButtonRadious * 0.8f, Color.YELLOW, Color.DKGRAY, 0f, "rotate strong left");
+		buttonRotateMediumLeft = new ControllerButton(buttonRotateMediumLeftLocation, maxButtonRadious* 0.9f, Color.YELLOW, Color.DKGRAY, 0f, "rotate medium left");
+		buttonFireCue = new ControllerButton(buttonFireCueLocation, maxButtonRadious, Color.YELLOW, Color.DKGRAY, (float)Math.PI / 2f, "fire cue");
+		buttonRotateMediumRight = new ControllerButton(buttonRotateMediumRightLocation, maxButtonRadious* 0.9f, Color.YELLOW, Color.DKGRAY, (float)Math.PI, "rotate medium right");
+		buttonRotateStrongRight = new ControllerButton(buttonRotateStrongRightLocation, maxButtonRadious* 0.8f, Color.YELLOW, Color.DKGRAY, (float)Math.PI, "rotate strong right");
 		int color = Color.argb(64, Color.red(Color.RED), Color.green(Color.RED), Color.blue(Color.RED));
 		int pressedColor = Color.argb(255, Color.red(Color.RED), Color.green(Color.RED), Color.blue(Color.RED));
-		buttonShowMenu = new ControllerButton(buttonShowMenuLocation, maxButtonRadious* 0.5f, pressedColor, color, (float)Math.PI);
-		
-		
+		buttonShowMainMenu = new ControllerButton(buttonShowMenuLocation, maxButtonRadious* 0.5f, pressedColor, color, (float)Math.PI, "menu");
+
+
 		rulerFireStrength = new ControllerRuler(new vector2d(twtswr * width + (1-twtswr) * width / 2f, thtshr * height - (1-thtshr) * height),
-												height * thtshr,
-												0.5f,
-												Color.RED,
-												Color.BLUE,
-												-Math.PI / 2.0f,
-												(1-twtswr) * width / 2f);
-		
-		 
+				height * thtshr,
+				0.5f,
+				Color.RED,
+				Color.BLUE,
+				-Math.PI / 2.0f,
+				(1-twtswr) * width / 2f);
+
+
+
+
+		vector2d center = new vector2d(width / 2f, height / 2f);
+
+		float menuButtonHalfSize = font.GetTextHeight() / 2f;
+		buttonMenuOption_StartNewGame = new ControllerButton(vector2dStatic.Add(center, new vector2d(0,  6*menuButtonHalfSize)),menuButtonHalfSize , Color.YELLOW, Color.DKGRAY, 0f, "Start New Game");
+		buttonMenuOption_ResumeGame = new ControllerButton(vector2dStatic.Add(center, new vector2d(0,  3*menuButtonHalfSize)),menuButtonHalfSize , Color.YELLOW, Color.DKGRAY, 0f, "Resume Game");
+		buttonMenuOption_Settings = new ControllerButton(vector2dStatic.Add(center, new vector2d(0,  0*menuButtonHalfSize)),menuButtonHalfSize , Color.YELLOW, Color.DKGRAY, 0f, "Settings");
+		buttonMenuOption_Credits = new ControllerButton(vector2dStatic.Add(center, new vector2d(0, -3*menuButtonHalfSize)),menuButtonHalfSize , Color.YELLOW, Color.DKGRAY, 0f, "Credits");
+		buttonMenuOption_Exit = new ControllerButton(vector2dStatic.Add(center, new vector2d(0, -6*menuButtonHalfSize)),menuButtonHalfSize , Color.YELLOW, Color.DKGRAY, 0f, "Exit");
+
 	}
 
 	public void InitGameObject(int width, int height)
 	{
-		double ballSize = 14;
-		Integer startHP = 100;
-		int playerBallRackWidth = 3;
-		
+
 		game = new ShnoodIGame();
-		
+
 		game.bd = new Vector<Ball>();
 		game.walls = new Vector<Wall>();
 		game.pots = new Vector<Pot>();
@@ -141,24 +163,34 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		game.gameTime = 0;
 		game.gameState = GameState.Stop;
 
+		game.returnedCollision = new Collision();
+		game.nextCollision = new Collision();
+
+
+		double ballSize = 9;
+		int playerBallRackWidth = 5;
+		double PotSize = (double)ballSize * 1.45f;
+		double friction = 0.012f;
+		Integer startHP = 100;
+
+
 
 		Vector<Player> players = new Vector<Player>();
 		players.add(new Player("Shani", 0 , Color.BLUE, null));
 		players.add(new Player("Udi", 0 , Color.RED, null));
-		
+
 		java.util.Queue<Player> playerQueue = new LinkedList<Player>(players);
 		game.turnQueue = new GamePlayerTurn(playerQueue);
 
-		game.friction = 0.01;
+		game.friction = friction;
 		game.ballPeakHealth = startHP;
 		game.gameTime = 0;
 		game.maxX = width;
 		game.maxY = height;
 
-		game.currentCollision = new Collision();
-		double PotSize = (double)ballSize * 1.45f;
+		game.returnedCollision = new Collision();
 
-		
+
 		for (Integer i = 0; i < game.turnQueue.Count(); i++)
 		{
 			Player p = (Player)game.turnQueue.turn.toArray()[i];
@@ -170,110 +202,18 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 			game.bd.addAll(playerNBalls);
 		}
 
-		//Ball cue = game.BallSet_Single(ballSize, startHP, new PointF(game.maxX / 2, game.maxY - 20 * (int)ballSize), Color.WHITE);
-		//Ball cue = game.BallSet_Single(ballSize, startHP, new PointF(game.maxX / 2, 20 * (int)ballSize), Color.WHITE);
-		//Ball cue = game.BallSet_Single(ballSize, startHP, new PointF(game.maxX / 4, 20 * (int)ballSize), Color.WHITE);
 		//Ball cue = game.BallSet_Single(ballSize, startHP, new PointF(game.maxX / 2, game.maxY - 30 * (int)ballSize), Color.WHITE);
 		Ball cue = game.BallSet_Single(ballSize, startHP, new PointF(game.maxX / 2, game.maxY - 12 * (int)ballSize), Color.WHITE);
 		game.bd.add(0, cue);
 
 		game.Table_PoolTable(PotSize * 0.6f, PotSize, Color.argb(255, 1, 20, 2), color.black);
-		
-		//cue.SpeedP = new vector2d(-1,-10);
+
+
+		game.gameState = GameState.Initialize;
 	}
 
-
-
-	
-	public void onSurfaceCreated(GL10 gl, EGLConfig config) 
-	{
-		gl.glDisable(GL10.GL_DITHER);
-		gl.glHint(GL10.GL_PERSPECTIVE_CORRECTION_HINT, GL10.GL_FASTEST);
-
-		gl.glClearColor(.0f, .0f, .0f, 1);
-		gl.glShadeModel(GL10.GL_SMOOTH);
-		gl.glDisable(GL10.GL_DEPTH_TEST);
-		gl.glEnable(GL10.GL_TEXTURE_2D);
-
-		// Create font
-		font = new TexFont2(mContext,gl);
-
-		// Init RNG
-		//rand = new Random();
-
-
-		// Load font file from Assets
-		try
-		{
-			// Note, this is an 8bit BFF file and will be used as alpha channel only
-			font.LoadFont("Arial-alpha.bff",gl); 
-		} 
-		catch (IOException e) 
-		{
-			e.printStackTrace();
-		}
-
-		// Load texture for backgroud quad
-		//tex = TextureLoader.loadTexture(gl, mContext, R.drawable.droid);
-		//tex = TextureLoader.loadTexture(gl, mContext, R.drawable.ic_launcher);
-		//tex = TextureLoader.loadTexture(gl, mContext, R.drawable.ball_fractal);
-		texIDBallPlane = TextureLoader.loadTexture(gl, mContext, R.drawable.ball_white_highres_x10);
-		texIDHollowThickerBallPlane = TextureLoader.loadTexture(gl, mContext, R.drawable.ball_hollow_white_highres_x10_thicker_ring);
-		texIDHollowEvenThickerBallPlane = TextureLoader.loadTexture(gl, mContext, R.drawable.ball_hollow_white_highres_x10_even_thicker_ring);
-		texIDQuadPlane = TextureLoader.loadTexture(gl, mContext, R.drawable.background_white);
-		texIDButtonArrowPlane = TextureLoader.loadTexture(gl, mContext, R.drawable.button_arrow);
-
-		
-		mPlayer = MediaPlayer.create(mContext, R.raw.sound_poolshot_hifi);
-		
-		InitGameUI(this.SurfaceWidth, this.SurfaceHeight);
-		
-		InitGameObject((int)((float)this.SurfaceWidth * twtswr), (int)((float)this.SurfaceHeight * thtshr));
-		
-	}    
-	
-	
-	public void onDrawFrame(GL10 gl) 
-	{
-		Collision currCol = game.DoGameLoop();
-		double ttc = currCol.TTC;
-		
-		//playPoolHitSound
-		if (currCol.closestHitBallIndex != -1 && currCol.hitWithBallWallWalltip == 0)
-		{
-			mPlayer = MediaPlayer.create(mContext, R.raw.sound_poolshot_hifi);
-			mPlayer.start();
-		}
-		
-		
-		
-		if (ttc < 0)
-		{
-			//physics error
-			//while(ttc < shnoodI.Common.Constants.EPSILON)
-			//{
-			//	ttc = game.DoGameLoop();
-			//}
-		}
-
-		if ( (double)(System.nanoTime() - LastRenderTimeStamp) > ttc * (1000000000.0F / fps))
-			//if ( (double)(System.nanoTime() - LastRenderTimeStamp)  >  ttc / (fps * shnoodI.Common.Constants.EPSILON) )
-			//if (true)
-		{
-			drawGLMain(gl);
-			LastRenderTimeStamp = System.nanoTime();
-
-		}
-		else
-		{
-			//error
-		}
-		
-		
-		double rotateAngleSlow = Math.PI / 20000;
-		double rotateAngleMedium = Math.PI / 4000;
-		double rotateAngleFast = Math.PI / 180;
-
+	private void RespondToUIInput() {
+		//respond to ui button presses, given in the activity touch  listener
 		if (buttonRotateStrongLeft.IsPressed) 
 			game.rotatePickReleaseRight(rotateAngleMedium);
 		if (buttonRotateMediumLeft.IsPressed) 
@@ -284,37 +224,174 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 			game.rotatePickReleaseLeft(rotateAngleMedium);
 		if (buttonFireCue.IsPressed)
 		{
-			double maxCueHitSpeed = 200f;
-			
 			buttonFireCue.ReleaseButton();
-			
-			vector2d pickReleasen = vector2dStatic.Sub(game.release, game.pick).Normal();
-			
-			vector2d cueNewSpeed = vector2dStatic.Scale(pickReleasen, maxCueHitSpeed * rulerFireStrength.Position);
-			
+
+			double maxCueHitSpeed = 200f;
+
+			vector2d cueNewSpeed = vector2dStatic.Scale(vector2dStatic.Sub(game.release, game.pick).Normal(), maxCueHitSpeed * rulerFireStrength.Position);
+
 			game.pick = new vector2d(0,0);
 			game.release = new vector2d(cueNewSpeed);
-			
+			game.IsPhysicsStateDirty = true;
 			game.FireCue();
 		}
-		if (buttonShowMenu.IsPressed)
+		if (buttonShowMainMenu.IsPressed)
 		{
-			if (System.nanoTime() - OnPressNewGameTime > 3 * 1000000000.0F )//if pressed the button for 3 seconds
+			if (System.nanoTime() - NewGameButtonPressMomentTimeStamp > 1 * 1000000000.0F )//if pressed the button for 3 seconds
 			{
-				InitGameUI(this.SurfaceWidth, this.SurfaceHeight);
-				
-				InitGameObject((int)((float)this.SurfaceWidth * twtswr), (int)((float)this.SurfaceHeight * thtshr));
-				
-				buttonShowMenu.ReleaseButton();
+				buttonShowMainMenu.ReleaseButton();
+				if (game.gameState != GameState.Menu)
+					game.gameState = GameState.Menu;
 			}
-			
 		}
-		
+
+		if (buttonMenuOption_StartNewGame.IsPressed)
+		{
+			buttonMenuOption_StartNewGame.ReleaseButton();
+
+			InitGameUI(this.SurfaceWidth, this.SurfaceHeight);
+			InitGameObject((int)((float)this.SurfaceWidth * twtswr), (int)((float)this.SurfaceHeight * thtshr));
+		}
+		if (buttonMenuOption_ResumeGame.IsPressed)
+		{
+			buttonMenuOption_ResumeGame.ReleaseButton();
+
+			if (game != null)
+			{
+				game.gameState = GameState.Start;
+			}
+		}
+		if (buttonMenuOption_Settings.IsPressed)
+		{
+			buttonMenuOption_Settings.ReleaseButton();
+
+		}
+		if (buttonMenuOption_Credits.IsPressed)
+		{
+			buttonMenuOption_Credits.ReleaseButton();
+
+		}
+		if (buttonMenuOption_Exit.IsPressed)
+		{
+			buttonMenuOption_Exit.ReleaseButton();
+			android.os.Process.killProcess(android.os.Process.myPid());
+		}
 	}
 
-	
-	
+
+	public void onSurfaceCreated(GL10 gl, EGLConfig config) 
+	{
+
+		gl.glDisable(GL10.GL_DITHER);
+		gl.glHint(GL10.GL_PERSPECTIVE_CORRECTION_HINT, GL10.GL_FASTEST);
+		gl.glClearColor(.0f, .0f, .0f, 1);
+		gl.glShadeModel(GL10.GL_SMOOTH);
+		gl.glDisable(GL10.GL_DEPTH_TEST);
+		gl.glEnable(GL10.GL_TEXTURE_2D);
+		gl.glEnable(GL10.GL_CULL_FACE);
+
+		//init media player
+		//mPlayer = MediaPlayer.create(mContext, R.raw.sound_poolshot_hifi);
+
+		// Create font
+		font = new TexFont2(mContext,gl);
+
+		// Load font file from Assets
+		try
+		{
+			// Note, this is an 8bit BFF file and will be used as alpha channel only
+			font.LoadFont("Arial-alpha.bff",gl); 
+			//font.LoadFont("Brush Script MT Italic.bff",gl); 
+			//font.LoadFont("Brush Script MT Italic2.bff",gl);
+			//font.LoadFont("Colonna MT.bff",gl);
+		} 
+		catch (IOException e) 
+		{
+			e.printStackTrace();
+		}
+
+		// Load texture for backgroud quad
+		texIDBallPlane = TextureLoader.loadTexture(gl, mContext, R.drawable.ball_white_highres_x10_full_radious);
+		texIDHollowThickerBallPlane = TextureLoader.loadTexture(gl, mContext, R.drawable.ball_hollow_white_highres_x10_thicker_ring);
+		texIDHollowEvenThickerBallPlane = TextureLoader.loadTexture(gl, mContext, R.drawable.ball_hollow_white_highres_x10_even_thicker_ring);
+		texIDQuadPlane = TextureLoader.loadTexture(gl, mContext, R.drawable.background_white);
+		texIDButtonArrowPlane = TextureLoader.loadTexture(gl, mContext, R.drawable.button_arrow);
+
+
+		
+		//sound init
+		soundPool = new SoundPool(4, AudioManager.STREAM_MUSIC, 100);
+        soundsMap = new HashMap<Integer, Integer>();
+        //soundsMap.put(SOUND1, soundPool.load(mContext, R.raw.sound_poolshot_hifi, 1));
+        soundsMap.put(SOUND1, soundPool.load(mContext, R.raw.pool_ball_hit_light, 1));
+        soundsMap.put(SOUND2, soundPool.load(mContext, R.raw.pool_ball_hit_hard, 1));
+        
+	}    
+
+	public void onSurfaceChanged(GL10 gl, int width, int height) 
+	{
+		gl.glViewport(0, 0, width, height);
+
+		// Select and reset the projection matrix
+		gl.glMatrixMode(GL10.GL_PROJECTION);
+		gl.glLoadIdentity();
+
+		// We're using an ortho view for now
+		//gl.glOrthof(0.0f, (float)width, 0.0f, (float)height, -1.0f, 100.0f); //normal axis
+		gl.glOrthof(0.0f, (float)width, (float)height, 0.0f, -1.0f, 100.0f); //reversed y axis
+
+		// Select and reset the modelview matrix
+		gl.glMatrixMode(GL10.GL_MODELVIEW);
+		gl.glLoadIdentity();
+
+		this.SurfaceWidth = width;
+		this.SurfaceHeight = height;
+		
+		InitGameUI(this.SurfaceWidth, this.SurfaceHeight);
+	}
+
+	//main loop
+	public void onDrawFrame(GL10 gl) 
+	{
+
+		//run a step in the game
+		game.DoGameLoop();
+		Collision currCol = game.returnedCollision;
+
+		//playPoolHitSound
+		if (currCol.closestHitBallIndex != -1 && currCol.hitWithBallWallWalltip == 0)
+		{
+			playSound(SOUND1, 1.0f);
+		}
+		else if (currCol.closestHitBallIndex != -1 && currCol.hitWithBallWallWalltip == 1)
+		{
+			playSound(SOUND2, 1.0f);
+		}
+
+		double elapsed = System.nanoTime() - LastRenderTimeStamp;
+		double frameTime = 1.0 / (fps * shnoodI.Common.Constants.NANO_EPSILON) ;
+
+		drawGLMain(gl);
+		LastRenderTimeStamp = System.nanoTime();
+
+		if (elapsed < frameTime || ((currCol.TTC > 0f && currCol.TTC <1.0) && elapsed < frameTime * currCol.TTC))
+		{
+			try {
+				Thread.sleep((int)((frameTime - elapsed) * shnoodI.Common.Constants.NANO_EPSILON * currCol.TTC));
+			} catch (InterruptedException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+		}
+
+		RespondToUIInput();
+
+	}
+
+
+
 	private void drawGLMain(GL10 gl) {
+
 		gl.glClear(GL10.GL_COLOR_BUFFER_BIT | GL10.GL_DEPTH_BUFFER_BIT);
 		gl.glClearColor((float)Color.red(mtableColor) / 255.0f, 
 				(float)Color.green(mtableColor) / 255.0f, 
@@ -325,71 +402,99 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		gl.glLoadIdentity();
 
 
-		Quad q = new Quad();
-
-		//tex = TextureLoader.loadTexture(gl, mContext, R.drawable.ball_blue);
-
-
-		Vector<Ball> bd = game.bd;
-		Vector<Wall> walls = game.walls;
-		Vector<Pot> pots = game.pots;
-		vector2d pick = game.pick;
-		vector2d release = game.release;
-		GamePlayerTurn turn = game.turnQueue;
-
-
-		//draw balls
-		for (Integer i = 0; i < bd.size(); i++)
+		switch (game.gameState)
 		{
-			Ball b = bd.get(i);
-			DrawGLESCircle(gl, (float)b.Location.X, (float)b.Location.Y,(float)b.Radious, b.Color, texIDBallPlane);
+		case Stop:
+		case Menu:
+			DrawGameMenu(gl, game.bd);
+			break;
 
-//			gl.glLoadIdentity();
-//			gl.glBindTexture(GL10.GL_TEXTURE_2D, texIDBallPlane);
-//			float x = (float)b.Location.X;
-//			float y = (float)b.Location.Y;
-//			gl.glTranslatef(x, y, 0.0f);
-//			gl.glScalef(1.0f,1.0f,(float)b.Radious * 0.1f * 0.5f);
-//			gl.glColor4f((float)Color.red(b.Color) / 255.0f, 
-//					(float)Color.green(b.Color) / 255.0f, 
-//					(float)Color.blue(b.Color) / 255.0f,
-//					0.8f);
-//			//gl.glRotatef(angle,0.0f,0.0f,1.f);
-//			qd.draw(gl);
+		case Initialize:
+			break;
+
+		case Start:
+		case WaitForPlayerInput:
+		case RunTurn:
+
+			DrawGameBalls(gl, game.bd);
+			DrawGamePots(gl, game.pots);
+			DrawGameWalls(gl, game.walls);
+
+			DrawGameUserInteractionResult(gl, game.bd, game.walls, game.pick, game.release);
+
+			DrawGameScoreBoard(gl);
+
+			DrawGameUIControllers(gl);
+
+			break;
+
+		case End:
+			DrawGameWinnerText(gl);
+			DrawGameScoreBoard(gl);
+			break;
+
+		default:
+			break;
 		}
 
-		//draw pots
-		for (Integer i = 0; i < pots.size(); i++)
-		{
-			Pot p = pots.get(i);
-			int pColor = color.black;
-			
-			DrawGLESCircle(gl, (float)p.Location.X, (float)p.Location.Y,(float)p.Radious, p.Color, texIDBallPlane);
+		DrawGLESButton(gl, buttonShowMainMenu, texIDBallPlane);
+
+	}
 
 
-			//Draw2DCircle(gl, pots.get(i).Location.getPointF(), (float)pots.get(i).Radious, pots.get(0).PotColor);
-		}
+	private void DrawGameUIControllers(GL10 gl) {
+		//draw game controllers
+		DrawGLESButton(gl, buttonRotateStrongLeft, texIDButtonArrowPlane);
+		DrawGLESButton(gl, buttonRotateStrongRight, texIDButtonArrowPlane);
+		DrawGLESButton(gl, buttonRotateMediumLeft, texIDButtonArrowPlane);
+		DrawGLESButton(gl, buttonRotateMediumRight, texIDButtonArrowPlane);
+		DrawGLESButton(gl, buttonFireCue, texIDButtonArrowPlane);
+
+		DrawGLESRuler(gl, rulerFireStrength);
+	}
+
+	private void DrawGameScoreBoard(GL10 gl) {
+		//draw score board
+		Player[] players = game.turnQueue.getPlayersAsArray();
 		
-		//draw walls
-		for (Integer i = 0; i < walls.size(); i++)
+		for (int i=0;i<players.length; i++)
 		{
-			Wall w = walls.get(i);
-			int wColor = w.color;
+			String playerScoreText = players[i].getPlayerScoreText();
+			int x = (SurfaceWidth - font.GetTextLength(playerScoreText)) / 2;
+			int y = (SurfaceHeight - font.GetTextHeight() ) / 2 - font.GetTextHeight() * (i + 1);
+			DrawGLESText(gl, playerScoreText, 1.0f, x, y, players[i].Color);
 			
-			DrawGLESLine(gl, w.P1.getPointF(), w.P2.getPointF(), wColor);
-			//DrawGLESArrow(gl, w.P1, w.P2, 10, w.color, false, 0.5);
-
-			//Draw2DLine(gl, walls.get(i).P1.getPointF(), walls.get(i).P2.getPointF(), Color.BLACK);
-			//Draw2DArrow(walls[i].P1, walls[i].P2, Color.WhiteSmoke, 10, false, Math.PI / 8.0);
+			if (i == 0)
+			{
+				String currTurnPunterText = ">>> ";
+				DrawGLESText(gl, currTurnPunterText, 1.0f, x - font.GetTextLength(currTurnPunterText), y, Color.WHITE);
+			}
+			
 		}
+	}
 
+	private void DrawGameWinnerText(GL10 gl) {
+		//draw winner text
+		Player winner = game.turnQueue.GetWinner();
+		String text = winner.Name + " wins the game!";
+		DrawGLESText(gl, text, 1.0f, (game.maxX - font.GetTextLength(text) )/ 2, (game.maxY - font.GetTextHeight() )/ 2 , Color.YELLOW);
+	}
 
-		int cuePredColor = Color.argb(127, 255, 255, 255);
-		
+	private void DrawShaniText(GL10 gl) {
+		//draw shani's text
+		String text = "<I Love You Shani>";
+		//DrawGLESText(gl, text, 1.0f, (SurfaceWidth - font.GetTextLength(text) )/ 2,  (int)SurfaceHeight / 8 , Color.RED);
+		DrawGLESText(gl, text, 1.0f, 3,  3 , Color.RED);
+	}
+
+	private void DrawGameUserInteractionResult(GL10 gl, Vector<Ball> bd,
+			Vector<Wall> walls, vector2d pick, vector2d release) {
 		//draw user interaction result
 		vector2d pickRelease = vector2d.Sub(release, pick);
 		if (pickRelease.Length() > Constants.EPSILON)
 		{
+			int cuePredColor = Color.argb(127, 255, 255, 255);
+
 			//draw user PickRelease vector
 			//Draw2DLine(bd[0].Location.getPointF(), vector2d.Add(pickRelease, bd[0].Location).getPointF(), Color.White);
 			DrawGLESArrow(gl, bd.get(0).Location, vector2dStatic.Add(pickRelease, bd.get(0).Location), 0.2f, cuePredColor, true, Math.PI / 8.0);
@@ -409,7 +514,7 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 			double tt = Math.min(Math.min(colWithBall.TTC, colBnW.TTC), colBnWT.TTC);
 
 
-			
+
 			if (tt == colWithBall.TTC && tt != Integer.MAX_VALUE)
 			{
 				vector2d cuePredictedPosition = vector2dStatic.Add(bd.get(0).Location, vector2dStatic.Scale(pickRelease, tt));
@@ -424,11 +529,10 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 				//
 
 				//draw the predicted cue position at hit time
-				//Draw2DCircle(cuePredictedPosition.getPointF(), (float)bd[0].Radious, bd[0].Color);
-				//- optional- draw a hollow circle on predicted cue and target ball
 				DrawGLESCircle(gl, cuePredictedPosition.getPointF().x, cuePredictedPosition.getPointF().y, (float)bb1.Radious, cuePredColor, texIDBallPlane);
-				DrawGLESCircle(gl, bb2.Location.getPointF().x, bb2.Location.getPointF().y, (float)bb2.Radious, Color.WHITE, texIDHollowEvenThickerBallPlane);
-				
+				//- optional- draw a hollow circle on target ball
+				DrawGLESCircle(gl, bb2.Location.getPointF().x, bb2.Location.getPointF().y, (float)bb2.Radious, cuePredColor, texIDHollowEvenThickerBallPlane);
+
 				//draw the cue speed after predicted hit
 				DrawGLESArrow(gl, bb1.Location, vector2dStatic.Add(bb1.Location, ColBtBR.Ball1SpeedAfter.Normal().Scale(bd.get(0).Radious * 6)), 0.2f, cuePredColor, true, Math.PI / 8.0);
 				//draw the target ball speed after predicted hit
@@ -478,189 +582,49 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 			//restore the original speed of the cue ball.
 			bd.get(0).Speed = new vector2d(cueSpeedTemp);
 		}
-		
-
-		if (buttonShowMenu.IsPressed)
-		{
-			//draw game text
-			font.SetScale(1.0f);
-			String text = "<I Love You Shani>";
-			//fnt.SetCursor((int)bd.get(0).Location.X, game.maxY - (int)bd.get(0).Location.Y);
-			font.SetCursor((game.maxX - font.GetTextLength(text) )/ 2, game.maxY );
-			font.SetPolyColor(1.0f, 0.0f, 0.0f);
-			font.Print(gl, text);
-		}
-		
-		
-		if (game.gameState == GameState.End)
-		{
-			//declare winner
-			Player winner = game.turnQueue.GetWinner();
-			//draw winner text
-			font.SetScale(1.0f);
-			String text = winner.Name + " wins the game!";
-			//fnt.SetCursor((int)bd.get(0).Location.X, game.maxY - (int)bd.get(0).Location.Y);
-			font.SetCursor((game.maxX - font.GetTextLength(text) )/ 2, (game.maxY - font.GetTextHeight() )/ 2 );
-			font.SetPolyColor(1.0f, 1.0f, 1.0f);
-			font.Print(gl, text);
-			game.gameState = GameState.Stop;
-		}
-		else
-		{
-			//draw score board
-			Player[] players = game.turnQueue.getPlayersAsArray();
-			for (int i=0;i<players.length; i++)
-			{
-				String gameScoreText = players[i].getPlayerScoreText();
-				int color = players[i].Color;
-				font.SetCursor((game.maxX - font.GetTextLength(gameScoreText)) / 2 , (game.maxY - font.GetTextHeight() ) / 2 - font.GetTextHeight() * i);
-				font.SetPolyColor((float)Color.red(color) / 255.0f, 
-						 		 (float)Color.green(color) / 255.0f, 
-						 		 (float)Color.blue(color) / 255.0f);
-				font.Print(gl, gameScoreText);
-			}
-		}
-	
-		
-		
-		
-		
-		
-		
-		//draw game controllers
-		DrawGLESButton(gl, buttonRotateStrongLeft, texIDButtonArrowPlane);
-		DrawGLESButton(gl, buttonRotateStrongRight, texIDButtonArrowPlane);
-		DrawGLESButton(gl, buttonRotateMediumLeft, texIDButtonArrowPlane);
-		DrawGLESButton(gl, buttonRotateMediumRight, texIDButtonArrowPlane);
-		DrawGLESButton(gl, buttonFireCue, texIDButtonArrowPlane);
-		DrawGLESButton(gl, buttonShowMenu, texIDBallPlane);
-
-		DrawGLESRuler(gl, rulerFireStrength);
-		
-		
-//		String s1 = "<<";
-//		fnt.SetCursor((int)buttonRotateStrongLeft.Location.X, (int)buttonRotateStrongLeft.Location.Y);
-//		fnt.SetPolyColor(1.0f, 0.0f, 1.0f);
-//		fnt.SetScale(buttonRotateStrongLeft.Radious * 0.1f);
-//		fnt.Print(gl, s1);
-//		String s2 = "<";
-//		fnt.SetCursor((int)buttonRotateMediumLeft.Location.X, (int)buttonRotateMediumLeft.Location.Y);
-//		fnt.SetPolyColor(1.0f, 0.0f, 1.0f);
-//		fnt.SetScale(buttonRotateMediumLeft.Radious * 0.1f);
-//		fnt.Print(gl, s2);
-//		String s3 = ">";
-//		fnt.SetCursor((int)buttonRotateMediumRight.Location.X, (int)buttonRotateMediumRight.Location.Y);
-//		fnt.SetPolyColor(1.0f, 0.0f, 1.0f);
-//		fnt.SetScale(buttonRotateMediumRight.Radious * 0.1f);
-//		fnt.Print(gl, s3);
-//		String s4 = ">>";
-//		fnt.SetCursor((int)buttonRotateStrongRight.Location.X, (int)buttonRotateStrongRight.Location.Y);
-//		fnt.SetPolyColor(1.0f, 0.0f, 1.0f);
-//		fnt.SetScale(buttonRotateStrongRight.Radious * 0.1f);
-//		fnt.Print(gl, s4);
-//		String s5 = "O";
-//		fnt.SetCursor((int)buttonFireCue.Location.X, (int)buttonFireCue.Location.Y);
-//		fnt.SetPolyColor(1.0f, 0.0f, 1.0f);
-//		fnt.SetScale(buttonFireCue.Radious * 0.1f);
-//		fnt.Print(gl, s5);
-		
-		
-		
-		
-
-
-		//		float x1 = 0.0f;
-		//		float y1 = 0.0f;
-		//		gl.glLoadIdentity();
-		//		gl.glBindTexture(GL10.GL_TEXTURE_2D, tex);
-		//		gl.glTranslatef(x1, y1, 0.0f);
-		//		//gl.glScalef(10.0f,10.0f,10.0f);
-		//		gl.glColor4f(0.25f, 0.25f, 0.25f, 1.0f);
-		//		//gl.glRotatef(angle,0.0f,0.0f,1.f);
-		//		qd.draw(gl);
-		//		
-		//		float x2 = this.SurfaceWidth / 3;
-		//		float y2 = this.SurfaceHeight / 3;
-		//		gl.glLoadIdentity();
-		//		gl.glBindTexture(GL10.GL_TEXTURE_2D, tex);
-		//		gl.glTranslatef(x2, y2, 0.0f);
-		//		//gl.glScalef(10.0f,10.0f,10.0f);
-		//		gl.glColor4f(0.25f, 0.25f, 0.25f, 1.0f);
-		//		//gl.glRotatef(angle,0.0f,0.0f,1.f);
-		//		qd.draw(gl);
-		//		
-		//		float x3 = this.SurfaceWidth;
-		//		float y3 = this.SurfaceHeight;
-		//		gl.glLoadIdentity();
-		//		gl.glBindTexture(GL10.GL_TEXTURE_2D, tex);
-		//		gl.glTranslatef(x3, y3, 0.0f);
-		//		//gl.glScalef(10.0f,10.0f,10.0f);
-		//		gl.glColor4f(0.25f, 0.25f, 0.25f, 1.0f);
-		//		//gl.glRotatef(angle,0.0f,0.0f,1.f);
-		//		qd.draw(gl);
-		
-		//	      gl.glBindTexture(GL10.GL_TEXTURE_2D, tex);
-		//	        
-		//	      gl.glTranslatef(0.0f, 0.0f, 0.0f);
-		//	      gl.glScalef(10.0f,10.0f,10.0f);
-		//	      gl.glColor4f(0.25f, 0.25f, 0.25f, 1.0f);
-		//	      gl.glRotatef(angle,0.0f,0.0f,1.f);
-		//	        
-		//	      qd.draw(gl);
-		//	       
-		//	      
-		//	      gl.glLoadIdentity();
-		//	      gl.glTranslatef(200.0f, 200.0f, 0.0f);
-		//	      gl.glScalef(10.0f,10.0f,10.0f);
-		//	      gl.glColor4f(0.25f, 0.25f, 0.25f, 1.0f);
-		//	      gl.glRotatef(angle,0.0f,0.0f,1.f);
-		//	      
-		//	      qd.draw(gl);
-		//	      
-		//	      angle+=0.2f;
-		//	      
-		//	      
-		//	      // Multi-coloured fonts on the fly are achieved by using the cursor to maintain the text position
-		//	      // and changing the polygon colour for each new block of text.   
-		//	      fnt.SetCursor(2, 250);
-		//	      fnt.SetPolyColor(1.0f, 0.0f, 0.0f);
-		//	      fnt.Print(gl, "Red and ");
-		//	      fnt.SetPolyColor(1.0f, 1.0f, 0.0f);
-		//	      fnt.Print(gl, "Yellow and ");
-		//	      fnt.SetPolyColor(1.0f, 0.5f, 0.5f);
-		//	      fnt.Print(gl, "Pink and ");
-		//	      fnt.SetPolyColor(0.0f, 1.0f, 0.0f);
-		//	      fnt.Print(gl, "Green");
-		//	      
-		//	      fnt.SetCursor(40,200);
-		//	      fnt.SetPolyColor(0.75f, 0.0f, 0.75f);
-		//	      fnt.Print(gl, "Purple and ");
-		//	      fnt.SetPolyColor(1.0f, 0.5f, 0.0f);
-		//	      fnt.Print(gl, "Orange and ");
-		//	      fnt.SetPolyColor(0.0f, 0.0f, 1.0f);
-		//	      fnt.Print(gl, "Blue");
-		//	      
-		//	      fnt.SetCursor(40,150);
-		//	      fnt.SetPolyColor(1.0f, 1.0f, 1.0f);
-		//	      fnt.Print(gl, "CBFG can sing a ");
-		//	      
-		//	      // This may induce vomiting or nausea.
-		//	      fnt.SetPolyColor(rand.nextFloat(), rand.nextFloat(), rand.nextFloat());
-		//	      fnt.Print(gl, "R");
-		//	      fnt.SetPolyColor(rand.nextFloat(), rand.nextFloat(), rand.nextFloat());
-		//	      fnt.Print(gl, "A");
-		//	      fnt.SetPolyColor(rand.nextFloat(), rand.nextFloat(), rand.nextFloat());
-		//	      fnt.Print(gl, "I");
-		//	      fnt.SetPolyColor(rand.nextFloat(), rand.nextFloat(), rand.nextFloat());
-		//	      fnt.Print(gl, "N");
-		//	      fnt.SetPolyColor(rand.nextFloat(), rand.nextFloat(), rand.nextFloat());
-		//	      fnt.Print(gl, "B");
-		//	      fnt.SetPolyColor(rand.nextFloat(), rand.nextFloat(), rand.nextFloat());
-		//	      fnt.Print(gl, "O");
-		//	      fnt.SetPolyColor(rand.nextFloat(), rand.nextFloat(), rand.nextFloat());
-		//	      fnt.Print(gl, "W");
-
 	}
+
+	private void DrawGameWalls(GL10 gl, Vector<Wall> walls) {
+		//draw walls
+		for (Integer i = 0; i < walls.size(); i++)
+		{
+			Wall w = walls.get(i);
+			int wColor = w.color;
+
+			DrawGLESLine(gl, w.P1.getPointF(), w.P2.getPointF(), wColor);
+			//DrawGLESArrow(gl, w.P1, w.P2, 10, w.color, false, 0.5);
+		}
+	}
+
+	private void DrawGamePots(GL10 gl, Vector<Pot> pots) {
+		//draw pots
+		for (Integer i = 0; i < pots.size(); i++)
+		{
+			Pot p = pots.get(i);
+			DrawGLESCircle(gl, (float)p.Location.X, (float)p.Location.Y,(float)p.Radious, p.Color, texIDBallPlane);
+		}
+	}
+
+	private void DrawGameBalls(GL10 gl, Vector<Ball> bd) {
+		//draw balls
+		for (Integer i = 0; i < bd.size(); i++)
+		{
+			Ball b = bd.get(i);
+			DrawGLESCircle(gl, (float)b.Location.X, (float)b.Location.Y,(float)b.Radious, b.Color, texIDBallPlane);
+		}
+	}
+
+	private void DrawGameMenu(GL10 gl, Vector<Ball> bd) {
+		
+		DrawGLESButtonText(gl, buttonMenuOption_StartNewGame);
+		DrawGLESButtonText(gl, buttonMenuOption_ResumeGame);
+		DrawGLESButtonText(gl, buttonMenuOption_Settings);
+		DrawGLESButtonText(gl, buttonMenuOption_Credits);
+		DrawGLESButtonText(gl, buttonMenuOption_Exit);
+		DrawShaniText(gl);
+	}
+
+
 
 	private void DrawGLESButton(GL10 gl, ControllerButton button, int texID) {
 		gl.glLoadIdentity();
@@ -669,92 +633,60 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		float y = (float)button.Location.Y;
 		float r = (float)button.Radious;
 		gl.glTranslatef(x, y, 0.0f);
-		
+
 		//gl.glScalef((float)p.Radious * 0.1f,(float)p.Radious * 0.1f,1.0f);
 		gl.glScalef(r * 0.1f,r * 0.1f,1.0f);
-		
+
 		int color = button.getCurrentButtonColor();
 		gl.glColor4f((float)Color.red(color) / 255.0f, 
-					 (float)Color.green(color) / 255.0f, 
-					 (float)Color.blue(color) / 255.0f,
-					 (float)Color.alpha(color) / 255.0f);
-		
+				(float)Color.green(color) / 255.0f, 
+				(float)Color.blue(color) / 255.0f,
+				(float)Color.alpha(color) / 255.0f);
+
 		gl.glRotatef(button.Direction / (float)Math.PI * 180f,0.0f,0.0f,1.f);
-		
+
 		qd.draw(gl);
-		
+
 	}
+
+	private void DrawGLESButtonText(GL10 gl, ControllerButton button) {
+
+		DrawGLESText(gl, button.Text, 1.0f, (int)button.Location.X, (int)button.Location.Y, button.getCurrentButtonColor());
+	}
+
 	private void DrawGLESRuler(GL10 gl, ControllerRuler ruler) {
-//		gl.glLoadIdentity();
-//		gl.glBindTexture(GL10.GL_TEXTURE_2D, texIDButtonArrowPlane);
-//		float r = (float)ruler.Position * (float)ruler.Length;
-//		float x = (float)(ruler.Location.X + Math.cos(ruler.Direction) * r);
-//		float y = (float)(ruler.Location.Y + Math.sin(ruler.Direction) * r);
-//		gl.glTranslatef(x, y, 0.0f);
-//		
-//		//gl.glScalef((float)p.Radious * 0.1f,(float)p.Radious * 0.1f,1.0f);
-//		gl.glScalef(1.0f,r * 0.1f,1.0f);
-//		
-//		int color = ruler.getCurrentRulerColor();
-//		gl.glColor4f((float)Color.red(color) / 255.0f, 
-//					 (float)Color.green(color) / 255.0f, 
-//					 (float)Color.blue(color) / 255.0f,
-//					 (float)Color.alpha(color) / 255.0f);
-//		
-//		gl.glRotatef((float)(ruler.Direction / Math.PI * 180f),0.0f,0.0f,1.f);
-//		
-//		qd.draw(gl);
-		
-		
 		vector2d rv1 = ruler.Location;
 		vector2d rv2 = (new vector2d(1,0)).Scale(ruler.Length * ruler.Position).RotateLeft(ruler.Direction);
 		vector2d rvt = vector2dStatic.Add(rv1, rv2);
-		
+
 		DrawGLESArrow(gl, rv1, rvt, ruler.Width, ruler.getCurrentRulerColor(), false, 0.5f);
-		
-//		float r = (float)ruler.Position * (float)ruler.Length;
-//		float x = (float)(ruler.Location.X + Math.cos(ruler.Direction) * r);
-//		float y = (float)(ruler.Location.Y + Math.sin(ruler.Direction) * r);
-//		gl.glTranslatef(x, y, 0.0f);
-//		
-//		//gl.glScalef((float)p.Radious * 0.1f,(float)p.Radious * 0.1f,1.0f);
-//		gl.glScalef(1.0f,r * 0.1f,1.0f);
-//		
-//		int color = ruler.getCurrentRulerColor();
-//		gl.glColor4f((float)Color.red(color) / 255.0f, 
-//					 (float)Color.green(color) / 255.0f, 
-//					 (float)Color.blue(color) / 255.0f,
-//					 (float)Color.alpha(color) / 255.0f);
-//		
-//		gl.glRotatef((float)(ruler.Direction / Math.PI * 180f),0.0f,0.0f,1.f);
-//		
-//		qd.draw(gl);
-		
 	}
 
+
 	private void DrawGLESLine(GL10 gl, PointF wP1, PointF wP2, int wColor) {
-		
+
 		gl.glLoadIdentity();
 		gl.glBindTexture(GL10.GL_TEXTURE_2D, texIDQuadPlane);
-		
+
 		float x = (float) ((wP1.x + wP2.x) /  2f);
 		float y = (float) ((wP1.y + wP2.y) /  2f);
 		gl.glTranslatef(x, y, 0.0f);
-		
+
 		float angle = (float)Math.atan2(wP1.y - wP2.y, wP1.x - wP2.x) * 180.0f / (float)Math.PI; //angle is in degree ?!  i expected it to be in radians;
 		gl.glRotatef(angle,0.0f,0.0f,1.0f);
-		
+
 		double lineLength = Math.sqrt(Math.pow(wP1.x - wP2.x, 2) + Math.pow(wP1.y - wP2.y, 2));
 		gl.glScalef((float)lineLength / 20.f, 0.1f, 1.0f);
 		//gl.glScalef(1.0f, 0.5f, 1.0f);
-		
+
 		gl.glColor4f((float)Color.red(wColor) / 255.0f, 
 				(float)Color.green(wColor) / 255.0f, 
 				(float)Color.blue(wColor) / 255.0f,
 				0.9f);
-		
+
 		qd.draw(gl);
 	}
+
 	private void DrawGLESCircle(GL10 gl, float x, float y, float r, int color, int texID) {
 		gl.glLoadIdentity();
 		gl.glBindTexture(GL10.GL_TEXTURE_2D, texID);
@@ -764,12 +696,13 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		//gl.glScalef((float)p.Radious * 0.1f,(float)p.Radious * 0.1f,1.0f);
 		gl.glScalef(r * 0.1f,r * 0.1f,1.0f);
 		gl.glColor4f((float)Color.red(color) / 255.0f, 
-					 (float)Color.green(color) / 255.0f, 
-					 (float)Color.blue(color) / 255.0f,
-					 (float)Color.alpha(color) / 255.0f);
+				(float)Color.green(color) / 255.0f, 
+				(float)Color.blue(color) / 255.0f,
+				(float)Color.alpha(color) / 255.0f);
 		//gl.glRotatef(angle,0.0f,0.0f,1.f);
 		qd.draw(gl);
 	}
+
 	private void DrawGLESArrow(GL10 gl, vector2d p1, vector2d p2, float tipSize, int color, Boolean ratioToLength, double arrowTipOpenAngle) {
 		DrawGLESLine(gl, p1.getPointF(), p2.getPointF(), color);//draw main line
 		if (ratioToLength)
@@ -786,30 +719,62 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		}
 	}
 
-	
-	public void onSurfaceChanged(GL10 gl, int width, int height) 
-	{
-		gl.glViewport(0, 0, width, height);
-
-		// Select and reset the projection matrix
-		gl.glMatrixMode(GL10.GL_PROJECTION);
-		gl.glLoadIdentity();
-
-		// We're using an ortho view for now
-		//gl.glOrthof(0.0f, (float)width, 0.0f, (float)height, -1.0f, 100.0f); //normal axis
-		gl.glOrthof(0.0f, (float)width, (float)height, 0.0f, -1.0f, 100.0f); //reversed y axis
-
-		// Select and reset the modelview matrix
-		gl.glMatrixMode(GL10.GL_MODELVIEW);
-		gl.glLoadIdentity();
-
-		this.SurfaceWidth = width;
-		this.SurfaceHeight = height;
-
-		InitGameUI(this.SurfaceWidth, this.SurfaceHeight);
-		
+	private void DrawGLESText(GL10 gl, String text, float scale, int x, int y, int color) {
+		//draw game text
+		font.SetScale(scale);
+		font.SetCursor(x,y);
+		font.SetPolyColor((float)Color.red(color) / 255.0f, 
+				(float)Color.green(color) / 255.0f, 
+				(float)Color.blue(color) / 255.0f);
+		font.Print(gl, text);
 	}
 
+
+
+
+	
+	private SoundPool soundPool;
+    private HashMap<Integer, Integer> soundsMap;
+    int SOUND1=1;
+    int SOUND2=2;
+    AudioManager mAudioManager;
+    
+    public void playSound(int sound, float fSpeed) {
+    	float streamVolumeCurrent = mAudioManager.getStreamVolume(AudioManager.STREAM_MUSIC);
+        float streamVolumeMax = mAudioManager.getStreamMaxVolume(AudioManager.STREAM_MUSIC);
+        float volume = streamVolumeCurrent / streamVolumeMax; 
+ 
+        soundPool.play(soundsMap.get(sound), volume, volume, 1, 0, fSpeed);
+    }
+ 
+//    // User has clicked "Play" . . .
+//    public void Audio1ButtonHandler(View target) {
+//       RadioButton radioSound1 =
+//             (RadioButton)this.findViewById(R.id.radioSound1);
+//       RadioButton radioSpeedLo =
+//             (RadioButton)this.findViewById(R.id.radioSpeedLo);
+//       RadioButton radioSpeedNorm =
+//              (RadioButton)this.findViewById(R.id.radioSpeedNorm);
+//       float fSpeed = 1.0f;
+//       if (radioSpeedLo.isChecked()) {
+//           fSpeed = 0.5f;
+//       }
+//       else if (radioSpeedNorm.isChecked()) {
+//           fSpeed = 1.0f;
+//       }
+//       else {
+//           fSpeed = 2.0f;
+//       }
+// 
+//       // select the sound file
+//       if (radioSound1.isChecked()) {
+//         playSound(SOUND1, fSpeed);
+//       }
+//       else {
+//         playSound(SOUND2, fSpeed);
+//       }
+//    }
+	
 }
 
 
