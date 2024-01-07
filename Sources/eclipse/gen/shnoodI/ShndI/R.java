@@ -11,7 +11,13 @@ public final class R {
     public static final class attr {
     }
     public static final class drawable {
-        public static final int ic_launcher=0x7f020000;
+        public static final int background_white=0x7f020000;
+        public static final int ball_blue=0x7f020001;
+        public static final int ball_fractal=0x7f020002;
+        public static final int ball_fractal_highres_x10=0x7f020003;
+        public static final int ball_white_highres_x10=0x7f020004;
+        public static final int ball_white_highres_x10_old=0x7f020005;
+        public static final int ic_launcher=0x7f020006;
     }
     public static final class layout {
         public static final int main=0x7f030000;

@@ -176,7 +176,7 @@ public class ShnoodIOpenGL {
             //draw pots
             for (int i = 0; i < pots.size(); i++)
             {
-                Draw2DCircle(gl, pots.get(i).Location.getPointF(), (float)pots.get(i).Radious, pots.get(0).PotColor);
+                Draw2DCircle(gl, pots.get(i).Location.getPointF(), (float)pots.get(i).Radious, pots.get(0).Color);
             }
 
 

@@ -52,4 +52,9 @@ public class vector2dStatic
         return vector2d.RotateLeft(v, -angle);
     }
     
+    
+    public static double Length(vector2d v)
+    {
+        return Math.sqrt(Funcs.pow2(v.X) + Funcs.pow2(v.Y));
+    }
 }
