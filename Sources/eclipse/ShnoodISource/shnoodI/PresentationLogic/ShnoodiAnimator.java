@@ -84,7 +84,7 @@ public class ShnoodiAnimator implements IPlaySound{
 		{
 			game.DoGameLoop(mOptions);
 
-			gameRenderer.drawGLMain(gl, GLESHandler, this.game, mOptions, gameControllers);
+			gameRenderer.drawGLMain(gl, GLESHandler, this.game, mOptions, allControllers);
 			LastRenderTimeStamp = System.nanoTime();
 
 			gameControllersInputRespond(game);
@@ -109,6 +109,8 @@ public class ShnoodiAnimator implements IPlaySound{
 
 
 	Vector<GameController> gameControllers;
+	Vector<GameController> menuControllers;
+	Vector<GameController> allControllers;
 	
 	vector2d lastTouchRealPoint;
 	
@@ -124,7 +126,7 @@ public class ShnoodiAnimator implements IPlaySound{
 		vector2d buttonRotateMediumRightLocation =  new vector2d(567,18);
 		vector2d buttonRotateSlowRightLocation = new vector2d(652,18);
 
-		vector2d buttonShowMenuLocation =  new vector2d(19,445);
+		vector2d buttonShowMenuLocation =  new vector2d(20,460);
 
 		buttonRotateSlowLeft 	= new GameControllerButton(GLESHandler.texIDButtonArrowPlane, buttonRotateSlowLeftLocation, (float)Math.PI, Color.YELLOW, Color.DKGRAY, 0, r);
 		buttonRotateMediumLeft  = new GameControllerButton(GLESHandler.texIDButtonArrowPlane, buttonRotateMediumLeftLocation, (float)Math.PI, Color.YELLOW, Color.DKGRAY, 0, 1.1f * r);
@@ -153,10 +155,16 @@ public class ShnoodiAnimator implements IPlaySound{
 		gameControllers.add(buttonRotateStrongRight);
 		gameControllers.add(buttonRotateMediumRight);
 		gameControllers.add(buttonRotateSlowRight);
-		gameControllers.add(buttonShowMainMenu);
 		gameControllers.add(buttonTableRectanlge);
 		gameControllers.add(rulerFireStrength);
+		
+		menuControllers = new Vector<GameController>();
+		menuControllers.add(buttonShowMainMenu);
 
+		
+		allControllers = new Vector<GameController>();
+		allControllers.addAll(gameControllers);
+		allControllers.addAll(menuControllers);
 	}
 	
 	
@@ -170,30 +178,24 @@ public class ShnoodiAnimator implements IPlaySound{
 	
 	private void touchInput(MotionEvent e) {
 		
-		//releaseAllUIControls();
+		releaseAllUIControls();
 		
+		for (GameController controller : menuControllers) {
+			controller.touchInput(e, lastTouchRealPoint);
+		}
 		
-		buttonShowMainMenu.touchInput(e, lastTouchRealPoint);
-
 
 		if (game.gameState == GameState.WaitForPlayerInput)
 		{
-
 			if (vector2d.Length(vector2d.Sub(game.pick, game.release)) == 0)
 			{
 				game.release.X = 80.0f;
 				game.release.Y = 0.0f;
 			}
 			
-			buttonRotateSlowLeft.touchInput(e, lastTouchRealPoint);
-			buttonRotateMediumLeft.touchInput(e, lastTouchRealPoint);
-			buttonRotateStrongLeft.touchInput(e, lastTouchRealPoint);
-			buttonRotateStrongRight.touchInput(e, lastTouchRealPoint);
-			buttonRotateMediumRight.touchInput(e, lastTouchRealPoint);
-			buttonRotateSlowRight.touchInput(e, lastTouchRealPoint);
-			
-			rulerFireStrength.touchInput(e, lastTouchRealPoint);
-			buttonTableRectanlge.touchInput(e, lastTouchRealPoint);
+			for (GameController controller : gameControllers) {
+				controller.touchInput(e, lastTouchRealPoint);
+			}
 		}
 	}
 

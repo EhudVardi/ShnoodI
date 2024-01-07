@@ -35,9 +35,9 @@ public class GameControllerButton extends GameController implements IDrawMyself,
 		GLESHandler.drawGLESQuad(gl, (float)this.Location.X, (float)this.Location.Y, this.Direction, this.getCurrentButtonColor(), this.Radious * 2, this.Radious * 2, this.Texture);
 	}
 	
-	public void touchInput(MotionEvent e, vector2d alignedTouchPosition) {
+	public void touchInput(MotionEvent e, vector2d lastTouchRealPoint) {
 		
-		if (this.isPointIncontrollerRange(alignedTouchPosition) != null)
+		if (this.isPointIncontrollerRange(lastTouchRealPoint) != null)
 		{
 			if (e.getAction() == MotionEvent.ACTION_DOWN || e.getAction() == MotionEvent.ACTION_MOVE)
 			{
