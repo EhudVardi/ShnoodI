@@ -95,7 +95,7 @@ public class GameController {
 		}
 	}
 
-	public static Boolean inRectabgleRange(vector2d Ct, vector2d cueLocation, vector2d tableButtomLeft, vector2d tableTopRight) {
+	public static Boolean inRectabgleRange(vector2d Ct, vector2d tableButtomLeft, vector2d tableTopRight) {
 		return vector2d.vectorInRectangle(Ct, tableButtomLeft, tableTopRight);
 	}
 }

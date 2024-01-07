@@ -18,6 +18,7 @@ import shnoodI.Common.ShnoodiOptions;
 import shnoodI.Common.Wall;
 import shnoodI.Common.vector2d;
 import shnoodI.GLES.ShnoodIHandlerGLES;
+import shnoodI.Logic.ShnoodIFactory;
 import shnoodI.Logic.ShnoodIGame;
 import shnoodI.Logic.ShnoodIPhysics;
 import shnoodI.Presentation.R;
@@ -67,7 +68,7 @@ public class ShnoodiGameAnimator {
 		//init game object
 		if (this.game == null)
 		{
-			initGameObject(
+			this.game = ShnoodIFactory.initGameObject(
 					(int)((float)width * (1 - twtswr)),
 					(int)((float)height * (1 -  thtshr)),
 					(int)((float)width *  twtswr),
@@ -368,6 +369,7 @@ public class ShnoodiGameAnimator {
 		buttonRotateStrongRight = new GameControllerButton(GLESHandler, buttonRotateStrongRightLocation, 0f, Color.YELLOW, Color.DKGRAY, 0, r);
 		buttonShowMainMenu = new GameControllerButton(GLESHandler, buttonShowMenuLocation, 0f, Color.argb(255, Color.red(Color.RED), Color.green(Color.RED), Color.blue(Color.RED)), Color.argb(64, Color.red(Color.RED), Color.green(Color.RED), Color.blue(Color.RED)), 2, r);
 		buttonTableRectanlge = new GameControllerButtonRectangle(GLESHandler, new vector2d(game.gameViewBounds.left, game.gameViewBounds.top), 0f, Color.WHITE, Color.TRANSPARENT, 0, 100f, new vector2d(game.gameViewBounds.width(), game.gameViewBounds.height()));
+		//buttonTableRectanlge = new GameControllerButtonRectangle(GLESHandler, new vector2d(0,0), 0f, Color.WHITE, Color.TRANSPARENT, 0, 100f, new vector2d(width, height));
 
 
 
@@ -381,236 +383,7 @@ public class ShnoodiGameAnimator {
 
 
 
-	public void initGameObject_old(int x, int y, int width, int height, int rackSize, int ballSize, String P1Name, String P2Name)
-	{
 
-		game = new ShnoodIGame();
-
-		game.bd = new Vector<Ball>();
-		game.walls = new Vector<Wall>();
-		game.pots = new Vector<Pot>();
-		game.pick = new vector2d();
-		game.release = new vector2d();
-
-		game.gameTime = 0;
-		game.gameState = GameState.Stop;
-
-		game.currentCollision = new Collision();
-
-
-		double PotSize = (double)ballSize * 1.5f;
-		double friction = 0.025f;
-		Integer startHP = 99;
-
-
-		Vector<Player> players = new Vector<Player>();
-		players.add(new Player(P1Name, 0 , Color.BLUE, null));
-		players.add(new Player(P2Name, 0 , Color.RED, null));
-
-		java.util.Queue<Player> playerQueue = new LinkedList<Player>(players);
-		game.turnQueue = new GamePlayerQueue(playerQueue);
-
-		game.friction = friction;
-		game.ballPeakHealth = startHP;
-		game.gameTime = 0;
-
-		game.gameViewBounds = new Rect(x, y, x + width, y + height);
-
-		game.currentCollision = new Collision();
-
-
-		for (Integer i = 0; i < game.turnQueue.Count(); i++)
-		{
-			Player p = (Player)game.turnQueue.turn.toArray()[i];
-
-			PointF location = new PointF(game.gameViewBounds.width() / (game.turnQueue.Count() + 1) * (i + 1) , game.gameViewBounds.height() - 6 * (int)ballSize);
-			Vector<Ball> playerNBalls = game.BallSet_Snooker(rackSize, ballSize, startHP, location, p.Color);
-			p.OwnedBalls = playerNBalls;
-
-			game.bd.addAll(playerNBalls);
-		}
-
-		Ball cue = game.BallSet_Single(ballSize, startHP, new PointF(game.gameViewBounds.width() / 2, 6 * (int)ballSize), Color.WHITE);
-		game.bd.add(0, cue);
-
-		//game.Table_PoolTable(PotSize * 0.6f, PotSize, Color.argb(255, 1, 20, 2), Color.BLACK);
-		game.Table_PoolTable(PotSize, PotSize, Color.argb(255, 1, 20, 2), Color.BLACK);
-
-		game.gameState = GameState.Initialize;
-	}
-
-
-
-	public void initGameObject(int x, int y, int width, int height, int rackSize, int ballSize, String P1Name, String P2Name)
-	{
-		//double PotSize = (double)ballSize * 1.5f;
-		double friction = 0.025f;
-		Integer startHP = 99;
-
-
-		//init game object
-		game = new ShnoodIGame();
-
-		game.bd = new Vector<Ball>();
-		game.walls = new Vector<Wall>();
-		game.pots = new Vector<Pot>();
-		game.pick = new vector2d();
-		game.release = new vector2d();
-		game.currentCollision = new Collision();
-
-		game.friction = friction;
-		game.ballPeakHealth = startHP;
-		game.gameViewBounds = new Rect(x, y, x + width, y + height);
-		game.gameTime = 0;
-
-		game.gameState = GameState.Stop;
-
-
-		
-		
-
-		//init game players
-		Vector<Player> players = new Vector<Player>();
-		players.add(new Player(P1Name, 0 , Color.BLUE, null));
-		players.add(new Player(P2Name, 0 , Color.RED, null));
-
-		java.util.Queue<Player> playerQueue = new LinkedList<Player>(players);
-		game.turnQueue = new GamePlayerQueue(playerQueue);
-
-
-		
-		
-
-		//init game table
-		vector2d boundingRectangleLocation = new vector2d(64,72);
-		vector2d boundingRectangleSize = new vector2d(670,335);
-
-
-		double r = 15;
-		vector2d ptA_loc = new vector2d(61,69);
-		vector2d ptB_loc = new vector2d(399,57);
-		vector2d ptC_loc = new vector2d(737,69);
-		vector2d ptD_loc = new vector2d(61,409);
-		vector2d ptE_loc = new vector2d(399,422);
-		vector2d ptF_loc = new vector2d(737,709);
-
-
-		Vector<Pot> tablePots = new Vector<Pot>();
-		tablePots.add(new Pot(ptA_loc, 0f, r, Color.BLACK));
-		tablePots.add(new Pot(ptB_loc, 0f, r, Color.BLACK));
-		tablePots.add(new Pot(ptC_loc, 0f, r, Color.BLACK));
-		tablePots.add(new Pot(ptD_loc, 0f, r, Color.BLACK));
-		tablePots.add(new Pot(ptE_loc, 0f, r, Color.BLACK));
-		tablePots.add(new Pot(ptF_loc, 0f, r, Color.BLACK));
-
-
-		//A
-		vector2d ptA_p1 = new vector2d(64,98);
-		vector2d ptA_p2 = new vector2d(47,76);
-		vector2d ptA_p3 = new vector2d(68,55);
-		vector2d ptA_p4 = new vector2d(88,72);
-
-		//B
-		vector2d ptB_p1 = new vector2d(380,72);
-		vector2d ptB_p2 = new vector2d(384,51);
-		vector2d ptB_p3 = new vector2d(414,51);
-		vector2d ptB_p4 = new vector2d(418,73);
-
-		//C											 
-		vector2d ptC_p1 = new vector2d(709,73);
-		vector2d ptC_p2 = new vector2d(730,55);
-		vector2d ptC_p3 = new vector2d(752,74);
-		vector2d ptC_p4 = new vector2d(734,97);
-
-		//D											 
-		vector2d ptD_p1 = new vector2d(734,383);
-		vector2d ptD_p2 = new vector2d(751,402);
-		vector2d ptD_p3 = new vector2d(731,424);
-		vector2d ptD_p4 = new vector2d(709,407);
-
-		//E
-		vector2d ptE_p1 = new vector2d(418,407);
-		vector2d ptE_p2 = new vector2d(414,427);
-		vector2d ptE_p3 = new vector2d(384,427);
-		vector2d ptE_p4 = new vector2d(380,407);
-
-		//F
-		vector2d ptF_p1 = new vector2d(89,407);
-		vector2d ptF_p2 = new vector2d(68,423);
-		vector2d ptF_p3 = new vector2d(47,402);
-		vector2d ptF_p4 = new vector2d(64,383);
-
-
-		Vector<vector2d> poligon = new Vector<vector2d>();
-		poligon.add(ptA_p1);
-		poligon.add(ptA_p2);
-		poligon.add(ptA_p3);
-		poligon.add(ptA_p4);
-		poligon.add(ptB_p1);
-		poligon.add(ptB_p2);
-		poligon.add(ptB_p3);
-		poligon.add(ptB_p4);
-		poligon.add(ptC_p1);
-		poligon.add(ptC_p2);
-		poligon.add(ptC_p3);
-		poligon.add(ptC_p4);
-		poligon.add(ptD_p1);
-		poligon.add(ptD_p2);
-		poligon.add(ptD_p3);
-		poligon.add(ptD_p4);
-		poligon.add(ptE_p1);
-		poligon.add(ptE_p2);
-		poligon.add(ptE_p3);
-		poligon.add(ptE_p4);
-		poligon.add(ptF_p1);
-		poligon.add(ptF_p2);
-		poligon.add(ptF_p3);
-		poligon.add(ptF_p4);
-
-		Vector<Wall> tableWalls = new Vector<Wall>();
-		for (int i = 0; i < poligon.size() ; i++)
-		{
-			tableWalls.add(new Wall(new vector2d(poligon.get((i+1) % poligon.size())), new vector2d(poligon.get((i) % poligon.size())), Color.BLACK));
-		}
-
-		game.walls = tableWalls;
-		game.pots = tablePots;
-
-
-
-		
-		
-		
-
-		//init game balls
-		
-		vector2d cuePosition = new vector2d(148, 239);
-		vector2d p1RackPosition = new vector2d(567, 155);
-		vector2d p2RackPosition = new vector2d(567, 324);
-		
-		
-		
-		Ball cue = game.BallSet_Single(ballSize, startHP, cuePosition.getPointF(), Color.WHITE);
-		game.bd.add(0, cue);
-
-		
-		Player p1 = (Player)game.turnQueue.turn.toArray()[0];
-		Player p2 = (Player)game.turnQueue.turn.toArray()[1];
-
-		Vector<Ball> player1NBalls = game.BallSet_Snooker(rackSize, ballSize, startHP, p1RackPosition.getPointF(), p1.Color);
-		p1.OwnedBalls = player1NBalls;
-		
-		Vector<Ball> player2NBalls = game.BallSet_Snooker(rackSize, ballSize, startHP, p2RackPosition.getPointF(), p2.Color);
-		p2.OwnedBalls = player2NBalls;
-		
-		game.bd.addAll(player1NBalls);
-		game.bd.addAll(player2NBalls);
-		
-		
-		
-
-		game.gameState = GameState.Initialize;		
-	}
 
 
 	Integer backgroundColor = Color.rgb(8, 130, 55);
