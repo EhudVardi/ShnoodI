@@ -1,5 +1,6 @@
 package shnoodI.Logic;
 
+import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.Vector;
 
@@ -24,7 +25,7 @@ import android.graphics.PointF;
 public class ShnoodIFactory {
 
 
-/*
+	/*
 //	public static ShnoodIGame initGameObject_old(int x, int y, int width, int height, int rackSize, int ballSize, String P1Name, String P2Name)
 //	{
 //
@@ -80,32 +81,32 @@ public class ShnoodIFactory {
 //
 //		return game;
 //	}
-*/
+	 */
 
 
-//	public static ShnoodIGame initGameObject_singlePlayerMode(int rackSize, int ballSize, int unifieldstartHP, double friction, String P1Name, String P2Name, EventListenerPlaySound soundListener)
+	//	public static ShnoodIGame initGameObject_singlePlayerMode(int rackSize, int ballSize, int unifieldstartHP, double friction, String P1Name, String P2Name, EventListenerPlaySound soundListener)
+	//	{
+	//		ShnoodIGame game = initGameObject(rackSize, ballSize, unifieldstartHP, friction, P1Name, P2Name, soundListener);
+	//
+	//		//remove second player for single play game. all balls should stay the same
+	//		game.turnQueue.turn.remove(game.turnQueue.getPlayersAsArray()[1]);
+	//		
+	//		return game;
+	//	}
+
+
+//	public static ShnoodIGame createGameObject(int rackSize, int ballSize, int unifieldstartHP, double friction, String P1Name, String P2Name, IEventListenerPlaySound soundListener, GameMode gameMode)
 //	{
-//		ShnoodIGame game = initGameObject(rackSize, ballSize, unifieldstartHP, friction, P1Name, P2Name, soundListener);
+//		ShnoodIGame game = initializeGameLogicObject(unifieldstartHP, friction, soundListener);
 //
-//		//remove second player for single play game. all balls should stay the same
-//		game.turnQueue.turn.remove(game.turnQueue.getPlayersAsArray()[1]);
-//		
+//		game = initializeGameObjects(rackSize, ballSize, unifieldstartHP, P1Name, P2Name, game, gameMode);		
+//
 //		return game;
 //	}
-	
-	
-	public static ShnoodIGame createGameObject(int rackSize, int ballSize, int unifieldstartHP, double friction, String P1Name, String P2Name, IEventListenerPlaySound soundListener, GameMode gameMode)
-	{
-		ShnoodIGame game = initializeGameLogicObject(unifieldstartHP, friction, soundListener);
-
-		game = initializeGameObjects(rackSize, ballSize, unifieldstartHP, P1Name, P2Name, game, gameMode);		
-
-		return game;
-	}
 
 
 	public static ShnoodIGame initializeGameLogicObject(int unifieldstartHP, double friction, IEventListenerPlaySound soundListener) {
-		
+
 		ShnoodIGame game = new ShnoodIGame();
 		game.table = new Table();
 		game.table.balls = new Vector<Ball>();
@@ -119,41 +120,64 @@ public class ShnoodIFactory {
 		game.ballPeakHealth = unifieldstartHP;
 		game.gameTime = 0;
 		game.gameState = GameState.Stop;
-		
+
 		return game;
 	}
-	
-	
-	public static ShnoodIGame initializeGameObjects(int rackSize, int ballSize, int unifieldstartHP, String P1Name, String P2Name, ShnoodIGame game, GameMode gameMode) {
-		game.turnQueue = initializeGamePlayers(P1Name, P2Name);
+
+
+	public static ShnoodIGame initializeGameObjects2Players(int rackSize, int ballSize, int unifieldstartHP, String P1Name, String P2Name, ShnoodIGame game, GameMode gameMode) {
+
+		String[] pNames = {P1Name,P2Name};
+		Vector<String> playerNames = new Vector<String>(Arrays.asList(pNames));
+
+		Integer[] pColors = {Color.RED , Color.BLUE};
+		Vector<Integer> playerColors = new Vector<Integer>(Arrays.asList(pColors));
+
+
+		game.turnQueue = initializeGamePlayers(playerNames, playerColors);
 
 		game.table.gameViewBounds = initializeTableBounds();
 
 		game.table.pots = initializeGamePots();
 
 		game.table.walls = initializeGameWalls();
-		
+
 		game.table.balls = initializeGameBalls(rackSize, ballSize, unifieldstartHP, game);
-		
+
 		//if (gameMode == GameMode.Single) game.turnQueue.turn.remove(game.turnQueue.getPlayersAsArray()[1]);
-		
+
 		//game.gameState = GameState.Start;		
 		game.gameState = GameState.WaitForPlayerInput;
 		//game.gameState = GameState.Initialized;		
+
+
+		return game;
+	}
+
+	public static ShnoodIGame initializeGameObjects1Player(int rackSize, int ballSize, int unifieldstartHP, String P1Name, ShnoodIGame game, GameMode gameMode) {
 		
+		initializeGameObjects2Players(rackSize, ballSize, unifieldstartHP, P1Name, "", game, gameMode);
 		
+		game.turnQueue.turn.remove(game.turnQueue.getPlayersAsArray()[1]);
 		
 		return game;
 	}
 
 
+	private static GamePlayerQueue initializeGamePlayers(Vector<String> playersName, Vector<Integer> playersColor) {
 
-	
-	private static GamePlayerQueue initializeGamePlayers(String P1Name, String P2Name) {
 		//init game players
 		Vector<Player> players = new Vector<Player>();
-		players.add(new Player(P1Name, 0 , Color.BLUE, null));
-		players.add(new Player(P2Name, 0 , Color.RED, null));
+
+		//
+		for (int i = 0; i < playersName.size(); i++) {
+			players.add(new Player(playersName.get(i), 0 , playersColor.get(i), null));
+		}
+		//
+
+		//		Vector<Player> players = new Vector<Player>();
+		//		players.add(new Player(P1Name, 0 , Color.BLUE, null));
+		//		players.add(new Player(P2Name, 0 , Color.RED, null));
 
 		java.util.Queue<Player> playerQueue = new LinkedList<Player>(players);
 		return new GamePlayerQueue(playerQueue);
@@ -164,9 +188,9 @@ public class ShnoodIFactory {
 		vector2d boundingRectangleSize = new vector2d(670,335);
 
 		return new Rectangle((float)boundingRectangleLocation.X, 
-				  (float)boundingRectangleLocation.Y, 
-				  (float)(boundingRectangleLocation.X + boundingRectangleSize.X), 
-				  (float)(boundingRectangleLocation.Y + boundingRectangleSize.Y));
+				(float)boundingRectangleLocation.Y, 
+				(float)(boundingRectangleLocation.X + boundingRectangleSize.X), 
+				(float)(boundingRectangleLocation.Y + boundingRectangleSize.Y));
 	}
 
 	private static Vector<Pot> initializeGamePots() {
@@ -186,7 +210,7 @@ public class ShnoodIFactory {
 		tablePots.add(new Pot(ptD_loc, 0f, r, Color.BLACK));
 		tablePots.add(new Pot(ptE_loc, 0f, r, Color.BLACK));
 		tablePots.add(new Pot(ptF_loc, 0f, r, Color.BLACK));
-		
+
 		return tablePots;
 	}
 
@@ -260,7 +284,7 @@ public class ShnoodIFactory {
 			tableWalls.add(new Wall(new vector2d(poligon.get((i+1) % poligon.size())), new vector2d(poligon.get((i) % poligon.size())), Color.BLACK));
 		}
 
-		
+
 		return tableWalls;
 	}
 
@@ -272,7 +296,7 @@ public class ShnoodIFactory {
 		vector2d p2RackPosition = new vector2d(567, 324);
 
 		Vector<Ball> balls = new Vector<Ball>();
-		
+
 		Ball cue = ShnoodIFactory.CreateBallSet_Single(ballSize, unifieldstartHP, cuePosition.getPointF(), Color.WHITE);
 		balls.add(0, cue);
 
@@ -287,13 +311,13 @@ public class ShnoodIFactory {
 
 		balls.addAll(player1NBalls);
 		balls.addAll(player2NBalls);
-		
-		
+
+
 		return balls;
 	}
 
 
-	
+
 
 
 
@@ -360,17 +384,17 @@ public class ShnoodIFactory {
 
 			}
 		}
-		
-		
-		
-		
-//		vector2d rackCenter = new vector2d( (2f * (ballPackSize - 1) * (int)ballSize) , (2f * (ballPackSize - 1) * (int)ballSize) );
-//		
-//		//move rack to center of rack
-//		for (int i = 0; i < newbd.size(); i++) {
-//			newbd.get(i).Location.Add(rackCenter);
-//		}
-		
+
+
+
+
+		//		vector2d rackCenter = new vector2d( (2f * (ballPackSize - 1) * (int)ballSize) , (2f * (ballPackSize - 1) * (int)ballSize) );
+		//		
+		//		//move rack to center of rack
+		//		for (int i = 0; i < newbd.size(); i++) {
+		//			newbd.get(i).Location.Add(rackCenter);
+		//		}
+
 		//rotate rack by angle
 		for (int i = 0; i < newbd.size(); i++) {
 			newbd.get(i).Location.RotateLeft(Math.PI / 6f);
@@ -390,7 +414,7 @@ public class ShnoodIFactory {
 
 
 
-	
+
 
 	//old factory
 

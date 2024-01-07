@@ -28,14 +28,14 @@ public class GameControllerButtonSwitch extends GameControllerButton {
 		
 		for (int i = 0; i < switchStates.size(); i++) {
 			
-			switchStateQueue.add(new SwitchState(i, switchStates.get(i)));
+			switchStateQueue.add(new SwitchState(i + 1, switchStates.get(i)));
 		}
 	}
 	
 	
 	public void draw(GL10 gl, ShnoodIHandlerGLES GLESHandler) 
 	{ 
-		String text = Current().name;
+		String text = current().name;
 		GLESHandler.drawGLESQuad(gl, (float)this.Location.X, (float)this.Location.Y, this.Radious * 2, this.Radious * 2, this.Direction, this.getCurrentButtonColor(), this.Texture);
 		GLESHandler.drawGLESText(gl, (int)(this.Location.X + this.Radious + (float)GLESHandler.getFontTextWidth(text) / 2f), (int)(this.Location.Y - (float)GLESHandler.getFontTextHeight() / 2f), text, 1.0f, Color.BLACK);
 	}
@@ -45,22 +45,21 @@ public class GameControllerButtonSwitch extends GameControllerButton {
 	public SwitchState nextState() {
 		SwitchState p = switchStateQueue.poll();
 		switchStateQueue.add(p);
-		return Current();
+		return current();
 	}
 
 
-	public SwitchState Current() {
+	public SwitchState current() {
 		return switchStateQueue.peek();
 	}
 	
 	public int getIndex()
 	{
-		return Current().index;
+		return current().index;
 	}
 	
 	public void setIndex(int newIndex)
 	{
-		
 		Iterator<SwitchState> iterator = switchStateQueue.iterator();
 		while (iterator.hasNext()) {
 			SwitchState next = (SwitchState)iterator.next();
@@ -69,20 +68,19 @@ public class GameControllerButtonSwitch extends GameControllerButton {
 				break;
 			}
 		}
-		
-		
 	}
 	
 	@Override
 	protected synchronized void fireEvent_ReleaseButton() {
 		nextState();
+		super.fireEvent_ReleaseButton();
 	}
 	
 	
 	@Override
 	public int getCurrentButtonColor() {
 		//get average color
-		float Position = (float)Current().index /  (float)switchStateQueue.size();
+		float Position = (float)current().index /  (float)switchStateQueue.size();
 				return Color.rgb((int)((float)Color.red(PressedColor) * Position + (float)Color.red(ReleasedColor) * (1f- Position)),
 								 (int)(((float)Color.green(PressedColor) * Position + (float)Color.green(ReleasedColor) * (1f- Position))),
 								 (int)(((float)Color.blue(PressedColor) * Position + (float)Color.blue(ReleasedColor) * (1f- Position)))

@@ -120,11 +120,11 @@ public class ShnoodIGame{
 			{
 				if (currentCollision.hitWithBallWallWalltip == 0)
 				{
-					fireEvent_PlaySound(currentCollision.hitWithBallWallWalltip, (float)table.balls.get(currentCollision.targetIndex).Speed.Length());
+					fireEvent_PlaySound(currentCollision.hitWithBallWallWalltip, (float)(table.balls.get(currentCollision.targetIndex).Speed.Length() / shnoodI.Common.Constants.maxCueHitSpeed));
 				}
 				else if (currentCollision.hitWithBallWallWalltip == 1 || currentCollision.hitWithBallWallWalltip == 2)
 				{
-					fireEvent_PlaySound(currentCollision.hitWithBallWallWalltip, (float)table.balls.get(currentCollision.closestHitBallIndex).Speed.Length());
+					fireEvent_PlaySound(currentCollision.hitWithBallWallWalltip, (float)(table.balls.get(currentCollision.closestHitBallIndex).Speed.Length() / shnoodI.Common.Constants.maxCueHitSpeed));
 				}
 					
 //				if (currentCollision.hitWithBallWallWalltip == 0 || currentCollision.hitWithBallWallWalltip == 1 || currentCollision.hitWithBallWallWalltip == 2)
@@ -437,6 +437,23 @@ public class ShnoodIGame{
 			((IEventListenerPlaySound)listener).handlePlaySound(event);
 		}
 		
+	}
+
+
+
+	
+	
+	
+	
+	public void SwitchMenuInGame() {
+		if (gameState != GameState.Menu)
+		{
+			gameState = GameState.Menu;
+		}
+		else
+		{
+			gameState =  GameState.WaitForPlayerInput;
+		} 
 	}
 }
 

@@ -51,25 +51,35 @@ public class GameDrawer extends UILayer{
 		//draw score board old
 		Player[] players = game.turnQueue.getPlayersAsArray();
 
-		if (players.length == 2)
-		{
-			String player1ScoreText = "--<(" + players[0].getPlayerScoreText() + ")>-- ";
-			int x1 = (int)this.surfaceSizeContextObject.X / 3 - GLESHandler.font.GetTextLength(player1ScoreText) / 2;
-			int y1 = (int)this.surfaceSizeContextObject.Y - GLESHandler.font.GetTextHeight();
-			GLESHandler.drawGLESText(gl, x1, y1, player1ScoreText, 1.0f, players[0].Color);
 
-			String player2ScoreText = players[1].getPlayerScoreText();
-			int x2 = (int)this.surfaceSizeContextObject.X / 3 *  - GLESHandler.font.GetTextLength(player2ScoreText) / 2;
-			int y2 = (int)this.surfaceSizeContextObject.Y - GLESHandler.font.GetTextHeight();
-			GLESHandler.drawGLESText(gl, x2, y2, player2ScoreText, 1.0f, players[1].Color);
+		for (int i = 0; i < players.length; i++) {
+
+			String scoreText = players[i].getPlayerScoreText();
+			int x = (int)(this.surfaceSizeContextObject.X / (players.length + 1) * ( i+1 )) - GLESHandler.font.GetTextLength(scoreText) / 2;
+			int y = (int)this.surfaceSizeContextObject.Y - GLESHandler.font.GetTextHeight();
+			GLESHandler.drawGLESText(gl, x, y, scoreText, 1.0f, players[i].Color);
 		}
-		else if (players.length == 1)
-		{
-			String player1ScoreText = "--<(" + players[0].getPlayerScoreText() + ")>-- ";
-			int x1 = (int)(this.surfaceSizeContextObject.X - GLESHandler.font.GetTextLength(player1ScoreText)) / 2;
-			int y1 = (int)this.surfaceSizeContextObject.Y - GLESHandler.font.GetTextHeight();
-			GLESHandler.drawGLESText(gl, x1, y1, player1ScoreText, 1.0f, players[0].Color);
-		}
+
+
+		//		if (players.length == 2)
+		//		{
+		//			String player1ScoreText = "--<(" + players[0].getPlayerScoreText() + ")>-- ";
+		//			int x1 = (int)this.surfaceSizeContextObject.X / 3 - GLESHandler.font.GetTextLength(player1ScoreText) / 2;
+		//			int y1 = (int)this.surfaceSizeContextObject.Y - GLESHandler.font.GetTextHeight();
+		//			GLESHandler.drawGLESText(gl, x1, y1, player1ScoreText, 1.0f, players[0].Color);
+		//
+		//			String player2ScoreText = players[1].getPlayerScoreText();
+		//			int x2 = (int)this.surfaceSizeContextObject.X / 3 * 2 - GLESHandler.font.GetTextLength(player2ScoreText) / 2;
+		//			int y2 = (int)this.surfaceSizeContextObject.Y - GLESHandler.font.GetTextHeight();
+		//			GLESHandler.drawGLESText(gl, x2, y2, player2ScoreText, 1.0f, players[1].Color);
+		//		}
+		//		else if (players.length == 1)
+		//		{
+		//			String player1ScoreText = "--<(" + players[0].getPlayerScoreText() + ")>-- ";
+		//			int x1 = (int)(this.surfaceSizeContextObject.X - GLESHandler.font.GetTextLength(player1ScoreText)) / 2;
+		//			int y1 = (int)this.surfaceSizeContextObject.Y - GLESHandler.font.GetTextHeight();
+		//			GLESHandler.drawGLESText(gl, x1, y1, player1ScoreText, 1.0f, players[0].Color);
+		//		}
 
 	}
 
