@@ -31,17 +31,17 @@ public 	class ShnoodiRenderer{
 	GameDrawerBackgroundImage drawerBackgroundImage;
 	GameDrawerTableStaticObjects drawerTableStaticObjects;
 	GameDrawerTableDynamicObjects drawerTableDynamicObjects;
-	
 	GameDrawerInteractionResult drawerInteractionResult;
-	
-	GameDrawerScoreBoard  drawerScoreBoard;
+	GameDrawerScoreBoard drawerScoreBoard;
 	GameDrawerEndGameMessage drawerEndGameMessage;
 	
 	
 	 
+	
 	private UILayer layerMainButton;
 	
 	private UILayer layerMenuTree;
+	
 	private UILayer layerWaitForPlayerInput;
 	private UILayer layerRunTurn;
 	private UILayer layerEnd;
@@ -111,7 +111,7 @@ public 	class ShnoodiRenderer{
 	
 	
 
-	public void renderScene(GL10 gl, ShnoodIGame game, ShnoodiOptions mOptions) {
+	public void renderScene(GL10 gl, ShnoodIGame game) {
 
 		GLESHandler.frameInit(gl, backgroundColor);
 

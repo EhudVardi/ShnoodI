@@ -31,7 +31,6 @@ public class ShnoodiAnimator implements IEventListenerPlaySound{
 
 	public ShnoodiGameControllerListener gameControllerInputListener;
 
-
 	public ShnoodiOptions mOptions;
 
 	long LastRenderTimeStamp = 0;
@@ -74,7 +73,6 @@ public class ShnoodiAnimator implements IEventListenerPlaySound{
 	}
 
 	
-	
 	public void gameSurfaceChanged(GL10 gl, int width, int height) {
 
 		this.gameRenderer.GLESHandler.setViewOrthagonal(gl, width, height);
@@ -82,7 +80,6 @@ public class ShnoodiAnimator implements IEventListenerPlaySound{
 		
 		this.gameRenderer.SurfaceSize = new vector2d(width, height);
 	}
-
 
 
 	public void gameMainLoop_syncToOneFrame(GL10 gl) {
@@ -94,14 +91,14 @@ public class ShnoodiAnimator implements IEventListenerPlaySound{
 		{
 			game.DoGameLoop(mOptions);
 
-			gameRenderer.renderScene(gl, game, mOptions);
-			LastRenderTimeStamp = System.nanoTime();
+			gameRenderer.renderScene(gl, game); LastRenderTimeStamp = System.nanoTime();
 
 			gameControllerInputListener.controllersGameMainLoopResponse(game);
 		}
 
 	}
 
+	
 	public void gameTouchInput(MotionEvent e) {
 
 		gameControllerInputListener.controllerTouchInput(e, new vector2d(e.getX(), gameRenderer.SurfaceSize.Y - e.getY()), game);

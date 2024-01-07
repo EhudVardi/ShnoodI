@@ -49,8 +49,7 @@ public class ShnoodiGameControllerListener {
 	public GameControllerButtonText buttonMenuCredits;
 	public GameControllerButtonText buttonMenuExit;
 
-	
-	
+
 	
 	public GameControllerRuler buttonMenuSettingsGameSize;
 	public GameControllerRuler buttonMenuSettingsSoundVolume;
@@ -60,7 +59,6 @@ public class ShnoodiGameControllerListener {
 	Vector<GameController> gameControllers;
 	Vector<GameController> menuControllers;
 	Vector<GameController> mainController;
-	private vector2d lastTouchRealPoint;
 
 
 
@@ -68,7 +66,6 @@ public class ShnoodiGameControllerListener {
 	public ShnoodiGameControllerListener(ShnoodIHandlerGLES GLESHandler, ShnoodIGame game) {
 
 		initControllers(GLESHandler, game);
-		//mGame = game;
 	}
 
 
@@ -299,7 +296,7 @@ public class ShnoodiGameControllerListener {
 
 	public void controllerTouchInput(MotionEvent e, vector2d lastTouchRealPoint, ShnoodIGame game) {
 
-		this.lastTouchRealPoint = lastTouchRealPoint;
+		//this.lastTouchRealPoint = lastTouchRealPoint;
 
 		buttonMainMenuButton.touchInput(e, lastTouchRealPoint);
 		
