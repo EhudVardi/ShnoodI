@@ -1,9 +1,13 @@
 package shnoodI.PresentationLogic;
 
+import javax.microedition.khronos.opengles.GL10;
+
+import shnoodI.Common.IDrawMyself;
 import shnoodI.Common.vector2d;
 import shnoodI.GLES.ShnoodIHandlerGLES;
+import shnoodI.GLES.Texture;
 
-public class GameController {
+public class GameController implements IDrawMyself{
 	
 	//public ShnoodIHandlerGLES GLESHandler;
 	
@@ -14,9 +18,9 @@ public class GameController {
 	public int ReleasedColor;
 	public long pressMinimunTime;
 	public long MomentTimeStamp;
+	public Texture Texture;
 	
-	
-	public GameController(vector2d Location, float Direction, int PressedColor, int ReleasedColor, long pressMinimunTime)
+	public GameController(Texture Texture, vector2d Location, float Direction, int PressedColor, int ReleasedColor, long pressMinimunTime)
 	{
 		this.Location = Location;
 		this.Direction = Direction;
@@ -26,6 +30,7 @@ public class GameController {
 		
 		this.IsPressed = false;
 		this.MomentTimeStamp = 0;
+		this.Texture = Texture;
 	}
 	
 	
@@ -57,7 +62,9 @@ public class GameController {
 		return null;
 	}
 	
-	
+	public void draw(GL10 gl, ShnoodIHandlerGLES GLESHandler) {
+
+	}
 	
 	public static vector2d inCircleRange(vector2d Ct, vector2d circleCenter, double circleRadious) {
 		vector2d ans = vector2d.Sub(Ct, circleCenter);
@@ -90,4 +97,7 @@ public class GameController {
 	public static Boolean inRectabgleRange(vector2d Ct, vector2d tableButtomLeft, vector2d tableTopRight) {
 		return vector2d.vectorInRectangle(Ct, tableButtomLeft, tableTopRight);
 	}
+
+
+	
 }

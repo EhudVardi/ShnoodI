@@ -11,10 +11,10 @@ public class GameControllerButtonText extends GameControllerButton{
 
 	public String Text;
 	
-	public GameControllerButtonText(vector2d Location, float Direction, int PressedColor, int ReleasedColor, long pressMinimunTime, 
+	public GameControllerButtonText(Texture Texture, vector2d Location, float Direction, int PressedColor, int ReleasedColor, long pressMinimunTime, 
 			float Radious, String Text)
 	{
-		super(Location, Direction, PressedColor, ReleasedColor, pressMinimunTime, Radious);
+		super(Texture, Location, Direction, PressedColor, ReleasedColor, pressMinimunTime, Radious);
 		
 		this.Text = Text;
 	}
@@ -25,7 +25,7 @@ public class GameControllerButtonText extends GameControllerButton{
 	}
 	
 	
-	public void draw(GL10 gl, Texture texture, ShnoodIHandlerGLES GLESHandler) 
+	public void draw(GL10 gl, ShnoodIHandlerGLES GLESHandler) 
 	{ 
 		GLESHandler.drawGLESText(gl, this.Text, this.Radious, (int)this.Location.X, (int)this.Location.Y, this.getCurrentButtonColor());
 	}

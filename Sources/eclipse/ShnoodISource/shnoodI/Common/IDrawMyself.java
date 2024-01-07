@@ -7,6 +7,6 @@ import shnoodI.GLES.Texture;
 
 public interface IDrawMyself {
 
-	public abstract void draw(GL10 gl, Texture texture, ShnoodIHandlerGLES GLESHandler);
+	public abstract void draw(GL10 gl, ShnoodIHandlerGLES GLESHandler);
 
 }

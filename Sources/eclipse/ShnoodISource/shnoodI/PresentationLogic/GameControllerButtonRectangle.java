@@ -14,11 +14,11 @@ public class GameControllerButtonRectangle extends GameControllerButton  impleme
 	
 	public vector2d LastCueLocToCtLoc;
 	
-	public GameControllerButtonRectangle(vector2d Location, float Direction, int PressedColor, int ReleasedColor, long pressMinimunTime, 
+	public GameControllerButtonRectangle(Texture Texture, vector2d Location, float Direction, int PressedColor, int ReleasedColor, long pressMinimunTime, 
 			float Radious, 
 			vector2d Size)
 	{
-		super(Location, Direction, PressedColor, ReleasedColor, pressMinimunTime, Radious);
+		super(Texture, Location, Direction, PressedColor, ReleasedColor, pressMinimunTime, Radious);
 		this.Size = Size;
 		LastCueLocToCtLoc = null;
 	}
@@ -41,5 +41,5 @@ public class GameControllerButtonRectangle extends GameControllerButton  impleme
 	}
 	
 	
-	public void draw(GL10 gl, Texture texture) { }
+	public void draw(GL10 gl, ShnoodIHandlerGLES GLESHandler) { }
 }

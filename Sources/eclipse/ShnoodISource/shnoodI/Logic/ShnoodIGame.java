@@ -16,7 +16,6 @@ import shnoodI.Common.Pot;
 import shnoodI.Common.ShnoodiOptions;
 import shnoodI.Common.Wall;
 import shnoodI.Common.vector2d;
-import shnoodI.Sound.ShnoodIHandlerSoundPool;
 import android.graphics.Rect;
 
 
