@@ -56,7 +56,9 @@ public final class R {
         public static final int TextView_OptionsTitle=0x7f06000a;
         public static final int TextView_P1Name=0x7f06000f;
         public static final int TextView_P2Name=0x7f060011;
+        public static final int TextView_PlaySounds=0x7f060014;
         public static final int TextView_RackSize=0x7f06000b;
+        public static final int checkBox_PlaySounds=0x7f060015;
         public static final int seekBar_RackSize=0x7f06000c;
         public static final int widget28=0x7f060002;
         public static final int widget32=0x7f060000;

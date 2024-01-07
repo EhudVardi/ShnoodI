@@ -10,20 +10,23 @@ public class ShnoodiOptions {
 	public int ballSize;
 	public String P1Name;
 	public String P2Name;
+	public Boolean PlaySounds;
     
 	public static int defaultRackSize = 4;
 	public static int defaultBallSize = 14;
 	public static String defaultP1Name = "player 1";
 	public static String defaultP2Name = "player 2";
+	public static Boolean defaultPlaySounds = true;
     
 	public String FILE_NAME;
 	
-    public ShnoodiOptions(int rackSize, int ballSize, String P1Name, String P2Name)
+    public ShnoodiOptions(int rackSize, int ballSize, String P1Name, String P2Name, Boolean PlaySounds)
     {
     	this.rackSize = rackSize;
     	this.ballSize = ballSize;
     	this.P1Name = P1Name;
     	this.P2Name = P2Name;
+    	this.PlaySounds = PlaySounds;
     	
     	this.FILE_NAME = "GameOptions";
     }
@@ -34,6 +37,7 @@ public class ShnoodiOptions {
     	this.ballSize = defaultBallSize;
     	this.P1Name = defaultP1Name;
     	this.P2Name = defaultP2Name;
+    	this.PlaySounds = defaultPlaySounds;
     	
     	this.FILE_NAME = "GameOptions";
     }
@@ -59,6 +63,7 @@ public class ShnoodiOptions {
         ed.putInt("BallSize", this.ballSize);
         ed.putString("P1Name", this.P1Name);
         ed.putString("P2Name", this.P2Name);
+        ed.putBoolean("PlaySounds", this.PlaySounds);
         
         ed.commit();
 	}
@@ -72,6 +77,7 @@ public class ShnoodiOptions {
     	this.ballSize = mPrefs.getInt("BallSize", defaultBallSize);
     	this.P1Name = mPrefs.getString("P1Name", defaultP1Name);
     	this.P2Name = mPrefs.getString("P2Name", defaultP2Name);
+    	this.PlaySounds = mPrefs.getBoolean("PlaySounds", defaultPlaySounds);
     	
 
 	}

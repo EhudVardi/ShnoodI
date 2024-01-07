@@ -56,11 +56,11 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 
 	private Context mContext;
 	private SurfaceView mSurfaceView;
-	
+
 	private ShnoodiOptions mOptions;
 	//private Intent mIntent;
-	
-	
+
+
 	public TexFont2 font;
 	private Quad qd;
 
@@ -88,14 +88,14 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 	public ControllerButton buttonShowMainMenu;
 	public ControllerRuler rulerFireStrength;
 
-//	public ControllerButton buttonMenuOption_StartNewGame;
-//	public ControllerButton buttonMenuOption_ResumeGame;
-//	public ControllerButton buttonMenuOption_Settings;
-//	public ControllerButton buttonMenuOption_Credits;
-//	public ControllerButton buttonMenuOption_Exit;
+	//	public ControllerButton buttonMenuOption_StartNewGame;
+	//	public ControllerButton buttonMenuOption_ResumeGame;
+	//	public ControllerButton buttonMenuOption_Settings;
+	//	public ControllerButton buttonMenuOption_Credits;
+	//	public ControllerButton buttonMenuOption_Exit;
 
-	
-	
+
+
 	float twtswr = 0.92f; //tableWidthToSurfaceWidthRatio
 	float thtshr = 0.93f; //tableHeightToSurfaceHeightRatio
 
@@ -111,9 +111,9 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		//this.mIntent = intent;
 		this.mOptions = options;
 		this.mSurfaceView = surfaceView;
-		
+
 		this.qd = new Quad();
-		
+
 	}
 
 	public void InitGameUI(int width, int height) {
@@ -121,18 +121,18 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 
 		float maxButtonRadious = (1f- thtshr) *  height / 2f;
 
-		
+
 		vector2d loc = new vector2d((1f - twtswr) * width, 0f);
 		vector2d size = new vector2d(twtswr * width, (1-thtshr) * height);
-		
+
 		float buttonEqualDistDivision = (float)size.X / 6f;
-		
+
 		vector2d buttonFireCueLocation =  new vector2d(loc).Add(new vector2d(size).Scale(0.5));
 		vector2d buttonRotateStrongLeftLocation =  new vector2d(buttonFireCueLocation).Add(new vector2d(- 1 * buttonEqualDistDivision, 0));
 		vector2d buttonRotateMediumLeftLocation =  new vector2d(buttonFireCueLocation).Add(new vector2d(- 2 * buttonEqualDistDivision, 0));
 		vector2d buttonRotateMediumRightLocation =  new vector2d(buttonFireCueLocation).Add(new vector2d( 2 * buttonEqualDistDivision, 0));
 		vector2d buttonRotateStrongRightLocation =  new vector2d(buttonFireCueLocation).Add(new vector2d( 1 * buttonEqualDistDivision, 0));
-		
+
 		vector2d buttonShowMenuLocation =  new vector2d((1 - twtswr) * width / 2,(1 - thtshr) * height / 2);
 
 		buttonRotateStrongLeft = new ControllerButton(buttonRotateStrongLeftLocation, maxButtonRadious * 0.8f, Color.YELLOW, Color.DKGRAY, (float)Math.PI, "rotate strong left", 0);
@@ -146,32 +146,32 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 
 
 		rulerFireStrength = new ControllerRuler(new vector2d((1-twtswr) * width / 2f, (1-thtshr) * height),
-						height * thtshr,
-						0.5f,
-						Color.RED,
-						Color.BLUE,
-						Math.PI / 2.0f,
-						(1-twtswr) * width / 2f);
+				height * thtshr,
+				0.5f,
+				Color.RED,
+				Color.BLUE,
+				Math.PI / 2.0f,
+				(1-twtswr) * width / 2f);
 
 
 
 
-//		vector2d center = new vector2d(width / 2f, height / 2f);
-//
-//		float menuButtonHalfSize = font.GetTextHeight();
-//		float scale = menuButtonHalfSize / (font.GetTextHeight() / 2f);
-//		String textStartNewGame = "Start New Game";
-//		String textResumeGame = "Resume Game";
-//		String textSettings = "Settings";
-//		String textCredits = "Credits";
-//		String textExit = "Exit";
-//		buttonMenuOption_StartNewGame = new ControllerButton(vector2dStatic.Add(center, new vector2d(-font.GetTextLength(textStartNewGame),  6*menuButtonHalfSize)),scale , Color.YELLOW, Color.DKGRAY, 0f, textStartNewGame, 0);
-//		buttonMenuOption_ResumeGame = new ControllerButton(vector2dStatic.Add(center, new vector2d(-font.GetTextLength(textResumeGame),  3*menuButtonHalfSize)),scale , Color.YELLOW, Color.DKGRAY, 0f, textResumeGame, 0);
-//		buttonMenuOption_Settings = new ControllerButton(vector2dStatic.Add(center, new vector2d(-font.GetTextLength(textSettings),  0*menuButtonHalfSize)),scale , Color.YELLOW, Color.DKGRAY, 0f, textSettings, 0);
-//		buttonMenuOption_Credits = new ControllerButton(vector2dStatic.Add(center, new vector2d(-font.GetTextLength(textCredits), -3*menuButtonHalfSize)),scale , Color.YELLOW, Color.DKGRAY, 0f, textCredits, 0);
-//		buttonMenuOption_Exit = new ControllerButton(vector2dStatic.Add(center, new vector2d(-font.GetTextLength(textExit), -6*menuButtonHalfSize)),scale , Color.YELLOW, Color.DKGRAY, 0f, textExit, 0);
+		//		vector2d center = new vector2d(width / 2f, height / 2f);
+		//
+		//		float menuButtonHalfSize = font.GetTextHeight();
+		//		float scale = menuButtonHalfSize / (font.GetTextHeight() / 2f);
+		//		String textStartNewGame = "Start New Game";
+		//		String textResumeGame = "Resume Game";
+		//		String textSettings = "Settings";
+		//		String textCredits = "Credits";
+		//		String textExit = "Exit";
+		//		buttonMenuOption_StartNewGame = new ControllerButton(vector2dStatic.Add(center, new vector2d(-font.GetTextLength(textStartNewGame),  6*menuButtonHalfSize)),scale , Color.YELLOW, Color.DKGRAY, 0f, textStartNewGame, 0);
+		//		buttonMenuOption_ResumeGame = new ControllerButton(vector2dStatic.Add(center, new vector2d(-font.GetTextLength(textResumeGame),  3*menuButtonHalfSize)),scale , Color.YELLOW, Color.DKGRAY, 0f, textResumeGame, 0);
+		//		buttonMenuOption_Settings = new ControllerButton(vector2dStatic.Add(center, new vector2d(-font.GetTextLength(textSettings),  0*menuButtonHalfSize)),scale , Color.YELLOW, Color.DKGRAY, 0f, textSettings, 0);
+		//		buttonMenuOption_Credits = new ControllerButton(vector2dStatic.Add(center, new vector2d(-font.GetTextLength(textCredits), -3*menuButtonHalfSize)),scale , Color.YELLOW, Color.DKGRAY, 0f, textCredits, 0);
+		//		buttonMenuOption_Exit = new ControllerButton(vector2dStatic.Add(center, new vector2d(-font.GetTextLength(textExit), -6*menuButtonHalfSize)),scale , Color.YELLOW, Color.DKGRAY, 0f, textExit, 0);
 
-		
+
 	}
 
 	public void InitGameObject(int x, int y, int width, int height, int rackSize, int ballSize, String P1Name, String P2Name)
@@ -273,43 +273,43 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 			}
 		}
 
-//		if (buttonMenuOption_StartNewGame.IsPressed)
-//		{
-//			buttonMenuOption_StartNewGame.ReleaseButton();
-//
-//			InitGameUI(this.mSurfaceView.getWidth(), this.mSurfaceView.getHeight());
-//			InitGameObject(
-//					(int)((float)this.mSurfaceView.getWidth() * (1 - twtswr)),
-//					(int)((float)this.mSurfaceView.getHeight() * (1 - thtshr)),
-//					(int)((float)this.mSurfaceView.getWidth() * twtswr),
-//					(int)((float)this.mSurfaceView.getHeight() * thtshr)
-//						   );
-//
-//		}
-//		if (buttonMenuOption_ResumeGame.IsPressed)
-//		{
-//			buttonMenuOption_ResumeGame.ReleaseButton();
-//
-//			if (game != null)
-//			{
-//				game.gameState = GameState.Start;
-//			}
-//		}
-//		if (buttonMenuOption_Settings.IsPressed)
-//		{
-//			buttonMenuOption_Settings.ReleaseButton();
-//
-//		}
-//		if (buttonMenuOption_Credits.IsPressed)
-//		{
-//			buttonMenuOption_Credits.ReleaseButton();
-//
-//		}
-//		if (buttonMenuOption_Exit.IsPressed)
-//		{
-//			buttonMenuOption_Exit.ReleaseButton();
-//			android.os.Process.killProcess(android.os.Process.myPid());
-//		}
+		//		if (buttonMenuOption_StartNewGame.IsPressed)
+		//		{
+		//			buttonMenuOption_StartNewGame.ReleaseButton();
+		//
+		//			InitGameUI(this.mSurfaceView.getWidth(), this.mSurfaceView.getHeight());
+		//			InitGameObject(
+		//					(int)((float)this.mSurfaceView.getWidth() * (1 - twtswr)),
+		//					(int)((float)this.mSurfaceView.getHeight() * (1 - thtshr)),
+		//					(int)((float)this.mSurfaceView.getWidth() * twtswr),
+		//					(int)((float)this.mSurfaceView.getHeight() * thtshr)
+		//						   );
+		//
+		//		}
+		//		if (buttonMenuOption_ResumeGame.IsPressed)
+		//		{
+		//			buttonMenuOption_ResumeGame.ReleaseButton();
+		//
+		//			if (game != null)
+		//			{
+		//				game.gameState = GameState.Start;
+		//			}
+		//		}
+		//		if (buttonMenuOption_Settings.IsPressed)
+		//		{
+		//			buttonMenuOption_Settings.ReleaseButton();
+		//
+		//		}
+		//		if (buttonMenuOption_Credits.IsPressed)
+		//		{
+		//			buttonMenuOption_Credits.ReleaseButton();
+		//
+		//		}
+		//		if (buttonMenuOption_Exit.IsPressed)
+		//		{
+		//			buttonMenuOption_Exit.ReleaseButton();
+		//			android.os.Process.killProcess(android.os.Process.myPid());
+		//		}
 	}
 
 
@@ -360,16 +360,16 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		soundsMap.put(SOUND1, soundPool.load(mContext, R.raw.pool_ball_hit_light, 1));
 		soundsMap.put(SOUND2, soundPool.load(mContext, R.raw.pool_ball_hit_hard, 1));
 
-		
-		
+
+
 		//init game 
-		
+
 		//int rs = this.mIntent.getExtras().getInt("RackSize");
 		//int bs = this.mIntent.getExtras().getInt("BallSize");
 		//String p1n = this.mIntent.getExtras().getString("P1Name");
 		//String p2n = this.mIntent.getExtras().getString("P2Name");
-		
-		
+
+
 		InitGameObject(
 				(int)((float)mSurfaceView.getWidth() * (1 - twtswr)),
 				(int)((float)mSurfaceView.getHeight() * (1 -  thtshr)),
@@ -379,8 +379,8 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 				mOptions.ballSize,
 				mOptions.P1Name,
 				mOptions.P2Name
-					   );
-		
+				);
+
 		//init game ui
 		InitGameUI(this.mSurfaceView.getWidth(), this.mSurfaceView.getHeight());
 	}    
@@ -415,13 +415,19 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		Collision currCol = game.currentCollision;
 
 		//playPoolHitSound
-		if (currCol.closestHitBallIndex != -1 && currCol.hitWithBallWallWalltip == 0)
+		if (mOptions.PlaySounds)
 		{
-			playSound(SOUND1, 1.0f);
-		}
-		else if (currCol.closestHitBallIndex != -1 && currCol.hitWithBallWallWalltip == 1)
-		{
-			playSound(SOUND2, 1.0f);
+			if (currCol.closestHitBallIndex != -1)
+			{
+				if (currCol.hitWithBallWallWalltip == 0)
+				{
+					playSound(SOUND1, 1.0f);
+				}
+				else
+				{
+					playSound(SOUND2, 1.0f);
+				}
+			}
 		}
 
 		double elapsed = System.nanoTime() - LastRenderTimeStamp;
@@ -457,6 +463,8 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		gl.glMatrixMode(GL10.GL_MODELVIEW);
 		gl.glLoadIdentity();
 
+		//temporary
+		vector2d tableLoc = new vector2d(game.gameViewBounds.left, game.gameViewBounds.top);
 
 		switch (game.gameState)
 		{
@@ -472,19 +480,20 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		case WaitForPlayerInput:
 		case RunTurn:
 
+
 			DrawGameTable(gl);
 
-			DrawGameScoreBoard(gl);
+			DrawGameScoreBoard(gl, tableLoc);
 
 			DrawGameUIControllers(gl);
-			
+
 			DrawGameTableDivision(gl);
 
 			break;
 
 		case End:
 			DrawGameWinnerText(gl);
-			DrawGameScoreBoard(gl);
+			DrawGameScoreBoard(gl, tableLoc);
 			break;
 
 		default:
@@ -515,26 +524,31 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		DrawGLESRuler(gl, rulerFireStrength);
 	}
 
-	private void DrawGameScoreBoard(GL10 gl) {
+	private void DrawGameScoreBoard(GL10 gl, vector2d tableLoc) {
 		//draw score board old
 		Player[] players = game.turnQueue.getPlayersAsArray();
 
 		if (players.length == 2)
 		{
-			String player1ScoreText = players[0].getPlayerScoreText();
-			int x1 = mSurfaceView.getWidth() / 3 - font.GetTextLength(player1ScoreText);
+			String player1ScoreText = "--<(" + players[0].getPlayerScoreText() + ")>-- ";
+			int x1 = mSurfaceView.getWidth() / 3 - font.GetTextLength(player1ScoreText) + (int)tableLoc.X;
 			int y1 = mSurfaceView.getHeight() - font.GetTextHeight();
 			DrawGLESText(gl, player1ScoreText, 1.0f, x1, y1, players[0].Color);
 
 			String player2ScoreText = players[1].getPlayerScoreText();
-			int x2 = mSurfaceView.getWidth() / 3 * 2 - font.GetTextLength(player2ScoreText);
+			int x2 = mSurfaceView.getWidth() / 3 * 2 - font.GetTextLength(player2ScoreText) + (int)tableLoc.X;
 			int y2 = mSurfaceView.getHeight() - font.GetTextHeight();
 			DrawGLESText(gl, player2ScoreText, 1.0f, x2, y2, players[1].Color);
 
-			String currTurnPunterText = ">>> ";
-			int x3 = mSurfaceView.getWidth() / 4 - font.GetTextLength(player1ScoreText) - font.GetTextLength(currTurnPunterText) ;
-			int y3 = mSurfaceView.getHeight() - font.GetTextHeight();
-			DrawGLESText(gl, currTurnPunterText, 1.0f, x3, y3, Color.WHITE);
+			//			String currTurnPointerText1 = "--<(";
+			//			int x3 = x1 - font.GetTextLength(currTurnPointerText1);
+			//			int y3 = y1;
+			//			DrawGLESText(gl, currTurnPointerText1, 1.0f, x3, y3, Color.WHITE);
+			//
+			//			String currTurnPointerText2 = ")>-- ";
+			//			int x4 = x3 + font.GetTextLength(player1ScoreText);
+			//			int y4 = y1;
+			//			DrawGLESText(gl, currTurnPointerText2, 1.0f, x4, y4, Color.WHITE);
 
 		}
 
@@ -573,7 +587,7 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		DrawGLESText(gl, text, 1.0f, 3,  3 , Color.RED);
 	}
 
-	
+
 	private void DrawGameUserInteractionResult(GL10 gl, Vector<Ball> bd, Vector<Wall> walls, vector2d pick, vector2d release, vector2d tableLoc) {
 		//draw user interaction result
 		vector2d pickRelease = vector2d.Sub(release, pick);
@@ -599,12 +613,12 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 
 			double tt = Math.min(Math.min(colWithBall.TTC, colBnW.TTC), colBnWT.TTC);
 
-			
+
 			vector2d cuePredictedPosition = vector2dStatic.Add(bd.get(0).Location, vector2dStatic.Scale(pickRelease, tt));
 
 			if (tt == colWithBall.TTC && tt != Integer.MAX_VALUE)
 			{
-				
+
 				//creating virtual cue ball for the prediction
 				Ball bb1 = new Ball(bd.get(0)); bb1.Location = cuePredictedPosition;
 				Ball bb2 = bd.get(colWithBall.CollideWith);
@@ -613,7 +627,7 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 				//hit with ball Collision reaction
 				CollisionBallToBallReaction ColBtBR = ShnoodIPhysics.CollisionWithBallReaction(bb1, bb2);
 				//
-				
+
 				//draw the predicted cue position at hit time
 				DrawGLESCircle(gl, vector2dStatic.Add(cuePredictedPosition, tableLoc), (float)bb1.Radious, cuePredColor, texIDBallPlane);
 				//- optional- draw a hollow circle on target ball
@@ -688,12 +702,14 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		for (Integer i = 0; i < bd.size(); i++)
 		{
 			Ball b = bd.get(i);
-			DrawGLESCircle(gl, vector2dStatic.Add(b.Location, tableLoc), (float)b.Radious, b.Color, texIDBallPlane);
-			//DrawGLESText(gl, "99", 1.0f, (int)b.Location.X, (int)b.Location.Y, b.Color);
+			vector2d v = vector2dStatic.Add(b.Location, tableLoc);
+			DrawGLESCircle(gl, v, (float)b.Radious, b.Color, texIDBallPlane);
+			//String ballHealth = String.valueOf(b.Health);
+			//DrawGLESText(gl, ballHealth, 1.0f, (int)(v.X - (float)font.GetTextLength(ballHealth) / 2f) , (int)(v.Y - (float)font.GetTextHeight() / 2f), Color.WHITE);
 		}
 	}
 
-	
+
 	private void DrawGameMenu(GL10 gl, Vector<Ball> bd) {
 
 		DrawShaniText(gl);
@@ -705,7 +721,7 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		DrawGLESLine(gl, new vector2d((1-twtswr ) * this.mSurfaceView.getWidth(), 0), new vector2d((1-twtswr ) * this.mSurfaceView.getWidth(), this.mSurfaceView.getHeight()), Color.BLACK);
 	}
 
-	
+
 	private void DrawGLESButton(GL10 gl, ControllerButton button, int texID) {
 		gl.glLoadIdentity();
 		gl.glBindTexture(GL10.GL_TEXTURE_2D, texID);
@@ -807,6 +823,7 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 				(float)Color.green(color) / 255.0f, 
 				(float)Color.blue(color) / 255.0f);
 		font.Print(gl, text);
+		font.SetScale(1.0f);
 	}
 
 
