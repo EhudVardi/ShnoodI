@@ -76,7 +76,7 @@ public class ShnoodIGLES10Activity extends Activity
 
 
 	private void GoToInGameMenu() {
-		Intent InGameMenuIntent = new Intent(ShnoodIGLES10Activity.this,shnoodI.Menu.ShnoodIMenuActivity.class);
+		Intent InGameMenuIntent = new Intent(ShnoodIGLES10Activity.this,shnoodI.Presentation.ShnoodIMenuActivity.class);
 		InGameMenuIntent.putExtra("isInGameMenu", true);
 		InGameMenuIntent.addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP);
 		startActivity(InGameMenuIntent);

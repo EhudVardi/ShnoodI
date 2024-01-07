@@ -24,8 +24,10 @@ import shnoodI.GLES.TexFont;
 import shnoodI.GLES.TextureLoader;
 import shnoodI.Logic.ShnoodIGame;
 import shnoodI.Logic.ShnoodIPhysics;
-import shnoodI.Menu.R;
+import shnoodI.Presentation.R;
 import shnoodI.PresentationLogic.GameControllerButton;
+import shnoodI.PresentationLogic.GameControllerButton;
+import shnoodI.PresentationLogic.GameControllerButtonText;
 import shnoodI.PresentationLogic.GameControllerRuler;
 import shnoodI.PresentationLogic.ShnoodISoundPoolHandler;
 import android.content.Context;
@@ -39,7 +41,6 @@ import android.view.MotionEvent;
 public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implements GLSurfaceView.Renderer {
 
 	private Context mContext;
-
 	private ShnoodiOptions mOptions;
 
 	public TexFont font;
@@ -391,11 +392,11 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implement
 		vector2d buttonShowMenuLocation =  new vector2d((1 - twtswr) * width / 2,(1 - thtshr) * height / 2);
 		vector2d rulerFireStrengthLocation =  new vector2d((1-twtswr) * width / 2f, (1-thtshr) * height);
 
-		buttonRotateStrongLeft = new GameControllerButton(buttonRotateStrongLeftLocation, (float)Math.PI, Color.YELLOW, Color.DKGRAY, 0, maxButtonRadious * 0.8f, "rotate strong left");
-		buttonRotateMediumLeft = new GameControllerButton(buttonRotateMediumLeftLocation, (float)Math.PI, Color.YELLOW, Color.DKGRAY, 0, maxButtonRadious* 0.9f, "rotate medium left");
-		buttonRotateMediumRight = new GameControllerButton(buttonRotateMediumRightLocation, 0f, Color.YELLOW, Color.DKGRAY, 0, maxButtonRadious* 0.9f, "rotate medium right");
-		buttonRotateStrongRight = new GameControllerButton(buttonRotateStrongRightLocation, 0f, Color.YELLOW, Color.DKGRAY, 0, maxButtonRadious* 0.8f, "rotate strong right");
-		buttonShowMainMenu = new GameControllerButton(buttonShowMenuLocation, 0f, Color.argb(255, Color.red(Color.RED), Color.green(Color.RED), Color.blue(Color.RED)), Color.argb(64, Color.red(Color.RED), Color.green(Color.RED), Color.blue(Color.RED)), 2000000000, maxButtonRadious* 0.5f, "menu");
+		buttonRotateStrongLeft = new GameControllerButton(buttonRotateStrongLeftLocation, (float)Math.PI, Color.YELLOW, Color.DKGRAY, 0, maxButtonRadious * 0.8f);
+		buttonRotateMediumLeft = new GameControllerButton(buttonRotateMediumLeftLocation, (float)Math.PI, Color.YELLOW, Color.DKGRAY, 0, maxButtonRadious* 0.9f);
+		buttonRotateMediumRight = new GameControllerButton(buttonRotateMediumRightLocation, 0f, Color.YELLOW, Color.DKGRAY, 0, maxButtonRadious* 0.9f);
+		buttonRotateStrongRight = new GameControllerButton(buttonRotateStrongRightLocation, 0f, Color.YELLOW, Color.DKGRAY, 0, maxButtonRadious* 0.8f);
+		buttonShowMainMenu = new GameControllerButton(buttonShowMenuLocation, 0f, Color.argb(255, Color.red(Color.RED), Color.green(Color.RED), Color.blue(Color.RED)), Color.argb(64, Color.red(Color.RED), Color.green(Color.RED), Color.blue(Color.RED)), 2000000000, maxButtonRadious* 0.5f);
 		rulerFireStrength = new GameControllerRuler(rulerFireStrengthLocation, (float)Math.PI / 2.0f, Color.YELLOW, Color.DKGRAY, 0, height * thtshr, (1-twtswr) * width / 2f);
 	}
 
@@ -522,11 +523,19 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implement
 
 		case Start:
 		case WaitForPlayerInput:
+
+			DrawGameUserInteractionResult(gl, game.bd, game.walls, game.pick, game.release, tableLoc);
+
 		case RunTurn:
 
-
-			DrawGameTable(gl);
-
+			DrawGameBalls(gl, game.bd, tableLoc);
+			
+			if (mOptions.ShowBallPoints) DrawGameBallsPoints(gl, game.bd, tableLoc);
+			
+			DrawGamePots(gl, game.pots, tableLoc);
+			
+			DrawGameWalls(gl, game.walls, tableLoc);
+			
 			DrawGameScoreBoard(gl, tableLoc);
 
 			DrawGameUIControllers(gl);
@@ -548,16 +557,13 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implement
 
 	}
 
-
-	private void DrawGameTable(GL10 gl) {
-		vector2d tableLoc = new vector2d(game.gameViewBounds.left, game.gameViewBounds.top);
-		DrawGameBalls(gl, game.bd, tableLoc);
-		if (mOptions.ShowBallPoints) DrawGameBallsPoints(gl, game.bd, tableLoc);
-		DrawGamePots(gl, game.pots, tableLoc);
-		DrawGameWalls(gl, game.walls, tableLoc);
-		DrawGameUserInteractionResult(gl, game.bd, game.walls, game.pick, game.release, tableLoc);
+	
+	
+	private void DrawGameMenu(GL10 gl, Vector<Ball> bd) 
+	{
+		DrawShaniText(gl);
 	}
-
+	
 	private void DrawGameUIControllers(GL10 gl) {
 		//draw game controllers
 		DrawGLESButton(gl, buttonRotateStrongLeft, texIDButtonArrowPlane);
@@ -604,7 +610,6 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implement
 		//draw image
 		DrawGLESQuad(gl, new vector2d(this.getWidth() / 2,this.getHeight() / 2), this.getWidth(), this.getHeight(), this.texIDILoveYouShani);
 	}
-
 
 	private void DrawGameUserInteractionResult(GL10 gl, Vector<Ball> bd, Vector<Wall> walls, vector2d pick, vector2d release, vector2d tableLoc) {
 		//draw user interaction result
@@ -746,10 +751,7 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implement
 	}
 
 
-	private void DrawGameMenu(GL10 gl, Vector<Ball> bd) 
-	{
-		DrawShaniText(gl);
-	}
+	
 
 
 
@@ -777,7 +779,7 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implement
 
 	}
 
-	private void DrawGLESButtonText(GL10 gl, GameControllerButton button) {
+	private void DrawGLESButtonText(GL10 gl, GameControllerButtonText button) {
 
 		DrawGLESText(gl, button.Text, button.Radious, (int)button.Location.X, (int)button.Location.Y, button.getCurrentButtonColor());
 	}
