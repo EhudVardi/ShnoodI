@@ -65,15 +65,14 @@ public class ShnoodiAnimator implements IPlaySound{
 			gameRenderer.drawGLMain(gl, this.game, mOptions, gameControllerInputListener.allControllers);
 			LastRenderTimeStamp = System.nanoTime();
 
-			gameControllerInputListener.gameControllersInputRespond(game);
+			gameControllerInputListener.controllersInputRespond(game);
 		}
 		
 	}
 
 	public void gameTouchInput(MotionEvent e) {
 		
-		gameControllerInputListener.lastTouchRealPoint = new vector2d(e.getX(), this.gameRenderer.SurfaceSize.Y - e.getY());
-		gameControllerInputListener.touchInput(e, game);
+		gameControllerInputListener.controllerTouchInput(e, new vector2d(e.getX(), this.gameRenderer.SurfaceSize.Y - e.getY()), game);
 	}
 
 

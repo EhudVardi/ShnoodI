@@ -41,9 +41,6 @@ public class ShnoodiGameControllerListener {
 	}
 
 
-
-
-
 	private void initControllers(ShnoodIHandlerGLES GLESHandler, ShnoodIGame game) {
 		float r = 15;
 		vector2d buttonRotateSlowLeftLocation = new vector2d(148,18);
@@ -96,10 +93,9 @@ public class ShnoodiGameControllerListener {
 	}
 	
 	
-	
-
-	
-	public void touchInput(MotionEvent e, ShnoodIGame game) {
+	public void controllerTouchInput(MotionEvent e, vector2d lastTouchRealPoint, ShnoodIGame game) {
+		
+		this.lastTouchRealPoint = lastTouchRealPoint;
 		
 		releaseAllUIControls();
 		
@@ -124,7 +120,7 @@ public class ShnoodiGameControllerListener {
 
 	
 	
-	public void gameControllersInputRespond(ShnoodIGame game) {
+	public void controllersInputRespond(ShnoodIGame game) {
 		
 		
 		//respond to ui button presses, given in the activity touch  listener
@@ -161,6 +157,7 @@ public class ShnoodiGameControllerListener {
 
 	}
 
+	
 	private void releaseAllUIControls() {
 		buttonRotateSlowLeft.ReleaseButton();
 		buttonRotateMediumLeft.ReleaseButton();
