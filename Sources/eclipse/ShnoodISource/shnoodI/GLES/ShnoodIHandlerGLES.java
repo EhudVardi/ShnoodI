@@ -1,4 +1,4 @@
-package shnoodI.PresentationLogic;
+package shnoodI.GLES;
 
 import java.io.IOException;
 
@@ -7,10 +7,6 @@ import javax.microedition.khronos.opengles.GL10;
 import android.content.Context;
 import android.graphics.Color;
 import shnoodI.Common.vector2d;
-import shnoodI.GLES.Quad;
-import shnoodI.GLES.TexFont;
-import shnoodI.GLES.Texture;
-import shnoodI.GLES.TextureLoader;
 import shnoodI.Presentation.R;
 import shnoodI.Presentation.R.drawable;
 

@@ -1,8 +1,11 @@
 package shnoodI.PresentationLogic;
 
 import shnoodI.Common.vector2d;
+import shnoodI.GLES.ShnoodIHandlerGLES;
 
 public class GameController {
+	
+	public ShnoodIHandlerGLES GLESHandler;
 	
 	public vector2d Location;
 	public float Direction;
@@ -12,8 +15,10 @@ public class GameController {
 	public long pressMinimunTime;
 	public long MomentTimeStamp;
 	
-	public GameController(vector2d Location, float Direction, int PressedColor, int ReleasedColor, long pressMinimunTime)
+	
+	public GameController(ShnoodIHandlerGLES GLESHandler, vector2d Location, float Direction, int PressedColor, int ReleasedColor, long pressMinimunTime)
 	{
+		this.GLESHandler = GLESHandler;
 		this.Location = Location;
 		this.Direction = Direction;
 		this.PressedColor = PressedColor;

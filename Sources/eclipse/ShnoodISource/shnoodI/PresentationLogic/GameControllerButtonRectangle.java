@@ -1,6 +1,10 @@
 package shnoodI.PresentationLogic;
 
+import javax.microedition.khronos.opengles.GL10;
+
 import shnoodI.Common.vector2d;
+import shnoodI.GLES.ShnoodIHandlerGLES;
+import shnoodI.GLES.Texture;
 
 
 public class GameControllerButtonRectangle extends GameControllerButton{
@@ -9,11 +13,11 @@ public class GameControllerButtonRectangle extends GameControllerButton{
 	
 	public vector2d LastCueLocToCtLoc;
 	
-	public GameControllerButtonRectangle(vector2d Location, float Direction, int PressedColor, int ReleasedColor, long pressMinimunTime, 
+	public GameControllerButtonRectangle(ShnoodIHandlerGLES GLESHandler, vector2d Location, float Direction, int PressedColor, int ReleasedColor, long pressMinimunTime, 
 			float Radious, 
 			vector2d Size)
 	{
-		super(Location, Direction, PressedColor, ReleasedColor, pressMinimunTime, Radious);
+		super(GLESHandler, Location, Direction, PressedColor, ReleasedColor, pressMinimunTime, Radious);
 		this.Size = Size;
 		LastCueLocToCtLoc = null;
 	}
@@ -36,5 +40,5 @@ public class GameControllerButtonRectangle extends GameControllerButton{
 	}
 	
 	
-	public void draw() { }
+	public void draw(GL10 gl, Texture texture) { }
 }
