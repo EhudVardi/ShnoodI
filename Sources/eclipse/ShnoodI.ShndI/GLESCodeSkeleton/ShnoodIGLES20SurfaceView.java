@@ -1,4 +1,4 @@
-package shnoodI.ShndI;
+package GLESCodeSkeleton;
 
 import javax.microedition.khronos.egl.EGLConfig;
 import javax.microedition.khronos.opengles.GL10;

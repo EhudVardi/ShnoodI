@@ -1,7 +1,5 @@
 package shnoodI.Common;
 
-import android.graphics.*;
-
     public class Ball
     {
         public vector2d Location; 

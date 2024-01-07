@@ -1,5 +1,6 @@
-package shnoodI.ShndI;
+package convertedCode;
 
+import shnoodI.ShndI.ShnoodIGame;
 import android.graphics.Color;
 import android.graphics.Point;
 

@@ -1,6 +1,7 @@
 package shnoodI.ShndI;
 
 import shnoodI.Common.vector2d;
+import shnoodI.ShndI.ShnoodIGL10GameViewRenderer;
 import android.app.Activity;
 import android.content.Context;
 import android.opengl.GLSurfaceView;

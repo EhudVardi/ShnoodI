@@ -16,7 +16,7 @@ import shnoodI.Common.CollisionBallToBallReaction;
 import shnoodI.Common.CollisionTimeAndIndex;
 import shnoodI.Common.Constants;
 import shnoodI.Common.GameState;
-import shnoodI.Common.GameTurn;
+import shnoodI.Common.GamePlayerTurn;
 import shnoodI.Common.Player;
 import shnoodI.Common.Pot;
 import shnoodI.Common.Wall;
@@ -25,37 +25,36 @@ import shnoodI.Common.vector2dStatic;
 
 
 import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
 import android.graphics.Color;
-import android.graphics.Paint;
 import android.graphics.PointF;
-import android.graphics.drawable.Drawable;
 import android.opengl.GLSurfaceView;
 import android.opengl.GLU;
-import android.opengl.GLUtils;
 import android.util.AttributeSet;
 
 public class ShnoodIGL10GameViewRenderer extends GLSurfaceView implements GLSurfaceView.Renderer{
 
 	// Get handle on assets
 	Context mContext;
-			
+
 	TexFont mfont;
-	
+
 	public ShnoodIGame game;
 
 	private double fps = 40;
+
+	long LastRenderTimeStamp = 0;
 	//private long ticksAtLastRender = 0;
 	//private long timerTicks = 0;
+
+	Integer mtableColor = Color.rgb(5, 100, 2);
 
 
 	public ShnoodIGL10GameViewRenderer(Context context) {
 		super(context);
 		setRenderer(this);
 		mContext = context;
-		
-		
+
+
 	}
 
 	public ShnoodIGL10GameViewRenderer(Context context, AttributeSet attrs) {
@@ -187,7 +186,6 @@ public class ShnoodIGL10GameViewRenderer extends GLSurfaceView implements GLSurf
 
 
 	//main loop?
-	long LastRenderTimeStamp = 0;
 	public void onDrawFrame(GL10 gl) {
 
 		Collision currCol = game.DoGameLoop();
@@ -246,14 +244,13 @@ public class ShnoodIGL10GameViewRenderer extends GLSurfaceView implements GLSurf
 
 	private void drawGLMain(GL10 gl) {
 
-		Integer tableColor = Color.rgb(5, 100, 2);
 		//Standard
 		gl.glClear( GL10.GL_COLOR_BUFFER_BIT | GL10.GL_DEPTH_BUFFER_BIT );
 
-		gl.glClearColor((float)Color.red(tableColor) / 255.0f, 
-				(float)Color.green(tableColor) / 255.0f, 
-				(float)Color.blue(tableColor) / 255.0f,
-				0.5f);
+		gl.glClearColor((float)Color.red(mtableColor) / 255.0f, 
+				(float)Color.green(mtableColor) / 255.0f, 
+				(float)Color.blue(mtableColor) / 255.0f,
+				1.0f);
 
 		gl.glViewport( 0, 0, getWidth(), getHeight() );
 
@@ -302,6 +299,8 @@ public class ShnoodIGL10GameViewRenderer extends GLSurfaceView implements GLSurf
 		mfont = new TexFont(mContext, gl);
 		try {
 			mfont.LoadFontAlt("Colonna MT.bff", gl);
+			mfont.SetScale(0.7f);
+			mfont.SetPolyColor(Color.red(mtableColor), Color.green(mtableColor) , Color.blue(mtableColor) );
 		} catch (IOException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
@@ -322,7 +321,7 @@ public class ShnoodIGL10GameViewRenderer extends GLSurfaceView implements GLSurf
 		Vector<Pot> pots = game.pots;
 		vector2d pick = game.pick;
 		vector2d release = game.release;
-		GameTurn turn = game.turnQueue;
+		GamePlayerTurn turn = game.turnQueue;
 
 		//draw balls
 		for (Integer i = 0; i < bd.size(); i++)
@@ -346,12 +345,20 @@ public class ShnoodIGL10GameViewRenderer extends GLSurfaceView implements GLSurf
 
 		//draw some text
 		//String text = "I Love You Shani";
-		String text = this.game.getGameScoreText();
-		int x = (this.getWidth() - mfont.GetTextLength(text) ) / 2;
-		int y = this.getHeight() - mfont.GetTextHeight();
-		Draw2DText(gl, text, x, y);
-		
-		
+		//String text = this.game.getGameScoreText();
+
+		String[] scoreStrings = this.game.turnQueue.getGamePlayersScore();
+
+		for (int i=0; i< scoreStrings.length ; i++)
+		{
+			int x = (this.getWidth() - mfont.GetTextLength(scoreStrings[i]) ) / 2;
+			int y = this.getHeight() - mfont.GetTextHeight() * 2 - i * mfont.GetTextHeight();
+
+			Draw2DText(gl, scoreStrings[i], x, y);
+
+		}
+
+
 		//draw user interaction result
 		vector2d pickRelease = vector2d.Sub(release, pick);
 		if (pickRelease.Length() > Constants.EPSILON)
@@ -507,7 +514,7 @@ public class ShnoodIGL10GameViewRenderer extends GLSurfaceView implements GLSurf
 		gl.glEnableClientState(GL10.GL_VERTEX_ARRAY);
 
 		// set the colour for the triangle
-		gl.glColor4f(Color.red(color), Color.green(color), Color.blue(color), 0.5f);
+		gl.glColor4f(Color.red(color), Color.green(color), Color.blue(color), 1.0f);
 
 		// Point to our vertex buffer
 		gl.glVertexPointer(2, GL10.GL_FLOAT, 0, vertexBuffer);
@@ -744,47 +751,47 @@ public class ShnoodIGL10GameViewRenderer extends GLSurfaceView implements GLSurf
 
 
 
-//	public void afasf(GL10 gl)
-//	{
-//		// Create an empty, mutable bitmap
-//		Bitmap bitmap = Bitmap.createBitmap(256, 256, Bitmap.Config.ARGB_4444);
-//		// get a canvas to paint over the bitmap
-//		Canvas canvas = new Canvas(bitmap);
-//		bitmap.eraseColor(0);
-//
-//		// get a background image from resources
-//		// note the image format must match the bitmap format
-//		//Drawable background = context.getResources().getDrawable(R.drawable.background);
-//		//background.setBounds(0, 0, 256, 256);
-//		//background.draw(canvas); // draw the background to our bitmap
-//
-//		// Draw the text
-//		Paint textPaint = new Paint();
-//		textPaint.setTextSize(32);
-//		textPaint.setAntiAlias(true);
-//		textPaint.setARGB(0xff, 0x00, 0x00, 0x00);
-//		// draw the text centered
-//		canvas.drawText("Hello World", 16,112, textPaint);
-//
-//		//Generate one texture pointer...
-//		gl.glGenTextures(1, textures, 0);
-//		//...and bind it to our array
-//		gl.glBindTexture(GL10.GL_TEXTURE_2D, textures[0]);
-//
-//		//Create Nearest Filtered Texture
-//		gl.glTexParameterf(GL10.GL_TEXTURE_2D, GL10.GL_TEXTURE_MIN_FILTER, GL10.GL_NEAREST);
-//		gl.glTexParameterf(GL10.GL_TEXTURE_2D, GL10.GL_TEXTURE_MAG_FILTER, GL10.GL_LINEAR);
-//
-//		//Different possible texture parameters, e.g. GL10.GL_CLAMP_TO_EDGE
-//		gl.glTexParameterf(GL10.GL_TEXTURE_2D, GL10.GL_TEXTURE_WRAP_S, GL10.GL_REPEAT);
-//		gl.glTexParameterf(GL10.GL_TEXTURE_2D, GL10.GL_TEXTURE_WRAP_T, GL10.GL_REPEAT);
-//
-//		//Use the Android GLUtils to specify a two-dimensional texture image from our bitmap
-//		GLUtils.texImage2D(GL10.GL_TEXTURE_2D, 0, bitmap, 0);
-//
-//		//Clean up
-//		bitmap.recycle();
-//	}
+	//	public void afasf(GL10 gl)
+	//	{
+	//		// Create an empty, mutable bitmap
+	//		Bitmap bitmap = Bitmap.createBitmap(256, 256, Bitmap.Config.ARGB_4444);
+	//		// get a canvas to paint over the bitmap
+	//		Canvas canvas = new Canvas(bitmap);
+	//		bitmap.eraseColor(0);
+	//
+	//		// get a background image from resources
+	//		// note the image format must match the bitmap format
+	//		//Drawable background = context.getResources().getDrawable(R.drawable.background);
+	//		//background.setBounds(0, 0, 256, 256);
+	//		//background.draw(canvas); // draw the background to our bitmap
+	//
+	//		// Draw the text
+	//		Paint textPaint = new Paint();
+	//		textPaint.setTextSize(32);
+	//		textPaint.setAntiAlias(true);
+	//		textPaint.setARGB(0xff, 0x00, 0x00, 0x00);
+	//		// draw the text centered
+	//		canvas.drawText("Hello World", 16,112, textPaint);
+	//
+	//		//Generate one texture pointer...
+	//		gl.glGenTextures(1, textures, 0);
+	//		//...and bind it to our array
+	//		gl.glBindTexture(GL10.GL_TEXTURE_2D, textures[0]);
+	//
+	//		//Create Nearest Filtered Texture
+	//		gl.glTexParameterf(GL10.GL_TEXTURE_2D, GL10.GL_TEXTURE_MIN_FILTER, GL10.GL_NEAREST);
+	//		gl.glTexParameterf(GL10.GL_TEXTURE_2D, GL10.GL_TEXTURE_MAG_FILTER, GL10.GL_LINEAR);
+	//
+	//		//Different possible texture parameters, e.g. GL10.GL_CLAMP_TO_EDGE
+	//		gl.glTexParameterf(GL10.GL_TEXTURE_2D, GL10.GL_TEXTURE_WRAP_S, GL10.GL_REPEAT);
+	//		gl.glTexParameterf(GL10.GL_TEXTURE_2D, GL10.GL_TEXTURE_WRAP_T, GL10.GL_REPEAT);
+	//
+	//		//Use the Android GLUtils to specify a two-dimensional texture image from our bitmap
+	//		GLUtils.texImage2D(GL10.GL_TEXTURE_2D, 0, bitmap, 0);
+	//
+	//		//Clean up
+	//		bitmap.recycle();
+	//	}
 
 
 

@@ -1,9 +1,6 @@
 package shnoodI.ShndI;
 
-import java.util.Collection;
-import java.util.Iterator;
 import java.util.LinkedList;
-import java.util.Queue;
 import java.util.Vector;
 
 import shnoodI.Common.Ball;
@@ -14,14 +11,13 @@ import shnoodI.Common.CollisionBallToBallReaction;
 import shnoodI.Common.Constants;
 import shnoodI.Common.Funcs;
 import shnoodI.Common.GameState;
-import shnoodI.Common.GameTurn;
+import shnoodI.Common.GamePlayerTurn;
 import shnoodI.Common.Player;
 import shnoodI.Common.Pot;
 import shnoodI.Common.Wall;
 import shnoodI.Common.vector2d;
 
 import android.graphics.Color;
-import android.graphics.Point;
 import android.graphics.PointF;
 
 
@@ -52,7 +48,7 @@ public class ShnoodIGame {
     public GameState gameState;
 
     /* used as the game turn Queue, and also holds inside the players instances */
-    public GameTurn turnQueue;
+    public GamePlayerTurn turnQueue;
 
     /* the max and initial amount of health the balls are given at game start */
     public double ballPeakHealth ;
@@ -76,7 +72,7 @@ public class ShnoodIGame {
         players.add(new Player("Shani", 0 , Color.BLUE, null));
 
         java.util.Queue<Player> playerQueue = new LinkedList<Player>(players);
-        turnQueue = new GameTurn(playerQueue);
+        turnQueue = new GamePlayerTurn(playerQueue);
 
     }
 
@@ -478,13 +474,7 @@ public class ShnoodIGame {
 
             }
         }
-
-
-        //set pots
-        Integer potSize = 5;
-
-
-
+        
     }
     
     
@@ -498,7 +488,6 @@ public class ShnoodIGame {
                 break;
 
             case Initialize:
-                //init
                 gameState = GameState.Start;
                 break;
 
@@ -669,7 +658,7 @@ public class ShnoodIGame {
             else if (this.currentCollision.hitWithBallWallWalltip == 1)
             {
                 Wall w = walls.get(this.currentCollision.targetIndex);
-                vector2d ballSpeedAfter = ShnoodIPhysics.CollisionWithWallReaction(b1, vector2d.Sub(walls.get(this.currentCollision.targetIndex).P2, walls.get(this.currentCollision.targetIndex).P1).Normal());
+                vector2d ballSpeedAfter = ShnoodIPhysics.CollisionWithWallReaction(b1, vector2d.Sub(w.P2, w.P1).Normal());
                 b1.SpeedP = ballSpeedAfter;
                 b1.Health--;
             }
@@ -687,7 +676,7 @@ public class ShnoodIGame {
         {
             //add friction
             bd.get(i).SpeedP.Scale(1.0 - friction);
-            //friction threashold ends movement.
+            //friction threshold ends movement.
             double speedLowThreshold = 500000000 * Constants.EPSILON;
             if (bd.get(i).SpeedP.Length() < speedLowThreshold)
             {
@@ -773,15 +762,18 @@ public class ShnoodIGame {
     {
     	String ScoreText = "";
     
-    	Player[] Players = new Player[this.turnQueue.turn.size()];
-    	this.turnQueue.turn.toArray(Players); 
+    	Player[] Players = this.turnQueue.getPlayersAsArray();
 		for (int i=0;i< Players.length; i++)
     	{
-			ScoreText += Players[i].getPlayerScoreText()+ "  ";Players[i].Score++;
+			ScoreText += Players[i].getPlayerScoreText()+ "  ";
     	}
     	
     	return ScoreText;
     }
+
+
+
+	
 }
 
 

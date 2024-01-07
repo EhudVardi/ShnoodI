@@ -1,4 +1,4 @@
-package shnoodI.ShndI;
+package GLESCodeSkeleton;
 
 import java.nio.*;
 

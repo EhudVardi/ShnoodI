@@ -1,4 +1,4 @@
-package shnoodI.ShndI;
+package convertedCode;
 
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
@@ -10,10 +10,11 @@ import javax.microedition.khronos.opengles.GL;
 import javax.microedition.khronos.opengles.GL10;
 
 import shnoodI.Common.Ball;
-import shnoodI.Common.GameTurn;
+import shnoodI.Common.GamePlayerTurn;
 import shnoodI.Common.Pot;
 import shnoodI.Common.Wall;
 import shnoodI.Common.vector2d;
+import shnoodI.ShndI.ShnoodIGame;
 
 import android.graphics.Color;
 import android.graphics.PointF;
@@ -157,7 +158,7 @@ public class ShnoodIOpenGL {
             Vector<Pot> pots = game.pots;
             vector2d pick = game.pick;
             vector2d release = game.release;
-            GameTurn turn = game.turnQueue;
+            GamePlayerTurn turn = game.turnQueue;
 
             //draw balls
             for (int i = 0; i < bd.size(); i++)

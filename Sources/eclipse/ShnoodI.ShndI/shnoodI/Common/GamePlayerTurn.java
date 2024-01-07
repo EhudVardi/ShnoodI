@@ -4,11 +4,11 @@ import java.util.Iterator;
 import java.util.Queue;
 
 
-public class GameTurn 
+public class GamePlayerTurn 
 {
     public Queue<Player> turn;
 
-    public GameTurn(Queue<Player> players)
+    public GamePlayerTurn(Queue<Player> players)
     {
         turn = players;
     }
@@ -49,4 +49,26 @@ public class GameTurn
         return Winner;
     }
 
+    public Player[] getPlayersAsArray() {
+		Player[] Players = new Player[this.turn.size()];
+    	this.turn.toArray(Players);
+		return Players;
+	}
+    
+    public String[] getGamePlayersScore()
+    {
+    	
+    	
+    	Player[] players = this.getPlayersAsArray();
+		
+    	String[] scoreStrings = new String[players.length];
+		for (int i=0; i< players.length ; i++)
+		{
+			scoreStrings[i] = players[i].getPlayerScoreText();
+		}
+		
+		return scoreStrings;
+    
+    }
+    
 }
