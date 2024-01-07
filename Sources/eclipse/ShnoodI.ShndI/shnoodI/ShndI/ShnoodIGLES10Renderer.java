@@ -81,8 +81,8 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 	public ControllerButton buttonShowMenu;
 	public ControllerRuler rulerFireStrength;
 
-	float twtswr = 0.91f; //tableWidthToSurfaceWidthRatio
-	float thtshr = 0.91f; //tableHeightToSurfaceHeightRatio
+	float twtswr = 0.92f; //tableWidthToSurfaceWidthRatio
+	float thtshr = 0.93f; //tableHeightToSurfaceHeightRatio
 
 	double rotateAngleSlow = Math.PI / 20000;
 	double rotateAngleMedium = Math.PI / 4000;
