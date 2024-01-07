@@ -224,8 +224,8 @@ public class ShnoodiGameAnimator {
 
 			if (vector2d.Length(vector2d.Sub(game.pick, game.release)) == 0)
 			{
-				game.release.X = 0.0f;
-				game.release.Y = 80.0f;
+				game.release.X = 80.0f;
+				game.release.Y = 0.0f;
 			}
 
 			vector2d ditTobuttonRotateStrongLeft = buttonRotateStrongLeft.isPointIncontrollerRange(Ct);
