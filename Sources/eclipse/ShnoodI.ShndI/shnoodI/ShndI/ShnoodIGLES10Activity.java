@@ -5,6 +5,7 @@ import java.util.Random;
 
 import shnoodI.Common.ControllerButton;
 import shnoodI.Common.ControllerRuler;
+import shnoodI.Common.GameState;
 import shnoodI.Common.vector2d;
 import shnoodI.Common.vector2dStatic;
 
@@ -58,7 +59,41 @@ public class ShnoodIGLES10Activity extends Activity
 		if (e.getAction() == MotionEvent.ACTION_DOWN || e.getAction() == MotionEvent.ACTION_MOVE)
 		{
 			releaseAllUIControls();
-			if (!mGLSurfaceView.mRenderer.game.IsGameDynamic())
+			
+			vector2d Ct = new vector2d(e.getX(), e.getY());
+			
+			if (mGLSurfaceView.mRenderer.game.gameState == GameState.Menu)
+			{
+				
+				Boolean inMenuButtonOption1Range = inSegmentRange(Ct, new vector2d(mGLSurfaceView.mRenderer.buttonMenuOption1.Location.X, mGLSurfaceView.getHeight() - mGLSurfaceView.mRenderer.buttonMenuOption1.Location.Y)  , new vector2d(mGLSurfaceView.mRenderer.buttonMenuOption1.Location.X + mGLSurfaceView.mRenderer.font.GetTextLength(mGLSurfaceView.mRenderer.buttonMenuOption1.Text), mGLSurfaceView.getHeight() - mGLSurfaceView.mRenderer.buttonMenuOption1.Location.Y), (float)mGLSurfaceView.mRenderer.font.GetTextHeight() / 2f);
+				Boolean inMenuButtonOption2Range = inSegmentRange(Ct, new vector2d(mGLSurfaceView.mRenderer.buttonMenuOption2.Location.X, mGLSurfaceView.getHeight() - mGLSurfaceView.mRenderer.buttonMenuOption2.Location.Y)  , new vector2d(mGLSurfaceView.mRenderer.buttonMenuOption2.Location.X + mGLSurfaceView.mRenderer.font.GetTextLength(mGLSurfaceView.mRenderer.buttonMenuOption2.Text), mGLSurfaceView.getHeight() - mGLSurfaceView.mRenderer.buttonMenuOption2.Location.Y), (float)mGLSurfaceView.mRenderer.font.GetTextHeight() / 2f);
+				Boolean inMenuButtonOption3Range = inSegmentRange(Ct, new vector2d(mGLSurfaceView.mRenderer.buttonMenuOption3.Location.X, mGLSurfaceView.getHeight() - mGLSurfaceView.mRenderer.buttonMenuOption3.Location.Y)  , new vector2d(mGLSurfaceView.mRenderer.buttonMenuOption3.Location.X + mGLSurfaceView.mRenderer.font.GetTextLength(mGLSurfaceView.mRenderer.buttonMenuOption3.Text), mGLSurfaceView.getHeight() - mGLSurfaceView.mRenderer.buttonMenuOption3.Location.Y), (float)mGLSurfaceView.mRenderer.font.GetTextHeight() / 2f);
+				Boolean inMenuButtonOption4Range = inSegmentRange(Ct, new vector2d(mGLSurfaceView.mRenderer.buttonMenuOption4.Location.X, mGLSurfaceView.getHeight() - mGLSurfaceView.mRenderer.buttonMenuOption4.Location.Y)  , new vector2d(mGLSurfaceView.mRenderer.buttonMenuOption4.Location.X + mGLSurfaceView.mRenderer.font.GetTextLength(mGLSurfaceView.mRenderer.buttonMenuOption4.Text), mGLSurfaceView.getHeight() - mGLSurfaceView.mRenderer.buttonMenuOption4.Location.Y), (float)mGLSurfaceView.mRenderer.font.GetTextHeight() / 2f);
+				Boolean inMenuButtonOption5Range = inSegmentRange(Ct, new vector2d(mGLSurfaceView.mRenderer.buttonMenuOption5.Location.X, mGLSurfaceView.getHeight() - mGLSurfaceView.mRenderer.buttonMenuOption5.Location.Y)  , new vector2d(mGLSurfaceView.mRenderer.buttonMenuOption5.Location.X + mGLSurfaceView.mRenderer.font.GetTextLength(mGLSurfaceView.mRenderer.buttonMenuOption5.Text), mGLSurfaceView.getHeight() - mGLSurfaceView.mRenderer.buttonMenuOption5.Location.Y), (float)mGLSurfaceView.mRenderer.font.GetTextHeight() / 2f);
+				
+				if (inMenuButtonOption1Range)
+				{
+					mGLSurfaceView.mRenderer.buttonMenuOption1.PressButton();
+				}
+				else if (inMenuButtonOption2Range)
+				{
+					mGLSurfaceView.mRenderer.buttonMenuOption2.PressButton();
+				}
+				else if (inMenuButtonOption3Range)
+				{
+					mGLSurfaceView.mRenderer.buttonMenuOption3.PressButton();
+				}
+				else if (inMenuButtonOption4Range)
+				{
+					mGLSurfaceView.mRenderer.buttonMenuOption4.PressButton();
+				}
+				else if (inMenuButtonOption5Range)
+				{
+					mGLSurfaceView.mRenderer.buttonMenuOption5.PressButton();
+				}
+				
+			}
+			else if (!mGLSurfaceView.mRenderer.game.IsGameDynamic())
 			{
 				if (vector2dStatic.Length(vector2dStatic.Sub(mGLSurfaceView.mRenderer.game.pick, mGLSurfaceView.mRenderer.game.release)) == 0)
 				{
@@ -77,7 +112,6 @@ public class ShnoodIGLES10Activity extends Activity
 				
 				ControllerRuler ruler = mGLSurfaceView.mRenderer.rulerFireStrength;
 
-				vector2d Ct = new vector2d(e.getX(), e.getY());
 				vector2d P1 = ruler.Location; 
 				vector2d P2 = new vector2d(ruler.Location.X +  ruler.Length * Math.cos(ruler.Direction), ruler.Location.Y +  ruler.Length * Math.sin(ruler.Direction));
 
@@ -87,7 +121,8 @@ public class ShnoodIGLES10Activity extends Activity
 				vector2d tableP2 = new vector2d(mGLSurfaceView.mRenderer.game.maxX / 2f, mGLSurfaceView.mRenderer.game.maxY);
 				Boolean inGameTableRange = inSegmentRange(Ct,  tableP1, tableP2, mGLSurfaceView.mRenderer.game.maxX /2f);
 
-
+				
+				
 				if (ditTobuttonRotateStrongLeft)
 				{
 					mGLSurfaceView.mRenderer.buttonRotateStrongLeft.PressButton();
@@ -110,7 +145,7 @@ public class ShnoodIGLES10Activity extends Activity
 				}
 				else if (ditTobuttonShowMenu)
 				{
-					mGLSurfaceView.mRenderer.NewGameButtonPressMomnetTimeStamp = System.nanoTime();
+					mGLSurfaceView.mRenderer.NewGameButtonPressMomentTimeStamp = System.nanoTime();
 					mGLSurfaceView.mRenderer.buttonShowMenu.PressButton();
 				}
 				
@@ -125,6 +160,7 @@ public class ShnoodIGLES10Activity extends Activity
 					mGLSurfaceView.mRenderer.game.pick = new vector2d();
 					mGLSurfaceView.mRenderer.game.release = pickRelease;
 				}
+				
 			}
 		}
 		else if (e.getAction() == MotionEvent.ACTION_UP)

@@ -71,6 +71,9 @@ public class ShnoodIGame {
 			//gameState = GameState.Initialize;//temporary
 			break;
 
+		case Menu:
+			break;
+
 		case Initialize:
 			//init game
 			gameState = GameState.Start;
