@@ -23,6 +23,7 @@ import shnoodI.PresentationLogic.UIElements.GameControllerButton;
 import shnoodI.PresentationLogic.UIElements.GameControllerButtonCircle;
 import shnoodI.PresentationLogic.UIElements.GameControllerButtonRectangle;
 import shnoodI.PresentationLogic.UIElements.GameControllerButtonRectangleTouchBoard;
+import shnoodI.PresentationLogic.UIElements.GameControllerButtonRectangleTouchBoard.PointerSet;
 import shnoodI.PresentationLogic.UIElements.GameControllerButtonSwitch;
 import shnoodI.PresentationLogic.UIElements.GameControllerButtonText;
 import shnoodI.PresentationLogic.UIElements.GameControllerRuler;
@@ -383,18 +384,18 @@ public class ShnoodiGameControllerListener {
 
 
 	public void handleRectangleReleaseButton(ShnoodIGame game) {
-		int count = buttonRectangleTouchBoard.countActivePointers();
+		int count = buttonRectangleTouchBoard.pointers.countActivePointers();
 		if (game.gameState == GameState.RunTurn)
 		{
-			Vector<vector2d> touchPointers = buttonRectangleTouchBoard.touchPointers;
+			PointerSet pointers = buttonRectangleTouchBoard.pointers;
 			if (count == 2)
 			{
 				Vector<Ball> balls = game.table.balls;
 				int ball1I = -1;
 				int ball2I = -1;
 				for (int i = 0; i < balls.size(); i++) {
-					if (vector2d.Sub(touchPointers.get(0), balls.get(i).Location).Length() < 30) ball1I = i;
-					if (vector2d.Sub(touchPointers.get(1), balls.get(i).Location).Length() < 30) ball2I = i;
+					if (vector2d.Sub(pointers.getAt(0).getLocation(), balls.get(i).Location).Length() < 30) ball1I = i;
+					if (vector2d.Sub(pointers.getAt(1).getLocation(), balls.get(i).Location).Length() < 30) ball2I = i;
 				}
 				
 				if ((ball1I != -1 && ball2I != -1) && (ball1I != ball2I) && (balls.get(ball1I).Color == balls.get(ball2I).Color ))
