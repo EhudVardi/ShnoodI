@@ -613,7 +613,7 @@ public class ShnoodIGame {
 		for (Integer i = 0; i < ballPackSize; i++)
 		{
 			tempX = xTeta + i * (int)ballSize;
-			tempY = yTeta + (int)((double)(i * 2 * ballSize) * Math.sin(Math.PI / 3));
+			tempY = yTeta - (int)((double)(i * 2 * ballSize) * Math.sin(Math.PI / 3));
 			for (Integer j = i; j < ballPackSize; j++)
 			{
 				Ball bdi = new Ball();

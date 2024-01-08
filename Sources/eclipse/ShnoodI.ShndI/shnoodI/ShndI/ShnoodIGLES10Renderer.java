@@ -223,7 +223,7 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		{
 			Player p = (Player)game.turnQueue.turn.toArray()[i];
 
-			PointF location = new PointF(game.gameViewBounds.width() / (game.turnQueue.Count() + 1) * (i + 1) , 6 * (int)ballSize);
+			PointF location = new PointF(game.gameViewBounds.width() / (game.turnQueue.Count() + 1) * (i + 1) , game.gameViewBounds.height() - 6 * (int)ballSize);
 			Vector<Ball> playerNBalls = game.BallSet_Snooker(playerBallRackWidth, ballSize, startHP, location, p.Color);
 			p.OwnedBalls = playerNBalls;
 
@@ -231,7 +231,7 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		}
 
 		//Ball cue = game.BallSet_Single(ballSize, startHP, new PointF(game.gameViewBounds.width() / 2, game.maxY - 30 * (int)ballSize), Color.WHITE);
-		Ball cue = game.BallSet_Single(ballSize, startHP, new PointF(game.gameViewBounds.width() / 2, game.gameViewBounds.height() - 12 * (int)ballSize), Color.WHITE);
+		Ball cue = game.BallSet_Single(ballSize, startHP, new PointF(game.gameViewBounds.width() / 2, 6 * (int)ballSize), Color.WHITE);
 		game.bd.add(0, cue);
 
 		game.Table_PoolTable(PotSize * 0.6f, PotSize, Color.argb(255, 1, 20, 2), color.black);
@@ -562,8 +562,8 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 			int cuePredColor = Color.argb(127, 255, 255, 255);
 
 			//draw user PickRelease vector
-			//DrawGLESLine(gl, vector2dStatic.Add(bd.get(0).Location,tableLoc), vector2dStatic.Add(pickRelease, bd.get(0).Location), Color.WHITE);
-			DrawGLESArrow(gl, vector2dStatic.Add(bd.get(0).Location,tableLoc), vector2dStatic.Add(pickRelease, bd.get(0).Location), 0.2f, cuePredColor, true, Math.PI / 8.0);
+			//DrawGLESLine(gl, vector2dStatic.Add(bd.get(0).Location,tableLoc), vector2dStatic.Add(pickRelease, bd.get(0).Location).Add(tableLoc), Color.WHITE);
+			DrawGLESArrow(gl, vector2dStatic.Add(bd.get(0).Location,tableLoc), vector2dStatic.Add(pickRelease, bd.get(0).Location).Add(tableLoc), 0.2f, cuePredColor, true, Math.PI / 8.0);
 
 			//draw predicting hit
 			vector2d cueSpeedTemp = new vector2d(bd.get(0).Speed);
@@ -595,20 +595,18 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 				//
 				
 				//draw the predicted cue position at hit time
-				DrawGLESCircle(gl, cuePredictedPosition.getPointF().x + (float)tableLoc.X, cuePredictedPosition.getPointF().y + (float)tableLoc.Y, (float)bb1.Radious, cuePredColor, texIDBallPlane);
+				DrawGLESCircle(gl, vector2dStatic.Add(cuePredictedPosition, tableLoc), (float)bb1.Radious, cuePredColor, texIDBallPlane);
 				//- optional- draw a hollow circle on target ball
-				DrawGLESCircle(gl, bb2.Location.getPointF().x + (float)tableLoc.X, bb2.Location.getPointF().y + (float)tableLoc.Y, (float)bb2.Radious, cuePredColor, texIDHollowEvenThickerBallPlane);
+				//DrawGLESCircle(gl, bb2.Location.getPointF().x + (float)tableLoc.X, bb2.Location.getPointF().y + (float)tableLoc.Y, (float)bb2.Radious, cuePredColor, texIDHollowEvenThickerBallPlane);
 
 				//draw the cue speed after predicted hit
-				DrawGLESArrow(gl, vector2dStatic.Add(bb1.Location, tableLoc), vector2dStatic.Add(bb1.Location, ColBtBR.Ball1SpeedAfter.Normal().Scale(bd.get(0).Radious * 6)), 0.2f, cuePredColor, true, Math.PI / 8.0);
+				DrawGLESArrow(gl, vector2dStatic.Add(bb1.Location, tableLoc), vector2dStatic.Add(bb1.Location, tableLoc).Add(ColBtBR.Ball1SpeedAfter.Normal().Scale(bd.get(0).Radious * 6)), 0.2f, cuePredColor, true, Math.PI / 8.0);
 				//draw the target ball speed after predicted hit
-				DrawGLESArrow(gl, vector2dStatic.Add(bb2.Location, tableLoc), vector2dStatic.Add(bb2.Location, ColBtBR.Ball2SpeedAfter.Normal().Scale(bd.get(0).Radious * 6)), 0.2f, game.turnQueue.Current().Color, true, Math.PI / 8.0);
+				DrawGLESArrow(gl, vector2dStatic.Add(bb2.Location, tableLoc), vector2dStatic.Add(bb2.Location, tableLoc).Add(ColBtBR.Ball2SpeedAfter.Normal().Scale(bd.get(0).Radious * 6)), 0.2f, game.turnQueue.Current().Color, true, Math.PI / 8.0);
 
 			}
 			else if (tt == colBnW.TTC && tt != Integer.MAX_VALUE)
 			{
-				//vector2d cuePredictedPosition = vector2dStatic.Add(bd.get(0).Location, vector2dStatic.Scale(pickRelease, tt));
-
 				//
 				//hit with wall Collision reaction
 				Ball bb1 = new Ball(bd.get(0)); bb1.Location = cuePredictedPosition;
@@ -618,17 +616,14 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 				vector2d cueSpeedAfter = ShnoodIPhysics.CollisionWithWallReaction(bb1, vector2dStatic.Sub(w.P2, w.P1).Normal());
 
 				//draw the predicted cue position at hit time
-				//Draw2DCircle(cuePredictedPosition.getPointF(), (float)bd[0].Radious, bd[0].Color);
-				DrawGLESCircle(gl, cuePredictedPosition.getPointF().x + (float)tableLoc.X, cuePredictedPosition.getPointF().y + (float)tableLoc.Y, (float)bd.get(0).Radious, cuePredColor, texIDBallPlane);
+				DrawGLESCircle(gl, vector2dStatic.Add(cuePredictedPosition, tableLoc), (float)bd.get(0).Radious, cuePredColor, texIDBallPlane);
 
 				//draw the cue speed after predicted hit
-				DrawGLESArrow(gl, vector2dStatic.Add(bb1.Location, tableLoc), vector2dStatic.Add(bb1.Location, cueSpeedAfter.Normal().Scale(bd.get(0).Radious * 6)), 0.2f, cuePredColor, true, Math.PI / 8.0);
+				DrawGLESArrow(gl, vector2dStatic.Add(bb1.Location, tableLoc), vector2dStatic.Add(bb1.Location, tableLoc).Add(cueSpeedAfter.Normal().Scale(bd.get(0).Radious * 6)), 0.2f, cuePredColor, true, Math.PI / 8.0);
 
 			}
 			else if (tt == colBnWT.TTC && tt != Integer.MAX_VALUE)
 			{
-				//vector2d cuePredictedPosition = vector2dStatic.Add(bd.get(0).Location, vector2dStatic.Scale(pickRelease, tt));
-
 				//hit with wall Collision reaction
 				Ball bb1 = new Ball(bd.get(0)); bb1.Location = cuePredictedPosition;
 				Wall w = walls.get(colBnWT.CollideWith);
@@ -637,11 +632,10 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 				vector2d cueSpeedAfter = ShnoodIPhysics.CollisionWithPointReaction(bb1, P1Ct);
 
 				//draw the predicted cue position at hit time
-				//Draw2DCircle(gl, cuePredictedPosition.getPointF(), (float)bb1.Radious, bb1.Color);
-				DrawGLESCircle(gl, cuePredictedPosition.getPointF().x + (float)tableLoc.X, cuePredictedPosition.getPointF().y + (float)tableLoc.Y, (float)bb1.Radious, cuePredColor, texIDBallPlane);
+				DrawGLESCircle(gl, vector2dStatic.Add(cuePredictedPosition, tableLoc), (float)bb1.Radious, cuePredColor, texIDBallPlane);
 
 				//draw the cue speed after predicted hit
-				DrawGLESArrow(gl, vector2dStatic.Add(bb1.Location, tableLoc), vector2dStatic.Add(bb1.Location, cueSpeedAfter.Normal().Scale(bb1.Radious * 6)), 0.2f, cuePredColor,  true, Math.PI / 8.0);
+				DrawGLESArrow(gl, vector2dStatic.Add(bb1.Location, tableLoc), vector2dStatic.Add(bb1.Location, tableLoc).Add(cueSpeedAfter.Normal().Scale(bb1.Radious * 6)), 0.2f, cuePredColor,  true, Math.PI / 8.0);
 			}
 
 
@@ -656,7 +650,7 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		{
 			Wall w = walls.get(i);
 			DrawGLESLine(gl, vector2dStatic.Add(w.P1, tableLoc), vector2dStatic.Add(w.P2, tableLoc), w.color);
-			//DrawGLESArrow(gl, w.P1, w.P2, 10, w.color, false, 0.5);
+			//DrawGLESArrow(gl, vector2dStatic.Add(w.P1, tableLoc), vector2dStatic.Add(w.P2, tableLoc), 5f, Color.BLUE, false, 0.5);
 		}
 	}
 
@@ -665,7 +659,7 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		for (Integer i = 0; i < pots.size(); i++)
 		{
 			Pot p = pots.get(i);
-			DrawGLESCircle(gl, (float)(p.Location.X+ tableLoc.X), (float)(p.Location.Y+ tableLoc.Y),(float)p.Radious, p.Color, texIDBallPlane);
+			DrawGLESCircle(gl, vector2dStatic.Add(p.Location, tableLoc),(float)p.Radious, p.Color, texIDBallPlane);
 		}
 	}
 
@@ -674,7 +668,7 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		for (Integer i = 0; i < bd.size(); i++)
 		{
 			Ball b = bd.get(i);
-			DrawGLESCircle(gl, (float)(b.Location.X + tableLoc.X), (float)(b.Location.Y + tableLoc.Y),(float)b.Radious, b.Color, texIDBallPlane);
+			DrawGLESCircle(gl, vector2dStatic.Add(b.Location, tableLoc), (float)b.Radious, b.Color, texIDBallPlane);
 			//DrawGLESText(gl, "99", 1.0f, (int)b.Location.X, (int)b.Location.Y, b.Color);
 		}
 	}
@@ -758,12 +752,12 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		qd.draw(gl);
 	}
 
-	private void DrawGLESCircle(GL10 gl, float x, float y, float r, int color, int texID) {
+	private void DrawGLESCircle(GL10 gl, vector2d loc, float r, int color, int texID) {
 		gl.glLoadIdentity();
 		gl.glBindTexture(GL10.GL_TEXTURE_2D, texID);
 		//float x = (float)p.Location.X;
 		//float y = (float)p.Location.Y;
-		gl.glTranslatef(x, y, 0.0f);
+		gl.glTranslatef((float)loc.X, (float)loc.Y, 0.0f);
 		//gl.glScalef((float)p.Radious * 0.1f,(float)p.Radious * 0.1f,1.0f);
 		gl.glScalef(r * 0.1f,r * 0.1f,1.0f);
 		gl.glColor4f((float)Color.red(color) / 255.0f, 

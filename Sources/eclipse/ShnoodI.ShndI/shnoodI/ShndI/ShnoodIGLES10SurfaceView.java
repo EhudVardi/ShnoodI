@@ -79,12 +79,6 @@ class ShnoodIGLES10SurfaceView extends GLSurfaceView
 			if (mRenderer.game.gameState == GameState.Menu)
 			{
 				
-//				Boolean inMenuButtonOption_StartNewGame_Range = inSegmentRange(Ct, new vector2d(mRenderer.buttonMenuOption_StartNewGame.Location.X, getHeight() - (mRenderer.buttonMenuOption_StartNewGame.Location.Y + mRenderer.font.GetTextHeight() / 2f))  , new vector2d(mRenderer.buttonMenuOption_StartNewGame.Location.X + mRenderer.font.GetTextLength(mRenderer.buttonMenuOption_StartNewGame.Text), getHeight() - (mRenderer.buttonMenuOption_StartNewGame.Location.Y + mRenderer.font.GetTextHeight() / 2f)), (float)mRenderer.font.GetTextHeight() / 2f);
-//				Boolean inMenuButtonOption_ResumeGame_Range = inSegmentRange(Ct, new vector2d(mRenderer.buttonMenuOption_ResumeGame.Location.X, getHeight() - (mRenderer.buttonMenuOption_ResumeGame.Location.Y + mRenderer.font.GetTextHeight() / 2f))  , new vector2d(mRenderer.buttonMenuOption_ResumeGame.Location.X + mRenderer.font.GetTextLength(mRenderer.buttonMenuOption_ResumeGame.Text), getHeight() - (mRenderer.buttonMenuOption_ResumeGame.Location.Y + mRenderer.font.GetTextHeight() / 2f)), (float)mRenderer.font.GetTextHeight() / 2f);
-//				Boolean inMenuButtonOption_Settings_Range = inSegmentRange(Ct, new vector2d(mRenderer.buttonMenuOption_Settings.Location.X, getHeight() - (mRenderer.buttonMenuOption_Settings.Location.Y + mRenderer.font.GetTextHeight() / 2f))  , new vector2d(mRenderer.buttonMenuOption_Settings.Location.X + mRenderer.font.GetTextLength(mRenderer.buttonMenuOption_Settings.Text), getHeight() - (mRenderer.buttonMenuOption_Settings.Location.Y + mRenderer.font.GetTextHeight() / 2f)), (float)mRenderer.font.GetTextHeight() / 2f);
-//				Boolean inMenuButtonOption_Credits_Range = inSegmentRange(Ct, new vector2d(mRenderer.buttonMenuOption_Credits.Location.X, getHeight() - (mRenderer.buttonMenuOption_Credits.Location.Y + mRenderer.font.GetTextHeight() / 2f))  , new vector2d(mRenderer.buttonMenuOption_Credits.Location.X + mRenderer.font.GetTextLength(mRenderer.buttonMenuOption_Credits.Text), getHeight() - (mRenderer.buttonMenuOption_Credits.Location.Y + mRenderer.font.GetTextHeight() / 2f)), (float)mRenderer.font.GetTextHeight() / 2f);
-//				Boolean inMenuButtonOption_Exit_Range = inSegmentRange(Ct, new vector2d(mRenderer.buttonMenuOption_Exit.Location.X, getHeight() - (mRenderer.buttonMenuOption_Exit.Location.Y + mRenderer.font.GetTextHeight() / 2f))  , new vector2d(mRenderer.buttonMenuOption_Exit.Location.X + mRenderer.font.GetTextLength(mRenderer.buttonMenuOption_Exit.Text), getHeight() - (mRenderer.buttonMenuOption_Exit.Location.Y + mRenderer.font.GetTextHeight() / 2f)), (float)mRenderer.font.GetTextHeight() / 2f);
-				
 				Boolean inMenuButtonOption_StartNewGame_Range = inTextButtonRange(Ct, mRenderer.buttonMenuOption_StartNewGame, mRenderer.font.GetTextHeight(), mRenderer.font.GetTextLength(mRenderer.buttonMenuOption_StartNewGame.Text)) ;
 				Boolean inMenuButtonOption_ResumeGame_Range = inTextButtonRange(Ct, mRenderer.buttonMenuOption_ResumeGame, mRenderer.font.GetTextHeight(), mRenderer.font.GetTextLength(mRenderer.buttonMenuOption_ResumeGame.Text)) ;
 				Boolean inMenuButtonOption_Settings_Range = inTextButtonRange(Ct, mRenderer.buttonMenuOption_Settings, mRenderer.font.GetTextHeight(), mRenderer.font.GetTextLength(mRenderer.buttonMenuOption_Settings.Text)) ;
@@ -138,8 +132,8 @@ class ShnoodIGLES10SurfaceView extends GLSurfaceView
 
 				double inRulerRange = inRulerRange(Ct, P1, P2, ruler.Width);
 
-				vector2d tableP1 = new vector2d(mRenderer.game.gameViewBounds.width() / 2f, 0);
-				vector2d tableP2 = new vector2d(mRenderer.game.gameViewBounds.width() / 2f, mRenderer.game.gameViewBounds.height());
+				vector2d tableP1 = new vector2d((mRenderer.game.gameViewBounds.width() + mRenderer.game.gameViewBounds.left) / 2f, mRenderer.game.gameViewBounds.top);
+				vector2d tableP2 = new vector2d((mRenderer.game.gameViewBounds.width() + mRenderer.game.gameViewBounds.left) / 2f, mRenderer.game.gameViewBounds.bottom);
 				Boolean inGameTableRange = inSegmentRange(Ct,  tableP1, tableP2, mRenderer.game.gameViewBounds.width() /2f);
 
 				
@@ -171,7 +165,7 @@ class ShnoodIGLES10SurfaceView extends GLSurfaceView
 				}
 				else if (inGameTableRange)
 				{
-					vector2d pickRelease = vector2dStatic.Sub(Ct, mRenderer.game.bd.get(0).Location).Normal().Scale(80f);
+					vector2d pickRelease = vector2dStatic.Sub(Ct, vector2dStatic.Add(mRenderer.game.bd.get(0).Location, new vector2d(mRenderer.game.gameViewBounds.left, mRenderer.game.gameViewBounds.top))).Normal().Scale(80f);
 					
 					mRenderer.game.pick = new vector2d();
 					mRenderer.game.release = pickRelease;
@@ -195,9 +189,9 @@ class ShnoodIGLES10SurfaceView extends GLSurfaceView
 		return vector2dStatic.Length( vector2dStatic.Sub(Ct, button.Location)) < button.Radious ? true : false;
 	}
 
-	private Boolean inTextButtonRange(vector2d Ct, ControllerButton b, float textNormalScaleHeight, float textNormalScaleLength) {
+	private Boolean inTextButtonRange(vector2d Ct, ControllerButton button, float textNormalScaleHeight, float textNormalScaleLength) {
 		
-		return inSegmentRange(Ct, new vector2d(b.Location.X, getHeight() - (b.Location.Y + textNormalScaleHeight / 2f * b.Radious))  , new vector2d(b.Location.X + textNormalScaleLength, getHeight() - (b.Location.Y + textNormalScaleHeight / 2f)), textNormalScaleHeight / 2f);
+		return inSegmentRange(Ct, new vector2d(button.Location.X, button.Location.Y + textNormalScaleHeight / 2f * button.Radious) , new vector2d(button.Location.X + textNormalScaleLength, button.Location.Y + textNormalScaleHeight / 2f), textNormalScaleHeight / 2f);
 		
 	}
 
@@ -217,6 +211,12 @@ class ShnoodIGLES10SurfaceView extends GLSurfaceView
 		return inSegmentRange;
 	}
 
+//	private Boolean inRectangleRange(vector2d Ct,vector2d loc,vector2d size) {
+//
+//		return Ct.X > 
+//	}
+
+	
 	private double inRulerRange(vector2d Ct,vector2d P1,vector2d P2, double segmentWidth) {
 
 		vector2d P1Ct = vector2dStatic.Sub(Ct, P1);
