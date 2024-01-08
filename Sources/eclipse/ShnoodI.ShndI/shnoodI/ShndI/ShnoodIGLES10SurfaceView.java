@@ -75,7 +75,6 @@ class ShnoodIGLES10SurfaceView extends GLSurfaceView
 			
 			if (ditTobuttonShowMenu)
 			{
-				mRenderer.buttonShowMainMenu.MomentTimeStamp = System.nanoTime();
 				mRenderer.buttonShowMainMenu.PressButton();
 			}
 			
@@ -165,7 +164,6 @@ class ShnoodIGLES10SurfaceView extends GLSurfaceView
 				}
 				else if (ditTobuttonFireCue)
 				{
-					mRenderer.buttonFireCue.MomentTimeStamp = System.nanoTime();
 					mRenderer.buttonFireCue.PressButton();
 				}
 				
