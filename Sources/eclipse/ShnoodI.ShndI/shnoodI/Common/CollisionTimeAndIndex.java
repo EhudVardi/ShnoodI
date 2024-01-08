@@ -1,6 +1,5 @@
 package shnoodI.Common;
 
-
 public class CollisionTimeAndIndex {
 	public double TTC;
 	public int CollideWith;

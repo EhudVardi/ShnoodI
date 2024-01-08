@@ -1,5 +1,6 @@
 package shnoodI.Common;
 
+import android.util.EventLog.Event;
 
 public class ControllerButton {
 
@@ -10,8 +11,8 @@ public class ControllerButton {
 	public int ReleasedColor;
 	public Boolean IsPressed;
 	public String Text;
-	public long pressMinimunTime;
 	public long MomentTimeStamp;
+	public long pressMinimunTime;
 	
 	public ControllerButton(vector2d Location, float Radious, int PressedColor, int ReleasedColor, float Direction, String Text, long pressMinimunTime)
 	{
@@ -28,7 +29,6 @@ public class ControllerButton {
 	public void PressButton()
 	{
 		IsPressed = true;
-		this.MomentTimeStamp = System.nanoTime();
 	}
 	
 	public void ReleaseButton()

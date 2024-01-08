@@ -1,5 +1,6 @@
 package GLESCodeSkeleton;
 
+import android.widget.RemoteViews.ActionException;
 
 
 public class ShnoodIOpenGLView {

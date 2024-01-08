@@ -1,6 +1,5 @@
 package shnoodI.Common;
 
-
 public class Constants
 {
     /* The amount of delay between frames */

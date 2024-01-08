@@ -1,6 +1,5 @@
 package shnoodI.Logic;
 
-import java.io.Serializable;
 import java.util.Vector;
 
 import shnoodI.Common.Ball;
@@ -10,22 +9,20 @@ import shnoodI.Common.Collision;
 import shnoodI.Common.CollisionBallToBallReaction;
 import shnoodI.Common.Constants;
 import shnoodI.Common.Funcs;
-import shnoodI.Common.GamePlayerTurn;
 import shnoodI.Common.GameState;
+import shnoodI.Common.GamePlayerTurn;
 import shnoodI.Common.Player;
 import shnoodI.Common.Pot;
 import shnoodI.Common.Wall;
 import shnoodI.Common.vector2d;
 import shnoodI.Common.vector2dStatic;
+
 import android.graphics.Color;
 import android.graphics.PointF;
 import android.graphics.Rect;
 
 
-public class ShnoodIGame implements Serializable{
-
-	/* unique id so the state of the game can be saved and restored */
-	private static final long serialVersionUID = 1L;
+public class ShnoodIGame {
 
 	/* A List of the balls */
 	public Vector<Ball> bd;
@@ -40,10 +37,10 @@ public class ShnoodIGame implements Serializable{
 	public vector2d pick, release;
 
 	/* Dimension of max rendered screen */
-	//public Integer maxX, maxY;
+	public Integer maxX, maxY;
 
 	/* Dimension of max rendered screen */
-	public Rect gameViewBounds;
+	//public Rect gameViewBounds;
 	
 	/* rolling friction  value */
 	public double friction = 0.02;
@@ -69,7 +66,7 @@ public class ShnoodIGame implements Serializable{
 
 
 
-	int oldNumOfBalls;
+	int oldScore;
 	public Collision DoGameLoop()
 	{
 		switch (gameState)
@@ -91,7 +88,7 @@ public class ShnoodIGame implements Serializable{
 			break;
 
 		case WaitForPlayerInput:
-			oldNumOfBalls = turnQueue.Current().OwnedBalls.size(); //save last score
+			oldScore = turnQueue.Current().Score; //save last score
 			break;
 
 		case RunTurn:
@@ -101,8 +98,10 @@ public class ShnoodIGame implements Serializable{
 			}
 			else if (!IsGameDynamic())
 			{
-				//if player potted one ball or more
-				if (turnQueue.Current().OwnedBalls.size() > oldNumOfBalls)
+				// if new score count is larger than the old then the play potted a ball 
+				// OR all remaining balls on the table belong to the current play, so there's no moves for other players to play.
+				// -> must grant the current player the next turn
+				if ((turnQueue.Current().Score > oldScore || turnQueue.Current().OwnedBalls.size() == bd.size()) && turnQueue.Current().OwnedBalls.size() > 0)
 				{
 					//stay at current turn
 				}
@@ -170,20 +169,35 @@ public class ShnoodIGame implements Serializable{
 		if (col.closestHitBallIndex != -1)
 		{
 			Ball b1 = bd.get(col.closestHitBallIndex);
-			
 			if (col.hitWithBallWallWalltip == 0)
 			{
+				if (turnQueue.Current().OwnedBalls.contains(b1))
+				{
+					b1.Health--;
+					//b1.Radious = b1.Radious * (float)b1.Health / ballPeakHealth;
+				}
+				else
+				{
+					b1.Health++;
+					//b1.Radious = b1.Radious * (float)b1.Health / ballPeakHealth;
+				}
+
+
 				Ball b2 = bd.get(col.targetIndex);
-				
-				if (turnQueue.Current().OwnedBalls.contains(b1)) b1.Health--; else b1.Health++;
-				if (turnQueue.Current().OwnedBalls.contains(b2)) b2.Health--; else b2.Health++;
+
+				if (turnQueue.Current().OwnedBalls.contains(b2))
+				{
+					b2.Health--;
+					//b2.Radious = b2.Radious * (float)b2.Health / ballPeakHealth;
+				}
+				else
+				{
+					b2.Health++;
+					//b2.Radious = b2.Radious * (float)b2.Health / ballPeakHealth;
+				}
 
 			}
 
-			else if (col.hitWithBallWallWalltip == 1 || col.hitWithBallWallWalltip == 2)
-			{
-				if (turnQueue.Current().OwnedBalls.contains(b1)) b1.Health--; else b1.Health++;
-			}
 		}
 
 
@@ -257,18 +271,22 @@ public class ShnoodIGame implements Serializable{
 				CollisionBallToBallReaction colBtBR = ShnoodIPhysics.CollisionWithBallReaction(b1, b2);
 				b1.SpeedP = colBtBR.Ball1SpeedAfter;
 				b2.SpeedP = colBtBR.Ball2SpeedAfter;
+				b1.Health--;
+				b2.Health--;
 			}
 			else if (this.currentCollision.hitWithBallWallWalltip == 1)
 			{
 				Wall w = walls.get(this.currentCollision.targetIndex);
 				vector2d ballSpeedAfter = ShnoodIPhysics.CollisionWithWallReaction(b1, vector2d.Sub(w.P2, w.P1).Normal());
 				b1.SpeedP = ballSpeedAfter;
+				b1.Health--;
 			}
 			else //(hitWithBallWallWalltip == 2)
 			{
 				Wall w = walls.get(this.currentCollision.targetIndex);
 				vector2d ballSpeedAfter = ShnoodIPhysics.CollisionWithPointReaction(b1, vector2d.Sub(b1.Location, w.P1));
 				b1.SpeedP = ballSpeedAfter;
+				b1.Health--;
 			}
 		}
 
@@ -278,7 +296,7 @@ public class ShnoodIGame implements Serializable{
 			//add friction
 			bd.get(i).SpeedP.Scale(1.0 - friction);
 			//friction threshold ends movement.
-			double speedLowThreshold = 40000000 * Constants.NANO_EPSILON;
+			double speedLowThreshold = 100000000 * Constants.NANO_EPSILON;
 			if (bd.get(i).SpeedP.Length() < speedLowThreshold)
 			{
 				bd.get(i).Speed = new vector2d();
@@ -595,7 +613,7 @@ public class ShnoodIGame implements Serializable{
 		for (Integer i = 0; i < ballPackSize; i++)
 		{
 			tempX = xTeta + i * (int)ballSize;
-			tempY = yTeta - (int)((double)(i * 2 * ballSize) * Math.sin(Math.PI / 3));
+			tempY = yTeta + (int)((double)(i * 2 * ballSize) * Math.sin(Math.PI / 3));
 			for (Integer j = i; j < ballPackSize; j++)
 			{
 				Ball bdi = new Ball();
@@ -700,23 +718,23 @@ public class ShnoodIGame implements Serializable{
 		pt1.Radious = potsRadious;  pt1.Color = potsColor;
 		pt1.Direction = Math.PI / 4.0;
 		Pot pt2 = new Pot(); 
-		pt2.Location = new vector2d((double)gameViewBounds.width() - (so + potsRadious), so + potsRadious); 
+		pt2.Location = new vector2d((double)maxX - (so + potsRadious), so + potsRadious); 
 		pt2.Radious = potsRadious;  pt2.Color = potsColor;
 		pt2.Direction = Math.PI / 4.0 * 3;
 		Pot pt3 = new Pot(); 
-		pt3.Location = new vector2d((double)gameViewBounds.width() - (so + potsRadious), (double)gameViewBounds.height() - (so + potsRadious)); 
+		pt3.Location = new vector2d((double)maxX - (so + potsRadious), (double)maxY - (so + potsRadious)); 
 		pt3.Radious = potsRadious;  pt3.Color = potsColor;
 		pt3.Direction = Math.PI / 4.0 * 5;
 		Pot pt4 = new Pot(); 
-		pt4.Location = new vector2d(so + potsRadious, (double)gameViewBounds.height() - (so + potsRadious)); 
+		pt4.Location = new vector2d(so + potsRadious, (double)maxY - (so + potsRadious)); 
 		pt4.Radious = potsRadious;  pt4.Color = potsColor;
 		pt4.Direction = Math.PI / 4.0 * 7;
 		Pot pt5 = new Pot(); 
-		pt5.Location = new vector2d((double)gameViewBounds.width() - (so + potsRadious), 0.5 * (double)gameViewBounds.height()); 
+		pt5.Location = new vector2d((double)maxX - (so + potsRadious), 0.5 * (double)maxY); 
 		pt5.Radious = potsRadious; pt5.Color = potsColor;
 		pt5.Direction = Math.PI;
 		Pot pt6 = new Pot(); 
-		pt6.Location = new vector2d(so + potsRadious, 0.5 * (double)gameViewBounds.height()); 
+		pt6.Location = new vector2d(so + potsRadious, 0.5 * (double)maxY); 
 		pt6.Radious = potsRadious;  pt6.Color = potsColor;
 		pt6.Direction = 0.0;
 

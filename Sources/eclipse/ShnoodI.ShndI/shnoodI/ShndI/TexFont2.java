@@ -24,8 +24,8 @@ import javax.microedition.khronos.opengles.GL10;
 import javax.microedition.khronos.opengles.GL11;
 import javax.microedition.khronos.opengles.GL11Ext;
 
-import android.content.Context;
 import android.content.res.AssetManager;
+import android.content.Context;
 
 public class TexFont2 
 {

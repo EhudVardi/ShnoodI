@@ -1,6 +1,8 @@
 package convertedCode;
 
 import shnoodI.Logic.ShnoodIGame;
+import android.graphics.Color;
+import android.graphics.Point;
 
 public class ShnoodIWindow {
 
