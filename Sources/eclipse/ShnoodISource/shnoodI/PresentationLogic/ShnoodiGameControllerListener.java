@@ -157,7 +157,7 @@ public class ShnoodiGameControllerListener {
 		treeMenu.addEventListenerReleaseButton(new IEventListener_menuNodeListener(game)
 		{
 			public void handleReleaseButton(EventObject e) {
-				if (gameContextObject.gameState != GameState.Paused) gameContextObject.gameState = GameState.Paused;
+				if (gameContextObject.gameState != GameState.Menu) gameContextObject.gameState = GameState.Menu;
 				else gameContextObject.gameState = GameState.WaitForPlayerInput;
 			}
 		});
@@ -185,7 +185,7 @@ public class ShnoodiGameControllerListener {
 		{
 			@Override
 			public void handleReleaseButton(EventObject e) {
-				gameContextObject.SwitchMenuInGame();
+				gameContextObject.gameState =  GameState.WaitForPlayerInput;
 			}
 		});
 
@@ -315,7 +315,7 @@ public class ShnoodiGameControllerListener {
 
 		buttonMainMenuButton.touchInput(e, surfaceSize);
 
-		if (game.gameState == GameState.Paused)
+		if (game.gameState == GameState.Menu)
 		{
 			treeMenu.touchInput(e, surfaceSize);
 		}

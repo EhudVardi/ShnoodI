@@ -8,6 +8,7 @@ import android.graphics.Color;
 
 public class Table {
 
+	public int color;
 	/* A List of the balls */
 	public Vector<Ball> balls;
 	/* A List Of Pots On Table */
@@ -19,6 +20,6 @@ public class Table {
 	
 	public Table()
 	{
-		
+		color = Color.rgb(8, 8, 8);
 	}
 }

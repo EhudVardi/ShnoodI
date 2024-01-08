@@ -54,34 +54,7 @@ public class ShnoodIGame{
 
 	public void DoSingleGameFrameLoop(ShnoodIOptions options)
 	{
-		switch (gameState)
-		{
-		case Stop: 
-		case Paused: 
-		case Initialized: 
-		case Start: 
-		case WaitForPlayerInput:
-		case End:
 
-			//dont do any calculations
-			break;
-
-		case RunTurn:
-			
-			StepGameOneFrameForward(options);
-			
-			break;
-
-		default: break;
-		}
-
-
-
-	}
-
-
-
-	private void StepGameOneFrameForward(ShnoodIOptions options) {
 		double frameTimeAcc = 0;
 		//int loopCounter = 0;
 
@@ -96,10 +69,10 @@ public class ShnoodIGame{
 		//after moved game accumulated above 1.0, need to move the game backwards for the friction time after 1.0 frame, to make the game steps more exact
 		double diffFromOneFrame = frameTimeAcc - 1.0f;
 		MoveGameByTime(-diffFromOneFrame);
+
+
 	}
 
-	
-	
 
 
 	private void runToNextGameStep(ShnoodIOptions options) {
@@ -123,7 +96,7 @@ public class ShnoodIGame{
 		switch (gameState)
 		{
 		case Stop: break;
-		case Paused: break;
+		case Menu: break;
 
 		case Initialized: gameState = GameState.Start; break;
 
@@ -153,7 +126,7 @@ public class ShnoodIGame{
 
 
 
-	private void DoGameSound(ShnoodIOptions options) {
+	public void DoGameSound(ShnoodIOptions options) {
 		if (options.SoundsVolume > 0)
 		{
 			if (currentCollision.closestHitBallIndex != -1)
@@ -248,7 +221,7 @@ public class ShnoodIGame{
 				}
 			}
 		}
-
+		
 		else if (turnQueue.Count() == 1) //1 player mode
 		{
 			Collision col = this.currentCollision;
@@ -509,16 +482,15 @@ public class ShnoodIGame{
 
 
 
-	GameState stateBeforeSwitchingToMenu;
+
 	public void SwitchMenuInGame() {
-		if (gameState != GameState.Paused)
+		if (gameState != GameState.Menu)
 		{
-			stateBeforeSwitchingToMenu = gameState;
-			gameState = GameState.Paused;
+			gameState = GameState.Menu;
 		}
 		else
 		{
-			gameState =  stateBeforeSwitchingToMenu;
+			gameState =  GameState.WaitForPlayerInput;
 		} 
 	}
 }

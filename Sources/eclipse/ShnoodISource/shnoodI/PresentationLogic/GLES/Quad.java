@@ -15,12 +15,11 @@ public class Quad {
 	public float quadRadious = 10f;
 	// Our vertices.
 	private float vertices[] = {
-			
-			-quadRadious,  -quadRadious, 0.0f,  // 0, Left Bottom
-			-quadRadious,   quadRadious, 0.0f,  // 1, Left Top
-			quadRadious,    quadRadious, 0.0f,  // 2, Right Top
 			quadRadious,   -quadRadious, 0.0f,  // 3, Right Bottom 
-			
+			quadRadious,    quadRadious, 0.0f,  // 2, Right Top
+
+			-quadRadious,   quadRadious, 0.0f,  // 1, Left Top
+			-quadRadious,  -quadRadious, 0.0f,  // 0, Left Bottom
 	};
 
 	// The order we like to connect them.

@@ -1,5 +1,5 @@
 package shnoodI.Common.GameEnums;
 
 
-public enum GameState { Stop, Paused, Initialized, Start, WaitForPlayerInput, RunTurn, End }
+public enum GameState { Stop, Menu, Initialized, Start, WaitForPlayerInput, RunTurn, End }
 

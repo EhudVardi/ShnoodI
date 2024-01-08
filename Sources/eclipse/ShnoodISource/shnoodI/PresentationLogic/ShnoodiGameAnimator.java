@@ -81,7 +81,7 @@ public class ShnoodiGameAnimator implements IEventListenerPlaySound{
 	public void gameSurfaceChanged(GL10 gl, int width, int height) {
 
 		this.gameRenderer.GLESHandler.setViewOrthagonal(gl, width, height);
-		//this.gameRenderer.GLESHandler.setViewPerspective(gl, width, height);
+		//TODO: 3d view this.gameRenderer.GLESHandler.setViewPerspective(gl, width, height);
 		
 		this.gameRenderer.SurfaceSize = new vector2d(width, height);
 	}
