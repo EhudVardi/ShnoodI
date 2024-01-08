@@ -4,21 +4,21 @@ import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.Vector;
 
-import shnoodI.Common.Ball;
-import shnoodI.Common.BallState;
-import shnoodI.Common.BallType;
-import shnoodI.Common.Collision;
-import shnoodI.Common.Funcs;
-import shnoodI.Common.GameMode;
-import shnoodI.Common.GamePlayerQueue;
-import shnoodI.Common.GameState;
-import shnoodI.Common.Player;
-import shnoodI.Common.Pot;
-import shnoodI.Common.Rectangle;
-import shnoodI.Common.Table;
-import shnoodI.Common.Wall;
-import shnoodI.Common.vector2d;
-import shnoodI.Interfaces.IEventListenerPlaySound;
+import shnoodI.Common.Constants.Functions;
+import shnoodI.Common.Events.IEventListenerPlaySound;
+import shnoodI.Common.FunctionalObjects.Collision;
+import shnoodI.Common.GameEnums.BallState;
+import shnoodI.Common.GameEnums.BallType;
+import shnoodI.Common.GameEnums.GameMode;
+import shnoodI.Common.GameEnums.GameState;
+import shnoodI.Common.GameObjects.Ball;
+import shnoodI.Common.GameObjects.TurnQueue;
+import shnoodI.Common.GameObjects.Player;
+import shnoodI.Common.GameObjects.Pot;
+import shnoodI.Common.GameObjects.Table;
+import shnoodI.Common.GameObjects.Wall;
+import shnoodI.Common.Geometry.Rectangle;
+import shnoodI.Common.Geometry.vector2d;
 import android.graphics.Color;
 import android.graphics.PointF;
 
@@ -154,7 +154,7 @@ public class ShnoodIFactory {
 	}
 
 
-	private static GamePlayerQueue initializeGamePlayers(Vector<String> playersName, Vector<Integer> playersColor) {
+	private static TurnQueue initializeGamePlayers(Vector<String> playersName, Vector<Integer> playersColor) {
 
 		//init game players
 		Vector<Player> players = new Vector<Player>();
@@ -170,7 +170,7 @@ public class ShnoodIFactory {
 		//		players.add(new Player(P2Name, 0 , Color.RED, null));
 
 		java.util.Queue<Player> playerQueue = new LinkedList<Player>(players);
-		return new GamePlayerQueue(playerQueue);
+		return new TurnQueue(playerQueue);
 	}
 
 	private static Rectangle initializeTableBounds() {
@@ -324,7 +324,7 @@ public class ShnoodIFactory {
 		bdc.Speed = new vector2d(0 /*Funcs.rand.NextDouble() * EPSILON*/, 0 /*Funcs.rand.NextDouble() * EPSILON*/);
 		bdc.SpeedP = new vector2d(bdc.Speed.X, bdc.Speed.Y);
 		bdc.Radious = ballSize - ballSizeEpsilon;
-		bdc.Mass = Math.PI * Funcs.pow2(bdc.Radious);
+		bdc.Mass = Math.PI * Functions.pow2(bdc.Radious);
 		bdc.Color = color;
 		bdc.Health = startHp;
 		bdc.State = BallState.Alive;
@@ -361,7 +361,7 @@ public class ShnoodIFactory {
 				bdi.Speed = new vector2d(0 /*Funcs.rand.NextDouble() * EPSILON*/, 0 /*Funcs.rand.NextDouble() * EPSILON*/);
 				bdi.SpeedP = new vector2d(bdi.Speed.X, bdi.Speed.Y);
 				bdi.Radious = ballSize - ballSizeEpsilon;
-				bdi.Mass = Math.PI * Funcs.pow2(bdi.Radious);
+				bdi.Mass = Math.PI * Functions.pow2(bdi.Radious);
 				bdi.Color = color;
 				bdi.Health = startHp;
 				bdi.State = BallState.Alive;
@@ -503,14 +503,14 @@ public class ShnoodIFactory {
 		{
 			Ball bdi = new Ball();
 
-			bdi.Location = new vector2d(Funcs.randNext(1 + 100, maxX - 100), Funcs.randNext(1 + 100, maxY - 100));
-			bdi.Speed = new vector2d(Funcs.randNext(-5, 5) * 2, Funcs.randNext(-5, 5) * 2);
+			bdi.Location = new vector2d(Functions.randNext(1 + 100, maxX - 100), Functions.randNext(1 + 100, maxY - 100));
+			bdi.Speed = new vector2d(Functions.randNext(-5, 5) * 2, Functions.randNext(-5, 5) * 2);
 			bdi.SpeedP = new vector2d(bdi.Speed.X, bdi.Speed.Y);
-			bdi.Radious = Funcs.randNext(10, 20);
-			bdi.Mass = Math.PI * Funcs.pow2(bdi.Radious);
-			Integer r = Funcs.rand.nextInt() * 255;
-			Integer g = Funcs.rand.nextInt() * 255;
-			Integer b = Funcs.rand.nextInt() * 255;
+			bdi.Radious = Functions.randNext(10, 20);
+			bdi.Mass = Math.PI * Functions.pow2(bdi.Radious);
+			Integer r = Functions.rand.nextInt() * 255;
+			Integer g = Functions.rand.nextInt() * 255;
+			Integer b = Functions.rand.nextInt() * 255;
 			bdi.Color = Color.rgb(r, g, b);
 			bdi.State = BallState.Alive;
 			bdi.Type = BallType.Dynamic;
@@ -544,7 +544,7 @@ public class ShnoodIFactory {
 		bdc.Speed = new vector2d(0, 0);
 		bdc.SpeedP = new vector2d(bdc.Speed.X, bdc.Speed.Y);
 		bdc.Radious = ballSize - ballSizeEpsilon;
-		bdc.Mass = Math.PI * Funcs.pow2(bdc.Radious);
+		bdc.Mass = Math.PI * Functions.pow2(bdc.Radious);
 		bdc.Color = Color.BLACK;
 		bdc.Health = startHp;
 		bdc.State = BallState.Alive;
@@ -568,10 +568,10 @@ public class ShnoodIFactory {
 				bdi.Speed = new vector2d(0 /*Funcs.rand.NextDouble() * EPSILON*/, 0 /*Funcs.rand.NextDouble() * EPSILON*/);
 				bdi.SpeedP = new vector2d(bdi.Speed.X, bdi.Speed.Y);
 				bdi.Radious = ballSize - ballSizeEpsilon;
-				bdi.Mass = Math.PI * Funcs.pow2(bdi.Radious);
-				Integer r = Funcs.rand.nextInt() * 255;
-				Integer g = Funcs.rand.nextInt() * 255;
-				Integer b = Funcs.rand.nextInt() * 255;
+				bdi.Mass = Math.PI * Functions.pow2(bdi.Radious);
+				Integer r = Functions.rand.nextInt() * 255;
+				Integer g = Functions.rand.nextInt() * 255;
+				Integer b = Functions.rand.nextInt() * 255;
 				bdi.Color = Color.rgb(r, g, b);
 				bdc.State = BallState.Alive;
 				bdc.Type = BallType.Dynamic;
@@ -600,7 +600,7 @@ public class ShnoodIFactory {
 		bdc.Speed = new vector2d(0 /*Funcs.rand.NextDouble() * EPSILON*/, 0 /*Funcs.rand.NextDouble() * EPSILON*/);
 		bdc.SpeedP = new vector2d(bdc.Speed.X, bdc.Speed.Y);
 		bdc.Radious = ballSize - ballSizeEpsilon;
-		bdc.Mass = Math.PI * Funcs.pow2(bdc.Radious);
+		bdc.Mass = Math.PI * Functions.pow2(bdc.Radious);
 		bdc.Color = color;
 		bdc.Health = startHp;
 		bdc.State = BallState.Alive;
@@ -637,7 +637,7 @@ public class ShnoodIFactory {
 				bdi.Speed = new vector2d(0 /*Funcs.rand.NextDouble() * EPSILON*/, 0 /*Funcs.rand.NextDouble() * EPSILON*/);
 				bdi.SpeedP = new vector2d(bdi.Speed.X, bdi.Speed.Y);
 				bdi.Radious = ballSize - ballSizeEpsilon;
-				bdi.Mass = Math.PI * Funcs.pow2(bdi.Radious);
+				bdi.Mass = Math.PI * Functions.pow2(bdi.Radious);
 				bdi.Color = color;
 				bdi.Health = startHp;
 				bdi.State = BallState.Alive;
@@ -679,7 +679,7 @@ public class ShnoodIFactory {
 		bdc.Speed = new vector2d(0 /*Funcs.rand.NextDouble() * EPSILON*/, 0 /*Funcs.rand.NextDouble() * EPSILON*/);
 		bdc.SpeedP = new vector2d(bdc.Speed.X, bdc.Speed.Y);
 		bdc.Radious = ballSize - ballSizeEpsilon;
-		bdc.Mass = Math.PI * Funcs.pow2(bdc.Radious);
+		bdc.Mass = Math.PI * Functions.pow2(bdc.Radious);
 		bdc.Color = Color.WHITE;
 		bdc.Health = startHp;
 		bdc.State = BallState.Alive;
@@ -703,7 +703,7 @@ public class ShnoodIFactory {
 				bdi.Speed = new vector2d(0 /*Funcs.rand.NextDouble() * EPSILON*/, 0 /*Funcs.rand.NextDouble() * EPSILON*/);
 				bdi.SpeedP = new vector2d(bdc.Speed.X, bdc.Speed.Y);
 				bdi.Radious = ballSize - ballSizeEpsilon;
-				bdi.Mass = Math.PI * Funcs.pow2(bdi.Radious);
+				bdi.Mass = Math.PI * Functions.pow2(bdi.Radious);
 				bdi.Color = Color.RED;
 				bdi.Health = startHp;
 				bdc.State = BallState.Alive;

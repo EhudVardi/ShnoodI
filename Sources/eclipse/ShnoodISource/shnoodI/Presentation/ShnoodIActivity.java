@@ -11,6 +11,7 @@ public class ShnoodIActivity extends Activity {
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);      
         SetFullScreenMode();
+        
     }
     
     public void SetFullScreenMode() {

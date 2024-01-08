@@ -2,14 +2,14 @@ package shnoodI.Logic;
 
 import java.util.Vector;
 
-import shnoodI.Common.Ball;
-import shnoodI.Common.Collision;
-import shnoodI.Common.CollisionBallToBallReaction;
-import shnoodI.Common.CollisionTimeAndIndex;
-import shnoodI.Common.Constants;
-import shnoodI.Common.Funcs;
-import shnoodI.Common.Wall;
-import shnoodI.Common.vector2d;
+import shnoodI.Common.Constants.Constants;
+import shnoodI.Common.Constants.Functions;
+import shnoodI.Common.FunctionalObjects.Collision;
+import shnoodI.Common.FunctionalObjects.CollisionBallToBallReaction;
+import shnoodI.Common.FunctionalObjects.CollisionTimeAndIndex;
+import shnoodI.Common.GameObjects.Ball;
+import shnoodI.Common.GameObjects.Wall;
+import shnoodI.Common.Geometry.vector2d;
 
 public class ShnoodIPhysics {
 
@@ -89,11 +89,11 @@ public class ShnoodIPhysics {
 				double vy = b.Speed.Y; //+(rand.NextDouble() - 0.5) * EPSILON;
 				double r = b.Radious;
 
-				double aa = Funcs.pow2(vx) + Funcs.pow2(vy);
+				double aa = Functions.pow2(vx) + Functions.pow2(vy);
 				double bb = 2 * ((x1 - xp) * vx + (y1 - yp) * vy);
-				double cc = Funcs.pow2(x1 - xp) + Funcs.pow2(y1 - yp) - Funcs.pow2(r);
+				double cc = Functions.pow2(x1 - xp) + Functions.pow2(y1 - yp) - Functions.pow2(r);
 
-				double descriminant = Funcs.pow2(bb) - 4 * aa * cc;
+				double descriminant = Functions.pow2(bb) - 4 * aa * cc;
 
 				if (descriminant >= 0.0)
 				{
@@ -163,7 +163,7 @@ public class ShnoodIPhysics {
 				double yy2 = w.P2.Y;
 
 
-				double tttt = (-b.Radious * Math.sqrt(Funcs.pow2(yy2 - yy1) + Funcs.pow2(xx2 - xx1)) + (xxc - xx1) * (yy2 - yy1) + (yyc - yy1) * (xx1 - xx2))
+				double tttt = (-b.Radious * Math.sqrt(Functions.pow2(yy2 - yy1) + Functions.pow2(xx2 - xx1)) + (xxc - xx1) * (yy2 - yy1) + (yyc - yy1) * (xx1 - xx2))
 						/ (xxvc * (yy1 - yy2) + yyvc * (xx2 - xx1));
 
 				vector2d Ct = vector2d.Add(b.Location, vector2d.Scale(b.Speed, tttt));
@@ -226,11 +226,11 @@ public class ShnoodIPhysics {
 					double r2 = bd.get(j).Radious;
 
 					/* Breaking down the formula for t */
-					A = Funcs.pow2(vx1) + Funcs.pow2(vy1) - 2 * vx1 * vx2 + Funcs.pow2(vx2) - 2 * vy1 * vy2 + Funcs.pow2(vy2);
+					A = Functions.pow2(vx1) + Functions.pow2(vy1) - 2 * vx1 * vx2 + Functions.pow2(vx2) - 2 * vy1 * vy2 + Functions.pow2(vy2);
 					B = -x1 * vx1 - y1 * vy1 + vx1 * x2 + vy1 * y2 + x1 * vx2 - x2 * vx2 + y1 * vy2 - y2 * vy2;
-					C = Funcs.pow2(vx1) + Funcs.pow2(vy1) - 2 * vx1 * vx2 + Funcs.pow2(vx2) - 2 * vy1 * vy2 + Funcs.pow2(vy2);
-					D = Funcs.pow2(x1) + Funcs.pow2(y1) - Funcs.pow2(r1) - 2 * x1 * x2 + Funcs.pow2(x2) - 2 * y1 * y2 + Funcs.pow2(y2) - 2 * r1 * r2 - Funcs.pow2(r2);
-					DISC = Funcs.pow2(-2 * B) - 4 * C * D;
+					C = Functions.pow2(vx1) + Functions.pow2(vy1) - 2 * vx1 * vx2 + Functions.pow2(vx2) - 2 * vy1 * vy2 + Functions.pow2(vy2);
+					D = Functions.pow2(x1) + Functions.pow2(y1) - Functions.pow2(r1) - 2 * x1 * x2 + Functions.pow2(x2) - 2 * y1 * y2 + Functions.pow2(y2) - 2 * r1 * r2 - Functions.pow2(r2);
+					DISC = Functions.pow2(-2 * B) - 4 * C * D;
 
 
 					/* If the discriminent if non negative, a collision will occur and *
@@ -303,9 +303,9 @@ public class ShnoodIPhysics {
 	{
 		//collision with tip reaction
 		vector2d hitFictionalWall = vector2d.LeftPerp(P1C1).Normal();
-		double aaa = Funcs.pow2(hitFictionalWall.X) - Funcs.pow2(hitFictionalWall.Y);
+		double aaa = Functions.pow2(hitFictionalWall.X) - Functions.pow2(hitFictionalWall.Y);
 		double bbb = 2 * hitFictionalWall.X * hitFictionalWall.Y;
-		double ccc = Funcs.pow2(hitFictionalWall.X) + Funcs.pow2(hitFictionalWall.Y);
+		double ccc = Functions.pow2(hitFictionalWall.X) + Functions.pow2(hitFictionalWall.Y);
 
 		double xx = (aaa * b1.Speed.X + bbb * b1.Speed.Y) / ccc;
 		double yy = (bbb * b1.Speed.X - aaa * b1.Speed.Y) / ccc;
@@ -323,9 +323,9 @@ public class ShnoodIPhysics {
 	public static vector2d CollisionWithWallReaction(Ball b1, vector2d P1P2n)
 	{
 		//collision with wall reaction
-		double aaa = Funcs.pow2(P1P2n.X) - Funcs.pow2(P1P2n.Y);
+		double aaa = Functions.pow2(P1P2n.X) - Functions.pow2(P1P2n.Y);
 		double bbb = 2 * P1P2n.X * P1P2n.Y;
-		double ccc = Funcs.pow2(P1P2n.X) + Funcs.pow2(P1P2n.Y);
+		double ccc = Functions.pow2(P1P2n.X) + Functions.pow2(P1P2n.Y);
 
 		double xx = (aaa * b1.Speed.X + bbb * b1.Speed.Y) / ccc;
 		double yy = (bbb * b1.Speed.X - aaa * b1.Speed.Y) / ccc;

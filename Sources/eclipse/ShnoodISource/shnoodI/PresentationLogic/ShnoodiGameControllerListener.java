@@ -1,32 +1,30 @@
 package shnoodI.PresentationLogic;
 
-import java.lang.annotation.ElementType;
-import java.net.Proxy.Type;
 import java.util.EventObject;
 import java.util.Vector;
 
-import shnoodI.Common.Constants;
-import shnoodI.Common.GameMode;
-import shnoodI.Common.GameState;
 import shnoodI.Common.ShnoodIOptions;
-import shnoodI.Common.vector2d;
-import shnoodI.GLES.ShnoodIHandlerGLES;
-import shnoodI.Interfaces.EventClassGameController;
-import shnoodI.Interfaces.IEventListenerPressButton;
-import shnoodI.Interfaces.IEventListenerPressingButton;
-import shnoodI.Interfaces.IEventListenerReleaseButton;
-import shnoodI.Interfaces.IEventListenerSetAsActiveElement;
+import shnoodI.Common.Constants.Constants;
+import shnoodI.Common.Events.EventClassGameController;
+import shnoodI.Common.Events.IEventListenerPressButton;
+import shnoodI.Common.Events.IEventListenerPressingButton;
+import shnoodI.Common.Events.IEventListenerReleaseButton;
+import shnoodI.Common.Events.IEventListenerSetAsActiveElement;
+import shnoodI.Common.GameEnums.GameMode;
+import shnoodI.Common.GameEnums.GameState;
+import shnoodI.Common.Geometry.vector2d;
 import shnoodI.Logic.ShnoodIFactory;
 import shnoodI.Logic.ShnoodIGame;
-import shnoodI.PLElements.GameController;
-import shnoodI.PLElements.GameControllerButton;
-import shnoodI.PLElements.GameControllerButtonRectangle;
-import shnoodI.PLElements.GameControllerButtonSwitch;
-import shnoodI.PLElements.GameControllerButtonText;
-import shnoodI.PLElements.GameControllerRuler;
-import shnoodI.PLElements.GameControllerTree;
+import shnoodI.PresentationLogic.GLES.ShnoodIHandlerGLES;
+import shnoodI.PresentationLogic.UIElements.GameController;
+import shnoodI.PresentationLogic.UIElements.GameControllerButton;
+import shnoodI.PresentationLogic.UIElements.GameControllerButtonRectangle;
+import shnoodI.PresentationLogic.UIElements.GameControllerButtonRectangleBoard;
+import shnoodI.PresentationLogic.UIElements.GameControllerButtonSwitch;
+import shnoodI.PresentationLogic.UIElements.GameControllerButtonText;
+import shnoodI.PresentationLogic.UIElements.GameControllerRuler;
+import shnoodI.PresentationLogic.UIElements.GameControllerTree;
 import android.graphics.Color;
-import android.util.Xml.Encoding;
 import android.view.MotionEvent;
 
 public class ShnoodiGameControllerListener {
@@ -41,7 +39,7 @@ public class ShnoodiGameControllerListener {
 	public GameControllerButton buttonRotateSlowRight;
 
 	public GameControllerRuler rulerFireStrength;
-	public GameControllerButtonRectangle buttonTableRectanlge;
+	public GameControllerButtonRectangleBoard buttonTableRectanlge;
 
 
 	public GameControllerButton buttonMainMenuButton;
@@ -54,19 +52,18 @@ public class ShnoodiGameControllerListener {
 	public GameControllerButtonText buttonMenuSettings;
 	public GameControllerButtonText buttonMenuHelp;
 	public GameControllerButtonText buttonMenuCredits;
-	//public GameControllerButtonText buttonMenuExit;
 
 
-	
+
 	public GameControllerRuler buttonMenuSettingsGameSize;
 	public GameControllerRuler buttonMenuSettingsSoundVolume;
 	public GameControllerButtonSwitch buttonMenuSettingsGameMode;
 
 
 
-	Vector<GameController> gameControllers;
-	Vector<GameController> menuControllers;
-	Vector<GameController> mainController;
+	Vector<GameController> controllerLayer_game;
+	Vector<GameController> controllerLayer_menu;
+	Vector<GameController> controllerLayer_main;
 
 
 
@@ -77,7 +74,7 @@ public class ShnoodiGameControllerListener {
 	}
 
 
-	private void initControllers(ShnoodIHandlerGLES GLESHandler, ShnoodIGame game, ShnoodIOptions options) {
+	public void initControllers(ShnoodIHandlerGLES GLESHandler, ShnoodIGame game, ShnoodIOptions options) {
 
 		//geometrics of controllers
 		float r = 15;
@@ -91,20 +88,21 @@ public class ShnoodiGameControllerListener {
 		float rulerFireStrengthWidth = 14;
 		float rulerFireStrengthLength = 344;
 
-		vector2d buttonShowMenuLocation =  new vector2d(20,460);
 
-		vector2d buttonMenuStartNewGameLocation = new vector2d(400,335);
-		vector2d buttonMenuResumeGameLocation = new vector2d(400,295);
-		vector2d buttonMenuSettingsLocation = new vector2d(400,250);
-		vector2d buttonMenuHelpLocation = new vector2d(400,205);
-		vector2d buttonMenuCreditsLocation = new vector2d(400,160);
-		vector2d buttonMenuExitLocation = new vector2d(400,115);
+		vector2d buttonMainButtonLocation =  new vector2d(20,460);
+
+		vector2d buttonMenuRow1Location = new vector2d(400,335);
+		vector2d buttonMenuRow2Location = new vector2d(400,295);
+		vector2d buttonMenuRow3Location = new vector2d(400,250);
+		vector2d buttonMenuRow4Location = new vector2d(400,205);
+		vector2d buttonMenuRow5Location = new vector2d(400,160);
+		vector2d buttonMenuRow6Location = new vector2d(400,115);
 		//
 
 
-		
+
 		//////initialize in-game controllers
-		
+
 		//no handlers cause their input is taken acount in game main loop
 		buttonRotateSlowLeft 	= new GameControllerButton(null, GLESHandler.texIDButtonArrowPlane, buttonRotateSlowLeftLocation, (float)Math.PI, true, Color.YELLOW, Color.DKGRAY, 0, r);
 		buttonRotateMediumLeft  = new GameControllerButton(null, GLESHandler.texIDButtonArrowPlane, buttonRotateMediumLeftLocation, (float)Math.PI, true, Color.YELLOW, Color.DKGRAY, 0, 1.1f * r);
@@ -113,18 +111,18 @@ public class ShnoodiGameControllerListener {
 		buttonRotateMediumRight = new GameControllerButton(null, GLESHandler.texIDButtonArrowPlane, buttonRotateMediumRightLocation, 0f, true, Color.YELLOW, Color.DKGRAY, 0, 1.1f * r);
 		buttonRotateSlowRight   = new GameControllerButton(null, GLESHandler.texIDButtonArrowPlane, buttonRotateSlowRightLocation, 0f, true, Color.YELLOW, Color.DKGRAY, 0, r);
 		//
-		
-		buttonTableRectanlge = new GameControllerButtonRectangle(null, GLESHandler.texIDCirclePlane, new vector2d(game.table.gameViewBounds.left, game.table.gameViewBounds.top), 0f, true, Color.WHITE, Color.TRANSPARENT, 0, 100f, new vector2d(game.table.gameViewBounds.width(), game.table.gameViewBounds.height()));
+
+		buttonTableRectanlge = new GameControllerButtonRectangleBoard(null, GLESHandler.texIDCirclePlane, new vector2d(game.table.gameViewBounds.left, game.table.gameViewBounds.top), 0f, true, Color.WHITE, Color.TRANSPARENT, 0, 100f, new vector2d(game.table.gameViewBounds.width(), game.table.gameViewBounds.height()));
 		buttonTableRectanlge.addEventListenerPressingButton(new IEventListener_gameControllerListener(game)
 		{
 			public void handlePressingButton(EventObject e) {
 				gameContextObject.pick = new vector2d();
-				gameContextObject.release = vector2d.Sub( (((EventClassGameController)e).controller).lastTouchPointAtNormalAxisAlign, gameContextObject.table.balls.get(0).Location).Normal().Scale(shnoodI.Common.Constants.cueSpeedHintLength);
+				gameContextObject.release = vector2d.Sub(((GameControllerButtonRectangleBoard)((EventClassGameController)e).controller).lastTouchPoint, gameContextObject.table.balls.get(0).Location).Normal().Scale(shnoodI.Common.Constants.Constants.cueSpeedHintLength);
 			}
 		});
-		
-		
-		
+
+
+
 		rulerFireStrength = new GameControllerRuler(null, GLESHandler.texIDCirclePlane, rulerFireStrengthLocation, (float)Math.PI / 2.0f, true, Color.YELLOW, Color.DKGRAY, 0, rulerFireStrengthLength, rulerFireStrengthWidth, 100);
 		rulerFireStrength.addEventListenerReleaseButton(new IEventListener_gameControllerListener(game)
 		{
@@ -142,19 +140,8 @@ public class ShnoodiGameControllerListener {
 
 		//////construct menu tree controller
 
-		//menu tree
-		treeMenu = new GameControllerTree(null, GLESHandler.texIDCirclePlane, buttonMenuExitLocation, 0f, true, Color.GRAY, Color.GREEN, 2, r, GLESHandler);
-		treeMenu.addEventListenerReleaseButton(new IEventListener_menuNodeListener(game)
-		{
-			public void handleReleaseButton(EventObject e) {
-				if (gameContextObject.gameState != GameState.Menu) gameContextObject.gameState = GameState.Menu;
-				else gameContextObject.gameState = GameState.WaitForPlayerInput;
-			}
-		});
-		
-		
-		//menu main button
-		buttonMainMenuButton = new GameControllerButton(null, GLESHandler.texIDCirclePlane, buttonShowMenuLocation, 0f, true, Color.argb(255, Color.red(Color.RED), Color.green(Color.RED), Color.blue(Color.RED)), Color.argb(64, Color.red(Color.RED), Color.green(Color.RED), Color.blue(Color.RED)), 2, r);
+		////menu main button
+		buttonMainMenuButton = new GameControllerButton(null, GLESHandler.texIDCirclePlane, buttonMainButtonLocation, 0f, true, Color.argb(255, Color.red(Color.RED), Color.green(Color.RED), Color.blue(Color.RED)), Color.argb(64, Color.red(Color.RED), Color.green(Color.RED), Color.blue(Color.RED)), 2, r);
 		buttonMainMenuButton.addEventListenerReleaseButton(new IEventListener_menuNodeListener(game)
 		{
 			public void handleReleaseButton(EventObject e) {      
@@ -164,67 +151,76 @@ public class ShnoodiGameControllerListener {
 		//
 
 		
+		
+		////menu tree
+		treeMenu = new GameControllerTree(null, GLESHandler.texIDCirclePlane, buttonMenuRow6Location, 0f, true, Color.GRAY, Color.GREEN, 2, r, GLESHandler);
+		treeMenu.addEventListenerReleaseButton(new IEventListener_menuNodeListener(game)
+		{
+			public void handleReleaseButton(EventObject e) {
+				if (gameContextObject.gameState != GameState.Paused) gameContextObject.gameState = GameState.Paused;
+				else gameContextObject.gameState = GameState.WaitForPlayerInput;
+			}
+		});
+
+
+
+
 		//menu level 1
-		buttonMenuStartNewGame = new GameControllerButtonText(treeMenu, GLESHandler.texIDButtonArrowPlane, buttonMenuStartNewGameLocation, (float)Math.PI, true, Color.YELLOW, Color.DKGRAY, 0, r, "Start New Game", GLESHandler);
-		buttonMenuStartNewGame.addEventListenerReleaseButton(new IEventListener_optionsControllerListener(game, options)
+		buttonMenuStartNewGame = new GameControllerButtonText(treeMenu, GLESHandler.texIDButtonArrowPlane, buttonMenuRow1Location, (float)Math.PI, true, Color.YELLOW, Color.DKGRAY, 0, r, "Start New Game", GLESHandler);
+		buttonMenuStartNewGame.addEventListenerReleaseButton(new IEventListener_optionsMenuNodeListener(game, options)
 		{
 			public void handleReleaseButton(EventObject e) {      
 				if (optionsContextObject.SelectedGameMode == GameMode.Single)
 					gameContextObject = ShnoodIFactory.initializeGameObjects1Player(optionsContextObject.rackSize, optionsContextObject.ballSize, 99, optionsContextObject.P1Name, gameContextObject, optionsContextObject.SelectedGameMode);
 				else if (optionsContextObject.SelectedGameMode == GameMode.Multi)
 					gameContextObject = ShnoodIFactory.initializeGameObjects2Players(optionsContextObject.rackSize, optionsContextObject.ballSize, 99, optionsContextObject.P1Name, optionsContextObject.P2Name, gameContextObject, optionsContextObject.SelectedGameMode);
-				
+
 			}  
-		}
-		);
-		
-		
-		
-		buttonMenuResumeGame  = new GameControllerButtonText(treeMenu, GLESHandler.texIDButtonArrowPlane, buttonMenuResumeGameLocation, (float)Math.PI, true, Color.YELLOW, Color.DKGRAY, 0, r, "Resume Game", GLESHandler);
+		});
+
+
+
+		buttonMenuResumeGame  = new GameControllerButtonText(treeMenu, GLESHandler.texIDButtonArrowPlane, buttonMenuRow2Location, (float)Math.PI, true, Color.YELLOW, Color.DKGRAY, 0, r, "Resume Game", GLESHandler);
 		buttonMenuResumeGame.addEventListenerReleaseButton(new IEventListener_menuNodeListener(game)
 		{
 			@Override
 			public void handleReleaseButton(EventObject e) {
-				gameContextObject.gameState =  GameState.WaitForPlayerInput;
+				gameContextObject.SwitchMenuInGame();
 			}
 		});
-		
-		buttonMenuSettings  = new GameControllerButtonText(treeMenu, GLESHandler.texIDButtonArrowPlane, buttonMenuSettingsLocation, (float)Math.PI, true, Color.YELLOW, Color.DKGRAY, 0, r, "Settings", GLESHandler);
+
+		buttonMenuSettings  = new GameControllerButtonText(treeMenu, GLESHandler.texIDButtonArrowPlane, buttonMenuRow3Location, (float)Math.PI, true, Color.YELLOW, Color.DKGRAY, 0, r, "Settings", GLESHandler);
 		buttonMenuSettings.addEventListenerReleaseButton(new IEventListener_menuNodeListener(game));
-		buttonMenuSettings.addEventListener_SetAsActiveElement(new IEventListener_optionsControllerListener(game, options)
+		buttonMenuSettings.addEventListener_SetAsActiveElement(new IEventListener_optionsMenuNodeListener(game, options)
 		{
 			@Override
 			public void handleSetElementAsActive(EventObject e) {
 				optionsContextObject.ReadOptions();
-				
+
 				buttonMenuSettingsGameSize.setIndex(optionsContextObject.rackSize);
-				
+
 				buttonMenuSettingsSoundVolume.setIndex(optionsContextObject.SoundsVolume);
-				
+
 				buttonMenuSettingsGameMode.setIndex(optionsContextObject.SelectedGameMode == GameMode.Single ? 1 : 2);
 			}
 		});
-		
-		buttonMenuHelp  = new GameControllerButtonText(treeMenu, GLESHandler.texIDButtonArrowPlane, buttonMenuHelpLocation, (float)Math.PI, true, Color.YELLOW, Color.DKGRAY, 0, r, "Help", GLESHandler);
+
+		buttonMenuHelp  = new GameControllerButtonText(treeMenu, GLESHandler.texIDButtonArrowPlane, buttonMenuRow4Location, (float)Math.PI, true, Color.YELLOW, Color.DKGRAY, 0, r, "Help", GLESHandler);
 		buttonMenuHelp.addEventListenerReleaseButton(new IEventListener_menuNodeListener(game));
-		
-		buttonMenuCredits  = new GameControllerButtonText(treeMenu, GLESHandler.texIDButtonArrowPlane, buttonMenuCreditsLocation, (float)Math.PI, true, Color.YELLOW, Color.DKGRAY, 0, r, "Credits", GLESHandler);
+
+		buttonMenuCredits  = new GameControllerButtonText(treeMenu, GLESHandler.texIDButtonArrowPlane, buttonMenuRow5Location, (float)Math.PI, true, Color.YELLOW, Color.DKGRAY, 0, r, "Credits", GLESHandler);
 		buttonMenuCredits.addEventListenerReleaseButton(new IEventListener_menuNodeListener(game));
-		
-		//buttonMenuExit  = new GameControllerButtonText(treeMenu, GLESHandler.texIDButtonArrowPlane, buttonMenuExitLocation, (float)Math.PI, true, Color.YELLOW, Color.DKGRAY, 0, r, "Exit", GLESHandler);
-		//buttonMenuExit.addEventListenerReleaseButton(new IEventListener_menuNodeListener(game));
-		
-		
-		
-		
+
+
+
+
 		treeMenu.AddChildElement(buttonMenuStartNewGame);
 		treeMenu.AddChildElement(buttonMenuResumeGame);
 		treeMenu.AddChildElement(buttonMenuSettings);
 		treeMenu.AddChildElement(buttonMenuHelp);
 		treeMenu.AddChildElement(buttonMenuCredits);
-		//treeMenu.AddChildElement(buttonMenuExit);
 
-		
+
 		//
 
 
@@ -232,14 +228,14 @@ public class ShnoodiGameControllerListener {
 
 		//buttonMenuStartNewGame
 
-		
+
 		//buttonMenuResumeGame
 
-		
+
 		//buttonMenuSettings
-		buttonMenuSettingsGameSize = new GameControllerRuler(buttonMenuSettings, GLESHandler.texIDButtonArrowPlane,  new vector2d(buttonMenuStartNewGameLocation), 0f, true, Color.YELLOW, Color.DKGRAY, 0, 150, r, 8);
+		buttonMenuSettingsGameSize = new GameControllerRuler(buttonMenuSettings, GLESHandler.texIDButtonArrowPlane,  new vector2d(buttonMenuRow1Location), 0f, true, Color.YELLOW, Color.DKGRAY, 0, 150, r, 8);
 		buttonMenuSettings.AddChildElement(buttonMenuSettingsGameSize);
-		buttonMenuSettingsGameSize.addEventListenerReleaseButton(new IEventListener_optionsControllerListener(game, options)
+		buttonMenuSettingsGameSize.addEventListenerReleaseButton(new IEventListener_optionsMenuNodeListener(game, options)
 		{
 			@Override
 			public void handleReleaseButton(EventObject e) {
@@ -248,10 +244,10 @@ public class ShnoodiGameControllerListener {
 				optionsContextObject.WriteOptions();
 			}
 		});
-		
-		buttonMenuSettingsSoundVolume = new GameControllerRuler(buttonMenuSettings, GLESHandler.texIDButtonArrowPlane, new vector2d(buttonMenuResumeGameLocation), 0f, true, Color.YELLOW, Color.DKGRAY, 0, 150, r, 100);
+
+		buttonMenuSettingsSoundVolume = new GameControllerRuler(buttonMenuSettings, GLESHandler.texIDButtonArrowPlane, new vector2d(buttonMenuRow2Location), 0f, true, Color.YELLOW, Color.DKGRAY, 0, 150, r, 100);
 		buttonMenuSettings.AddChildElement(buttonMenuSettingsSoundVolume);
-		buttonMenuSettingsSoundVolume.addEventListenerReleaseButton(new IEventListener_optionsControllerListener(game, options)
+		buttonMenuSettingsSoundVolume.addEventListenerReleaseButton(new IEventListener_optionsMenuNodeListener(game, options)
 		{
 			@Override
 			public void handleReleaseButton(EventObject e) {
@@ -259,11 +255,11 @@ public class ShnoodiGameControllerListener {
 				optionsContextObject.WriteOptions();
 			}
 		});
-		
+
 		Vector<String> States = new Vector<String>(); States.add("SinglePlayer"); States.add("MultiPlayer");
-		buttonMenuSettingsGameMode = new GameControllerButtonSwitch(buttonMenuSettings, GLESHandler.texIDCirclePlane, new vector2d(buttonMenuSettingsLocation), 0f, true, Color.YELLOW, Color.DKGRAY, 0, r, States);
+		buttonMenuSettingsGameMode = new GameControllerButtonSwitch(buttonMenuSettings, GLESHandler.texIDCirclePlane, new vector2d(buttonMenuRow3Location), 0f, true, Color.YELLOW, Color.DKGRAY, 0, r, States);
 		buttonMenuSettings.AddChildElement(buttonMenuSettingsGameMode);
-		buttonMenuSettingsGameMode.addEventListenerReleaseButton(new IEventListener_optionsControllerListener(game, options)
+		buttonMenuSettingsGameMode.addEventListenerReleaseButton(new IEventListener_optionsMenuNodeListener(game, options)
 		{
 			//@Override
 			public void handleReleaseButton(EventObject e) {
@@ -272,56 +268,56 @@ public class ShnoodiGameControllerListener {
 				optionsContextObject.WriteOptions();
 			}
 		});
-		
-		
+
+
 		//buttonMenuHelp
 
-		
+
 		//buttonMenuCredits
 
-		
+
 		//buttonMenuExit
 
-		
-		
+		////
+
 		//////
 
 
 
 
 		//////create controller group layers
-		mainController = new Vector<GameController>();
-		mainController.add(buttonMainMenuButton);
-		
-		
-		menuControllers = new Vector<GameController>();
-		menuControllers.add(treeMenu);
+		controllerLayer_main = new Vector<GameController>();
+		controllerLayer_main.add(buttonMainMenuButton);
 
 
-		gameControllers = new Vector<GameController>();
-		gameControllers.add(buttonRotateSlowLeft);
-		gameControllers.add(buttonRotateMediumLeft);
-		gameControllers.add(buttonRotateStrongLeft);
-		gameControllers.add(buttonRotateStrongRight);
-		gameControllers.add(buttonRotateMediumRight);
-		gameControllers.add(buttonRotateSlowRight);
-		gameControllers.add(buttonTableRectanlge);
-		gameControllers.add(rulerFireStrength);
+		controllerLayer_menu = new Vector<GameController>();
+		controllerLayer_menu.add(treeMenu);
 
 
-		
-		
+		controllerLayer_game = new Vector<GameController>();
+		controllerLayer_game.add(buttonRotateSlowLeft);
+		controllerLayer_game.add(buttonRotateMediumLeft);
+		controllerLayer_game.add(buttonRotateStrongLeft);
+		controllerLayer_game.add(buttonRotateStrongRight);
+		controllerLayer_game.add(buttonRotateMediumRight);
+		controllerLayer_game.add(buttonRotateSlowRight);
+		controllerLayer_game.add(buttonTableRectanlge);
+		controllerLayer_game.add(rulerFireStrength);
+
+
+
+
 
 	}
 
 
-	public void controllerTouchInput(MotionEvent e, vector2d lastTouchRealPoint, ShnoodIGame game) {
+	public void controllerTouchInput(MotionEvent e, vector2d surfaceSize, ShnoodIGame game) {
 
-		buttonMainMenuButton.touchInput(e, lastTouchRealPoint);
-		
-		if (game.gameState == GameState.Menu)
+		buttonMainMenuButton.touchInput(e, surfaceSize);
+
+		if (game.gameState == GameState.Paused)
 		{
-			treeMenu.touchInput(e, lastTouchRealPoint);
+			treeMenu.touchInput(e, surfaceSize);
 		}
 		else if (game.gameState == GameState.WaitForPlayerInput)
 		{
@@ -331,11 +327,11 @@ public class ShnoodiGameControllerListener {
 				game.release.Y = 0.0f;
 			}
 
-			for (GameController controller : gameControllers) {
-				controller.touchInput(e, lastTouchRealPoint);
+			for (GameController controller : controllerLayer_game) {
+				controller.touchInput(e, surfaceSize);
 			}
 		}
-		
+
 	}
 
 
@@ -362,14 +358,14 @@ public class ShnoodiGameControllerListener {
 class IEventListener_controllerListerer implements IEventListenerPressButton, IEventListenerPressingButton, IEventListenerReleaseButton, IEventListenerSetAsActiveElement
 {
 	ShnoodIGame gameContextObject;
-	
+
 	public IEventListener_controllerListerer(ShnoodIGame gameContextObject)
 	{
 		this.gameContextObject = gameContextObject;
 	}
 
 	public void handlePressButton(EventObject e) { }
-	
+
 	public void handlePressingButton(EventObject e) { }
 
 	public void handleReleaseButton(EventObject e) { }
@@ -381,7 +377,7 @@ class IEventListener_controllerListerer implements IEventListenerPressButton, IE
 
 class IEventListener_menuNodeListener extends IEventListener_controllerListerer 
 {
-	
+
 	public IEventListener_menuNodeListener(ShnoodIGame gameContextObject)
 	{
 		super(gameContextObject);
@@ -395,16 +391,16 @@ class IEventListener_menuNodeListener extends IEventListener_controllerListerer
 
 
 
-class IEventListener_optionsControllerListener extends IEventListener_menuNodeListener
+class IEventListener_optionsMenuNodeListener extends IEventListener_menuNodeListener
 {
 	public ShnoodIOptions optionsContextObject;
-	
-	public IEventListener_optionsControllerListener(ShnoodIGame gameContextObject, ShnoodIOptions optionsContextObject)
+
+	public IEventListener_optionsMenuNodeListener(ShnoodIGame gameContextObject, ShnoodIOptions optionsContextObject)
 	{
 		super(gameContextObject);
 		this.optionsContextObject = optionsContextObject;
 	}
-	
+
 	public void handleReleaseButton(EventObject e) 
 	{ 
 	}
@@ -417,7 +413,7 @@ class IEventListener_gameControllerListener extends IEventListener_controllerLis
 	{
 		super(gameContextObject);
 	}
-	
+
 }
 
 

@@ -3,20 +3,19 @@ package shnoodI.Logic;
 import java.util.EventListener;
 import java.util.Vector;
 
-import shnoodI.Common.Ball;
-import shnoodI.Common.BallState;
-import shnoodI.Common.Collision;
-import shnoodI.Common.CollisionBallToBallReaction;
-import shnoodI.Common.Constants;
-import shnoodI.Common.GamePlayerQueue;
-import shnoodI.Common.GameState;
-import shnoodI.Common.Player;
 import shnoodI.Common.ShnoodIOptions;
-import shnoodI.Common.Table;
-import shnoodI.Common.Wall;
-import shnoodI.Common.vector2d;
-import shnoodI.Interfaces.EventClassPlaySound;
-import shnoodI.Interfaces.IEventListenerPlaySound;
+import shnoodI.Common.Events.EventClassPlaySound;
+import shnoodI.Common.Events.IEventListenerPlaySound;
+import shnoodI.Common.FunctionalObjects.Collision;
+import shnoodI.Common.FunctionalObjects.CollisionBallToBallReaction;
+import shnoodI.Common.GameEnums.BallState;
+import shnoodI.Common.GameEnums.GameState;
+import shnoodI.Common.GameObjects.Ball;
+import shnoodI.Common.GameObjects.TurnQueue;
+import shnoodI.Common.GameObjects.Player;
+import shnoodI.Common.GameObjects.Table;
+import shnoodI.Common.GameObjects.Wall;
+import shnoodI.Common.Geometry.vector2d;
 
 
 public class ShnoodIGame{
@@ -37,7 +36,7 @@ public class ShnoodIGame{
 	public GameState gameState;
 
 	/* used as the game turn Queue, and also holds inside the players instances */
-	public GamePlayerQueue turnQueue;
+	public TurnQueue turnQueue;
 
 	/* the max and initial amount of health the balls are given at game start */
 	public double ballPeakHealth ;
@@ -45,7 +44,7 @@ public class ShnoodIGame{
 	/* an object containing the last collision occured in the game system */
 	public Collision currentCollision;
 
-	
+
 	public ShnoodIGame()
 	{
 
@@ -53,55 +52,43 @@ public class ShnoodIGame{
 
 
 
-	public void DoGameLoop(ShnoodIOptions options)
+	public void DoSingleGameFrameLoop(ShnoodIOptions options)
 	{
-		
+		switch (gameState)
+		{
+		case Stop: 
+		case Paused: 
+		case Initialized: 
+		case Start: 
+		case WaitForPlayerInput:
+		case End:
+
+			//dont do any calculations
+			break;
+
+		case RunTurn:
+			
+			StepGameOneFrameForward(options);
+			
+			break;
+
+		default: break;
+		}
+
+
+
+	}
+
+
+
+	private void StepGameOneFrameForward(ShnoodIOptions options) {
 		double frameTimeAcc = 0;
 		//int loopCounter = 0;
-		
+
 		while (frameTimeAcc < 1f)
 		{
-			//run a step in the game
-			
-			switch (gameState)
-			{
-			case Stop: break;
-			case Menu: break;
+			runToNextGameStep(options);
 
-			case Initialized: gameState = GameState.Start; break;
-
-			case Start: gameState = GameState.WaitForPlayerInput; break;
-
-			case WaitForPlayerInput: break;
-
-			case RunTurn:
-				if (IsGameEnded())
-				{
-					gameState = GameState.End;
-				}
-				else if (!IsGameDynamic())
-				{
-					turnQueue.Next();
-					gameState = GameState.WaitForPlayerInput;
-				}
-				break;
-
-			case End:
-				break;
-
-			default:
-				break;
-			}
-
-
-
-			this.currentCollision = CheckForCollisionAndGetTTC();
-
-			UpdateBallPhysicsByTTC();
-
-			DoGameSound(options);
-			DoGameLogic();
-			
 			frameTimeAcc += currentCollision.TTC;
 			//loopCounter++;
 		} 
@@ -109,38 +96,89 @@ public class ShnoodIGame{
 		//after moved game accumulated above 1.0, need to move the game backwards for the friction time after 1.0 frame, to make the game steps more exact
 		double diffFromOneFrame = frameTimeAcc - 1.0f;
 		MoveGameByTime(-diffFromOneFrame);
-		
-		
+	}
+
+	
+	
+
+
+	private void runToNextGameStep(ShnoodIOptions options) {
+		//run a step in the game
+		DoGameStateSwitchLogic();
+
+		CheckForCollisionAndGetTTC();
+
+		UpdateBallPhysicsByTTC();
+
+		DoGameSound(options);
+
+		DoGameLogic();
+
+
 	}
 
 
 
-	public void DoGameSound(ShnoodIOptions options) {
+	private void DoGameStateSwitchLogic() {
+		switch (gameState)
+		{
+		case Stop: break;
+		case Paused: break;
+
+		case Initialized: gameState = GameState.Start; break;
+
+		case Start: gameState = GameState.WaitForPlayerInput; break;
+
+		case WaitForPlayerInput: break;
+
+		case RunTurn:
+			if (IsGameEnded())
+			{
+				gameState = GameState.End;
+			}
+			else if (!IsGameDynamic())
+			{
+				turnQueue.Next();
+				gameState = GameState.WaitForPlayerInput;
+			}
+			break;
+
+		case End:
+			break;
+
+		default:
+			break;
+		}
+	}
+
+
+
+	private void DoGameSound(ShnoodIOptions options) {
 		if (options.SoundsVolume > 0)
 		{
 			if (currentCollision.closestHitBallIndex != -1)
 			{
 				if (currentCollision.hitWithBallWallWalltip == 0)
 				{
-					fireEvent_PlaySound(currentCollision.hitWithBallWallWalltip, (float)(table.balls.get(currentCollision.targetIndex).Speed.Length() / shnoodI.Common.Constants.maxCueHitSpeed));
+					fireEvent_PlaySound(currentCollision.hitWithBallWallWalltip, (float)(table.balls.get(currentCollision.targetIndex).Speed.Length() / shnoodI.Common.Constants.Constants.maxCueHitSpeed));
 				}
 				else if (currentCollision.hitWithBallWallWalltip == 1 || currentCollision.hitWithBallWallWalltip == 2)
 				{
-					fireEvent_PlaySound(currentCollision.hitWithBallWallWalltip, (float)(table.balls.get(currentCollision.closestHitBallIndex).Speed.Length() / shnoodI.Common.Constants.maxCueHitSpeed));
+					fireEvent_PlaySound(currentCollision.hitWithBallWallWalltip, (float)(table.balls.get(currentCollision.closestHitBallIndex).Speed.Length() / shnoodI.Common.Constants.Constants.maxCueHitSpeed));
 				}
-					
-//				if (currentCollision.hitWithBallWallWalltip == 0 || currentCollision.hitWithBallWallWalltip == 1 || currentCollision.hitWithBallWallWalltip == 2)
-//				{
-//					fireEvent_PlaySound(currentCollision.hitWithBallWallWalltip, (float)bd.get(currentCollision.closestHitBallIndex).Speed.Length());
-//				}
+
+				//				if (currentCollision.hitWithBallWallWalltip == 0 || currentCollision.hitWithBallWallWalltip == 1 || currentCollision.hitWithBallWallWalltip == 2)
+				//				{
+				//					fireEvent_PlaySound(currentCollision.hitWithBallWallWalltip, (float)bd.get(currentCollision.closestHitBallIndex).Speed.Length());
+				//				}
 			}
 		}
-		
-		
+
+
 	}
-	
-	
-	
+
+
+
 
 
 	public Boolean IsGameDynamic()
@@ -160,22 +198,22 @@ public class ShnoodIGame{
 	public Boolean IsGameEnded()
 	{
 		Boolean anyOwnedBallsAreAlive = true;
-		
+
 		int ownedBallsCount = 0;
 		for (Player player : this.turnQueue.getPlayersAsArray()) {
 			ownedBallsCount += player.OwnedBalls.size();
 		}
-		
+
 		if (ownedBallsCount == 0)
 			anyOwnedBallsAreAlive = false;
-		
-		
+
+
 		return !anyOwnedBallsAreAlive;
 	}
 
-	
-	
-	
+
+
+
 	public void DoGameLogic()
 	{
 		handleHealthChange();
@@ -183,31 +221,58 @@ public class ShnoodIGame{
 		handleDeadBalls();
 	}
 
-	
-	private void handleHealthChange() {
+
+	protected void handleHealthChange() {
+
 		//logic -> Apply health change in case of A collision
-		Collision col = this.currentCollision;
-		if (col.closestHitBallIndex != -1)
+
+		if (turnQueue.Count() == 2) //2 players mode
 		{
-			Ball b1 = table.balls.get(col.closestHitBallIndex);
-
-			if (col.hitWithBallWallWalltip == 0)
+			Collision col = this.currentCollision;
+			if (col.closestHitBallIndex != -1)
 			{
-				Ball b2 = table.balls.get(col.targetIndex);
+				Ball b1 = table.balls.get(col.closestHitBallIndex);
 
-				if (turnQueue.Current().OwnedBalls.contains(b1)) b1.Health--; else b1.Health++;
-				if (turnQueue.Current().OwnedBalls.contains(b2)) b2.Health--; else b2.Health++;
+				if (col.hitWithBallWallWalltip == 0)
+				{
+					Ball b2 = table.balls.get(col.targetIndex);
 
+					if (turnQueue.Current().OwnedBalls.contains(b1)) b1.Health--; else b1.Health++;
+					if (turnQueue.Current().OwnedBalls.contains(b2)) b2.Health--; else b2.Health++;
+
+				}
+
+				else if (col.hitWithBallWallWalltip == 1 || col.hitWithBallWallWalltip == 2)
+				{
+					if (turnQueue.Current().OwnedBalls.contains(b1)) b1.Health--; else b1.Health++;
+				}
 			}
+		}
 
-			else if (col.hitWithBallWallWalltip == 1 || col.hitWithBallWallWalltip == 2)
+		else if (turnQueue.Count() == 1) //1 player mode
+		{
+			Collision col = this.currentCollision;
+			if (col.closestHitBallIndex != -1)
 			{
-				if (turnQueue.Current().OwnedBalls.contains(b1)) b1.Health--; else b1.Health++;
+				Ball b1 = table.balls.get(col.closestHitBallIndex);
+
+				if (col.hitWithBallWallWalltip == 0)
+				{
+					Ball b2 = table.balls.get(col.targetIndex);
+
+					b1.Health--;
+					b2.Health--;
+				}
+
+				else if (col.hitWithBallWallWalltip == 1 || col.hitWithBallWallWalltip == 2)
+				{
+					b1.Health--;
+				}
 			}
 		}
 	}
 
-	private void handleDeadBalls() {
+	protected void handleDeadBalls() {
 		//logic -> kill balls when hit with a pot
 		for (Integer i = 0; i < table.balls.size(); i++)
 		{
@@ -227,7 +292,7 @@ public class ShnoodIGame{
 							continue;
 						}
 					}
-					else
+					else //in case that the ball is any other ball
 					{
 						if (turnQueue.Current().OwnedBalls.contains(b1))
 						{
@@ -259,8 +324,8 @@ public class ShnoodIGame{
 
 
 
-	
-	
+
+
 	public void UpdateBallPhysicsByTTC()
 	{
 		MoveGameByTime(this.currentCollision.TTC);
@@ -283,7 +348,7 @@ public class ShnoodIGame{
 			//bd[i].SpeedP.Y += (Funcs.rand.NextDouble() - 0.5) * Constants.EPSILON * 100;
 		}
 	}
-	
+
 	public void DoCollisionReaction(Collision collision) {
 		if (collision.closestHitBallIndex != -1)
 		{
@@ -309,14 +374,14 @@ public class ShnoodIGame{
 			}
 		}
 	}
-	
+
 	public void AddFriction() {
 		for (Integer i = 0; i < table.balls.size(); i++)
 		{
 			//add friction
 			table.balls.get(i).SpeedP.Scale(1.0 - friction);
 			//friction threshold ends movement.
-			if (table.balls.get(i).SpeedP.Length() < shnoodI.Common.Constants.speedLowThreshold)
+			if (table.balls.get(i).SpeedP.Length() < shnoodI.Common.Constants.Constants.speedLowThreshold)
 			{
 				table.balls.get(i).Speed = new vector2d();
 				table.balls.get(i).SpeedP = new vector2d();
@@ -329,10 +394,10 @@ public class ShnoodIGame{
 
 
 
-	
-	
-	
-	public Collision CheckForCollisionAndGetTTC()
+
+
+
+	public void CheckForCollisionAndGetTTC()
 	{
 		this.currentCollision = ShnoodIPhysics.timeToCollision(table.balls, table.walls);
 		if (this.currentCollision.TTC > 1.0)
@@ -340,7 +405,6 @@ public class ShnoodIGame{
 			this.currentCollision.closestHitBallIndex = -1;
 			this.currentCollision.TTC = 1.0;
 		}
-		return this.currentCollision;
 	}
 
 
@@ -390,10 +454,10 @@ public class ShnoodIGame{
 
 	public void FireCue(float power)
 	{
-		vector2d cueNewSpeed = vector2d.Scale(vector2d.Sub(this.release, this.pick).Normal(), shnoodI.Common.Constants.maxCueHitSpeed * power);
+		vector2d cueNewSpeed = vector2d.Scale(vector2d.Sub(this.release, this.pick).Normal(), shnoodI.Common.Constants.Constants.maxCueHitSpeed * power);
 		this.pick = new vector2d(0,0);
 		this.release = new vector2d(cueNewSpeed);
-		
+
 		if (gameState != GameState.RunTurn)
 		{
 			table.balls.get(0).SpeedP = vector2d.Sub(release, pick);
@@ -418,10 +482,10 @@ public class ShnoodIGame{
 	}
 
 
-	
-	
+
+
 	private Vector<EventListener> _listeners = new Vector<EventListener>();
-	
+
 	public synchronized void addEventListener(IEventListenerPlaySound listener)  {
 		_listeners.add(listener);
 	}
@@ -433,27 +497,28 @@ public class ShnoodIGame{
 	//the event listeners of the particular event
 	private synchronized void fireEvent_PlaySound(int soundID, float volume) {
 		EventClassPlaySound event = new EventClassPlaySound(this, soundID, volume);
-		
+
 		for (EventListener listener : _listeners) {
 			((IEventListenerPlaySound)listener).handlePlaySound(event);
 		}
-		
+
 	}
 
 
 
-	
-	
-	
-	
+
+
+
+	GameState stateBeforeSwitchingToMenu;
 	public void SwitchMenuInGame() {
-		if (gameState != GameState.Menu)
+		if (gameState != GameState.Paused)
 		{
-			gameState = GameState.Menu;
+			stateBeforeSwitchingToMenu = gameState;
+			gameState = GameState.Paused;
 		}
 		else
 		{
-			gameState =  GameState.WaitForPlayerInput;
+			gameState =  stateBeforeSwitchingToMenu;
 		} 
 	}
 }
