@@ -9,7 +9,7 @@ import javax.microedition.khronos.opengles.GL10;
 import shnoodI.Common.Events.EventClassElementToTree;
 import shnoodI.Common.Events.IDrawMyself;
 import shnoodI.Common.Events.IEventListenerSetAsActiveElement;
-import shnoodI.Common.Geometry.Vector2d;
+import shnoodI.Common.Geometry.vector2d;
 import shnoodI.PresentationLogic.GLES.ShnoodIHandlerGLES;
 
 public class UILayer extends UIElementNode{
@@ -17,7 +17,7 @@ public class UILayer extends UIElementNode{
 	public UILayer parent;
 	public Vector<UILayer> children;
 
-	public UILayer(UILayer parent, Vector2d Location, float Direction) {
+	public UILayer(UILayer parent, vector2d Location, float Direction) {
 		super(Location, Direction);
 		
 		this.parent = parent;

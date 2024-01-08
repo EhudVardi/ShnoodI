@@ -8,7 +8,7 @@ import shnoodI.Common.Events.IEventListenerPressButton;
 import shnoodI.Common.Events.IEventListenerPressingButton;
 import shnoodI.Common.Events.IEventListenerReleaseButton;
 import shnoodI.Common.Events.ITouchInput;
-import shnoodI.Common.Geometry.Vector2d;
+import shnoodI.Common.Geometry.vector2d;
 import shnoodI.PresentationLogic.GLES.Texture;
 import android.view.MotionEvent;
 
@@ -25,7 +25,7 @@ public class GameController extends UILayer implements ITouchInput{
 	public Texture Texture;
 	
 	
-	public GameController(GameController parentController, Texture Texture, Vector2d Location, float Direction, Boolean isInteractive, int PressedColor, int ReleasedColor, long pressMinimunTime)
+	public GameController(GameController parentController, Texture Texture, vector2d Location, float Direction, Boolean isInteractive, int PressedColor, int ReleasedColor, long pressMinimunTime)
 	{
 		super(parentController, Location, Direction);
 		
@@ -80,7 +80,7 @@ public class GameController extends UILayer implements ITouchInput{
 		
 	}
 	
-	public Vector2d isPointIncontrollerRange(Vector2d Ct)
+	public vector2d isPointIncontrollerRange(vector2d Ct)
 	{
 		return null;
 	}
@@ -131,9 +131,9 @@ public class GameController extends UILayer implements ITouchInput{
 //		return isPointInControllerRange;
 //	}	
 	
-	public synchronized Vector2d touchInput(MotionEvent e, Vector2d surfaceSize) {
+	public synchronized vector2d touchInput(MotionEvent e, vector2d surfaceSize) {
 		
-		Vector2d isPointInControllerRange = isPointIncontrollerRange(new Vector2d(e.getX(), surfaceSize.Y - e.getY()));
+		vector2d isPointInControllerRange = isPointIncontrollerRange(new vector2d(e.getX(), surfaceSize.Y - e.getY()));
 		
 		if (isPointInControllerRange != null)
 		{
@@ -168,7 +168,39 @@ public class GameController extends UILayer implements ITouchInput{
 	}
 	
 	
+	//static geometric methods
+	public static vector2d inCircleRange(vector2d Ct, vector2d circleCenter, double circleRadious) {
+		vector2d ans = vector2d.Sub(Ct, circleCenter);
+		return ans.Length() < circleRadious ? ans : null;
+	}
 
+	public static double inSegmentRange(vector2d Ct,vector2d P1,vector2d P2, double segmentWidth) {
+
+		vector2d P1Ct = vector2d.Sub(Ct, P1);
+		vector2d P2Ct = vector2d.Sub(Ct, P2);
+
+		vector2d P1P2n = vector2d.Sub(P2, P1).Normal();
+
+
+		double distFromStartPerp = vector2d.Dot(P1P2n, P1Ct);
+		double distFromEndPerp = vector2d.Dot(P1P2n, P2Ct);
+		double distFromRulerLine = Math.abs(vector2d.Dot(vector2d.LeftPerp(P1P2n), P1Ct));
+		Boolean inSegmentRange = distFromStartPerp > 0.0 && distFromEndPerp < 0.0  &&  distFromRulerLine < segmentWidth;
+
+		if (inSegmentRange)
+		{
+			return distFromStartPerp;
+		}
+		else
+		{
+			return  -1;
+		}
+	}
+
+	public static Boolean inRectabgleRange(vector2d Ct, vector2d tableButtomLeft, vector2d tableTopRight) {
+		return vector2d.vectorInRectangle(Ct, tableButtomLeft, tableTopRight);
+	}
+	//
 
 	
 	

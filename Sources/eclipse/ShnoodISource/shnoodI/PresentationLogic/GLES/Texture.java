@@ -1,13 +1,13 @@
 package shnoodI.PresentationLogic.GLES;
 
-import shnoodI.Common.Geometry.Vector2d;
+import shnoodI.Common.Geometry.vector2d;
 
 public class Texture {
 
 	public int texID;
-	public Vector2d texSize;
+	public vector2d texSize;
 	
-	public Texture(int texID, Vector2d texSize)
+	public Texture(int texID, vector2d texSize)
 	{
 		this.texID = texID;
 		this.texSize = texSize;

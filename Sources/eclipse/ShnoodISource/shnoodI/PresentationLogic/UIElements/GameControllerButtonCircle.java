@@ -2,17 +2,17 @@ package shnoodI.PresentationLogic.UIElements;
 
 import javax.microedition.khronos.opengles.GL10;
 
-import shnoodI.Common.Geometry.Vector2d;
+import shnoodI.Common.Geometry.vector2d;
 import shnoodI.PresentationLogic.GLES.ShnoodIHandlerGLES;
 import shnoodI.PresentationLogic.GLES.Texture;
-import shnoodI.Common.Geometry.Surface2D;
+
 
 public class GameControllerButtonCircle extends GameControllerButton{
 
 	public float Radious;
 	
 	
-	public GameControllerButtonCircle(GameController parentController, Texture Texture, Vector2d Location, float Direction, Boolean isInteractive, int PressedColor, int ReleasedColor, long pressMinimunTimeInSeconds, 
+	public GameControllerButtonCircle(GameController parentController, Texture Texture, vector2d Location, float Direction, Boolean isInteractive, int PressedColor, int ReleasedColor, long pressMinimunTimeInSeconds, 
 			float Radious)
 	{
 		super(parentController ,Texture, Location, Direction, isInteractive, PressedColor, ReleasedColor, (long)((double)pressMinimunTimeInSeconds / shnoodI.Common.Constants.Constants.NANO_EPSILON));
@@ -20,9 +20,9 @@ public class GameControllerButtonCircle extends GameControllerButton{
 		this.Radious = Radious;
 	}
 	
-	public Vector2d isPointIncontrollerRange(Vector2d Ct)
+	public vector2d isPointIncontrollerRange(vector2d Ct)
 	{
-		return  Surface2D.inCircleRange(Ct, this.Location, this.Radious);
+		return inCircleRange(Ct, this.Location, this.Radious);
 	}
 	
 	

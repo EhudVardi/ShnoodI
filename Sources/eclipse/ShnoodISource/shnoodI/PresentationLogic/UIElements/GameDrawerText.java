@@ -2,7 +2,7 @@ package shnoodI.PresentationLogic.UIElements;
 
 import javax.microedition.khronos.opengles.GL10;
 
-import shnoodI.Common.Geometry.Vector2d;
+import shnoodI.Common.Geometry.vector2d;
 import shnoodI.Logic.ShnoodIGame;
 import shnoodI.PresentationLogic.GLES.ShnoodIHandlerGLES;
 
@@ -12,7 +12,7 @@ public class GameDrawerText extends GameDrawer{
 	public float Scale;
 	public int Color;
 	
-	public GameDrawerText(UILayer parentController, Vector2d Location, float Direction, ShnoodIGame game, Vector2d surfaceSize, String Text, float Scale, int Color)
+	public GameDrawerText(UILayer parentController, vector2d Location, float Direction, ShnoodIGame game, vector2d surfaceSize, String Text, float Scale, int Color)
 	{
 		super(parentController, Location, Direction, game, surfaceSize);
 		this.Text = Text;

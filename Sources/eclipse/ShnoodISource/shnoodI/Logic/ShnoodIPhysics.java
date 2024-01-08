@@ -6,7 +6,7 @@ import shnoodI.Common.Constants.Constants;
 import shnoodI.Common.Constants.Functions;
 import shnoodI.Common.GameObjects.Ball;
 import shnoodI.Common.GameObjects.Wall;
-import shnoodI.Common.Geometry.Vector2d;
+import shnoodI.Common.Geometry.vector2d;
 import shnoodI.Common.ReturnObjects.Collision;
 import shnoodI.Common.ReturnObjects.CollisionBallToBallReaction;
 import shnoodI.Common.ReturnObjects.CollisionTimeAndIndex;
@@ -148,7 +148,7 @@ public class ShnoodIPhysics {
 		for (Integer k = 0; k < walls.size(); k++)
 		{
 			Wall w = walls.get(k);
-			Vector2d P1P2n = Vector2d.Sub(w.P2, w.P1).Normal();
+			vector2d P1P2n = vector2d.Sub(w.P2, w.P1).Normal();
 
 			if (MovingToWall(b, w))
 			{
@@ -166,13 +166,13 @@ public class ShnoodIPhysics {
 				double tttt = (-b.Radious * Math.sqrt(Functions.pow2(yy2 - yy1) + Functions.pow2(xx2 - xx1)) + (xxc - xx1) * (yy2 - yy1) + (yyc - yy1) * (xx1 - xx2))
 						/ (xxvc * (yy1 - yy2) + yyvc * (xx2 - xx1));
 
-				Vector2d Ct = Vector2d.Add(b.Location, Vector2d.Scale(b.Speed, tttt));
-				Vector2d P1Ct = Vector2d.Sub(Ct, w.P1);
-				Vector2d P2Ct = Vector2d.Sub(Ct, w.P2);
+				vector2d Ct = vector2d.Add(b.Location, vector2d.Scale(b.Speed, tttt));
+				vector2d P1Ct = vector2d.Sub(Ct, w.P1);
+				vector2d P2Ct = vector2d.Sub(Ct, w.P2);
 
 				if (tttt > 0.0)
 				{
-					Boolean inSegmentRange = Vector2d.Dot(P1P2n, P1Ct) > 0.0 && Vector2d.Dot(P1P2n, P2Ct) < 0.0;
+					Boolean inSegmentRange = vector2d.Dot(P1P2n, P1Ct) > 0.0 && vector2d.Dot(P1P2n, P2Ct) < 0.0;
 					if (inSegmentRange)
 					{
 						if (tttMinWithWall > tttt)
@@ -265,9 +265,9 @@ public class ShnoodIPhysics {
 	/// <param name="b">the ball</param>
 	/// <param name="p">the point</param>
 	/// <returns></returns>
-	public static Boolean MovingToPoint(Ball b, Vector2d p)
+	public static Boolean MovingToPoint(Ball b, vector2d p)
 	{
-		return Vector2d.Dot(Vector2d.Sub(b.Location, p), b.Speed) < 0.0;
+		return vector2d.Dot(vector2d.Sub(b.Location, p), b.Speed) < 0.0;
 	}
 
 	/// <summary>
@@ -278,7 +278,7 @@ public class ShnoodIPhysics {
 	/// <returns></returns>
 	public static Boolean MovingToWall(Ball b, Wall w)
 	{
-		return Vector2d.Dot(Vector2d.LeftPerp(Vector2d.Sub(w.P2, w.P1).Normal()), b.Speed) < 0;
+		return vector2d.Dot(vector2d.LeftPerp(vector2d.Sub(w.P2, w.P1).Normal()), b.Speed) < 0;
 	}
 
 	/// <summary>
@@ -289,7 +289,7 @@ public class ShnoodIPhysics {
 	/// <returns></returns>
 	public static Boolean MovingToBall(Ball b1, Ball b2)
 	{
-		return Vector2d.Dot(Vector2d.Sub(b2.Location, b1.Location), Vector2d.Sub(b1.Speed, b2.Speed)) > 0;
+		return vector2d.Dot(vector2d.Sub(b2.Location, b1.Location), vector2d.Sub(b1.Speed, b2.Speed)) > 0;
 	}
 
 
@@ -299,10 +299,10 @@ public class ShnoodIPhysics {
 	/// <param name="b1">the ball</param>
 	/// <param name="P1C1">a vector from the point to the center of the ball</param>
 	/// <param name="ballSpeedAfter">the new vector that represents the new speed</param>
-	public static Vector2d CollisionWithPointReaction(Ball b1, Vector2d P1C1)
+	public static vector2d CollisionWithPointReaction(Ball b1, vector2d P1C1)
 	{
 		//collision with tip reaction
-		Vector2d hitFictionalWall = Vector2d.LeftPerp(P1C1).Normal();
+		vector2d hitFictionalWall = vector2d.LeftPerp(P1C1).Normal();
 		double aaa = Functions.pow2(hitFictionalWall.X) - Functions.pow2(hitFictionalWall.Y);
 		double bbb = 2 * hitFictionalWall.X * hitFictionalWall.Y;
 		double ccc = Functions.pow2(hitFictionalWall.X) + Functions.pow2(hitFictionalWall.Y);
@@ -310,7 +310,7 @@ public class ShnoodIPhysics {
 		double xx = (aaa * b1.Speed.X + bbb * b1.Speed.Y) / ccc;
 		double yy = (bbb * b1.Speed.X - aaa * b1.Speed.Y) / ccc;
 
-		Vector2d ballSpeedAfter = new Vector2d(xx, yy);
+		vector2d ballSpeedAfter = new vector2d(xx, yy);
 		return ballSpeedAfter;
 	}
 
@@ -320,7 +320,7 @@ public class ShnoodIPhysics {
 	/// <param name="b1">the ball</param>
 	/// <param name="P1P2n">the walls normal vector (not the perpendicular)</param>
 	/// <param name="BallSpeedAfter">the new vector that represents the new speed</param>
-	public static Vector2d CollisionWithWallReaction(Ball b1, Vector2d P1P2n)
+	public static vector2d CollisionWithWallReaction(Ball b1, vector2d P1P2n)
 	{
 		//collision with wall reaction
 		double aaa = Functions.pow2(P1P2n.X) - Functions.pow2(P1P2n.Y);
@@ -330,7 +330,7 @@ public class ShnoodIPhysics {
 		double xx = (aaa * b1.Speed.X + bbb * b1.Speed.Y) / ccc;
 		double yy = (bbb * b1.Speed.X - aaa * b1.Speed.Y) / ccc;
 
-		Vector2d BallSpeedAfter = new Vector2d(xx, yy);
+		vector2d BallSpeedAfter = new vector2d(xx, yy);
 		return BallSpeedAfter;
 	}
 
@@ -356,18 +356,18 @@ public class ShnoodIPhysics {
 		//targetSpeedAfter.X = bb2.Speed.X + p * n.X * bb1.Mass;
 		//targetSpeedAfter.Y = bb2.Speed.Y + p * n.Y * bb1.Mass;
 
-		Vector2d n = Vector2d.Sub(b1.Location, b2.Location).Scale(1.0 / (b1.Radious + b2.Radious));
+		vector2d n = vector2d.Sub(b1.Location, b2.Location).Scale(1.0 / (b1.Radious + b2.Radious));
 
-		double a1 = Vector2d.Dot(b1.Speed, n);
-		double a2 = Vector2d.Dot(b2.Speed, n);
+		double a1 = vector2d.Dot(b1.Speed, n);
+		double a2 = vector2d.Dot(b2.Speed, n);
 		double p = 2 * (a1 - a2) / (b1.Mass + b2.Mass);
 
 		CollisionBallToBallReaction colBtBR = new CollisionBallToBallReaction();
 		
 		//cueSpeedAfter = (new vector2d(b1.Speed)).Sub(vector2dStatic.Scale(n, p * b2.Mass));
 		//targetSpeedAfter = (new vector2d(b2.Speed)).Add(vector2dStatic.Scale(n, p * b1.Mass));
-		colBtBR.Ball1SpeedAfter = (new Vector2d(b1.Speed)).Sub(Vector2d.Scale(n, p * b2.Mass));
-		colBtBR.Ball2SpeedAfter = (new Vector2d(b2.Speed)).Add(Vector2d.Scale(n, p * b1.Mass));
+		colBtBR.Ball1SpeedAfter = (new vector2d(b1.Speed)).Sub(vector2d.Scale(n, p * b2.Mass));
+		colBtBR.Ball2SpeedAfter = (new vector2d(b2.Speed)).Add(vector2d.Scale(n, p * b1.Mass));
 		
 		return colBtBR;
 	}

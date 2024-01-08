@@ -2,10 +2,9 @@ package shnoodI.PresentationLogic.UIElements;
 
 import javax.microedition.khronos.opengles.GL10;
 
-import shnoodI.Common.Geometry.Vector2d;
+import shnoodI.Common.Geometry.vector2d;
 import shnoodI.PresentationLogic.GLES.ShnoodIHandlerGLES;
 import shnoodI.PresentationLogic.GLES.Texture;
-import shnoodI.Common.Geometry.Surface2D;
 
 
 public class GameControllerButtonText extends GameControllerButton{
@@ -14,7 +13,7 @@ public class GameControllerButtonText extends GameControllerButton{
 	
 	ShnoodIHandlerGLES GLESHandlercontextObject;
 	
-	public GameControllerButtonText(GameController parentController, Texture Texture, Vector2d Location, float Direction, Boolean isInteractive, int PressedColor, int ReleasedColor, long pressMinimunTime, 
+	public GameControllerButtonText(GameController parentController, Texture Texture, vector2d Location, float Direction, Boolean isInteractive, int PressedColor, int ReleasedColor, long pressMinimunTime, 
 			String Text, ShnoodIHandlerGLES GLESHandler)
 	{
 		super(parentController, Texture, Location, Direction, isInteractive, PressedColor, ReleasedColor, pressMinimunTime);
@@ -23,15 +22,15 @@ public class GameControllerButtonText extends GameControllerButton{
 		this.GLESHandlercontextObject = GLESHandler;
 	}
 	
-	public Vector2d isPointIncontrollerRange(Vector2d Ct)
+	public vector2d isPointIncontrollerRange(vector2d Ct)
 	{
-		Vector2d P1 = new Vector2d(this.Location.X - GLESHandlercontextObject.getFontTextWidth(Text) / 2f, this.Location.Y); 
-		Vector2d P2 = new Vector2d(this.Location.X + GLESHandlercontextObject.getFontTextWidth(Text) / 2f, this.Location.Y);
+		vector2d P1 = new vector2d(this.Location.X - GLESHandlercontextObject.getFontTextWidth(Text) / 2f, this.Location.Y); 
+		vector2d P2 = new vector2d(this.Location.X + GLESHandlercontextObject.getFontTextWidth(Text) / 2f, this.Location.Y);
 		
-		double asd = Surface2D.inSegmentRange(Ct, P1, P2, GLESHandlercontextObject.getFontTextHeight() / 2);
+		double asd = inSegmentRange(Ct, P1, P2, GLESHandlercontextObject.getFontTextHeight() / 2);
 		if (asd != -1)
 		{
-			return new Vector2d(asd, 0f);
+			return new vector2d(asd, 0f);
 		}
 		else
 		{
