@@ -4,18 +4,18 @@ import java.util.EventListener;
 import java.util.Vector;
 
 import shnoodI.Common.ShnoodIOptions;
+import shnoodI.Common.Enums.BallState;
+import shnoodI.Common.Enums.GameState;
 import shnoodI.Common.Events.EventClassPlaySound;
 import shnoodI.Common.Events.IEventListenerPlaySound;
-import shnoodI.Common.FunctionalObjects.Collision;
-import shnoodI.Common.FunctionalObjects.CollisionBallToBallReaction;
-import shnoodI.Common.GameEnums.BallState;
-import shnoodI.Common.GameEnums.GameState;
 import shnoodI.Common.GameObjects.Ball;
 import shnoodI.Common.GameObjects.TurnQueue;
 import shnoodI.Common.GameObjects.Player;
 import shnoodI.Common.GameObjects.Table;
 import shnoodI.Common.GameObjects.Wall;
 import shnoodI.Common.Geometry.vector2d;
+import shnoodI.Common.ReturnObjects.Collision;
+import shnoodI.Common.ReturnObjects.CollisionBallToBallReaction;
 
 
 public class ShnoodIGame{
@@ -54,7 +54,34 @@ public class ShnoodIGame{
 
 	public void DoSingleGameFrameLoop(ShnoodIOptions options)
 	{
+		switch (gameState)
+		{
+		case Stop: 
+		case Paused: 
+		case Initialized: 
+		case Start: 
+		case WaitForPlayerInput:
+		case End:
 
+			//dont do any calculations
+			break;
+
+		case RunTurn:
+			
+			StepGameOneFrameForward(options);
+			
+			break;
+
+		default: break;
+		}
+
+
+
+	}
+
+
+
+	private void StepGameOneFrameForward(ShnoodIOptions options) {
 		double frameTimeAcc = 0;
 		//int loopCounter = 0;
 
@@ -69,10 +96,10 @@ public class ShnoodIGame{
 		//after moved game accumulated above 1.0, need to move the game backwards for the friction time after 1.0 frame, to make the game steps more exact
 		double diffFromOneFrame = frameTimeAcc - 1.0f;
 		MoveGameByTime(-diffFromOneFrame);
-
-
 	}
 
+	
+	
 
 
 	private void runToNextGameStep(ShnoodIOptions options) {
@@ -96,7 +123,7 @@ public class ShnoodIGame{
 		switch (gameState)
 		{
 		case Stop: break;
-		case Menu: break;
+		case Paused: break;
 
 		case Initialized: gameState = GameState.Start; break;
 
@@ -126,7 +153,7 @@ public class ShnoodIGame{
 
 
 
-	public void DoGameSound(ShnoodIOptions options) {
+	private void DoGameSound(ShnoodIOptions options) {
 		if (options.SoundsVolume > 0)
 		{
 			if (currentCollision.closestHitBallIndex != -1)
@@ -221,7 +248,7 @@ public class ShnoodIGame{
 				}
 			}
 		}
-		
+
 		else if (turnQueue.Count() == 1) //1 player mode
 		{
 			Collision col = this.currentCollision;
@@ -482,15 +509,16 @@ public class ShnoodIGame{
 
 
 
-
+	GameState stateBeforeSwitchingToMenu;
 	public void SwitchMenuInGame() {
-		if (gameState != GameState.Menu)
+		if (gameState != GameState.Paused)
 		{
-			gameState = GameState.Menu;
+			stateBeforeSwitchingToMenu = gameState;
+			gameState = GameState.Paused;
 		}
 		else
 		{
-			gameState =  GameState.WaitForPlayerInput;
+			gameState =  stateBeforeSwitchingToMenu;
 		} 
 	}
 }

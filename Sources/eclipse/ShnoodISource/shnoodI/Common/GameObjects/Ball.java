@@ -1,7 +1,7 @@
 package shnoodI.Common.GameObjects;
 
-import shnoodI.Common.GameEnums.BallState;
-import shnoodI.Common.GameEnums.BallType;
+import shnoodI.Common.Enums.BallState;
+import shnoodI.Common.Enums.BallType;
 import shnoodI.Common.Geometry.vector2d;
 
 

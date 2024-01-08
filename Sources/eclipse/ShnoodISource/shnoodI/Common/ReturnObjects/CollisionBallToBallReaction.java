@@ -1,4 +1,4 @@
-package shnoodI.Common.FunctionalObjects;
+package shnoodI.Common.ReturnObjects;
 
 import shnoodI.Common.Geometry.vector2d;
 

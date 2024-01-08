@@ -1,4 +1,4 @@
-package shnoodI.Common.FunctionalObjects;
+package shnoodI.Common.ReturnObjects;
 
 
 public class Collision

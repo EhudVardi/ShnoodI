@@ -77,7 +77,7 @@ public 	class ShnoodiGameRenderer extends GameDrawer{
 		
 		layerEnd = new UILayer(null,null,0f);
 		layerEnd.AddChildElement(drawerBackgroundImage);
-		layerEnd.AddChildElement(drawerTableStaticObjects);
+		//layerEnd.AddChildElement(drawerTableStaticObjects);
 		layerEnd.AddChildElement(drawerTableDynamicObjects);
 		layerEnd.AddChildElement(drawerEndGameMessage);
 	}
@@ -101,7 +101,7 @@ public 	class ShnoodiGameRenderer extends GameDrawer{
 
 	public void renderScene(GL10 gl, ShnoodIGame game) {
 
-		GLESHandler.frameInit(gl, game.table.color);
+		GLESHandler.frameInit(gl);
 
 		
 		switch (game.gameState)
@@ -109,7 +109,7 @@ public 	class ShnoodiGameRenderer extends GameDrawer{
 		case Stop:
 			
 			break;
-		case Menu:
+		case Paused:
 			layerRunTurn.draw(gl, GLESHandler);
 			layerMenuTree.draw(gl, GLESHandler);
 			

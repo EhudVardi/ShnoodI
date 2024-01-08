@@ -1,6 +1,6 @@
 package shnoodI.Common;
 
-import shnoodI.Common.GameEnums.GameMode;
+import shnoodI.Common.Enums.GameMode;
 import android.app.Activity;
 import android.content.Context;
 import android.content.SharedPreferences;

@@ -4,12 +4,12 @@ import java.util.Vector;
 
 import shnoodI.Common.Constants.Constants;
 import shnoodI.Common.Constants.Functions;
-import shnoodI.Common.FunctionalObjects.Collision;
-import shnoodI.Common.FunctionalObjects.CollisionBallToBallReaction;
-import shnoodI.Common.FunctionalObjects.CollisionTimeAndIndex;
 import shnoodI.Common.GameObjects.Ball;
 import shnoodI.Common.GameObjects.Wall;
 import shnoodI.Common.Geometry.vector2d;
+import shnoodI.Common.ReturnObjects.Collision;
+import shnoodI.Common.ReturnObjects.CollisionBallToBallReaction;
+import shnoodI.Common.ReturnObjects.CollisionTimeAndIndex;
 
 public class ShnoodIPhysics {
 

@@ -39,26 +39,29 @@ public class GameControllerButtonRectangleBoard extends GameControllerButtonRect
 
 	public void draw(GL10 gl, ShnoodIHandlerGLES GLESHandler) { 
 
-		for (int i = 0; i < touchPointers.size(); i++) {
-			vector2d pointer = touchPointers.get(i);
-			
-			if (!isPointerReset(pointer))
-			{
-				GLESHandler.drawGLESCircle_UsingQuadTex(gl, pointer, 30, Color.WHITE, GLESHandler.texIDCirclePlane);
-				GLESHandler.drawGLESText(gl, (int)pointer.X, (int)pointer.Y, String.valueOf(i), 1f, Color.BLACK);
-				//GLESHandler.drawGLESQuad(gl, (float)pointer.X, (float)pointer.Y, this.Radious * 2, this.Radious * 2, this.Direction, this.getCurrentButtonColor(), this.Texture);
-			}
-			
-			GLESHandler.drawGLESLine_UsingQuadTex(gl, pointer, touchPointers.get((i + 1) % touchPointers.size()), 5, Color.BLACK);
-		}
+		//draw nothing for now
+		
+//		for (int i = 0; i < touchPointers.size(); i++) {
+//			vector2d pointer = touchPointers.get(i);
+//			
+//			if (!isPointerReset(pointer))
+//			{
+//				GLESHandler.drawGLESCircle_UsingQuadTex(gl, pointer, 30, Color.WHITE, GLESHandler.texIDCirclePlane);
+//				GLESHandler.drawGLESText(gl, (int)pointer.X, (int)pointer.Y, String.valueOf(i), 1f, Color.BLACK);
+//				//GLESHandler.drawGLESQuad(gl, (float)pointer.X, (float)pointer.Y, this.Radious * 2, this.Radious * 2, this.Direction, this.getCurrentButtonColor(), this.Texture);
+//			}
+//			
+//			GLESHandler.drawGLESLine_UsingQuadTex(gl, pointer, touchPointers.get((i + 1) % touchPointers.size()), 5, Color.BLACK);
+//		}
 	}
 
 
 	@Override
 	public synchronized vector2d touchInput(MotionEvent e, vector2d surfaceSize) {
 
-
-		vector2d isPointInControllerRange = isPointIncontrollerRange(new vector2d(e.getX(), surfaceSize.Y - e.getY()));
+		this.lastTouchPoint.Set(e.getX(), surfaceSize.Y - e.getY());
+		
+		vector2d isPointInControllerRange = isPointIncontrollerRange(this.lastTouchPoint);
 		 
 		if (isPointInControllerRange != null)
 		{
@@ -68,7 +71,7 @@ public class GameControllerButtonRectangleBoard extends GameControllerButtonRect
 			{
 				
 				for (int i = 0; i < pointerCount; i++) {
-					setPointer(touchPointers.get(e.getPointerId(i)), new vector2d(e.getX(i), 480 - e.getY(i)));
+					setPointer(touchPointers.get(e.getPointerId(i)), this.lastTouchPoint);
 			    }
 			}
 			else if (e.getAction() == MotionEvent.ACTION_UP || e.getAction() == MotionEvent.ACTION_CANCEL)
@@ -112,18 +115,16 @@ public class GameControllerButtonRectangleBoard extends GameControllerButtonRect
 
 
 	private void resetPointer(vector2d pointer) {
-		pointer.X = -1;
-		pointer.Y = -1;
+		pointer.Set(-1, -1);
 	}
 
 	private void setPointer(vector2d pointer, vector2d newValue) {
-		pointer.X = newValue.X;
-		pointer.Y =newValue.Y;
+		pointer.Set(newValue.X, newValue.Y);
 	}
 
 
 	
-	private boolean isPointerReset(vector2d asd) {
-		return asd.X == -1 && asd.Y == -1;
+	private boolean isPointerReset(vector2d pointer) {
+		return pointer.X == -1 && pointer.Y == -1;
 	}
 }

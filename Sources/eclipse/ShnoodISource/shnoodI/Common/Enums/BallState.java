@@ -1,4 +1,4 @@
-package shnoodI.Common.GameEnums;
+package shnoodI.Common.Enums;
 
 
 //alive is default

@@ -5,13 +5,13 @@ import java.util.Vector;
 
 import shnoodI.Common.ShnoodIOptions;
 import shnoodI.Common.Constants.Constants;
+import shnoodI.Common.Enums.GameMode;
+import shnoodI.Common.Enums.GameState;
 import shnoodI.Common.Events.EventClassGameController;
 import shnoodI.Common.Events.IEventListenerPressButton;
 import shnoodI.Common.Events.IEventListenerPressingButton;
 import shnoodI.Common.Events.IEventListenerReleaseButton;
 import shnoodI.Common.Events.IEventListenerSetAsActiveElement;
-import shnoodI.Common.GameEnums.GameMode;
-import shnoodI.Common.GameEnums.GameState;
 import shnoodI.Common.Geometry.vector2d;
 import shnoodI.Logic.ShnoodIFactory;
 import shnoodI.Logic.ShnoodIGame;
@@ -157,7 +157,7 @@ public class ShnoodiGameControllerListener {
 		treeMenu.addEventListenerReleaseButton(new IEventListener_menuNodeListener(game)
 		{
 			public void handleReleaseButton(EventObject e) {
-				if (gameContextObject.gameState != GameState.Menu) gameContextObject.gameState = GameState.Menu;
+				if (gameContextObject.gameState != GameState.Paused) gameContextObject.gameState = GameState.Paused;
 				else gameContextObject.gameState = GameState.WaitForPlayerInput;
 			}
 		});
@@ -185,7 +185,7 @@ public class ShnoodiGameControllerListener {
 		{
 			@Override
 			public void handleReleaseButton(EventObject e) {
-				gameContextObject.gameState =  GameState.WaitForPlayerInput;
+				gameContextObject.SwitchMenuInGame();
 			}
 		});
 
@@ -315,7 +315,7 @@ public class ShnoodiGameControllerListener {
 
 		buttonMainMenuButton.touchInput(e, surfaceSize);
 
-		if (game.gameState == GameState.Menu)
+		if (game.gameState == GameState.Paused)
 		{
 			treeMenu.touchInput(e, surfaceSize);
 		}

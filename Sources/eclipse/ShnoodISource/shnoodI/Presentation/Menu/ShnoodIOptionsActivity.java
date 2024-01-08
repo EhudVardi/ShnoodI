@@ -1,7 +1,7 @@
 package shnoodI.Presentation.Menu;
 
 import shnoodI.Common.ShnoodIOptions;
-import shnoodI.Common.GameEnums.GameMode;
+import shnoodI.Common.Enums.GameMode;
 import shnoodI.Presentation.R;
 import shnoodI.Presentation.ShnoodIActivity;
 import android.os.Bundle;

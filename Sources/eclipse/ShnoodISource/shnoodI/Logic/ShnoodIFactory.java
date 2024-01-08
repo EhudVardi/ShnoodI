@@ -5,12 +5,11 @@ import java.util.LinkedList;
 import java.util.Vector;
 
 import shnoodI.Common.Constants.Functions;
+import shnoodI.Common.Enums.BallState;
+import shnoodI.Common.Enums.BallType;
+import shnoodI.Common.Enums.GameMode;
+import shnoodI.Common.Enums.GameState;
 import shnoodI.Common.Events.IEventListenerPlaySound;
-import shnoodI.Common.FunctionalObjects.Collision;
-import shnoodI.Common.GameEnums.BallState;
-import shnoodI.Common.GameEnums.BallType;
-import shnoodI.Common.GameEnums.GameMode;
-import shnoodI.Common.GameEnums.GameState;
 import shnoodI.Common.GameObjects.Ball;
 import shnoodI.Common.GameObjects.TurnQueue;
 import shnoodI.Common.GameObjects.Player;
@@ -19,6 +18,7 @@ import shnoodI.Common.GameObjects.Table;
 import shnoodI.Common.GameObjects.Wall;
 import shnoodI.Common.Geometry.Rectangle;
 import shnoodI.Common.Geometry.vector2d;
+import shnoodI.Common.ReturnObjects.Collision;
 import android.graphics.Color;
 import android.graphics.PointF;
 

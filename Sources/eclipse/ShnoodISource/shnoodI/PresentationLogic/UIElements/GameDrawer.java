@@ -3,13 +3,13 @@ package shnoodI.PresentationLogic.UIElements;
 import javax.microedition.khronos.opengles.GL10;
 
 import shnoodI.Common.Constants.Constants;
-import shnoodI.Common.FunctionalObjects.CollisionBallToBallReaction;
-import shnoodI.Common.FunctionalObjects.CollisionTimeAndIndex;
 import shnoodI.Common.GameObjects.Ball;
 import shnoodI.Common.GameObjects.Player;
 import shnoodI.Common.GameObjects.Pot;
 import shnoodI.Common.GameObjects.Wall;
 import shnoodI.Common.Geometry.vector2d;
+import shnoodI.Common.ReturnObjects.CollisionBallToBallReaction;
+import shnoodI.Common.ReturnObjects.CollisionTimeAndIndex;
 import shnoodI.Logic.ShnoodIGame;
 import shnoodI.Logic.ShnoodIPhysics;
 import shnoodI.PresentationLogic.GLES.ShnoodIHandlerGLES;
