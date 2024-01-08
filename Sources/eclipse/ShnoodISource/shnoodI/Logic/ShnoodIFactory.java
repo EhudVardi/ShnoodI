@@ -3,6 +3,7 @@ package shnoodI.Logic;
 import java.util.Arrays;
 import java.util.Iterator;
 import java.util.LinkedList;
+import java.util.Random;
 import java.util.Vector;
 
 import shnoodI.Common.Constants.Constants;
@@ -27,74 +28,7 @@ import android.graphics.PointF;
 public class ShnoodIFactory {
 
 
-	/*
-//	public static ShnoodIGame initGameObject_old(int x, int y, int width, int height, int rackSize, int ballSize, String P1Name, String P2Name)
-//	{
-//
-//		ShnoodIGame game = new ShnoodIGame();
-//
-//		game.bd = new Vector<Ball>();
-//		game.walls = new Vector<Wall>();
-//		game.pots = new Vector<Pot>();
-//		game.pick = new vector2d();
-//		game.release = new vector2d();
-//
-//		game.gameTime = 0;
-//		game.gameState = GameState.Stop;
-//
-//		game.currentCollision = new Collision();
-//
-//
-//		double PotSize = (double)ballSize * 1.5f;
-//		double friction = 0.025f;
-//		Integer startHP = 99;
-//
-//
-//		initializeGamePlayers(P1Name, P2Name, game);
-//
-//		game.friction = friction;
-//		game.ballPeakHealth = startHP;
-//		game.gameTime = 0;
-//
-//		game.gameViewBounds = new Rect(x, y, x + width, y + height);
-//
-//		game.currentCollision = new Collision();
-//
-//
-//		for (Integer i = 0; i < game.turnQueue.Count(); i++)
-//		{
-//			Player p = (Player)game.turnQueue.turn.toArray()[i];
-//
-//			vector2d location = new vector2d(game.gameViewBounds.width() / (game.turnQueue.Count() + 1) * (i + 1) , game.gameViewBounds.height() - 6 * (int)ballSize);
-//			Vector<Ball> playerNBalls = ShnoodIFactory.CreateBallSet_Snooker(rackSize, ballSize, startHP, location, p.Color, 0f);
-//			p.OwnedBalls = playerNBalls;
-//
-//			game.bd.addAll(playerNBalls);
-//		}
-//
-//		Ball cue = ShnoodIFactory.CreateBallSet_Single(ballSize, startHP, new PointF(game.gameViewBounds.width() / 2, 6 * (int)ballSize), Color.WHITE);
-//		game.bd.add(0, cue);
-//
-//
-//		ShnoodIFactory.Table_PoolTable(PotSize, PotSize, Color.argb(255, 1, 20, 2), Color.BLACK, width, height);
-//
-//		game.gameState = GameState.Initialize;
-//
-//
-//		return game;
-//	}
-	 */
 
-
-
-//	public static ShnoodIGame createGameObject(int rackSize, int ballSize, int unifieldstartHP, double friction, String P1Name, String P2Name, IEventListenerPlaySound soundListener, GameMode gameMode)
-//	{
-//		ShnoodIGame game = initializeGameLogicObject(unifieldstartHP, friction, soundListener);
-//
-//		game = initializeGameObjects(rackSize, ballSize, unifieldstartHP, P1Name, P2Name, game, gameMode);		
-//
-//		return game;
-//	}
 
 
 	public static ShnoodIGame initializeGameLogicObject(int unifieldstartHP, double friction, IEventListenerPlaySound soundListener) {
@@ -125,7 +59,7 @@ public class ShnoodIFactory {
 		Integer[] pColors = {Color.RED , Color.BLUE};
 		Vector<Integer> playerColors = new Vector<Integer>(Arrays.asList(pColors));
 
-		
+
 		game.turnQueue = initializeGamePlayers(playerNames, playerColors);
 
 		game.table.gameViewBounds = initializeTableBounds();
@@ -140,28 +74,37 @@ public class ShnoodIFactory {
 
 		//game.gameState = GameState.Start;		
 		game.gameState = GameState.WaitForPlayerInput;
-		//game.gameState = GameState.Initialized;		
-
+		//game.gameSt
 
 		return game;
 	}
 
 	public static ShnoodIGame initializeGameObjects1Player(int rackSize, int ballSize, int unifieldstartHP, String P1Name, ShnoodIGame game, GameMode gameMode) {
-		
+
 		initializeGameObjects2Players(rackSize, ballSize, unifieldstartHP, P1Name, "", game, gameMode);
-		
+
 		game.turnQueue.turn.remove(game.turnQueue.getPlayersAsArray()[1]);
-		
+
 		game.turnQueue.Current().Color = Color.WHITE;
-		
+
 		game.turnQueue.Current().OwnedBalls = game.table.balls;
-		
+
 		for (int i = 1; i < game.table.balls.size(); i++) {
 			int index = (int)Math.round(Math.random() * (Constants.Colors.length - 1));
 			game.table.balls.get(i).Color = Constants.Colors[index];
 		}
 		return game;
 	}
+
+	public static ShnoodIGame initializeGameObjectsShnoodI(int rackSize, int ballSize, int unifieldstartHP, String P1Name, ShnoodIGame game, GameMode gameMode) {
+
+		initializeGameObjects1Player(rackSize, ballSize, unifieldstartHP, P1Name, game, gameMode);
+
+		game.friction = 0.0001;
+		
+		return game;
+	}
+
 
 
 	private static TurnQueue initializeGamePlayers(Vector<String> playersName, Vector<Integer> playersColor) {
@@ -1262,4 +1205,78 @@ public class ShnoodIFactory {
 
 	//
 
+
 }
+
+
+
+
+
+/* initGameObject_old
+//public static ShnoodIGame initGameObject_old(int x, int y, int width, int height, int rackSize, int ballSize, String P1Name, String P2Name)
+//{
+//
+//	ShnoodIGame game = new ShnoodIGame();
+//
+//	game.bd = new Vector<Ball>();
+//	game.walls = new Vector<Wall>();
+//	game.pots = new Vector<Pot>();
+//	game.pick = new vector2d();
+//	game.release = new vector2d();
+//
+//	game.gameTime = 0;
+//	game.gameState = GameState.Stop;
+//
+//	game.currentCollision = new Collision();
+//
+//
+//	double PotSize = (double)ballSize * 1.5f;
+//	double friction = 0.025f;
+//	Integer startHP = 99;
+//
+//
+//	initializeGamePlayers(P1Name, P2Name, game);
+//
+//	game.friction = friction;
+//	game.ballPeakHealth = startHP;
+//	game.gameTime = 0;
+//
+//	game.gameViewBounds = new Rect(x, y, x + width, y + height);
+//
+//	game.currentCollision = new Collision();
+//
+//
+//	for (Integer i = 0; i < game.turnQueue.Count(); i++)
+//	{
+//		Player p = (Player)game.turnQueue.turn.toArray()[i];
+//
+//		vector2d location = new vector2d(game.gameViewBounds.width() / (game.turnQueue.Count() + 1) * (i + 1) , game.gameViewBounds.height() - 6 * (int)ballSize);
+//		Vector<Ball> playerNBalls = ShnoodIFactory.CreateBallSet_Snooker(rackSize, ballSize, startHP, location, p.Color, 0f);
+//		p.OwnedBalls = playerNBalls;
+//
+//		game.bd.addAll(playerNBalls);
+//	}
+//
+//	Ball cue = ShnoodIFactory.CreateBallSet_Single(ballSize, startHP, new PointF(game.gameViewBounds.width() / 2, 6 * (int)ballSize), Color.WHITE);
+//	game.bd.add(0, cue);
+//
+//
+//	ShnoodIFactory.Table_PoolTable(PotSize, PotSize, Color.argb(255, 1, 20, 2), Color.BLACK, width, height);
+//
+//	game.gameState = GameState.Initialize;
+//
+//
+//	return game;
+//}
+ */
+
+
+
+//public static ShnoodIGame createGameObject(int rackSize, int ballSize, int unifieldstartHP, double friction, String P1Name, String P2Name, IEventListenerPlaySound soundListener, GameMode gameMode)
+//{
+//	ShnoodIGame game = initializeGameLogicObject(unifieldstartHP, friction, soundListener);
+//
+//	game = initializeGameObjects(rackSize, ballSize, unifieldstartHP, P1Name, P2Name, game, gameMode);		
+//
+//	return game;
+//}

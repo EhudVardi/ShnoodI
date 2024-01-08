@@ -27,7 +27,7 @@ public class GameControllerButtonSwitch extends GameControllerButtonCircle {
 		
 		for (int i = 0; i < switchStates.size(); i++) {
 			
-			switchStateQueue.add(new SwitchState(i + 1, switchStates.get(i)));
+			switchStateQueue.add(new SwitchState(i , switchStates.get(i)));
 		}
 	}
 	
@@ -59,15 +59,13 @@ public class GameControllerButtonSwitch extends GameControllerButtonCircle {
 	
 	public void setIndex(int newIndex)
 	{
-		Iterator<SwitchState> iterator = switchStateQueue.iterator();
-		while (iterator.hasNext()) {
-			SwitchState next = (SwitchState)iterator.next();
-			if (next.index == newIndex) 
-			{
-				break;
-			}
+		while(switchStateQueue.peek().index != newIndex)
+		{
+			nextState();
 		}
 	}
+	
+	
 	
 	@Override
 	protected synchronized void fireEvent_ReleaseButton() {

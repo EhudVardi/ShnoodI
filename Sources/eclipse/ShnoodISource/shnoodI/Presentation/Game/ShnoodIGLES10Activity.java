@@ -22,13 +22,15 @@ public class ShnoodIGLES10Activity extends ShnoodIActivity
 	private ShnoodIGLES10SurfaceViewAndRenderer mSurfaceViewAndRenderer;
 	//	private Bundle mSavedInstanceState;
 
+	ShnoodIOptions options;
+	
 	public void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
 
 
 		//SetFullScreenMode();
 
-		ShnoodIOptions options = new ShnoodIOptions(this);
+		options = new ShnoodIOptions(this);
 		options.ReadOptions();
 
 		mSurfaceViewAndRenderer = new ShnoodIGLES10SurfaceViewAndRenderer(this, (AudioManager)getSystemService(Context.AUDIO_SERVICE), options);

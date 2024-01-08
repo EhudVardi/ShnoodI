@@ -5,6 +5,7 @@ import java.util.Vector;
 
 import shnoodI.Common.ShnoodIOptions;
 import shnoodI.Common.Constants.Constants;
+import shnoodI.Common.Enums.BallState;
 import shnoodI.Common.Enums.GameMode;
 import shnoodI.Common.Enums.GameState;
 import shnoodI.Common.Events.EventClassGameController;
@@ -12,6 +13,7 @@ import shnoodI.Common.Events.IEventListenerPressButton;
 import shnoodI.Common.Events.IEventListenerPressingButton;
 import shnoodI.Common.Events.IEventListenerReleaseButton;
 import shnoodI.Common.Events.IEventListenerSetAsActiveElement;
+import shnoodI.Common.GameObjects.Ball;
 import shnoodI.Common.Geometry.vector2d;
 import shnoodI.Logic.ShnoodIFactory;
 import shnoodI.Logic.ShnoodIGame;
@@ -117,8 +119,43 @@ public class ShnoodiGameControllerListener {
 		buttonTableRectanlge.addEventListenerPressingButton(new IEventListener_gameControllerListener(game)
 		{
 			public void handlePressingButton(EventObject e) {
-				gameContextObject.pick = new vector2d();
-				gameContextObject.release = vector2d.Sub(((GameControllerButtonRectangleTouchBoard)((EventClassGameController)e).controller).lastTouchPoint, gameContextObject.table.balls.get(0).Location).Normal().Scale(shnoodI.Common.Constants.Constants.cueSpeedHintLength);
+				if (gameContextObject.gameState == GameState.WaitForPlayerInput)
+				{
+					gameContextObject.pick = new vector2d();
+					gameContextObject.release = vector2d.Sub(((GameControllerButtonRectangleTouchBoard)((EventClassGameController)e).controller).lastTouchPoint, gameContextObject.table.balls.get(0).Location).Normal().Scale(shnoodI.Common.Constants.Constants.cueSpeedHintLength);
+				}
+				else
+				{
+					
+				}
+			}
+			
+			public void handleReleaseButton(EventObject e) {
+				if (gameContextObject.gameState == GameState.WaitForPlayerInput)
+				{
+					Vector<vector2d> touchPointers = buttonTableRectanlge.touchPointers;
+					if (touchPointers.size() == 2)
+					{
+						Vector<Ball> balls = gameContextObject.table.balls;
+						int ball1I = -1;
+						int ball2I = -1;
+						for (int i = 0; i < balls.size(); i++) {
+							if (vector2d.Sub(touchPointers.get(0), balls.get(i).Location).Length() < 20) ball1I = i;
+							if (vector2d.Sub(touchPointers.get(1), balls.get(i).Location).Length() < 20) ball2I = i;
+						}
+						
+						if ((ball1I != ball2I) && (ball1I != -1 && ball2I != -1) && (balls.get(ball1I).Color == balls.get(ball2I).Color ))
+						{
+							balls.get(ball1I).State = BallState.Dead;
+							balls.get(ball2I).State = BallState.Dead;
+						}
+					}
+					
+				}
+				else
+				{
+					
+				}
 			}
 		});
 
@@ -151,15 +188,14 @@ public class ShnoodiGameControllerListener {
 		});
 		//
 
-		
-		
+
+
 		////menu tree
 		treeMenu = new GameControllerTree(null, GLESHandler.texIDCirclePlane, buttonMenuRow6Location, 0f, true, Color.GRAY, Color.GREEN, 2, r, GLESHandler);
 		treeMenu.addEventListenerReleaseButton(new IEventListener_menuNodeListener(game)
 		{
 			public void handleReleaseButton(EventObject e) {
-				if (gameContextObject.gameState != GameState.Paused) gameContextObject.gameState = GameState.Paused;
-				else gameContextObject.gameState = GameState.WaitForPlayerInput;
+				gameContextObject.SwitchMenuInGame();
 			}
 		});
 
@@ -175,6 +211,8 @@ public class ShnoodiGameControllerListener {
 					gameContextObject = ShnoodIFactory.initializeGameObjects1Player(optionsContextObject.rackSize, optionsContextObject.ballSize, 99, optionsContextObject.P1Name, gameContextObject, optionsContextObject.SelectedGameMode);
 				else if (optionsContextObject.SelectedGameMode == GameMode.Multi)
 					gameContextObject = ShnoodIFactory.initializeGameObjects2Players(optionsContextObject.rackSize, optionsContextObject.ballSize, 99, optionsContextObject.P1Name, optionsContextObject.P2Name, gameContextObject, optionsContextObject.SelectedGameMode);
+				else if (optionsContextObject.SelectedGameMode == GameMode.ShnoodI)
+					gameContextObject = ShnoodIFactory.initializeGameObjectsShnoodI(optionsContextObject.rackSize, optionsContextObject.ballSize, 20, "ShnoodI", gameContextObject, optionsContextObject.SelectedGameMode);
 
 			}  
 		});
@@ -202,7 +240,9 @@ public class ShnoodiGameControllerListener {
 
 				buttonMenuSettingsSoundVolume.setIndex(optionsContextObject.SoundsVolume);
 
-				buttonMenuSettingsGameMode.setIndex(optionsContextObject.SelectedGameMode == GameMode.Single ? 1 : 2);
+				buttonMenuSettingsGameMode.setIndex(optionsContextObject.SelectedGameMode == GameMode.Single ? 0 : (optionsContextObject.SelectedGameMode == GameMode.Multi ? 1 : (optionsContextObject.SelectedGameMode == GameMode.ShnoodI ? 2 : 2 ) ));
+				//buttonMenuSettingsGameMode.setIndex(optionsContextObject.SelectedGameMode.ordinal());
+
 			}
 		});
 
@@ -257,7 +297,7 @@ public class ShnoodiGameControllerListener {
 			}
 		});
 
-		Vector<String> States = new Vector<String>(); States.add("SinglePlayer"); States.add("MultiPlayer");
+		Vector<String> States = new Vector<String>(); States.add("SinglePlayer"); States.add("MultiPlayer"); States.add("ShnoodI");
 		buttonMenuSettingsGameMode = new GameControllerButtonSwitch(buttonMenuSettings, GLESHandler.texIDCirclePlane, new vector2d(buttonMenuRow3Location), 0f, true, Color.YELLOW, Color.DKGRAY, 0, r, States);
 		buttonMenuSettings.AddChildElement(buttonMenuSettingsGameMode);
 		buttonMenuSettingsGameMode.addEventListenerReleaseButton(new IEventListener_optionsMenuNodeListener(game, options)
@@ -265,8 +305,11 @@ public class ShnoodiGameControllerListener {
 			//@Override
 			public void handleReleaseButton(EventObject e) {
 				int index = ((GameControllerButtonSwitch)(((EventClassGameController)e).controller)).getIndex();
-				optionsContextObject.SelectedGameMode = index == 1 ? GameMode.Single : GameMode.Multi;
-				optionsContextObject.WriteOptions();
+				
+				//optionsContextObject.SelectedGameMode = index == 1 ? GameMode.Single : (index == 2 ? GameMode.Multi : index == 3 ? GameMode.ShnoodI : GameMode.ShnoodI);
+				optionsContextObject.SelectedGameMode = (index == 0 ? GameMode.Single : (index == 1 ? GameMode.Multi : index == 2 ? GameMode.ShnoodI : GameMode.ShnoodI));
+				
+				optionsContextObject.WriteOptions(); 
 			}
 		});
 

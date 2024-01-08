@@ -6,6 +6,7 @@ import java.util.Vector;
 import javax.microedition.khronos.opengles.GL10;
 
 import shnoodI.Common.ShnoodIOptions;
+import shnoodI.Common.Enums.GameMode;
 import shnoodI.Common.Events.EventClassPlaySound;
 import shnoodI.Common.Events.IEventListenerPlaySound;
 import shnoodI.Common.Geometry.vector2d;
@@ -48,7 +49,15 @@ public class ShnoodiGameAnimator implements IEventListenerPlaySound{
 		if (game == null) {
 			//this.game = .createGameObject(options.rackSize, options.ballSize, 99, shnoodI.Common.Constants.friction, options.P1Name, options.P2Name, this, options.SelectedGameMode);
 			this.game = ShnoodIFactory.initializeGameLogicObject(99, shnoodI.Common.Constants.Constants.friction, this);
-			this.game = ShnoodIFactory.initializeGameObjects1Player(options.rackSize, options.ballSize, 99, options.P1Name, game, options.SelectedGameMode);
+			
+			if (mOptions.SelectedGameMode == GameMode.Single)
+				game = ShnoodIFactory.initializeGameObjects1Player(mOptions.rackSize, mOptions.ballSize, 99, mOptions.P1Name, game, mOptions.SelectedGameMode);
+			else if (mOptions.SelectedGameMode == GameMode.Multi)
+				game = ShnoodIFactory.initializeGameObjects2Players(mOptions.rackSize, mOptions.ballSize, 99, mOptions.P1Name, mOptions.P2Name, game, mOptions.SelectedGameMode);
+			else if (mOptions.SelectedGameMode == GameMode.ShnoodI)
+				game = ShnoodIFactory.initializeGameObjectsShnoodI(mOptions.rackSize, mOptions.ballSize, 20, "ShnoodI", game, mOptions.SelectedGameMode);
+
+			
 		}
 		
 		gameRenderer = new ShnoodiGameRenderer(gl, context, width, height, game);
