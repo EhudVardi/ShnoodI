@@ -13,14 +13,14 @@ import shnoodI.PresentationLogic.GLES.ShnoodIHandlerGLES;
 import shnoodI.PresentationLogic.GLES.Texture;
 
 
-public class GameControllerButtonRectangleBoard extends GameControllerButtonRectangle{
+public class GameControllerButtonRectangleTouchBoard extends GameControllerButtonRectangle{
 
 	
 	
 	
 	public Vector<vector2d> touchPointers;
 
-	public GameControllerButtonRectangleBoard(GameController parentController, Texture Texture, vector2d Location, float Direction, Boolean isInteractive, int PressedColor, int ReleasedColor, long pressMinimunTime, float Radious, vector2d Size)
+	public GameControllerButtonRectangleTouchBoard(GameController parentController, Texture Texture, vector2d Location, float Direction, Boolean isInteractive, int PressedColor, int ReleasedColor, long pressMinimunTime, float Radious, vector2d Size)
 	{
 		super(parentController, Texture, Location, Direction, isInteractive, PressedColor, ReleasedColor, pressMinimunTime, Radious, Size);
 

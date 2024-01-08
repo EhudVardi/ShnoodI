@@ -19,7 +19,7 @@ import shnoodI.PresentationLogic.GLES.ShnoodIHandlerGLES;
 import shnoodI.PresentationLogic.UIElements.GameController;
 import shnoodI.PresentationLogic.UIElements.GameControllerButton;
 import shnoodI.PresentationLogic.UIElements.GameControllerButtonRectangle;
-import shnoodI.PresentationLogic.UIElements.GameControllerButtonRectangleBoard;
+import shnoodI.PresentationLogic.UIElements.GameControllerButtonRectangleTouchBoard;
 import shnoodI.PresentationLogic.UIElements.GameControllerButtonSwitch;
 import shnoodI.PresentationLogic.UIElements.GameControllerButtonText;
 import shnoodI.PresentationLogic.UIElements.GameControllerRuler;
@@ -39,7 +39,7 @@ public class ShnoodiGameControllerListener {
 	public GameControllerButton buttonRotateSlowRight;
 
 	public GameControllerRuler rulerFireStrength;
-	public GameControllerButtonRectangleBoard buttonTableRectanlge;
+	public GameControllerButtonRectangleTouchBoard buttonTableRectanlge;
 
 
 	public GameControllerButton buttonMainMenuButton;
@@ -112,12 +112,12 @@ public class ShnoodiGameControllerListener {
 		buttonRotateSlowRight   = new GameControllerButton(null, GLESHandler.texIDButtonArrowPlane, buttonRotateSlowRightLocation, 0f, true, Color.YELLOW, Color.DKGRAY, 0, r);
 		//
 
-		buttonTableRectanlge = new GameControllerButtonRectangleBoard(null, GLESHandler.texIDCirclePlane, new vector2d(game.table.gameViewBounds.left, game.table.gameViewBounds.top), 0f, true, Color.WHITE, Color.TRANSPARENT, 0, 100f, new vector2d(game.table.gameViewBounds.width(), game.table.gameViewBounds.height()));
+		buttonTableRectanlge = new GameControllerButtonRectangleTouchBoard(null, GLESHandler.texIDCirclePlane, new vector2d(game.table.gameViewBounds.left, game.table.gameViewBounds.top), 0f, true, Color.WHITE, Color.TRANSPARENT, 0, 100f, new vector2d(game.table.gameViewBounds.width(), game.table.gameViewBounds.height()));
 		buttonTableRectanlge.addEventListenerPressingButton(new IEventListener_gameControllerListener(game)
 		{
 			public void handlePressingButton(EventObject e) {
 				gameContextObject.pick = new vector2d();
-				gameContextObject.release = vector2d.Sub(((GameControllerButtonRectangleBoard)((EventClassGameController)e).controller).lastTouchPoint, gameContextObject.table.balls.get(0).Location).Normal().Scale(shnoodI.Common.Constants.Constants.cueSpeedHintLength);
+				gameContextObject.release = vector2d.Sub(((GameControllerButtonRectangleTouchBoard)((EventClassGameController)e).controller).lastTouchPoint, gameContextObject.table.balls.get(0).Location).Normal().Scale(shnoodI.Common.Constants.Constants.cueSpeedHintLength);
 			}
 		});
 
