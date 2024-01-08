@@ -127,7 +127,7 @@ public class ShnoodiGameControllerListener {
 				}
 				else if (gameContextObject.gameState == GameState.RunTurn)
 				{
-					handleRectangleReleaseButton(gameContextObject);
+					handleRectangleTouchBoard(gameContextObject);
 				}
 			}
 			
@@ -146,7 +146,7 @@ public class ShnoodiGameControllerListener {
 			public void handleReleaseButton(EventObject e) 
 			{
 				GameControllerRuler ruler = (GameControllerRuler)((EventClassGameController)e).controller;
-				gameContextObject.FireCue(ruler.Position);
+				gameContextObject.ShootCue(ruler.Position);
 				ruler.resetRuler();
 			}
 		});
@@ -377,19 +377,26 @@ public class ShnoodiGameControllerListener {
 		if (buttonRotateSlowRight.IsPressed) game.rotatePickReleaseRight(Variables.rotateAngleSlow);
 		if (buttonRotateSlowRight.IsPressed) game.rotatePickReleaseRight(Variables.rotateAngleSlow);
 		
-		handleRectangleReleaseButton(game);
+		//dont need it here at main loop
+		//handleRectangleReleaseButton(game);
 			
 	}
 
 
 
-	public void handleRectangleReleaseButton(ShnoodIGame game) {
+	public void handleRectangleTouchBoard(ShnoodIGame game) {
 		int count = buttonRectangleTouchBoard.pointers.countActivePointers();
+		
 		if (game.gameState == GameState.RunTurn)
 		{
 			PointerSet pointers = buttonRectangleTouchBoard.pointers;
-			if (count == 2)
+			if (count == 1)
 			{
+				game.applyGravity(pointers.getAt(0).getLocation(), pointers.getAt(0).getPressure());
+			}
+			else if (count == 2)
+			{
+				//gameplay logic. two balls that the player points at are killed if they have the same color
 				Vector<Ball> balls = game.table.balls;
 				int ball1I = -1;
 				int ball2I = -1;
@@ -404,7 +411,11 @@ public class ShnoodiGameControllerListener {
 					balls.get(ball2I).State = BallState.Dead;
 				}
 			}
-			
+			else 
+			{
+				//
+				game.applyGlobalGravity();
+			}
 		}
 		else
 		{
