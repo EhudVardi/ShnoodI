@@ -63,15 +63,13 @@ class ShnoodIGLES10SurfaceView extends GLSurfaceView
 	@Override 
 	public boolean onTouchEvent(MotionEvent e) {
 
-		//resetAllButtons();
-
 		if (e.getAction() == MotionEvent.ACTION_DOWN || e.getAction() == MotionEvent.ACTION_MOVE)
 		{
 			releaseAllUIControls();
+			vector2d Ct = new vector2d(e.getX(), getHeight() - e.getY());
 			
-			vector2d Ct = new vector2d(e.getX(), e.getY());
 			
-			Boolean ditTobuttonShowMenu = inCircleButtonRange(e.getX(),e.getY(), mRenderer.buttonShowMainMenu);
+			Boolean ditTobuttonShowMenu = inCircleButtonRange(Ct, mRenderer.buttonShowMainMenu);
 			
 			if (ditTobuttonShowMenu)
 			{
@@ -126,11 +124,11 @@ class ShnoodIGLES10SurfaceView extends GLSurfaceView
 				}
 
 				
-				Boolean ditTobuttonRotateStrongLeft = inCircleButtonRange(e.getX(),e.getY(), mRenderer.buttonRotateStrongLeft);
-				Boolean ditTobuttonRotateMediumLeft = inCircleButtonRange(e.getX(),e.getY(), mRenderer.buttonRotateMediumLeft);
-				Boolean ditTobuttonRotateMediumRight = inCircleButtonRange(e.getX(),e.getY(), mRenderer.buttonRotateMediumRight);
-				Boolean ditTobuttonRotateStrongRight = inCircleButtonRange(e.getX(),e.getY(), mRenderer.buttonRotateStrongRight);
-				Boolean ditTobuttonFireCue = inCircleButtonRange(e.getX(),e.getY(), mRenderer.buttonFireCue);
+				Boolean ditTobuttonRotateStrongLeft = inCircleButtonRange(Ct, mRenderer.buttonRotateStrongLeft);
+				Boolean ditTobuttonRotateMediumLeft = inCircleButtonRange(Ct, mRenderer.buttonRotateMediumLeft);
+				Boolean ditTobuttonRotateMediumRight = inCircleButtonRange(Ct, mRenderer.buttonRotateMediumRight);
+				Boolean ditTobuttonRotateStrongRight = inCircleButtonRange(Ct, mRenderer.buttonRotateStrongRight);
+				Boolean ditTobuttonFireCue = inCircleButtonRange(Ct, mRenderer.buttonFireCue);
 				
 				
 				ControllerRuler ruler = mRenderer.rulerFireStrength;
@@ -140,9 +138,9 @@ class ShnoodIGLES10SurfaceView extends GLSurfaceView
 
 				double inRulerRange = inRulerRange(Ct, P1, P2, ruler.Width);
 
-				vector2d tableP1 = new vector2d(mRenderer.game.maxX / 2f, 0);
-				vector2d tableP2 = new vector2d(mRenderer.game.maxX / 2f, mRenderer.game.maxY);
-				Boolean inGameTableRange = inSegmentRange(Ct,  tableP1, tableP2, mRenderer.game.maxX /2f);
+				vector2d tableP1 = new vector2d(mRenderer.game.gameViewBounds.width() / 2f, 0);
+				vector2d tableP2 = new vector2d(mRenderer.game.gameViewBounds.width() / 2f, mRenderer.game.gameViewBounds.height());
+				Boolean inGameTableRange = inSegmentRange(Ct,  tableP1, tableP2, mRenderer.game.gameViewBounds.width() /2f);
 
 				
 				
@@ -193,8 +191,8 @@ class ShnoodIGLES10SurfaceView extends GLSurfaceView
 
 	
 
-	private Boolean inCircleButtonRange(float px,float py, ControllerButton button) {
-		return vector2dStatic.Length(new vector2d(px - button.Location.X, py - button.Location.Y)) < button.Radious ? true : false;
+	private Boolean inCircleButtonRange(vector2d Ct, ControllerButton button) {
+		return vector2dStatic.Length( vector2dStatic.Sub(Ct, button.Location)) < button.Radious ? true : false;
 	}
 
 	private Boolean inTextButtonRange(vector2d Ct, ControllerButton b, float textNormalScaleHeight, float textNormalScaleLength) {
@@ -221,15 +219,15 @@ class ShnoodIGLES10SurfaceView extends GLSurfaceView
 
 	private double inRulerRange(vector2d Ct,vector2d P1,vector2d P2, double segmentWidth) {
 
-		vector2d P1Ct = vector2d.Sub(Ct, P1);
-		vector2d P2Ct = vector2d.Sub(Ct, P2);
+		vector2d P1Ct = vector2dStatic.Sub(Ct, P1);
+		vector2d P2Ct = vector2dStatic.Sub(Ct, P2);
 
-		vector2d P1P2n = vector2d.Sub(P2, P1).Normal();
+		vector2d P1P2n = vector2dStatic.Sub(P2, P1).Normal();
 
 
-		double distFromStartPerp = vector2d.Dot(P1P2n, P1Ct);
-		double distFromEndPerp = vector2d.Dot(P1P2n, P2Ct);
-		double distFromRulerLine = Math.abs(vector2dStatic.Dot(vector2dStatic.LeftPerp(P1P2n), P2Ct));
+		double distFromStartPerp = vector2dStatic.Dot(P1P2n, P1Ct);
+		double distFromEndPerp = vector2dStatic.Dot(P1P2n, P2Ct);
+		double distFromRulerLine = Math.abs(vector2dStatic.Dot(vector2dStatic.LeftPerp(P1P2n), P1Ct));
 		Boolean inSegmentRange = distFromStartPerp > 0.0 && distFromEndPerp < 0.0  &&  distFromRulerLine < segmentWidth;
 
 		if (inSegmentRange)
