@@ -4,9 +4,11 @@ import shnoodI.Common.Enums.BallState;
 import shnoodI.Common.Enums.BallType;
 import shnoodI.Common.Geometry.vector2d;
 
-
     public class Ball
     {
+    	private static int[] Colors = new int[] {android.graphics.Color.RED , android.graphics.Color.BLUE};
+    	private int colorIndex = 1;
+    	
         public vector2d Location; 
         public vector2d Speed; 
         public vector2d SpeedP; 
@@ -39,6 +41,12 @@ import shnoodI.Common.Geometry.vector2d;
         public Ball()
         {
 
+        }
+        
+        public void nextColor()
+        {
+        	colorIndex = (colorIndex + 1) % Colors.length;
+        	this.Color = Colors[colorIndex];
         }
     }
 
