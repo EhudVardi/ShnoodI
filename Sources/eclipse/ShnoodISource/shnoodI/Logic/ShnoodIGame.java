@@ -207,7 +207,7 @@ public class ShnoodIGame{
 
 		case RunTurn:
 
-			if (IsGameEnded())
+			if (IsGameEnded3())
 			{
 				gameState = GameState.End;
 			}
@@ -284,6 +284,10 @@ public class ShnoodIGame{
 		return isGameEnded;
 	}
 
+	//game ends when there is a single ball of each color
+	private boolean IsGameEnded3() {
+		return  IsGameEnded2();
+	}
 
 
 
