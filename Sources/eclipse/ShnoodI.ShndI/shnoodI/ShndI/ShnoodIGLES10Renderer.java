@@ -59,7 +59,7 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 
 	long LastRenderTimeStamp = 0;
 
-	Integer mtableColor = Color.rgb(5, 130, 2);
+	Integer mtableColor = Color.rgb(8, 130, 55);
 
 
 	public ControllerButton buttonRotateStrongLeft;
@@ -487,6 +487,7 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 	private void DrawGameTable(GL10 gl) {
 		vector2d tableLoc = new vector2d(game.gameViewBounds.left, game.gameViewBounds.top);
 		DrawGameBalls(gl, game.bd, tableLoc);
+		if (mOptions.ShowBallPoints) DrawGameBallsPoints(gl, game.bd, tableLoc);
 		DrawGamePots(gl, game.pots, tableLoc);
 		DrawGameWalls(gl, game.walls, tableLoc);
 		DrawGameUserInteractionResult(gl, game.bd, game.walls, game.pick, game.release, tableLoc);
@@ -690,14 +691,30 @@ public class ShnoodIGLES10Renderer implements GLSurfaceView.Renderer {
 		for (Integer i = 0; i < bd.size(); i++)
 		{
 			Ball b = bd.get(i);
+			
 			vector2d v = vector2dStatic.Add(b.Location, tableLoc);
 			DrawGLESCircle(gl, v, (float)b.Radious, b.Color, texIDBallPlane);
-			String ballHealth = String.valueOf(b.Health);
-			DrawGLESText(gl, ballHealth, 1.0f, (int)(v.X - (float)font.GetTextLength(ballHealth) / 2f) , (int)(v.Y - (float)font.GetTextHeight() / 2f), Color.WHITE);
 		}
 	}
 
-
+	private void DrawGameBallsPoints(GL10 gl, Vector<Ball> bd, vector2d tableLoc) {
+		//draw balls
+		for (Integer i = 0; i < bd.size(); i++)
+		{
+			Ball b = bd.get(i);
+			
+			vector2d v = vector2dStatic.Add(b.Location, tableLoc);
+			String ballHealth = String.valueOf(b.Health);
+			float scale = (float)(1.5 * b.Radious) / (float)font.GetTextHeight();
+			int x = (int)(v.X - (float)font.GetTextLength(ballHealth)  * scale / 2.f);
+			int y = (int)(v.Y - (float)font.GetTextHeight() * scale / 2.f);
+			
+			DrawGLESText(gl, ballHealth, scale, x, y, Color.WHITE);
+		}
+	}
+	
+	
+	
 	private void DrawGameMenu(GL10 gl, Vector<Ball> bd) {
 
 		DrawShaniText(gl);

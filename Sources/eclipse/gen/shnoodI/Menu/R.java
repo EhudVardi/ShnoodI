@@ -64,10 +64,12 @@ public final class R {
         public static final int TextView_OptionsTitle=0x7f06000c;
         public static final int TextView_P1Name=0x7f060017;
         public static final int TextView_P2Name=0x7f06001a;
-        public static final int TextView_PlaySounds=0x7f06001d;
         public static final int TextView_RackSize=0x7f06000f;
         public static final int TextView_RackSizeValue=0x7f060011;
+        public static final int TextView_ShowBallPoints=0x7f060021;
+        public static final int TextView_SoundsVolume=0x7f06001d;
         public static final int TextView_SoundsVolumeValue=0x7f06001f;
+        public static final int checkbox_ShowBallPoints=0x7f060022;
         public static final int menuItems=0x7f06000d;
         public static final int seekBar_RackSize=0x7f060010;
         public static final int seekBar_SoundsVolume=0x7f06001e;
@@ -76,6 +78,7 @@ public final class R {
         public static final int tableRow3=0x7f060016;
         public static final int tableRow4=0x7f060019;
         public static final int tableRow5=0x7f06001c;
+        public static final int tableRow6=0x7f060020;
         public static final int widget28=0x7f060002;
         public static final int widget32=0x7f060000;
         public static final int widget34=0x7f060006;

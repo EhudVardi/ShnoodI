@@ -121,11 +121,11 @@
 	        android:layout_height="wrap_content" >
 
 	        <TextView
-	            android:id="@+id/TextView_PlaySounds"
+	            android:id="@+id/TextView_SoundsVolume"
 	            android:layout_width="wrap_content"
 	            android:layout_height="wrap_content"
 	            android:layout_marginTop="10px"
-	            android:text="Play Sounds"
+	            android:text="Sounds Volume"
 	            android:textSize="20px" android:layout_gravity="center"/>
 
 	        <SeekBar
@@ -139,6 +139,25 @@
 	            android:layout_height="wrap_content"
 	            android:text="Sounds Volume Value"
 	            android:textSize="20px" />
+	    </TableRow>
+
+	<TableRow
+	        android:id="@+id/tableRow6"
+	        android:layout_width="wrap_content"
+	        android:layout_height="wrap_content" >
+
+	        <TextView
+	            android:id="@+id/TextView_ShowBallPoints"
+	            android:layout_width="wrap_content"
+	            android:layout_height="wrap_content"
+	            android:layout_marginTop="10px"
+	            android:text="Show Ball Points"
+	            android:textSize="20px" android:layout_gravity="center"/>
+
+	        <CheckBox android:id="@+id/checkbox_ShowBallPoints"
+	            android:layout_width="wrap_content"
+	            android:layout_height="wrap_content" />
+	        
 	    </TableRow>
 
 	</TableLayout>

@@ -11,31 +11,30 @@ public class ShnoodiOptions {
 	public String P1Name;
 	public String P2Name;
 	public int SoundsVolume;
-    
+	public Boolean ShowBallPoints;
+	    
 	public static int defaultRackSize = 4;
 	public static int defaultBallSize = 14;
 	public static String defaultP1Name = "player 1";
 	public static String defaultP2Name = "player 2";
 	public static int defaultSoundsVolume = 70;
+	public static Boolean defaultShowBallPoints = true;
     
 	public static String FILE_NAME = "GameOptions";
 	
-    public ShnoodiOptions(int rackSize, int ballSize, String P1Name, String P2Name, int SoundsVolume)
+    public ShnoodiOptions(int rackSize, int ballSize, String P1Name, String P2Name, int SoundsVolume, Boolean ShowBallPoints)
     {
     	this.rackSize = rackSize;
     	this.ballSize = ballSize;
     	this.P1Name = P1Name;
     	this.P2Name = P2Name;
     	this.SoundsVolume = SoundsVolume;
-    	
-    	//this.FILE_NAME = "GameOptions";
+    	this.ShowBallPoints = ShowBallPoints;
     }
     
     public ShnoodiOptions()
     {
     	RestoreDefaults();
-    	
-    	//this.FILE_NAME = "GameOptions";
     }
 
 	public void RestoreDefaults() {
@@ -44,6 +43,8 @@ public class ShnoodiOptions {
     	this.P1Name = defaultP1Name;
     	this.P2Name = defaultP2Name;
     	this.SoundsVolume = defaultSoundsVolume;
+    	this.ShowBallPoints = defaultShowBallPoints;
+    	
 	}
     
     
@@ -68,6 +69,7 @@ public class ShnoodiOptions {
         ed.putString("P1Name", this.P1Name);
         ed.putString("P2Name", this.P2Name);
         ed.putInt("SoundsVolume", this.SoundsVolume);
+        ed.putBoolean("ShowBallPoints", this.ShowBallPoints);
         
         ed.commit();
 	}
@@ -82,8 +84,8 @@ public class ShnoodiOptions {
     	this.P1Name = mPrefs.getString("P1Name", defaultP1Name);
     	this.P2Name = mPrefs.getString("P2Name", defaultP2Name);
     	this.SoundsVolume = mPrefs.getInt("SoundsVolume", defaultSoundsVolume);
+    	this.ShowBallPoints = mPrefs.getBoolean("ShowBallPoints", defaultShowBallPoints);
     	
-
 	}
     
     

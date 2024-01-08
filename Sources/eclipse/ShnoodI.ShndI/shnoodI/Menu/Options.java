@@ -3,6 +3,7 @@ package shnoodI.Menu;
 import shnoodI.Common.ShnoodiOptions;
 import android.app.Activity;
 import android.os.Bundle;
+import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.SeekBar;
 import android.widget.TextView;
@@ -22,6 +23,9 @@ public class Options extends Activity {
 	public SeekBar mSeekBar_SoundVolume;
 	public TextView mTextView_SoundVolumeValue;
 	
+	public CheckBox mCheckbox_ShowBallPoints;
+	
+	
 	ShnoodiOptions mOptions;
 	
 	@Override
@@ -38,6 +42,7 @@ public class Options extends Activity {
         this.mEditText_P2Name = (EditText)findViewById(R.id.EditText_P2Name); 
         this.mSeekBar_SoundVolume = (SeekBar)findViewById(R.id.seekBar_SoundsVolume); 
         this.mTextView_SoundVolumeValue = (TextView)findViewById(R.id.TextView_SoundsVolumeValue); 
+        this.mCheckbox_ShowBallPoints = (CheckBox)findViewById(R.id.checkbox_ShowBallPoints); 
         
         this.mSeekBar_RackSize.setMax(8);
         this.mSeekBar_BallSize.setMax(20);
@@ -60,6 +65,7 @@ public class Options extends Activity {
         this.mEditText_P1Name.setText(mOptions.P1Name);
         this.mEditText_P2Name.setText(mOptions.P2Name);
         this.mSeekBar_SoundVolume.setProgress(mOptions.SoundsVolume);
+        this.mCheckbox_ShowBallPoints.setChecked(mOptions.ShowBallPoints);
     }
     
     
@@ -78,6 +84,7 @@ public class Options extends Activity {
     	mOptions.P1Name = this.mEditText_P1Name.getText().toString();
     	mOptions.P2Name = this.mEditText_P2Name.getText().toString();
     	mOptions.SoundsVolume = this.mSeekBar_SoundVolume.getProgress();
+    	mOptions.ShowBallPoints = this.mCheckbox_ShowBallPoints.isChecked();
     	
     	mOptions.WriteOptions(this);
     	
@@ -141,11 +148,11 @@ public class Options extends Activity {
         public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
         	if (progress == 0)
         	{
-        		ProgressValueTextView.setText("Sounds Muted");
+        		ProgressValueTextView.setText("Mute");
         	}
         	else
         	{
-        		ProgressValueTextView.setText(""+progress+" %");
+        		ProgressValueTextView.setText(""+progress+"%");
         	}
         }
 
