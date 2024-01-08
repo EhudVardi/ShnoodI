@@ -1,21 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/widget32"
-    android:layout_width="fill_parent"
-    android:layout_height="fill_parent"
-    android:layout_gravity="center"
-    android:background="@drawable/menu_background"
-    android:gravity="center"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
     android:orientation="vertical" >
 
     <TextView
         android:id="@+id/TextView_OptionsTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_gravity="center"
         android:text="@string/options"
-        android:textSize="20dp" />
-
+        android:textSize="20dp" android:layout_gravity="center"/>
+
 	<TableLayout
 	    android:id="@+id/menuItems"
 	    android:layout_width="match_parent"
@@ -25,7 +20,7 @@
 	    <TableRow
 	        android:id="@+id/tableRow1"
 	        android:layout_width="wrap_content"
-	        android:layout_height="wrap_content" >
+	        android:layout_height="30px" >
 
 	        <TextView
 	            android:id="@+id/TextView_RackSize"
@@ -36,7 +31,7 @@
 
 	        <SeekBar
 	            android:id="@+id/seekBar_RackSize"
-	            android:layout_width="300dp"
+	            android:layout_width="150dp"
 	            android:layout_height="wrap_content"
 	            android:max="7" />
 
@@ -64,7 +59,7 @@
 
 	        <SeekBar
 	            android:id="@+id/SeekBar_BallSize"
-	            android:layout_width="300dp"
+	            android:layout_width="150dp"
 	            android:layout_height="wrap_content"
 	            android:max="18" />
 
@@ -126,16 +121,16 @@
 	        android:layout_height="wrap_content" >
 
 	        <TextView
-	            android:id="@+id/TextView_SoundsVolume"
+	            android:id="@+id/TextView_PlaySounds"
 	            android:layout_width="wrap_content"
 	            android:layout_height="wrap_content"
 	            android:layout_marginTop="10px"
-	            android:text="Sounds Volume"
+	            android:text="Play Sounds"
 	            android:textSize="20px" android:layout_gravity="center"/>
 
 	        <SeekBar
 	            android:id="@+id/seekBar_SoundsVolume"
-	            android:layout_width="300dp"
+	            android:layout_width="wrap_content"
 	            android:layout_height="wrap_content" />
 
 	        <TextView
@@ -145,61 +140,6 @@
 	            android:text="Sounds Volume Value"
 	            android:textSize="20px" />
 	    </TableRow>
-
-	<TableRow
-	        android:id="@+id/tableRow6"
-	        android:layout_width="wrap_content"
-	        android:layout_height="wrap_content" >
-
-	        <TextView
-	            android:id="@+id/TextView_ShowBallPoints"
-	            android:layout_width="wrap_content"
-	            android:layout_height="wrap_content"
-	            android:layout_marginTop="10px"
-	            android:text="Show Ball Points"
-	            android:textSize="20px" android:layout_gravity="center"/>
-
-	        <CheckBox android:id="@+id/checkbox_ShowBallPoints"
-	            android:layout_width="wrap_content"
-	            android:layout_height="wrap_content" />
-	        
-	    </TableRow>
-
-	<TableRow
-	    android:id="@+id/TableRow7"
-	    android:layout_width="wrap_content"
-	    android:layout_height="wrap_content" >
-
-	    <TextView
-	        android:id="@+id/TextView_GameMode"
-	        android:layout_width="wrap_content"
-	        android:layout_height="wrap_content"
-	        android:layout_gravity="center"
-	        android:layout_marginTop="10px"
-	        android:text="Game Mode"
-	        android:textSize="20px" />
-
-	    <RadioGroup
-	        android:id="@+id/radioGroup_gameModeSelectores"
-	        android:layout_width="wrap_content"
-	        android:layout_height="wrap_content"
-	        android:orientation="horizontal" >
-
-	        <RadioButton
-	            android:id="@+id/radioButton_singlePlayer"
-	            android:layout_width="wrap_content"
-	            android:layout_height="wrap_content"
-	            android:text="Single" />
-
-	        <RadioButton
-	            android:id="@+id/radioButton_multiPlayer"
-	            android:layout_width="wrap_content"
-	            android:layout_height="wrap_content"
-	            android:text="Multi" />
-
-	    </RadioGroup>
-
-	</TableRow>
 
 	</TableLayout>
     
