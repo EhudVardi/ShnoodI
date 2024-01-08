@@ -297,7 +297,7 @@ public class ShnoodIGame implements Serializable{
 			//add friction
 			bd.get(i).SpeedP.Scale(1.0 - friction);
 			//friction threshold ends movement.
-			double speedLowThreshold = 40000000 * Constants.NANO_EPSILON;
+			double speedLowThreshold = 10000000 * Constants.NANO_EPSILON;
 			if (bd.get(i).SpeedP.Length() < speedLowThreshold)
 			{
 				bd.get(i).Speed = new vector2d();
