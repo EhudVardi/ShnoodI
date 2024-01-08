@@ -449,6 +449,13 @@ public class ShnoodIGame{
 				}
 			}
 		}
+		
+		for (int i = 0; i < table.balls.size(); i++) {
+			if (table.balls.get(i).Health < 1)
+			{
+				table.balls.get(i).State = BallState.Dead;
+			}
+		}
 	}
 
 	protected void handleCollisionColorChange() {

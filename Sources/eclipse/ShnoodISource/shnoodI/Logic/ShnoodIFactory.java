@@ -70,11 +70,7 @@ public class ShnoodIFactory {
 
 		game.table.balls = initializeGameBalls(rackSize, ballSize, unifieldstartHP, game);
 
-		//if (gameMode == GameMode.Single) game.turnQueue.turn.remove(game.turnQueue.getPlayersAsArray()[1]);
-
-		//game.gameState = GameState.Start;		
 		game.gameState = GameState.WaitForPlayerInput;
-		//game.gameSt
 
 		return game;
 	}
@@ -87,7 +83,7 @@ public class ShnoodIFactory {
 
 		game.turnQueue.Current().Color = Color.WHITE;
 
-		game.turnQueue.Current().OwnedBalls = game.table.balls;
+		game.turnQueue.Current().OwnedBalls = new Vector<Ball>(game.table.balls.subList(1, game.table.balls.size() - 1));
 
 		for (int i = 1; i < game.table.balls.size(); i++) {
 			int index = (int)Math.round(Math.random() * (Constants.Colors.length - 1));
@@ -99,6 +95,8 @@ public class ShnoodIFactory {
 	public static ShnoodIGame initializeGameObjectsShnoodI(int rackSize, int ballSize, int unifieldstartHP, String P1Name, ShnoodIGame game, GameMode gameMode) {
 
 		initializeGameObjects1Player(rackSize, ballSize, unifieldstartHP, P1Name, game, gameMode);
+
+		game.turnQueue.Current().Color = Color.GREEN;
 
 		game.friction = 0.0001;
 		
