@@ -16,19 +16,17 @@ import shnoodI.PresentationLogic.GLES.Texture;
 public class GameControllerButtonRectangleTouchBoard extends GameControllerButtonRectangle{
 
 	
-	
-	
-	public Vector<vector2d> touchPointers;
+	public Vector<Pointer> touchPointers;
 
 	public GameControllerButtonRectangleTouchBoard(GameController parentController, Texture Texture, vector2d Location, float Direction, Boolean isInteractive, int PressedColor, int ReleasedColor, long pressMinimunTime, vector2d Size)
 	{
 		super(parentController, Texture, Location, Direction, isInteractive, PressedColor, ReleasedColor, pressMinimunTime, Size);
 
 		
-		touchPointers = new Vector<vector2d>();
+		touchPointers = new Vector<Pointer>();
 		
 		for (int i = 0; i < 10; i++) {
-			touchPointers.add(new vector2d());
+			touchPointers.add(new Pointer());
 		}
 		
 		resetAllPointers();
@@ -41,6 +39,7 @@ public class GameControllerButtonRectangleTouchBoard extends GameControllerButto
 
 		//draw nothing for now
 		
+		//draw all pointers
 //		for (int i = 0; i < touchPointers.size(); i++) {
 //			vector2d pointer = touchPointers.get(i);
 //			
@@ -53,6 +52,26 @@ public class GameControllerButtonRectangleTouchBoard extends GameControllerButto
 //			
 //			GLESHandler.drawGLESLine_UsingQuadTex(gl, pointer, touchPointers.get((i + 1) % touchPointers.size()), 5, Color.BLACK);
 //		}
+		
+		
+		//draw pointer with depth
+		for (int i = 0; i < touchPointers.size(); i++) {
+			Pointer pointer = touchPointers.get(i);
+		
+		if (!pointer.isReset())
+		{
+			GLESHandler.drawGLESCircle_UsingQuadTex(gl, pointer.getPosition(), pointer.getPressure() * 750f, Color.WHITE, GLESHandler.texIDCirclePlane);
+			
+			GLESHandler.drawGLESText(gl, (int)pointer.getPosition().X, (int)pointer.getPosition().Y, String.valueOf(i), 1f, Color.BLACK);
+			//GLESHandler.drawGLESText(gl, (int)pointer.getPosition().X, (int)pointer.getPosition().Y, String.valueOf(pointer.pressure), 1f, Color.BLACK);
+			
+			//GLESHandler.drawGLESQuad(gl, (float)pointer.X, (float)pointer.Y, this.Radious * 2, this.Radious * 2, this.Direction, this.getCurrentButtonColor(), this.Texture);
+		}
+		
+		//GLESHandler.drawGLESLine_UsingQuadTex(gl, pointer, touchPointers.get((i + 1) % touchPointers.size()), 5, Color.BLACK);
+	}
+		
+		
 	}
 
 
@@ -71,13 +90,14 @@ public class GameControllerButtonRectangleTouchBoard extends GameControllerButto
 			{
 				
 				for (int i = 0; i < pointerCount; i++) {
-					setPointer(touchPointers.get(e.getPointerId(i)), this.lastTouchPoint);
+					touchPointers.get(e.getPointerId(i)).setPointerPosition(this.lastTouchPoint);
+					touchPointers.get(e.getPointerId(i)).setPointerPressure(e.getPressure(e.getPointerId(i)));
 			    }
 			}
 			else if (e.getAction() == MotionEvent.ACTION_UP || e.getAction() == MotionEvent.ACTION_CANCEL)
 			{
 				for (int i = 0; i < pointerCount; i++) {
-					resetPointer(touchPointers.get(e.getPointerId(i)));
+					touchPointers.get(e.getPointerId(i)).reset();
 			    }
 			}
 		}
@@ -108,23 +128,53 @@ public class GameControllerButtonRectangleTouchBoard extends GameControllerButto
 
 	private void resetAllPointers() {
 		for (int i = 0; i < touchPointers.size(); i++) {
-			resetPointer(touchPointers.get(i));
+			touchPointers.get(i).reset();
+		}
+	}
+	
+	
+	
+	
+	
+	public class Pointer
+	{
+		vector2d positon;
+		float pressure;
+		
+		public Pointer()
+		{
+			positon = new vector2d();
+			reset();
+		}
+		
+		
+		public void reset() {
+			positon.Set(-1, -1);
+			pressure = 0;
+		}
+
+		public void setPointerPosition(vector2d newPosition) {
+			positon.Set(newPosition.X, newPosition.Y);
+		}
+
+		public vector2d getPosition() {
+			return positon;
+		}
+
+		public void setPointerPressure(float newPressure) {
+			pressure = newPressure;
+		}
+
+		public float getPressure() {
+			return pressure;
+		}
+
+		public boolean isReset() {
+			return positon.X == -1 && positon.Y == -1;
 		}
 	}
 
-
-
-	private void resetPointer(vector2d pointer) {
-		pointer.Set(-1, -1);
-	}
-
-	private void setPointer(vector2d pointer, vector2d newValue) {
-		pointer.Set(newValue.X, newValue.Y);
-	}
-
-
-	
-	private boolean isPointerReset(vector2d pointer) {
-		return pointer.X == -1 && pointer.Y == -1;
-	}
 }
+
+
+

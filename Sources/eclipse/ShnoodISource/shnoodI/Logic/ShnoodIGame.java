@@ -615,7 +615,7 @@ public class ShnoodIGame{
 			}
 			else if (col.hitWithBallWallWalltip == 1 || col.hitWithBallWallWalltip == 2)
 			{
-				b1.nextColor();
+				//b1.nextColor();
 			}
 		}
 	}

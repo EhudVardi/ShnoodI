@@ -23,6 +23,7 @@ import shnoodI.PresentationLogic.UIElements.GameControllerButton;
 import shnoodI.PresentationLogic.UIElements.GameControllerButtonCircle;
 import shnoodI.PresentationLogic.UIElements.GameControllerButtonRectangle;
 import shnoodI.PresentationLogic.UIElements.GameControllerButtonRectangleTouchBoard;
+import shnoodI.PresentationLogic.UIElements.GameControllerButtonRectangleTouchBoard.Pointer;
 import shnoodI.PresentationLogic.UIElements.GameControllerButtonSwitch;
 import shnoodI.PresentationLogic.UIElements.GameControllerButtonText;
 import shnoodI.PresentationLogic.UIElements.GameControllerRuler;
@@ -124,39 +125,17 @@ public class ShnoodiGameControllerListener {
 					gameContextObject.pick = new vector2d();
 					gameContextObject.release = vector2d.Sub(((GameControllerButtonRectangleTouchBoard)((EventClassGameController)e).controller).lastTouchPoint, gameContextObject.table.balls.get(0).Location).Normal().Scale(shnoodI.Common.Constants.Constants.cueSpeedHintLength);
 				}
-				else
+				else if (gameContextObject.gameState == GameState.RunTurn)
 				{
-					
+					handleRectangleReleaseButton(gameContextObject);
 				}
 			}
 			
 			public void handleReleaseButton(EventObject e) {
-				if (gameContextObject.gameState == GameState.WaitForPlayerInput)
-				{
-					Vector<vector2d> touchPointers = buttonTableRectanlge.touchPointers;
-					if (touchPointers.size() == 2)
-					{
-						Vector<Ball> balls = gameContextObject.table.balls;
-						int ball1I = -1;
-						int ball2I = -1;
-						for (int i = 0; i < balls.size(); i++) {
-							if (vector2d.Sub(touchPointers.get(0), balls.get(i).Location).Length() < 20) ball1I = i;
-							if (vector2d.Sub(touchPointers.get(1), balls.get(i).Location).Length() < 20) ball2I = i;
-						}
-						
-						if ((ball1I != ball2I) && (ball1I != -1 && ball2I != -1) && (balls.get(ball1I).Color == balls.get(ball2I).Color ))
-						{
-							balls.get(ball1I).State = BallState.Dead;
-							balls.get(ball2I).State = BallState.Dead;
-						}
-					}
-					
-				}
-				else
-				{
-					
-				}
+				//handleRectangleReleaseButton(gameContextObject);
 			}
+
+			
 		});
 
 
@@ -389,11 +368,42 @@ public class ShnoodiGameControllerListener {
 		if (buttonRotateStrongRight.IsPressed)  game.rotatePickReleaseRight(Constants.rotateAngleFast);
 		if (buttonRotateMediumRight.IsPressed) game.rotatePickReleaseRight(Constants.rotateAngleMedium);
 		if (buttonRotateSlowRight.IsPressed) game.rotatePickReleaseRight(Constants.rotateAngleSlow);
-
+		if (buttonRotateSlowRight.IsPressed) game.rotatePickReleaseRight(Constants.rotateAngleSlow);
+		
+		if (buttonTableRectanlge.IsPressed) handleRectangleReleaseButton(game);
+			
 	}
 
 
 
+	public void handleRectangleReleaseButton(ShnoodIGame game) {
+		if (game.gameState == GameState.WaitForPlayerInput)
+		{
+			Vector<Pointer> touchPointers = buttonTableRectanlge.touchPointers;
+			if (touchPointers.size() == 2)
+			{
+				Vector<Ball> balls = game.table.balls;
+				int ball1I = -1;
+				int ball2I = -1;
+				for (int i = 0; i < balls.size(); i++) {
+					if (vector2d.Sub(touchPointers.get(0).getPosition(), balls.get(i).Location).Length() < 30) ball1I = i;
+					if (vector2d.Sub(touchPointers.get(1).getPosition(), balls.get(i).Location).Length() < 30) ball2I = i;
+				}
+				
+				if ((ball1I != -1 && ball2I != -1) && (ball1I != ball2I) && (balls.get(ball1I).Color == balls.get(ball2I).Color ))
+				{
+					balls.get(ball1I).State = BallState.Dead;
+					balls.get(ball2I).State = BallState.Dead;
+				}
+			}
+			
+		}
+		else
+		{
+			
+		}
+	}
+	
 }
 
 
