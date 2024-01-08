@@ -1,12 +1,13 @@
 package shnoodI.Common.GameObjects;
 
+import shnoodI.Common.Constants.Constants;
 import shnoodI.Common.Enums.BallState;
 import shnoodI.Common.Enums.BallType;
 import shnoodI.Common.Geometry.vector2d;
 
     public class Ball
     {
-    	private static int[] Colors = new int[] {android.graphics.Color.RED , android.graphics.Color.BLUE};
+    	
     	private int colorIndex = 1;
     	
         public vector2d Location; 
@@ -45,9 +46,19 @@ import shnoodI.Common.Geometry.vector2d;
         
         public void nextColor()
         {
-        	colorIndex = (colorIndex + 1) % Colors.length;
-        	this.Color = Colors[colorIndex];
+        	colorIndex = (colorIndex + 1) % Constants.Colors.length;
+        	this.Color = Constants.Colors[colorIndex];
         }
+
+		public void MergeWith(Ball b2) {
+			
+			//this.Radious += b2.Radious*0.1;
+            this.Mass += b2.Mass;
+            this.Health += b2.Health; 
+            
+            b2.State = BallState.Dead;
+            
+		}
     }
 
     

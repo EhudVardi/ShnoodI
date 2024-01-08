@@ -27,4 +27,6 @@ public class Constants
     /*  */
     public static double speedLowThreshold = 100000000 * Constants.NANO_EPSILON;
     
+    public static int[] Colors = new int[] {android.graphics.Color.RED , android.graphics.Color.BLUE, android.graphics.Color.GREEN};
+    
 }

@@ -1,9 +1,11 @@
 package shnoodI.Logic;
 
 import java.util.Arrays;
+import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.Vector;
 
+import shnoodI.Common.Constants.Constants;
 import shnoodI.Common.Constants.Functions;
 import shnoodI.Common.Enums.BallState;
 import shnoodI.Common.Enums.BallType;
@@ -150,6 +152,14 @@ public class ShnoodIFactory {
 		
 		game.turnQueue.turn.remove(game.turnQueue.getPlayersAsArray()[1]);
 		
+		game.turnQueue.Current().Color = Color.WHITE;
+		
+		game.turnQueue.Current().OwnedBalls = game.table.balls;
+		
+		for (int i = 1; i < game.table.balls.size(); i++) {
+			int index = (int)Math.round(Math.random() * (Constants.Colors.length - 1));
+			game.table.balls.get(i).Color = Constants.Colors[index];
+		}
 		return game;
 	}
 

@@ -6,6 +6,7 @@ import java.util.Vector;
 import android.graphics.Color;
 
 import shnoodI.Common.ShnoodIOptions;
+import shnoodI.Common.Constants.Constants;
 import shnoodI.Common.Enums.BallState;
 import shnoodI.Common.Enums.GameState;
 import shnoodI.Common.Events.EventClassPlaySound;
@@ -71,7 +72,6 @@ public class ShnoodIGame{
 		case RunTurn:
 
 			StepGameOneFrameForward(options);
-
 			break;
 
 		default: break;
@@ -105,7 +105,9 @@ public class ShnoodIGame{
 
 	protected void runToNextGameStep(ShnoodIOptions options) {
 		//run a step in the game
-		DoGameStateSwitchLogic();
+		
+		//DoGameStateSwitchLogic();
+		DoGameStateSwitchLogic2();
 
 		CheckForCollisionAndGetTTC();
 
@@ -113,7 +115,8 @@ public class ShnoodIGame{
 
 		DoGameSound(options);
 
-		DoGameLogic();
+		//DoGameLogic();
+		DoGameLogic2();
 	}
 
 
@@ -150,6 +153,45 @@ public class ShnoodIGame{
 		}
 	}
 
+
+	protected void DoGameStateSwitchLogic2() {
+		switch (gameState)
+		{
+		case Stop: break;
+		case Paused: break;
+
+		case Initialized: gameState = GameState.Start; break;
+
+		case Start: gameState = GameState.WaitForPlayerInput; break;
+
+		case WaitForPlayerInput: break;
+
+		case RunTurn:
+
+			if (IsGameEnded2())
+			{
+				gameState = GameState.End;
+			}
+			else if (!IsGameDynamic())
+			{
+				turnQueue.Next();
+				gameState = GameState.WaitForPlayerInput;
+			}
+			break;
+
+		case End:
+			break;
+
+		default:
+			break;
+		}
+	}
+
+
+
+
+
+
 	protected Boolean IsGameDynamic()
 	{
 		Boolean anyBallsAreMoving = false;
@@ -180,7 +222,30 @@ public class ShnoodIGame{
 		return !anyOwnedBallsAreAlive;
 	}
 
+	private boolean IsGameEnded2() {
+		int[] colorCounter = new int[Constants.Colors.length];
+		for (int i = 0; i < table.balls.size(); i++) {
+			for (int j = 0; j < Constants.Colors.length; j++) {
+				if(table.balls.get(i).Color == Constants.Colors[j])
+				{
+					colorCounter[j]++;
+					break;
+				}
+			}
+		}
 
+		boolean isGameEnded = true;
+		for (int i = 0; i < colorCounter.length; i++) {
+			if (colorCounter[i] > 1) 
+			{
+				isGameEnded = false;
+				break;
+			}
+		}
+		return isGameEnded;
+	}
+	
+	
 	protected void CheckForCollisionAndGetTTC()
 	{
 		this.currentCollision = ShnoodIPhysics.timeToCollision(table.balls, table.walls);
@@ -290,9 +355,10 @@ public class ShnoodIGame{
 		handleCollisionColorChange();
 
 		handleBallHitWithPot();
-		
+
 		handleDeadBalls();
 	}
+
 
 	protected void handleHealthChange() {
 
@@ -344,7 +410,7 @@ public class ShnoodIGame{
 		}
 	}
 
-	private void handleCollisionColorChange() {
+	protected void handleCollisionColorChange() {
 
 		//logic -> Apply health change in case of A collision
 
@@ -369,10 +435,10 @@ public class ShnoodIGame{
 				}
 
 			}
-			else if (col.hitWithBallWallWalltip == 1 || col.hitWithBallWallWalltip == 2)
-			{
-				b1.nextColor();
-			}
+			//			else if (col.hitWithBallWallWalltip == 1 || col.hitWithBallWallWalltip == 2)
+			//			{
+			//				b1.nextColor();
+			//			}
 		}
 	}
 
@@ -409,9 +475,7 @@ public class ShnoodIGame{
 		}
 	}
 
-
-
-	private void handleDeadBalls() {
+	protected void handleDeadBalls() {
 		//logic -> if dead then remove
 		for (Integer i = 0; i < table.balls.size(); i++)
 		{
@@ -430,7 +494,7 @@ public class ShnoodIGame{
 					turnQueue.Current().Score -= b1.Health;
 					b1.Health = 0;
 				}
-				
+
 				table.balls.remove(b1);
 				turnQueue.Current().OwnedBalls.remove(b1);
 			}
@@ -438,6 +502,36 @@ public class ShnoodIGame{
 	}
 
 
+
+	protected void DoGameLogic2()
+	{
+		handleSameColorBallsCollision();
+
+		handleDeadBalls();
+
+	}
+
+
+
+	private void handleSameColorBallsCollision() {
+		//logic -> merge matched colors, balls that collide, to one ball.
+
+		Collision col = this.currentCollision;
+		if (col.closestHitBallIndex != -1 && col.closestHitBallIndex != 0)
+		{
+			Ball b1 = table.balls.get(col.closestHitBallIndex);
+
+			if (col.hitWithBallWallWalltip == 0)
+			{
+				Ball b2 = table.balls.get(col.targetIndex);
+
+				if (b1.Color == b2.Color) 
+				{
+					b1.MergeWith(b2);
+				}
+			}
+		}
+	}
 
 
 
