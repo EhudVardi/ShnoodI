@@ -9,7 +9,7 @@ import shnoodI.Common.ShnoodIOptions;
 import shnoodI.Common.Enums.GameMode;
 import shnoodI.Common.Events.EventClassPlaySound;
 import shnoodI.Common.Events.IEventListenerPlaySound;
-import shnoodI.Common.Geometry.vector2d;
+import shnoodI.Common.Geometry.Vector2d;
 import shnoodI.Logic.ShnoodIFactory;
 import shnoodI.Logic.ShnoodIGame;
 import shnoodI.Presentation.R;
@@ -48,7 +48,7 @@ public class ShnoodiGameAnimator implements IEventListenerPlaySound{
 		
 		if (game == null) {
 			//this.game = .createGameObject(options.rackSize, options.ballSize, 99, shnoodI.Common.Constants.friction, options.P1Name, options.P2Name, this, options.SelectedGameMode);
-			this.game = ShnoodIFactory.initializeGameLogicObject(99, shnoodI.Common.Constants.Constants.friction, this);
+			this.game = ShnoodIFactory.initializeGameLogicObject(99, shnoodI.Common.Constants.Variables.friction, this);
 			
 			if (mOptions.SelectedGameMode == GameMode.Single)
 				game = ShnoodIFactory.initializeGameObjects1Player(mOptions.rackSize, mOptions.ballSize, 99, mOptions.P1Name, game, mOptions.SelectedGameMode);
@@ -92,14 +92,14 @@ public class ShnoodiGameAnimator implements IEventListenerPlaySound{
 		this.gameRenderer.GLESHandler.setViewOrthagonal(gl, width, height);
 		//this.gameRenderer.GLESHandler.setViewPerspective(gl, width, height);
 		
-		this.gameRenderer.SurfaceSize = new vector2d(width, height);
+		this.gameRenderer.SurfaceSize = new Vector2d(width, height);
 	}
 
 
 	public void gameMainLoop_syncToOneFrame(GL10 gl) {
 		////main loop
 		double elapsed = System.nanoTime() - LastRenderTimeStamp;
-		double frameTime = 1.0 / (fps * shnoodI.Common.Constants.Constants.NANO_EPSILON) ;
+		double frameTime = 1.0 / (fps * shnoodI.Common.Constants.Variables.NANO_EPSILON) ;
 
 		if (elapsed > frameTime)
 		{

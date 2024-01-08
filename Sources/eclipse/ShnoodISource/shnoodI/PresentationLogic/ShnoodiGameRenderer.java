@@ -4,7 +4,7 @@ import java.util.Vector;
 
 import javax.microedition.khronos.opengles.GL10;
 
-import shnoodI.Common.Geometry.vector2d;
+import shnoodI.Common.Geometry.Vector2d;
 import shnoodI.Logic.ShnoodIGame;
 import shnoodI.PresentationLogic.GLES.ShnoodIHandlerGLES;
 import shnoodI.PresentationLogic.UIElements.GameDrawer;
@@ -20,7 +20,7 @@ import android.content.Context;
 public 	class ShnoodiGameRenderer extends GameDrawer{
 
 	public ShnoodIHandlerGLES GLESHandler;
-	public vector2d SurfaceSize;
+	public Vector2d SurfaceSize;
 
 	
 	private UILayer layerMainButton;
@@ -37,7 +37,7 @@ public 	class ShnoodiGameRenderer extends GameDrawer{
 	{
 		super(null, null, 0, game, null);
 		GLESHandler = new ShnoodIHandlerGLES(gl, context);
-		SurfaceSize = new vector2d(width, height);
+		SurfaceSize = new Vector2d(width, height);
 		
 		
 		createLayers(game);

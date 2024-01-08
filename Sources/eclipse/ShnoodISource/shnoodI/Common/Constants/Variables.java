@@ -1,7 +1,7 @@
 package shnoodI.Common.Constants;
 
 
-public class Constants
+public class Variables
 {
 	/* a nano (10e-9) scale unit */
     public static double NANO_EPSILON = 0.000000001;
@@ -15,8 +15,11 @@ public class Constants
     public static double rotateAngleFast = Math.PI / 100;
     
     
+     /* fire cue power factor */
+    public static final double fireCuePowerFactor = 3;
+	
     /* table to ball constant friction */
-    public static final double friction = 0.027;
+    public static final double friction = 0.027 * fireCuePowerFactor;
 	
     /* table to ball constant friction */
     public static float cueSpeedHintLength = 80f;
@@ -25,7 +28,7 @@ public class Constants
     public static double maxCueHitSpeed = 40f;
     
     /*  */
-    public static double speedLowThreshold = 100000000 * Constants.NANO_EPSILON;
+    public static double speedLowThreshold = 100000000 * Variables.NANO_EPSILON;
     
     public static int[] Colors = new int[] {android.graphics.Color.RED , android.graphics.Color.BLUE, android.graphics.Color.GREEN};
     

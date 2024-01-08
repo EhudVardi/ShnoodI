@@ -2,11 +2,12 @@ package shnoodI.PresentationLogic.UIElements;
 
 import javax.microedition.khronos.opengles.GL10;
 
-import shnoodI.Common.Geometry.vector2d;
+import shnoodI.Common.Geometry.Vector2d;
 import shnoodI.PresentationLogic.GLES.ShnoodIHandlerGLES;
 import shnoodI.PresentationLogic.GLES.Texture;
 import android.graphics.Color;
 import android.view.MotionEvent;
+import shnoodI.Common.Geometry.Surface2D;
 
 public class GameControllerRuler extends GameController {
 
@@ -16,7 +17,7 @@ public class GameControllerRuler extends GameController {
 	public int maxIndex; //describes a series of N numbers for 0 to maxIndex
 	
 	
-	public GameControllerRuler(GameController parentController, Texture Texture, vector2d Location, float Direction, Boolean isInteractive, int PressedColor, int ReleasedColor, long pressMinimunTime, 
+	public GameControllerRuler(GameController parentController, Texture Texture, Vector2d Location, float Direction, Boolean isInteractive, int PressedColor, int ReleasedColor, long pressMinimunTime, 
 			float Length, float Width, int maxIndex)
 	{
 		super(parentController, Texture, Location, Direction, isInteractive, PressedColor, ReleasedColor, pressMinimunTime);
@@ -40,12 +41,12 @@ public class GameControllerRuler extends GameController {
 	}
 	
 	public void resetRuler() {
-		this.Position = (float)shnoodI.Common.Constants.Constants.NANO_EPSILON;
+		this.Position = (float)shnoodI.Common.Constants.Variables.NANO_EPSILON;
 	}
 
-	public vector2d findCenterOfRuler()
+	public Vector2d findCenterOfRuler()
 	{
-		return new vector2d(this.Location.X + this.Length * Math.cos(this.Direction) / 2f, this.Location.Y + this.Length * Math.sin(this.Direction) / 2f);
+		return new Vector2d(this.Location.X + this.Length * Math.cos(this.Direction) / 2f, this.Location.Y + this.Length * Math.sin(this.Direction) / 2f);
 	}
 	
 	
@@ -66,15 +67,15 @@ public class GameControllerRuler extends GameController {
 	}
 	
 	
-	public vector2d isPointIncontrollerRange(vector2d Ct)
+	public Vector2d isPointIncontrollerRange(Vector2d Ct)
 	{
-		vector2d P1 = this.Location; 
-		vector2d P2 = new vector2d(this.Location.X +  this.Length * Math.cos(this.Direction), this.Location.Y +  this.Length * Math.sin(this.Direction));
+		Vector2d P1 = this.Location; 
+		Vector2d P2 = new Vector2d(this.Location.X +  this.Length * Math.cos(this.Direction), this.Location.Y +  this.Length * Math.sin(this.Direction));
 		
-		double asd = inSegmentRange(Ct, P1, P2, this.Width);
+		double asd = Surface2D.inSegmentRange(Ct, P1, P2, this.Width);
 		if (asd != -1)
 		{
-			return new vector2d(asd, 0f);
+			return new Vector2d(asd, 0f);
 		}
 		else
 		{
@@ -85,19 +86,19 @@ public class GameControllerRuler extends GameController {
 	
 	public void draw(GL10 gl, ShnoodIHandlerGLES GLESHandler)
 	{
-		vector2d rv1 = this.Location;
-		vector2d rv2 = (new vector2d(1,0)).RotateLeft(this.Direction).Scale(this.Length * this.Position).Add(rv1);
+		Vector2d rv1 = this.Location;
+		Vector2d rv2 = (new Vector2d(1,0)).RotateLeft(this.Direction).Scale(this.Length * this.Position).Add(rv1);
 
-		vector2d center = findCenterOfRuler();
+		Vector2d center = findCenterOfRuler();
 		
 		GLESHandler.drawGLESQuad(gl, (float)center.X, (float)center.Y, this.Length, this.Width, this.Direction, this.ReleasedColor, this.Texture);
 		GLESHandler.drawGLESArrowUsingLine(gl, rv1, rv2, 4f, this.getCurrentRulerColor(), this.Width, false, 0.5f);
 		
 	}
 	
-	public synchronized vector2d touchInput(MotionEvent e, vector2d surfaceSize) {
+	public synchronized Vector2d touchInput(MotionEvent e, Vector2d surfaceSize) {
 		
-		vector2d vectorFromRulerStart = super.touchInput(e, surfaceSize);
+		Vector2d vectorFromRulerStart = super.touchInput(e, surfaceSize);
 		
 		if (e.getAction() == MotionEvent.ACTION_DOWN || e.getAction() == MotionEvent.ACTION_MOVE)
 		{

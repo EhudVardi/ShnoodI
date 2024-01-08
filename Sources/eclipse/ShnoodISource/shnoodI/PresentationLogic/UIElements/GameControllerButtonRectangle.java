@@ -4,33 +4,34 @@ import javax.microedition.khronos.opengles.GL10;
 
 import android.view.MotionEvent;
 
-import shnoodI.Common.Geometry.vector2d;
+import shnoodI.Common.Geometry.Vector2d;
 import shnoodI.PresentationLogic.GLES.ShnoodIHandlerGLES;
 import shnoodI.PresentationLogic.GLES.Texture;
+import shnoodI.Common.Geometry.Surface2D;
 
 
 public class GameControllerButtonRectangle extends GameControllerButton{
 
-	public vector2d Size;
+	public Vector2d Size;
 	
-	public vector2d lastTouchPoint;
+	public Vector2d lastTouchPoint;
 	
-	public GameControllerButtonRectangle(GameController parentController, Texture Texture, vector2d Location, float Direction, Boolean isInteractive, int PressedColor, int ReleasedColor, long pressMinimunTime, 
-			vector2d Size)
+	public GameControllerButtonRectangle(GameController parentController, Texture Texture, Vector2d Location, float Direction, Boolean isInteractive, int PressedColor, int ReleasedColor, long pressMinimunTime, 
+			Vector2d Size)
 	{
 		super(parentController, Texture, Location, Direction, isInteractive, PressedColor, ReleasedColor, pressMinimunTime);
 		this.Size = Size;
-		lastTouchPoint = new vector2d();
+		lastTouchPoint = new Vector2d();
 	}
 	
-	public vector2d isPointIncontrollerRange(vector2d Ct)
+	public Vector2d isPointIncontrollerRange(Vector2d Ct)
 	{	
-		vector2d tableButtomLeft = new vector2d(this.Location);
-		vector2d tableTopRight = new vector2d(this.Location).Add(this.Size);
+		Vector2d tableButtomLeft = new Vector2d(this.Location);
+		Vector2d tableTopRight = new Vector2d(this.Location).Add(this.Size);
 
-		if (GameController.inRectabgleRange(Ct, tableButtomLeft, tableTopRight))
+		if (Surface2D.inRectabgleRange(Ct, tableButtomLeft, tableTopRight))
 		{
-			return new vector2d();
+			return new Vector2d();
 		}
 		else
 		{
@@ -40,7 +41,7 @@ public class GameControllerButtonRectangle extends GameControllerButton{
 	}
 	
 	@Override
-	public synchronized vector2d touchInput(MotionEvent e, vector2d surfaceSize) {
+	public synchronized Vector2d touchInput(MotionEvent e, Vector2d surfaceSize) {
 		this.lastTouchPoint.Set((double)e.getX(), (double)(surfaceSize.Y - e.getY()));
 		return super.touchInput(e, surfaceSize);
 	}

@@ -1,18 +1,18 @@
 package shnoodI.Common.GameObjects;
 
-import shnoodI.Common.Constants.Constants;
+import shnoodI.Common.Constants.Variables;
 import shnoodI.Common.Enums.BallState;
 import shnoodI.Common.Enums.BallType;
-import shnoodI.Common.Geometry.vector2d;
+import shnoodI.Common.Geometry.Vector2d;
 
     public class Ball
     {
     	
     	private int colorIndex = 1;
     	
-        public vector2d Location; 
-        public vector2d Speed; 
-        public vector2d SpeedP; 
+        public Vector2d Location; 
+        public Vector2d Speed; 
+        public Vector2d SpeedP; 
 
         public double Radious; 
         public double Mass; 
@@ -27,9 +27,9 @@ import shnoodI.Common.Geometry.vector2d;
 
         public Ball(Ball b)
         {
-            this.Location = new vector2d(b.Location);
-            this.Speed = new vector2d(b.Speed);
-            this.SpeedP = new vector2d(b.SpeedP);
+            this.Location = new Vector2d(b.Location);
+            this.Speed = new Vector2d(b.Speed);
+            this.SpeedP = new Vector2d(b.SpeedP);
             this.Radious = b.Radious;
             this.Mass = b.Mass;
             this.Health = b.Health;
@@ -46,8 +46,8 @@ import shnoodI.Common.Geometry.vector2d;
         
         public void nextColor()
         {
-        	colorIndex = (colorIndex + 1) % Constants.Colors.length;
-        	this.Color = Constants.Colors[colorIndex];
+        	colorIndex = (colorIndex + 1) % Variables.Colors.length;
+        	this.Color = Variables.Colors[colorIndex];
         }
 
 		public void MergeWith(Ball b2) {

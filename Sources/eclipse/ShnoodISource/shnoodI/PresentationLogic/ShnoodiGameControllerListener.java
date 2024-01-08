@@ -4,7 +4,7 @@ import java.util.EventObject;
 import java.util.Vector;
 
 import shnoodI.Common.ShnoodIOptions;
-import shnoodI.Common.Constants.Constants;
+import shnoodI.Common.Constants.Variables;
 import shnoodI.Common.Enums.BallState;
 import shnoodI.Common.Enums.GameMode;
 import shnoodI.Common.Enums.GameState;
@@ -14,7 +14,7 @@ import shnoodI.Common.Events.IEventListenerPressingButton;
 import shnoodI.Common.Events.IEventListenerReleaseButton;
 import shnoodI.Common.Events.IEventListenerSetAsActiveElement;
 import shnoodI.Common.GameObjects.Ball;
-import shnoodI.Common.Geometry.vector2d;
+import shnoodI.Common.Geometry.Vector2d;
 import shnoodI.Logic.ShnoodIFactory;
 import shnoodI.Logic.ShnoodIGame;
 import shnoodI.PresentationLogic.GLES.ShnoodIHandlerGLES;
@@ -82,25 +82,25 @@ public class ShnoodiGameControllerListener {
 
 		//geometrics of controllers
 		float r = 15;
-		vector2d buttonRotateSlowLeftLocation = new vector2d(148,18);
-		vector2d buttonRotateMediumLeftLocation =   new vector2d(232,18);
-		vector2d buttonRotateStrongLeftLocation = new vector2d(315,18);
-		vector2d buttonRotateStrongRightLocation =   new vector2d(484,18);
-		vector2d buttonRotateMediumRightLocation =  new vector2d(567,18);
-		vector2d buttonRotateSlowRightLocation = new vector2d(652,18);
-		vector2d rulerFireStrengthLocation =  new vector2d(784,69);
+		Vector2d buttonRotateSlowLeftLocation = new Vector2d(148,18);
+		Vector2d buttonRotateMediumLeftLocation =   new Vector2d(232,18);
+		Vector2d buttonRotateStrongLeftLocation = new Vector2d(315,18);
+		Vector2d buttonRotateStrongRightLocation =   new Vector2d(484,18);
+		Vector2d buttonRotateMediumRightLocation =  new Vector2d(567,18);
+		Vector2d buttonRotateSlowRightLocation = new Vector2d(652,18);
+		Vector2d rulerFireStrengthLocation =  new Vector2d(784,69);
 		float rulerFireStrengthWidth = 14;
 		float rulerFireStrengthLength = 344;
 
 
-		vector2d buttonMainButtonLocation =  new vector2d(20,460);
+		Vector2d buttonMainButtonLocation =  new Vector2d(20,460);
 
-		vector2d buttonMenuRow1Location = new vector2d(400,335);
-		vector2d buttonMenuRow2Location = new vector2d(400,295);
-		vector2d buttonMenuRow3Location = new vector2d(400,250);
-		vector2d buttonMenuRow4Location = new vector2d(400,205);
-		vector2d buttonMenuRow5Location = new vector2d(400,160);
-		vector2d buttonMenuRow6Location = new vector2d(400,115);
+		Vector2d buttonMenuRow1Location = new Vector2d(400,335);
+		Vector2d buttonMenuRow2Location = new Vector2d(400,295);
+		Vector2d buttonMenuRow3Location = new Vector2d(400,250);
+		Vector2d buttonMenuRow4Location = new Vector2d(400,205);
+		Vector2d buttonMenuRow5Location = new Vector2d(400,160);
+		Vector2d buttonMenuRow6Location = new Vector2d(400,115);
 		//
 
 
@@ -116,14 +116,14 @@ public class ShnoodiGameControllerListener {
 		buttonRotateSlowRight   = new GameControllerButtonCircle(null, GLESHandler.texIDButtonArrowPlane, buttonRotateSlowRightLocation, 0f, true, Color.YELLOW, Color.DKGRAY, 0, r);
 		//
 
-		buttonRectangleTouchBoard = new GameControllerButtonRectangleTouchBoard(null, GLESHandler.texIDCirclePlane, new vector2d(game.table.gameViewBounds.left, game.table.gameViewBounds.top), 0f, true, Color.WHITE, Color.TRANSPARENT, 0, new vector2d(game.table.gameViewBounds.width(), game.table.gameViewBounds.height()));
+		buttonRectangleTouchBoard = new GameControllerButtonRectangleTouchBoard(null, GLESHandler.texIDCirclePlane, new Vector2d(game.table.gameViewBounds.left, game.table.gameViewBounds.top), 0f, true, Color.WHITE, Color.TRANSPARENT, 0, new Vector2d(game.table.gameViewBounds.width(), game.table.gameViewBounds.height()));
 		buttonRectangleTouchBoard.addEventListenerPressingButton(new IEventListener_gameControllerListener(game)
 		{
 			public void handlePressingButton(EventObject e) {
 				if (gameContextObject.gameState == GameState.WaitForPlayerInput)
 				{
-					gameContextObject.pick = new vector2d();
-					gameContextObject.release = vector2d.Sub(((GameControllerButtonRectangleTouchBoard)((EventClassGameController)e).controller).lastTouchPoint, gameContextObject.table.balls.get(0).Location).Normal().Scale(shnoodI.Common.Constants.Constants.cueSpeedHintLength);
+					gameContextObject.pick = new Vector2d();
+					gameContextObject.release = Vector2d.Sub(((GameControllerButtonRectangleTouchBoard)((EventClassGameController)e).controller).lastTouchPoint, gameContextObject.table.balls.get(0).Location).Normal().Scale(shnoodI.Common.Constants.Variables.cueSpeedHintLength);
 				}
 				else if (gameContextObject.gameState == GameState.RunTurn)
 				{
@@ -253,7 +253,7 @@ public class ShnoodiGameControllerListener {
 
 
 		//buttonMenuSettings
-		buttonMenuSettingsGameSize = new GameControllerRuler(buttonMenuSettings, GLESHandler.texIDButtonArrowPlane,  new vector2d(buttonMenuRow1Location), 0f, true, Color.YELLOW, Color.DKGRAY, 0, 150, r, 8);
+		buttonMenuSettingsGameSize = new GameControllerRuler(buttonMenuSettings, GLESHandler.texIDButtonArrowPlane,  new Vector2d(buttonMenuRow1Location), 0f, true, Color.YELLOW, Color.DKGRAY, 0, 150, r, 8);
 		buttonMenuSettings.AddChildElement(buttonMenuSettingsGameSize);
 		buttonMenuSettingsGameSize.addEventListenerReleaseButton(new IEventListener_optionsMenuNodeListener(game, options)
 		{
@@ -265,7 +265,7 @@ public class ShnoodiGameControllerListener {
 			}
 		});
 
-		buttonMenuSettingsSoundVolume = new GameControllerRuler(buttonMenuSettings, GLESHandler.texIDButtonArrowPlane, new vector2d(buttonMenuRow2Location), 0f, true, Color.YELLOW, Color.DKGRAY, 0, 150, r, 100);
+		buttonMenuSettingsSoundVolume = new GameControllerRuler(buttonMenuSettings, GLESHandler.texIDButtonArrowPlane, new Vector2d(buttonMenuRow2Location), 0f, true, Color.YELLOW, Color.DKGRAY, 0, 150, r, 100);
 		buttonMenuSettings.AddChildElement(buttonMenuSettingsSoundVolume);
 		buttonMenuSettingsSoundVolume.addEventListenerReleaseButton(new IEventListener_optionsMenuNodeListener(game, options)
 		{
@@ -277,7 +277,7 @@ public class ShnoodiGameControllerListener {
 		});
 
 		Vector<String> States = new Vector<String>(); States.add("SinglePlayer"); States.add("MultiPlayer"); States.add("ShnoodI");
-		buttonMenuSettingsGameMode = new GameControllerButtonSwitch(buttonMenuSettings, GLESHandler.texIDCirclePlane, new vector2d(buttonMenuRow3Location), 0f, true, Color.YELLOW, Color.DKGRAY, 0, r, States);
+		buttonMenuSettingsGameMode = new GameControllerButtonSwitch(buttonMenuSettings, GLESHandler.texIDCirclePlane, new Vector2d(buttonMenuRow3Location), 0f, true, Color.YELLOW, Color.DKGRAY, 0, r, States);
 		buttonMenuSettings.AddChildElement(buttonMenuSettingsGameMode);
 		buttonMenuSettingsGameMode.addEventListenerReleaseButton(new IEventListener_optionsMenuNodeListener(game, options)
 		{
@@ -334,7 +334,7 @@ public class ShnoodiGameControllerListener {
 	}
 
 
-	public void controllerTouchInput(MotionEvent e, vector2d surfaceSize, ShnoodIGame game) {
+	public void controllerTouchInput(MotionEvent e, Vector2d surfaceSize, ShnoodIGame game) {
 
 		buttonMainMenuButton.touchInput(e, surfaceSize);
 
@@ -344,7 +344,7 @@ public class ShnoodiGameControllerListener {
 		}
 		else if (game.gameState == GameState.WaitForPlayerInput)
 		{
-			if (vector2d.Length(vector2d.Sub(game.pick, game.release)) == 0)
+			if (Vector2d.Length(Vector2d.Sub(game.pick, game.release)) == 0)
 			{
 				game.release.X = 80.0f;
 				game.release.Y = 0.0f;
@@ -369,13 +369,13 @@ public class ShnoodiGameControllerListener {
 	public void controllersGameMainLoopResponse(ShnoodIGame game) {
 
 		//regular game loop respons (rotate game controllers). this is because touch input event doesnt fire regularly (only on down/move/up)
-		if (buttonRotateSlowLeft.IsPressed) game.rotatePickReleaseLeft(Constants.rotateAngleSlow);
-		if (buttonRotateMediumLeft.IsPressed) game.rotatePickReleaseLeft(Constants.rotateAngleMedium);
-		if (buttonRotateStrongLeft.IsPressed) game.rotatePickReleaseLeft(Constants.rotateAngleFast);
-		if (buttonRotateStrongRight.IsPressed)  game.rotatePickReleaseRight(Constants.rotateAngleFast);
-		if (buttonRotateMediumRight.IsPressed) game.rotatePickReleaseRight(Constants.rotateAngleMedium);
-		if (buttonRotateSlowRight.IsPressed) game.rotatePickReleaseRight(Constants.rotateAngleSlow);
-		if (buttonRotateSlowRight.IsPressed) game.rotatePickReleaseRight(Constants.rotateAngleSlow);
+		if (buttonRotateSlowLeft.IsPressed) game.rotatePickReleaseLeft(Variables.rotateAngleSlow);
+		if (buttonRotateMediumLeft.IsPressed) game.rotatePickReleaseLeft(Variables.rotateAngleMedium);
+		if (buttonRotateStrongLeft.IsPressed) game.rotatePickReleaseLeft(Variables.rotateAngleFast);
+		if (buttonRotateStrongRight.IsPressed)  game.rotatePickReleaseRight(Variables.rotateAngleFast);
+		if (buttonRotateMediumRight.IsPressed) game.rotatePickReleaseRight(Variables.rotateAngleMedium);
+		if (buttonRotateSlowRight.IsPressed) game.rotatePickReleaseRight(Variables.rotateAngleSlow);
+		if (buttonRotateSlowRight.IsPressed) game.rotatePickReleaseRight(Variables.rotateAngleSlow);
 		
 		handleRectangleReleaseButton(game);
 			
@@ -394,8 +394,8 @@ public class ShnoodiGameControllerListener {
 				int ball1I = -1;
 				int ball2I = -1;
 				for (int i = 0; i < balls.size(); i++) {
-					if (vector2d.Sub(pointers.getAt(0).getLocation(), balls.get(i).Location).Length() < 30) ball1I = i;
-					if (vector2d.Sub(pointers.getAt(1).getLocation(), balls.get(i).Location).Length() < 30) ball2I = i;
+					if (Vector2d.Sub(pointers.getAt(0).getLocation(), balls.get(i).Location).Length() < 30) ball1I = i;
+					if (Vector2d.Sub(pointers.getAt(1).getLocation(), balls.get(i).Location).Length() < 30) ball2I = i;
 				}
 				
 				if ((ball1I != -1 && ball2I != -1) && (ball1I != ball2I) && (balls.get(ball1I).Color == balls.get(ball2I).Color ))

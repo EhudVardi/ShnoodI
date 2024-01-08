@@ -7,8 +7,12 @@ public class CollisionTimeAndIndex {
 	
 	public CollisionTimeAndIndex()
 	{
+		reset();
+	}
+	
+	public void reset()
+	{
 		this.TTC = Integer.MAX_VALUE;
 		this.CollideWith = -1;
-		
 	}
 }

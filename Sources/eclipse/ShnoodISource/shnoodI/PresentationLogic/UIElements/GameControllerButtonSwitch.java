@@ -7,7 +7,7 @@ import java.util.Vector;
 
 import javax.microedition.khronos.opengles.GL10;
 
-import shnoodI.Common.Geometry.vector2d;
+import shnoodI.Common.Geometry.Vector2d;
 import shnoodI.PresentationLogic.GLES.ShnoodIHandlerGLES;
 import shnoodI.PresentationLogic.GLES.Texture;
 import android.graphics.Color;
@@ -18,7 +18,7 @@ public class GameControllerButtonSwitch extends GameControllerButtonCircle {
 	public Queue<SwitchState> switchStateQueue;
 	
 	
-	public GameControllerButtonSwitch(GameController parentController, Texture Texture, vector2d Location, float Direction, Boolean isInteractive, int PressedColor, int ReleasedColor, long pressMinimunTime, float Radious, 
+	public GameControllerButtonSwitch(GameController parentController, Texture Texture, Vector2d Location, float Direction, Boolean isInteractive, int PressedColor, int ReleasedColor, long pressMinimunTime, float Radious, 
 			Vector<String> switchStates)
 	{
 		super(parentController ,Texture, Location, Direction, isInteractive, PressedColor, ReleasedColor, pressMinimunTime, Radious);

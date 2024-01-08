@@ -10,7 +10,7 @@ import shnoodI.Common.Events.IEventListenerPressButton;
 import shnoodI.Common.Events.IEventListenerPressingButton;
 import shnoodI.Common.Events.IEventListenerReleaseButton;
 import shnoodI.Common.Events.IEventListenerSetAsActiveElement;
-import shnoodI.Common.Geometry.vector2d;
+import shnoodI.Common.Geometry.Vector2d;
 import shnoodI.PresentationLogic.GLES.ShnoodIHandlerGLES;
 import shnoodI.PresentationLogic.GLES.Texture;
 import android.view.MotionEvent;
@@ -22,7 +22,7 @@ public class GameControllerTree extends GameControllerButton implements IEventLi
 
 	private GameControllerButton backButton;
 	
-	public GameControllerTree(GameController parentController, Texture Texture, vector2d Location, float Direction, Boolean isInteractive, int PressedColor, int ReleasedColor, long pressMinimunTime, float Radious, ShnoodIHandlerGLES GLESHandler) {
+	public GameControllerTree(GameController parentController, Texture Texture, Vector2d Location, float Direction, Boolean isInteractive, int PressedColor, int ReleasedColor, long pressMinimunTime, float Radious, ShnoodIHandlerGLES GLESHandler) {
 		super(parentController, Texture, Location, Direction, isInteractive, PressedColor, ReleasedColor, pressMinimunTime);
 
 		current = this;
@@ -57,7 +57,7 @@ public class GameControllerTree extends GameControllerButton implements IEventLi
 	}
 	
 	
-	public synchronized vector2d touchInput(MotionEvent e, vector2d surfaceSize) {
+	public synchronized Vector2d touchInput(MotionEvent e, Vector2d surfaceSize) {
 		backButton.touchInput(e, surfaceSize);
 		for (UIElementNode element : current.children) {
 			((GameController)element).touchInput(e, surfaceSize);

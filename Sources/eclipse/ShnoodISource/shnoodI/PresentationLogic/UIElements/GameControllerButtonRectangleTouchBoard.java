@@ -8,7 +8,7 @@ import android.graphics.Color;
 import android.util.Log;
 import android.view.MotionEvent;
 
-import shnoodI.Common.Geometry.vector2d;
+import shnoodI.Common.Geometry.Vector2d;
 import shnoodI.PresentationLogic.GLES.ShnoodIHandlerGLES;
 import shnoodI.PresentationLogic.GLES.Texture;
 
@@ -19,7 +19,7 @@ public class GameControllerButtonRectangleTouchBoard extends GameControllerButto
 	public PointerSet pointers;
 	
 	
-	public GameControllerButtonRectangleTouchBoard(GameController parentController, Texture Texture, vector2d Location, float Direction, Boolean isInteractive, int PressedColor, int ReleasedColor, long pressMinimunTime, vector2d Size)
+	public GameControllerButtonRectangleTouchBoard(GameController parentController, Texture Texture, Vector2d Location, float Direction, Boolean isInteractive, int PressedColor, int ReleasedColor, long pressMinimunTime, Vector2d Size)
 	{
 		super(parentController, Texture, Location, Direction, isInteractive, PressedColor, ReleasedColor, pressMinimunTime, Size);
 
@@ -39,7 +39,7 @@ public class GameControllerButtonRectangleTouchBoard extends GameControllerButto
 			
 			if (!pointer.isReset())
 			{
-				GLESHandler.drawGLESCircle_UsingQuadTex(gl, pointer.getLocation(), pointer.getPressure() * 50, Color.WHITE, GLESHandler.texIDCirclePlane);
+				GLESHandler.drawGLESCircle_UsingQuadTex(gl, pointer.getLocation(), pointer.getPressure() * 400, Color.WHITE, GLESHandler.texIDCirclePlane);
 				GLESHandler.drawGLESText(gl, (int)pointer.getLocation().X, (int)pointer.getLocation().Y, String.valueOf(i), 1f, Color.BLACK);
 				//GLESHandler.drawGLESQuad(gl, (float)pointer.X, (float)pointer.Y, this.Radious * 2, this.Radious * 2, this.Direction, this.getCurrentButtonColor(), this.Texture);
 			}
@@ -53,7 +53,7 @@ public class GameControllerButtonRectangleTouchBoard extends GameControllerButto
 	
 
 	@Override
-	public synchronized vector2d touchInput(MotionEvent ev, vector2d surfaceSize) {
+	public synchronized Vector2d touchInput(MotionEvent ev, Vector2d surfaceSize) {
 	    final int action = ev.getAction();
 	    switch (action & MotionEvent.ACTION_MASK) {
 	    case MotionEvent.ACTION_DOWN: { //first pointer has risen
@@ -202,12 +202,12 @@ public class GameControllerButtonRectangleTouchBoard extends GameControllerButto
 	
 	public class Pointer
 	{
-		vector2d location;
+		Vector2d location;
 		float pressure;
 		
 		public Pointer()
 		{
-			location = new vector2d();
+			location = new Vector2d();
 			reset();
 		}
 		
@@ -219,7 +219,7 @@ public class GameControllerButtonRectangleTouchBoard extends GameControllerButto
 			this.pressure = pressure;
 		}
 
-		public vector2d getLocation() {
+		public Vector2d getLocation() {
 			return this.location;
 		}
 

@@ -2,12 +2,12 @@ package shnoodI.PresentationLogic.UIElements;
 
 import javax.microedition.khronos.opengles.GL10;
 
-import shnoodI.Common.Constants.Constants;
+import shnoodI.Common.Constants.Variables;
 import shnoodI.Common.GameObjects.Ball;
 import shnoodI.Common.GameObjects.Player;
 import shnoodI.Common.GameObjects.Pot;
 import shnoodI.Common.GameObjects.Wall;
-import shnoodI.Common.Geometry.vector2d;
+import shnoodI.Common.Geometry.Vector2d;
 import shnoodI.Common.ReturnObjects.CollisionBallToBallReaction;
 import shnoodI.Common.ReturnObjects.CollisionTimeAndIndex;
 import shnoodI.Logic.ShnoodIGame;
@@ -18,9 +18,9 @@ import android.graphics.Color;
 public class GameDrawer extends UILayer{
 
 	public ShnoodIGame gameContextObject;
-	public vector2d surfaceSizeContextObject;
+	public Vector2d surfaceSizeContextObject;
 
-	public GameDrawer(UILayer parentController, vector2d Location, float Direction, ShnoodIGame game, vector2d surfaceSize)
+	public GameDrawer(UILayer parentController, Vector2d Location, float Direction, ShnoodIGame game, Vector2d surfaceSize)
 	{
 		super(parentController, Location, Direction);
 		this.gameContextObject = game;
@@ -120,17 +120,17 @@ public class GameDrawer extends UILayer{
 
 		float width = 2f;
 
-		vector2d pickRelease = vector2d.Sub(game.release, game.pick);
-		if (pickRelease.Length() > Constants.EPSILON)
+		Vector2d pickRelease = Vector2d.Sub(game.release, game.pick);
+		if (pickRelease.Length() > Variables.EPSILON)
 		{
 			int cuePredColor = Color.argb(127, 255, 255, 255);
 
 			//draw user PickRelease vector
 			//DrawGLESLine(gl, vector2dStatic.Add(bd.get(0).Location,tableLoc), vector2dStatic.Add(pickRelease, bd.get(0).Location).Add(tableLoc), Color.WHITE);
-			GLESHandler.drawGLESArrowUsingLine(gl, game.table.balls.get(0).Location, new vector2d(pickRelease).Normal().Scale(shnoodI.Common.Constants.Constants.cueSpeedHintLength).Add(game.table.balls.get(0).Location), width, cuePredColor, 0.2f, true, Math.PI / 8.0);
+			GLESHandler.drawGLESArrowUsingLine(gl, game.table.balls.get(0).Location, new Vector2d(pickRelease).Normal().Scale(shnoodI.Common.Constants.Variables.cueSpeedHintLength).Add(game.table.balls.get(0).Location), width, cuePredColor, 0.2f, true, Math.PI / 8.0);
 
 			//draw predicting hit
-			vector2d cueSpeedTemp = new vector2d(game.table.balls.get(0).Speed);
+			Vector2d cueSpeedTemp = new Vector2d(game.table.balls.get(0).Speed);
 			game.table.balls.get(0).Speed = pickRelease;
 
 
@@ -141,7 +141,7 @@ public class GameDrawer extends UILayer{
 			double tt = Math.min(Math.min(colWithBall.TTC, colBnW.TTC), colBnWT.TTC);
 
 
-			vector2d cuePredictedPosition = vector2d.Add(game.table.balls.get(0).Location, vector2d.Scale(pickRelease, tt));
+			Vector2d cuePredictedPosition = Vector2d.Add(game.table.balls.get(0).Location, Vector2d.Scale(pickRelease, tt));
 
 			if (tt == colWithBall.TTC && tt != Integer.MAX_VALUE)
 			{
@@ -161,9 +161,9 @@ public class GameDrawer extends UILayer{
 				GLESHandler.drawGLESCircle_UsingQuadTex(gl, bb2.Location, (float)bb2.Radious, cuePredColor, GLESHandler.texIDCirclePlane);
 
 				//draw the cue speed after predicted hit
-				GLESHandler.drawGLESArrowUsingLine(gl, bb1.Location, new vector2d(bb1.Location).Add(ColBtBR.Ball1SpeedAfter.Normal().Scale(shnoodI.Common.Constants.Constants.cueSpeedHintLength)), width, cuePredColor, 0.2f, true, Math.PI / 8.0);
+				GLESHandler.drawGLESArrowUsingLine(gl, bb1.Location, new Vector2d(bb1.Location).Add(ColBtBR.Ball1SpeedAfter.Normal().Scale(shnoodI.Common.Constants.Variables.cueSpeedHintLength)), width, cuePredColor, 0.2f, true, Math.PI / 8.0);
 				//draw the target ball speed after predicted hit
-				GLESHandler.drawGLESArrowUsingLine(gl, bb2.Location, new vector2d(bb1.Location).Add(ColBtBR.Ball2SpeedAfter.Normal().Scale(shnoodI.Common.Constants.Constants.cueSpeedHintLength)), width, game.turnQueue.Current().Color, 0.2f, true, Math.PI / 8.0);
+				GLESHandler.drawGLESArrowUsingLine(gl, bb2.Location, new Vector2d(bb1.Location).Add(ColBtBR.Ball2SpeedAfter.Normal().Scale(shnoodI.Common.Constants.Variables.cueSpeedHintLength)), width, game.turnQueue.Current().Color, 0.2f, true, Math.PI / 8.0);
 
 			}
 			else if (tt == colBnW.TTC && tt != Integer.MAX_VALUE)
@@ -174,13 +174,13 @@ public class GameDrawer extends UILayer{
 				Wall w = game.table.walls.get(  colBnW.CollideWith);
 
 				//hit with wall coliision reaction
-				vector2d cueSpeedAfter = ShnoodIPhysics.CollisionWithWallReaction(bb1, vector2d.Sub(w.P2, w.P1).Normal());
+				Vector2d cueSpeedAfter = ShnoodIPhysics.CollisionWithWallReaction(bb1, Vector2d.Sub(w.P2, w.P1).Normal());
 
 				//draw the predicted cue position at hit time
 				GLESHandler.drawGLESCircle_UsingQuadTex(gl, cuePredictedPosition, (float)game.table.balls.get(0).Radious, cuePredColor, GLESHandler.texIDCirclePlane);
 
 				//draw the cue speed after predicted hit
-				GLESHandler.drawGLESArrowUsingLine(gl, bb1.Location, new vector2d(bb1.Location).Add(cueSpeedAfter.Normal().Scale(shnoodI.Common.Constants.Constants.cueSpeedHintLength)), width, cuePredColor, 0.2f, true, Math.PI / 8.0);
+				GLESHandler.drawGLESArrowUsingLine(gl, bb1.Location, new Vector2d(bb1.Location).Add(cueSpeedAfter.Normal().Scale(shnoodI.Common.Constants.Variables.cueSpeedHintLength)), width, cuePredColor, 0.2f, true, Math.PI / 8.0);
 
 			}
 			else if (tt == colBnWT.TTC && tt != Integer.MAX_VALUE)
@@ -188,20 +188,20 @@ public class GameDrawer extends UILayer{
 				//hit with wall Collision reaction
 				Ball bb1 = new Ball(game.table.balls.get(0)); bb1.Location = cuePredictedPosition;
 				Wall w = game.table.walls.get(colBnWT.CollideWith);
-				vector2d P1Ct = vector2d.Sub(cuePredictedPosition, w.P1);
+				Vector2d P1Ct = Vector2d.Sub(cuePredictedPosition, w.P1);
 
-				vector2d cueSpeedAfter = ShnoodIPhysics.CollisionWithPointReaction(bb1, P1Ct);
+				Vector2d cueSpeedAfter = ShnoodIPhysics.CollisionWithPointReaction(bb1, P1Ct);
 
 				//draw the predicted cue position at hit time
 				GLESHandler.drawGLESCircle_UsingQuadTex(gl, cuePredictedPosition, (float)bb1.Radious, cuePredColor, GLESHandler.texIDCirclePlane);
 
 				//draw the cue speed after predicted hit
-				GLESHandler.drawGLESArrowUsingLine(gl, bb1.Location, new vector2d(bb1.Location).Add(cueSpeedAfter.Normal().Scale(shnoodI.Common.Constants.Constants.cueSpeedHintLength)), width, cuePredColor, 0.2f,  true, Math.PI / 8.0);
+				GLESHandler.drawGLESArrowUsingLine(gl, bb1.Location, new Vector2d(bb1.Location).Add(cueSpeedAfter.Normal().Scale(shnoodI.Common.Constants.Variables.cueSpeedHintLength)), width, cuePredColor, 0.2f,  true, Math.PI / 8.0);
 			}
 
 
 			//restore the original speed of the cue ball.
-			game.table.balls.get(0).Speed = new vector2d(cueSpeedTemp);
+			game.table.balls.get(0).Speed = new Vector2d(cueSpeedTemp);
 		}
 	}
 
