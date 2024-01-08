@@ -18,6 +18,7 @@ import shnoodI.Logic.ShnoodIGame;
 import shnoodI.PresentationLogic.GLES.ShnoodIHandlerGLES;
 import shnoodI.PresentationLogic.UIElements.GameController;
 import shnoodI.PresentationLogic.UIElements.GameControllerButton;
+import shnoodI.PresentationLogic.UIElements.GameControllerButtonCircle;
 import shnoodI.PresentationLogic.UIElements.GameControllerButtonRectangle;
 import shnoodI.PresentationLogic.UIElements.GameControllerButtonRectangleTouchBoard;
 import shnoodI.PresentationLogic.UIElements.GameControllerButtonSwitch;
@@ -104,15 +105,15 @@ public class ShnoodiGameControllerListener {
 		//////initialize in-game controllers
 
 		//no handlers cause their input is taken acount in game main loop
-		buttonRotateSlowLeft 	= new GameControllerButton(null, GLESHandler.texIDButtonArrowPlane, buttonRotateSlowLeftLocation, (float)Math.PI, true, Color.YELLOW, Color.DKGRAY, 0, r);
-		buttonRotateMediumLeft  = new GameControllerButton(null, GLESHandler.texIDButtonArrowPlane, buttonRotateMediumLeftLocation, (float)Math.PI, true, Color.YELLOW, Color.DKGRAY, 0, 1.1f * r);
-		buttonRotateStrongLeft  = new GameControllerButton(null, GLESHandler.texIDButtonArrowPlane, buttonRotateStrongLeftLocation, (float)Math.PI, true, Color.YELLOW, Color.DKGRAY, 0, 1.2f * r);
-		buttonRotateStrongRight = new GameControllerButton(null, GLESHandler.texIDButtonArrowPlane, buttonRotateStrongRightLocation, 0f, true, Color.YELLOW, Color.DKGRAY, 0, 1.2f *r);
-		buttonRotateMediumRight = new GameControllerButton(null, GLESHandler.texIDButtonArrowPlane, buttonRotateMediumRightLocation, 0f, true, Color.YELLOW, Color.DKGRAY, 0, 1.1f * r);
-		buttonRotateSlowRight   = new GameControllerButton(null, GLESHandler.texIDButtonArrowPlane, buttonRotateSlowRightLocation, 0f, true, Color.YELLOW, Color.DKGRAY, 0, r);
+		buttonRotateSlowLeft 	= new GameControllerButtonCircle(null, GLESHandler.texIDButtonArrowPlane, buttonRotateSlowLeftLocation, (float)Math.PI, true, Color.YELLOW, Color.DKGRAY, 0, r);
+		buttonRotateMediumLeft  = new GameControllerButtonCircle(null, GLESHandler.texIDButtonArrowPlane, buttonRotateMediumLeftLocation, (float)Math.PI, true, Color.YELLOW, Color.DKGRAY, 0, 1.1f * r);
+		buttonRotateStrongLeft  = new GameControllerButtonCircle(null, GLESHandler.texIDButtonArrowPlane, buttonRotateStrongLeftLocation, (float)Math.PI, true, Color.YELLOW, Color.DKGRAY, 0, 1.2f * r);
+		buttonRotateStrongRight = new GameControllerButtonCircle(null, GLESHandler.texIDButtonArrowPlane, buttonRotateStrongRightLocation, 0f, true, Color.YELLOW, Color.DKGRAY, 0, 1.2f *r);
+		buttonRotateMediumRight = new GameControllerButtonCircle(null, GLESHandler.texIDButtonArrowPlane, buttonRotateMediumRightLocation, 0f, true, Color.YELLOW, Color.DKGRAY, 0, 1.1f * r);
+		buttonRotateSlowRight   = new GameControllerButtonCircle(null, GLESHandler.texIDButtonArrowPlane, buttonRotateSlowRightLocation, 0f, true, Color.YELLOW, Color.DKGRAY, 0, r);
 		//
 
-		buttonTableRectanlge = new GameControllerButtonRectangleTouchBoard(null, GLESHandler.texIDCirclePlane, new vector2d(game.table.gameViewBounds.left, game.table.gameViewBounds.top), 0f, true, Color.WHITE, Color.TRANSPARENT, 0, 100f, new vector2d(game.table.gameViewBounds.width(), game.table.gameViewBounds.height()));
+		buttonTableRectanlge = new GameControllerButtonRectangleTouchBoard(null, GLESHandler.texIDCirclePlane, new vector2d(game.table.gameViewBounds.left, game.table.gameViewBounds.top), 0f, true, Color.WHITE, Color.TRANSPARENT, 0, new vector2d(game.table.gameViewBounds.width(), game.table.gameViewBounds.height()));
 		buttonTableRectanlge.addEventListenerPressingButton(new IEventListener_gameControllerListener(game)
 		{
 			public void handlePressingButton(EventObject e) {
@@ -141,7 +142,7 @@ public class ShnoodiGameControllerListener {
 		//////construct menu tree controller
 
 		////menu main button
-		buttonMainMenuButton = new GameControllerButton(null, GLESHandler.texIDCirclePlane, buttonMainButtonLocation, 0f, true, Color.argb(255, Color.red(Color.RED), Color.green(Color.RED), Color.blue(Color.RED)), Color.argb(64, Color.red(Color.RED), Color.green(Color.RED), Color.blue(Color.RED)), 2, r);
+		buttonMainMenuButton = new GameControllerButtonCircle(null, GLESHandler.texIDCirclePlane, buttonMainButtonLocation, 0f, true, Color.argb(255, Color.red(Color.RED), Color.green(Color.RED), Color.blue(Color.RED)), Color.argb(64, Color.red(Color.RED), Color.green(Color.RED), Color.blue(Color.RED)), 2, r);
 		buttonMainMenuButton.addEventListenerReleaseButton(new IEventListener_menuNodeListener(game)
 		{
 			public void handleReleaseButton(EventObject e) {      
@@ -166,7 +167,7 @@ public class ShnoodiGameControllerListener {
 
 
 		//menu level 1
-		buttonMenuStartNewGame = new GameControllerButtonText(treeMenu, GLESHandler.texIDButtonArrowPlane, buttonMenuRow1Location, (float)Math.PI, true, Color.YELLOW, Color.DKGRAY, 0, r, "Start New Game", GLESHandler);
+		buttonMenuStartNewGame = new GameControllerButtonText(treeMenu, GLESHandler.texIDButtonArrowPlane, buttonMenuRow1Location, (float)Math.PI, true, Color.YELLOW, Color.DKGRAY, 0, "Start New Game", GLESHandler);
 		buttonMenuStartNewGame.addEventListenerReleaseButton(new IEventListener_optionsMenuNodeListener(game, options)
 		{
 			public void handleReleaseButton(EventObject e) {      
@@ -180,7 +181,7 @@ public class ShnoodiGameControllerListener {
 
 
 
-		buttonMenuResumeGame  = new GameControllerButtonText(treeMenu, GLESHandler.texIDButtonArrowPlane, buttonMenuRow2Location, (float)Math.PI, true, Color.YELLOW, Color.DKGRAY, 0, r, "Resume Game", GLESHandler);
+		buttonMenuResumeGame  = new GameControllerButtonText(treeMenu, GLESHandler.texIDButtonArrowPlane, buttonMenuRow2Location, (float)Math.PI, true, Color.YELLOW, Color.DKGRAY, 0, "Resume Game", GLESHandler);
 		buttonMenuResumeGame.addEventListenerReleaseButton(new IEventListener_menuNodeListener(game)
 		{
 			@Override
@@ -189,7 +190,7 @@ public class ShnoodiGameControllerListener {
 			}
 		});
 
-		buttonMenuSettings  = new GameControllerButtonText(treeMenu, GLESHandler.texIDButtonArrowPlane, buttonMenuRow3Location, (float)Math.PI, true, Color.YELLOW, Color.DKGRAY, 0, r, "Settings", GLESHandler);
+		buttonMenuSettings  = new GameControllerButtonText(treeMenu, GLESHandler.texIDButtonArrowPlane, buttonMenuRow3Location, (float)Math.PI, true, Color.YELLOW, Color.DKGRAY, 0, "Settings", GLESHandler);
 		buttonMenuSettings.addEventListenerReleaseButton(new IEventListener_menuNodeListener(game));
 		buttonMenuSettings.addEventListener_SetAsActiveElement(new IEventListener_optionsMenuNodeListener(game, options)
 		{
@@ -205,10 +206,10 @@ public class ShnoodiGameControllerListener {
 			}
 		});
 
-		buttonMenuHelp  = new GameControllerButtonText(treeMenu, GLESHandler.texIDButtonArrowPlane, buttonMenuRow4Location, (float)Math.PI, true, Color.YELLOW, Color.DKGRAY, 0, r, "Help", GLESHandler);
+		buttonMenuHelp  = new GameControllerButtonText(treeMenu, GLESHandler.texIDButtonArrowPlane, buttonMenuRow4Location, (float)Math.PI, true, Color.YELLOW, Color.DKGRAY, 0, "Help", GLESHandler);
 		buttonMenuHelp.addEventListenerReleaseButton(new IEventListener_menuNodeListener(game));
 
-		buttonMenuCredits  = new GameControllerButtonText(treeMenu, GLESHandler.texIDButtonArrowPlane, buttonMenuRow5Location, (float)Math.PI, true, Color.YELLOW, Color.DKGRAY, 0, r, "Credits", GLESHandler);
+		buttonMenuCredits  = new GameControllerButtonText(treeMenu, GLESHandler.texIDButtonArrowPlane, buttonMenuRow5Location, (float)Math.PI, true, Color.YELLOW, Color.DKGRAY, 0, "Credits", GLESHandler);
 		buttonMenuCredits.addEventListenerReleaseButton(new IEventListener_menuNodeListener(game));
 
 

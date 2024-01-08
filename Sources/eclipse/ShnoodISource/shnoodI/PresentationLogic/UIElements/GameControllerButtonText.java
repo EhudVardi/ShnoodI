@@ -14,9 +14,9 @@ public class GameControllerButtonText extends GameControllerButton{
 	ShnoodIHandlerGLES GLESHandlercontextObject;
 	
 	public GameControllerButtonText(GameController parentController, Texture Texture, vector2d Location, float Direction, Boolean isInteractive, int PressedColor, int ReleasedColor, long pressMinimunTime, 
-			float Radious, String Text, ShnoodIHandlerGLES GLESHandler)
+			String Text, ShnoodIHandlerGLES GLESHandler)
 	{
-		super(parentController, Texture, Location, Direction, isInteractive, PressedColor, ReleasedColor, pressMinimunTime, Radious);
+		super(parentController, Texture, Location, Direction, isInteractive, PressedColor, ReleasedColor, pressMinimunTime);
 		
 		this.Text = Text;
 		this.GLESHandlercontextObject = GLESHandler;

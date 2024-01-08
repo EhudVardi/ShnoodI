@@ -103,7 +103,6 @@ public 	class ShnoodiGameRenderer extends GameDrawer{
 
 		GLESHandler.frameInit(gl);
 
-		
 		switch (game.gameState)
 		{
 		case Stop:
@@ -137,6 +136,7 @@ public 	class ShnoodiGameRenderer extends GameDrawer{
 		
 		layerMainButton.draw(gl, GLESHandler);
 
+		
 	}
 
 

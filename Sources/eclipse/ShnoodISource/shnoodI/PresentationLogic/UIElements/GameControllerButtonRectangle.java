@@ -16,10 +16,9 @@ public class GameControllerButtonRectangle extends GameControllerButton{
 	public vector2d lastTouchPoint;
 	
 	public GameControllerButtonRectangle(GameController parentController, Texture Texture, vector2d Location, float Direction, Boolean isInteractive, int PressedColor, int ReleasedColor, long pressMinimunTime, 
-			float Radious, 
 			vector2d Size)
 	{
-		super(parentController, Texture, Location, Direction, isInteractive, PressedColor, ReleasedColor, pressMinimunTime, Radious);
+		super(parentController, Texture, Location, Direction, isInteractive, PressedColor, ReleasedColor, pressMinimunTime);
 		this.Size = Size;
 		lastTouchPoint = new vector2d();
 	}

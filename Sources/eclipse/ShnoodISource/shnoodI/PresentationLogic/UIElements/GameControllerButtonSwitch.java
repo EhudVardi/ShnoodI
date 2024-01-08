@@ -13,7 +13,7 @@ import shnoodI.PresentationLogic.GLES.Texture;
 import android.graphics.Color;
 
 
-public class GameControllerButtonSwitch extends GameControllerButton {
+public class GameControllerButtonSwitch extends GameControllerButtonCircle {
 
 	public Queue<SwitchState> switchStateQueue;
 	

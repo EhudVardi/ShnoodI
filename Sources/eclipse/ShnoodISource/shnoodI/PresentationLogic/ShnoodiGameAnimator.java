@@ -97,7 +97,7 @@ public class ShnoodiGameAnimator implements IEventListenerPlaySound{
 			game.DoSingleGameFrameLoop(mOptions);
 
 			gameRenderer.renderScene(gl, game); LastRenderTimeStamp = System.nanoTime();
-
+			
 			gameControllerInputListener.controllersGameMainLoopResponse(game);
 		}
 

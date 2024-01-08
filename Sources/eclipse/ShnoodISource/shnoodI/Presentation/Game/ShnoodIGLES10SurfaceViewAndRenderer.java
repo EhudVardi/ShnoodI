@@ -30,7 +30,7 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implement
 		this.mAudioManager = audioManager;
 		
 		setRenderer(this);
-		//setRenderMode(GLSurfaceView.RENDERMODE_WHEN_DIRTY);
+		setRenderMode(GLSurfaceView.RENDERMODE_WHEN_DIRTY);
 		
 		gameAnimator = new ShnoodiGameAnimator();
 	}
@@ -48,7 +48,8 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView implement
 	public void onDrawFrame(GL10 gl) 
 	{
 		gameAnimator.gameMainLoop_syncToOneFrame(gl);
-		//gameAnimator.gameMainLoop_stepByStep(gl); 
+		
+		this.requestRender();
 	}
 
 	@Override
