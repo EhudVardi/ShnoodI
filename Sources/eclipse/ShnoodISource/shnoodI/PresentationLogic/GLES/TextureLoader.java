@@ -2,7 +2,7 @@ package shnoodI.PresentationLogic.GLES;
 
 import javax.microedition.khronos.opengles.GL10;
 
-import shnoodI.Common.Geometry.vector2d;
+import shnoodI.Common.Geometry.Vector2d;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
@@ -33,7 +33,7 @@ public class TextureLoader {
 	    Bitmap bmp = Bitmap.createBitmap(temp, 0, 0, temp.getWidth(), temp.getHeight(), flip, true);
 	    temp.recycle();
 	    
-	    vector2d texSize = new vector2d(temp.getWidth(), temp.getHeight());
+	    Vector2d texSize = new Vector2d(temp.getWidth(), temp.getHeight());
 	    
 	    gl.glBindTexture(GL10.GL_TEXTURE_2D, id);
 	    

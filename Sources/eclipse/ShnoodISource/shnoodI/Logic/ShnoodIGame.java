@@ -17,7 +17,7 @@ import shnoodI.Common.GameObjects.TurnQueue;
 import shnoodI.Common.GameObjects.Player;
 import shnoodI.Common.GameObjects.Table;
 import shnoodI.Common.GameObjects.Wall;
-import shnoodI.Common.Geometry.vector2d;
+import shnoodI.Common.Geometry.Vector2d;
 import shnoodI.Common.ReturnObjects.Collision;
 import shnoodI.Common.ReturnObjects.CollisionBallToBallReaction;
 
@@ -28,7 +28,7 @@ public class ShnoodIGame{
 	public Table table;
 
 	/* temporary pick release user input */
-	public vector2d pick, release;
+	public Vector2d pick, release;
 
 	/* rolling friction  value */
 	public double friction;
@@ -207,7 +207,7 @@ public class ShnoodIGame{
 
 		case RunTurn:
 
-			if (IsGameEnded())
+			if (IsGameEnded3())
 			{
 				gameState = GameState.End;
 			}
@@ -284,6 +284,10 @@ public class ShnoodIGame{
 		return isGameEnded;
 	}
 
+	//game ends when there is a single ball of each color
+	private boolean IsGameEnded3() {
+		return  IsGameEnded2();
+	}
 
 
 
@@ -334,13 +338,13 @@ public class ShnoodIGame{
 			else if (collision.hitWithBallWallWalltip == 1)
 			{
 				Wall w = table.walls.get(collision.targetIndex);
-				vector2d ballSpeedAfter = ShnoodIPhysics.CollisionWithWallReaction(b1, vector2d.Sub(w.P2, w.P1).Normal());
+				Vector2d ballSpeedAfter = ShnoodIPhysics.CollisionWithWallReaction(b1, Vector2d.Sub(w.P2, w.P1).Normal());
 				b1.SpeedP = ballSpeedAfter;
 			}
 			else //(hitWithBallWallWalltip == 2)
 			{
 				Wall w = table.walls.get(collision.targetIndex);
-				vector2d ballSpeedAfter = ShnoodIPhysics.CollisionWithPointReaction(b1, vector2d.Sub(b1.Location, w.P1));
+				Vector2d ballSpeedAfter = ShnoodIPhysics.CollisionWithPointReaction(b1, Vector2d.Sub(b1.Location, w.P1));
 				b1.SpeedP = ballSpeedAfter;
 			}
 		}
@@ -354,8 +358,8 @@ public class ShnoodIGame{
 			//friction threshold ends movement.
 			if (table.balls.get(i).SpeedP.Length() < shnoodI.Common.Constants.Constants.speedLowThreshold)
 			{
-				table.balls.get(i).Speed = new vector2d();
-				table.balls.get(i).SpeedP = new vector2d();
+				table.balls.get(i).Speed = new Vector2d();
+				table.balls.get(i).SpeedP = new Vector2d();
 			}
 
 			table.balls.get(i).Speed.X = table.balls.get(i).SpeedP.X;
@@ -499,14 +503,14 @@ public class ShnoodIGame{
 			//if hit with any pot then kill the ball and reward/punish player
 			for (Integer j = 0; j < table.pots.size(); j++)
 			{
-				if (vector2d.Sub(b1.Location, table.pots.get(j).Location).Length() < table.pots.get(j).Radious)
+				if (Vector2d.Sub(b1.Location, table.pots.get(j).Location).Length() < table.pots.get(j).Radious)
 				{
 					if (i == 0) //in case that the ball is the cue
 					{
 						//push the cue ball back to the table
 						if (shnoodI.Logic.ShnoodIPhysics.MovingToPoint(b1, table.pots.get(j).Location))
 						{
-							b1.SpeedP = shnoodI.Logic.ShnoodIPhysics.CollisionWithPointReaction(b1, vector2d.Sub(table.pots.get(j).Location, b1.Location));
+							b1.SpeedP = shnoodI.Logic.ShnoodIPhysics.CollisionWithPointReaction(b1, Vector2d.Sub(table.pots.get(j).Location, b1.Location));
 							continue;
 						}
 					}
@@ -622,58 +626,58 @@ public class ShnoodIGame{
 
 	public void GrowPickRelease(double resizeRate)
 	{
-		vector2d pickRelease = vector2d.Sub(pick, release);
+		Vector2d pickRelease = Vector2d.Sub(pick, release);
 		double pickReleaseLength = pickRelease.Length();
 		if (pickReleaseLength == 0)
 		{
-			pickRelease = new vector2d(0, -60);
+			pickRelease = new Vector2d(0, -60);
 			pickReleaseLength = pickRelease.Length();
 		}
 		pickRelease.Normal().Scale(pickReleaseLength * (1.0 + resizeRate));
 
-		pick = vector2d.Add(release, pickRelease);
+		pick = Vector2d.Add(release, pickRelease);
 	}
 
 	public void ShrinkPickRelease(double resizeRate)
 	{
-		vector2d pickRelease = vector2d.Sub(pick, release);
+		Vector2d pickRelease = Vector2d.Sub(pick, release);
 		double pickReleaseLength = pickRelease.Length();
 		if (pickReleaseLength == 0)
 		{
-			pickRelease = new vector2d(0, -60);
+			pickRelease = new Vector2d(0, -60);
 			pickReleaseLength = pickRelease.Length();
 		}
 		pickRelease.Normal().Scale(pickReleaseLength * (1.0 - resizeRate));
 
-		pick = vector2d.Add(release, pickRelease);
+		pick = Vector2d.Add(release, pickRelease);
 	}
 
 	public void rotatePickReleaseLeft(double rotateAngle)
 	{
-		vector2d pickRelease = vector2d.Sub(pick, release);
+		Vector2d pickRelease = Vector2d.Sub(pick, release);
 		pickRelease.RotateLeft(rotateAngle);
-		pick = vector2d.Add(release, pickRelease);
+		pick = Vector2d.Add(release, pickRelease);
 	}
 
 	public void rotatePickReleaseRight(double rotateAngle)
 	{
-		vector2d pickRelease = vector2d.Sub(pick, release);
+		Vector2d pickRelease = Vector2d.Sub(pick, release);
 		pickRelease.RotateRight(rotateAngle);
-		pick = vector2d.Add(release, pickRelease);
+		pick = Vector2d.Add(release, pickRelease);
 	}
 
 
 	public void FireCue(float power)
 	{
-		vector2d cueNewSpeed = vector2d.Scale(vector2d.Sub(this.release, this.pick).Normal(), shnoodI.Common.Constants.Constants.maxCueHitSpeed * power);
-		this.pick = new vector2d(0,0);
-		this.release = new vector2d(cueNewSpeed);
+		Vector2d cueNewSpeed = Vector2d.Scale(Vector2d.Sub(this.release, this.pick).Normal(), shnoodI.Common.Constants.Constants.maxCueHitSpeed * power);
+		this.pick = new Vector2d(0,0);
+		this.release = new Vector2d(cueNewSpeed);
 
 		if (gameState != GameState.RunTurn)
 		{
-			table.balls.get(0).SpeedP = vector2d.Sub(release, pick);
-			pick = new vector2d();
-			release = new vector2d();
+			table.balls.get(0).SpeedP = Vector2d.Sub(release, pick);
+			pick = new Vector2d();
+			release = new Vector2d();
 			gameState = GameState.RunTurn;
 		}
 	}

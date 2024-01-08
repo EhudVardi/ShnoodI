@@ -8,7 +8,7 @@ import android.graphics.Color;
 import android.util.Log;
 import android.view.MotionEvent;
 
-import shnoodI.Common.Geometry.vector2d;
+import shnoodI.Common.Geometry.Vector2d;
 import shnoodI.PresentationLogic.GLES.ShnoodIHandlerGLES;
 import shnoodI.PresentationLogic.GLES.Texture;
 
@@ -16,98 +16,118 @@ import shnoodI.PresentationLogic.GLES.Texture;
 public class GameControllerButtonRectangleTouchBoard extends GameControllerButtonRectangle{
 
 	
-	public Vector<Pointer> touchPointers;
-
-	public GameControllerButtonRectangleTouchBoard(GameController parentController, Texture Texture, vector2d Location, float Direction, Boolean isInteractive, int PressedColor, int ReleasedColor, long pressMinimunTime, vector2d Size)
+	public PointerSet pointers;
+	
+	
+	public GameControllerButtonRectangleTouchBoard(GameController parentController, Texture Texture, Vector2d Location, float Direction, Boolean isInteractive, int PressedColor, int ReleasedColor, long pressMinimunTime, Vector2d Size)
 	{
 		super(parentController, Texture, Location, Direction, isInteractive, PressedColor, ReleasedColor, pressMinimunTime, Size);
 
-		
-		touchPointers = new Vector<Pointer>();
-		
-		for (int i = 0; i < 10; i++) {
-			touchPointers.add(new Pointer());
-		}
-		
-		resetAllPointers();
+		pointers = new PointerSet(10);
 		
 	}
+
+
 
 
 
 	public void draw(GL10 gl, ShnoodIHandlerGLES GLESHandler) { 
 
-		//draw nothing for now
-		
-		//draw all pointers
-//		for (int i = 0; i < touchPointers.size(); i++) {
-//			vector2d pointer = touchPointers.get(i);
-//			
-//			if (!isPointerReset(pointer))
-//			{
-//				GLESHandler.drawGLESCircle_UsingQuadTex(gl, pointer, 30, Color.WHITE, GLESHandler.texIDCirclePlane);
-//				GLESHandler.drawGLESText(gl, (int)pointer.X, (int)pointer.Y, String.valueOf(i), 1f, Color.BLACK);
-//				//GLESHandler.drawGLESQuad(gl, (float)pointer.X, (float)pointer.Y, this.Radious * 2, this.Radious * 2, this.Direction, this.getCurrentButtonColor(), this.Texture);
-//			}
-//			
-//			GLESHandler.drawGLESLine_UsingQuadTex(gl, pointer, touchPointers.get((i + 1) % touchPointers.size()), 5, Color.BLACK);
-//		}
-		
-		
-		//draw pointer with depth
-		for (int i = 0; i < touchPointers.size(); i++) {
-			Pointer pointer = touchPointers.get(i);
-		
-		if (!pointer.isReset())
-		{
-			GLESHandler.drawGLESCircle_UsingQuadTex(gl, pointer.getPosition(), pointer.getPressure() * 750f, Color.WHITE, GLESHandler.texIDCirclePlane);
+		//draw pointers
+		for (int i = 0; i < pointers.size(); i++) {
+			Pointer pointer = pointers.getAt(i);
 			
-			GLESHandler.drawGLESText(gl, (int)pointer.getPosition().X, (int)pointer.getPosition().Y, String.valueOf(i), 1f, Color.BLACK);
-			//GLESHandler.drawGLESText(gl, (int)pointer.getPosition().X, (int)pointer.getPosition().Y, String.valueOf(pointer.pressure), 1f, Color.BLACK);
+			if (!pointer.isReset())
+			{
+				GLESHandler.drawGLESCircle_UsingQuadTex(gl, pointer.getLocation(), pointer.getPressure() * 400, Color.WHITE, GLESHandler.texIDCirclePlane);
+				GLESHandler.drawGLESText(gl, (int)pointer.getLocation().X, (int)pointer.getLocation().Y, String.valueOf(i), 1f, Color.BLACK);
+				//GLESHandler.drawGLESQuad(gl, (float)pointer.X, (float)pointer.Y, this.Radious * 2, this.Radious * 2, this.Direction, this.getCurrentButtonColor(), this.Texture);
+			}
 			
-			//GLESHandler.drawGLESQuad(gl, (float)pointer.X, (float)pointer.Y, this.Radious * 2, this.Radious * 2, this.Direction, this.getCurrentButtonColor(), this.Texture);
+			GLESHandler.drawGLESLine_UsingQuadTex(gl, pointer.getLocation(), pointers.getAt((i + 1) % pointers.size()).getLocation(), 5, Color.BLACK);
 		}
-		
-		//GLESHandler.drawGLESLine_UsingQuadTex(gl, pointer, touchPointers.get((i + 1) % touchPointers.size()), 5, Color.BLACK);
-	}
-		
-		
 	}
 
+
+	
+	
 
 	@Override
-	public synchronized vector2d touchInput(MotionEvent e, vector2d surfaceSize) {
+	public synchronized Vector2d touchInput(MotionEvent ev, Vector2d surfaceSize) {
+	    final int action = ev.getAction();
+	    switch (action & MotionEvent.ACTION_MASK) {
+	    case MotionEvent.ACTION_DOWN: { //first pointer has risen
+	        
+	    	float x = ev.getX();
+	        float y = (float)surfaceSize.Y - ev.getY();
+	        float pressure = ev.getPressure();
+	        
+	        pointers.setAt(0, x, y, pressure);
+	        break;
+	    }
+	        
+	    case MotionEvent.ACTION_POINTER_DOWN: { //second+ pointer has risen
+	        //Extract the index of the pointer that risen in the touch sensor
+	        final int pointerIndex = (action & MotionEvent.ACTION_POINTER_INDEX_MASK) 
+	        						 >> MotionEvent.ACTION_POINTER_INDEX_SHIFT;
+	        //final int pointerId = ev.getPointerId(pointerIndex);
+	        
+	        float x = ev.getX(pointerIndex);
+	        float y = (float)surfaceSize.Y - ev.getY(pointerIndex);
+	        float pressure = ev.getPressure(pointerIndex);
+	        
+	        pointers.setAt(pointerIndex, x, y, pressure);
 
-		this.lastTouchPoint.Set(e.getX(), surfaceSize.Y - e.getY());
-		
-		vector2d isPointInControllerRange = isPointIncontrollerRange(this.lastTouchPoint);
-		 
-		if (isPointInControllerRange != null)
-		{
-			final int pointerCount = e.getPointerCount();
-		    
-			if (e.getAction() == MotionEvent.ACTION_DOWN || e.getAction() == MotionEvent.ACTION_MOVE)
-			{
-				
-				for (int i = 0; i < pointerCount; i++) {
-					touchPointers.get(e.getPointerId(i)).setPointerPosition(this.lastTouchPoint);
-					touchPointers.get(e.getPointerId(i)).setPointerPressure(e.getPressure(e.getPointerId(i)));
-			    }
-			}
-			else if (e.getAction() == MotionEvent.ACTION_UP || e.getAction() == MotionEvent.ACTION_CANCEL)
-			{
-				for (int i = 0; i < pointerCount; i++) {
-					touchPointers.get(e.getPointerId(i)).reset();
-			    }
-			}
-		}
-		else
-		{
-			resetAllPointers();
-		}
-
-		
-		return super.touchInput(e, surfaceSize);
+	        break;
+	    }
+	        
+	    case MotionEvent.ACTION_MOVE: { //any pointer has moved
+	        // Find the index of the active pointer and fetch its position
+	        
+	    	for (int i = 0; i < pointers.size(); i++) {
+	    		if (i < ev.getPointerCount())
+	    		{
+		    		final float x = ev.getX(i);
+			        final float y = (float)surfaceSize.Y - ev.getY(i);
+			        float pressure = ev.getPressure(i);
+			        
+			        pointers.setAt(i, x, y, pressure);
+	    		}
+	    		else
+	    		{
+	    			
+	    		}
+		    }
+	        
+	        break;
+	    }
+	        
+	    case MotionEvent.ACTION_UP: { //first pointer has left
+	    	pointers.resetAllPointers();
+	        break;
+	    }
+	        
+	    case MotionEvent.ACTION_POINTER_UP: { //second+ pointer has left
+	        // Extract the index of the pointer that left the touch sensor
+	        final int pointerIndex = (action & MotionEvent.ACTION_POINTER_INDEX_MASK) 
+	        						 >> MotionEvent.ACTION_POINTER_INDEX_SHIFT;
+	        //final int pointerId = ev.getPointerId(pointerIndex);
+	        
+	        pointers.getAt(pointerIndex).reset();
+	        
+            
+	        break;
+	    }
+	    
+	    case MotionEvent.ACTION_CANCEL: {
+	    	pointers.resetAllPointers();
+	        break;
+	    }
+	    
+	    
+	    }
+	    
+	    return super.touchInput(ev, surfaceSize);
 	}
 	
 	
@@ -126,55 +146,98 @@ public class GameControllerButtonRectangleTouchBoard extends GameControllerButto
 //	     }
 //	 }
 
-	private void resetAllPointers() {
-		for (int i = 0; i < touchPointers.size(); i++) {
-			touchPointers.get(i).reset();
+
+	public class PointerSet
+	{
+		Vector<Pointer> pointers;
+		
+		public PointerSet(int pointerCount)
+		{
+			pointers = new Vector<Pointer>();
+			
+			for (int i = 0; i < pointerCount; i++) {
+				pointers.add(new Pointer());
+			}
+			
+			resetAllPointers();
+		}
+		
+		public Pointer getAt(int index)
+		{
+			return pointers.get(index);
+		}
+		
+		public void setAt(int index, float x, float y, float pressure)
+		{
+			pointers.get(index).setLocation(x, y);
+			pointers.get(index).setPressure(pressure);
+		}
+		
+		public void resetAt(int index)
+		{
+			pointers.get(index).reset();
+		}
+		
+		private void resetAllPointers() {
+			for (int i = 0; i < pointers.size(); i++) {
+				resetAt(i);
+			}
+		}
+		
+		public int size()
+		{
+			return pointers.size();
+		}
+		
+		public int countActivePointers()
+		{
+			int count = 0;
+			for (int i = 0; i < pointers.size(); i++) {
+				if (!pointers.get(i).isReset())
+					count++;
+			}
+			return count;
 		}
 	}
 	
-	
-	
-	
-	
 	public class Pointer
 	{
-		vector2d positon;
+		Vector2d location;
 		float pressure;
 		
 		public Pointer()
 		{
-			positon = new vector2d();
+			location = new Vector2d();
 			reset();
 		}
 		
-		
-		public void reset() {
-			positon.Set(-1, -1);
-			pressure = 0;
+		public void setLocation(float x, float y) {
+			this.location.Set(x, y);
 		}
 
-		public void setPointerPosition(vector2d newPosition) {
-			positon.Set(newPosition.X, newPosition.Y);
+		public void setPressure(float pressure) {
+			this.pressure = pressure;
 		}
 
-		public vector2d getPosition() {
-			return positon;
-		}
-
-		public void setPointerPressure(float newPressure) {
-			pressure = newPressure;
+		public Vector2d getLocation() {
+			return this.location;
 		}
 
 		public float getPressure() {
-			return pressure;
+			return this.pressure;
 		}
 
-		public boolean isReset() {
-			return positon.X == -1 && positon.Y == -1;
+		public void reset() {
+			setLocation(-1,-1);
+			setPressure(0);
 		}
+		
+		public Boolean isReset() {
+			return location.X == -1f && location.Y == -1f && pressure == 0f;
+		}
+		
+		
+
+		
 	}
-
 }
-
-
-

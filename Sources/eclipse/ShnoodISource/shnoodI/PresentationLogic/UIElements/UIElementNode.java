@@ -3,7 +3,7 @@ package shnoodI.PresentationLogic.UIElements;
 import javax.microedition.khronos.opengles.GL10;
 
 import shnoodI.Common.Events.IDrawMyself;
-import shnoodI.Common.Geometry.vector2d;
+import shnoodI.Common.Geometry.Vector2d;
 import shnoodI.PresentationLogic.GLES.ShnoodIHandlerGLES;
 
 
@@ -11,11 +11,11 @@ import shnoodI.PresentationLogic.GLES.ShnoodIHandlerGLES;
 
 public class UIElementNode implements IDrawMyself{
 
-	public vector2d Location;
+	public Vector2d Location;
 	public float Direction;
 	
 	
-	public UIElementNode(vector2d Location, float Direction)
+	public UIElementNode(Vector2d Location, float Direction)
 	{
 		this.Location = Location;
 		this.Direction = Direction;

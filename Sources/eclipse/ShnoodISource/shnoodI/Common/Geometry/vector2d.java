@@ -2,27 +2,27 @@ package shnoodI.Common.Geometry;
 
 import android.graphics.PointF;
 
-public class vector2d
+public class Vector2d
 {
     public double X;
     public double Y;
 
-    public vector2d(vector2d v)
+    public Vector2d(Vector2d v)
     {
         this.X = v.X; this.Y = v.Y;
     }
 
-    public vector2d(double X, double Y)
+    public Vector2d(double X, double Y)
     {
         this.X = X; this.Y = Y;
     }
 
-    public vector2d(double angle, double length, Boolean a)
+    public Vector2d(double angle, double length, Boolean a)
     {
         this.X = length * Math.cos(angle);  this.Y = length * Math.sin(angle); 
     }
 
-    public vector2d()
+    public Vector2d()
     {
         this.X = 0; this.Y = 0;
     }
@@ -33,16 +33,16 @@ public class vector2d
      * @param v2
      * @return
      */
-    public static vector2d Add(vector2d v1, vector2d v2)
+    public static Vector2d Add(Vector2d v1, Vector2d v2)
     {
-        return new vector2d(v1.X + v2.X, v1.Y + v2.Y);
+        return new Vector2d(v1.X + v2.X, v1.Y + v2.Y);
     }
     /**
      * adds v2 to this vector
      * @param v2
      * @return
      */
-    public vector2d Add(vector2d v2)
+    public Vector2d Add(Vector2d v2)
     {
         this.X += v2.X;
         this.Y += v2.Y;
@@ -55,16 +55,16 @@ public class vector2d
      * @param v1
      * @return
      */
-    public static vector2d Sub(vector2d v2, vector2d v1)
+    public static Vector2d Sub(Vector2d v2, Vector2d v1)
     {
-        return new vector2d(v2.X - v1.X, v2.Y - v1.Y);
+        return new Vector2d(v2.X - v1.X, v2.Y - v1.Y);
     }
     /**
      * subtract v1 from this vector (this - v1)
      * @param v1
      * @return
      */
-    public vector2d Sub(vector2d v1)
+    public Vector2d Sub(Vector2d v1)
     {
         this.X = this.X - v1.X;
         this.Y = this.Y - v1.Y;
@@ -77,7 +77,7 @@ public class vector2d
      * @param v2
      * @return
      */
-    public static double Dot(vector2d v1, vector2d v2)
+    public static double Dot(Vector2d v1, Vector2d v2)
     {
         return v1.X * v2.X + v1.Y * v2.Y;
     }
@@ -87,15 +87,15 @@ public class vector2d
      * @param v1
      * @return
      */
-    public static vector2d Normal(vector2d v1)
+    public static Vector2d Normal(Vector2d v1)
     {
-        return new vector2d(v1.X, v1.Y).Scale(1 / v1.Length());
+        return new Vector2d(v1.X, v1.Y).Scale(1 / v1.Length());
     }
     /**
      * returns the normal of this vector
      * @return
      */
-    public vector2d Normal()
+    public Vector2d Normal()
     {
         this.Scale(1 / this.Length());
         return this;
@@ -105,7 +105,7 @@ public class vector2d
      * returns the length of vector v as scalar
      * @return
      */
-    public static double Length(vector2d v)
+    public static double Length(Vector2d v)
     {
         return Math.sqrt(shnoodI.Common.Constants.Functions.pow2(v.X) + shnoodI.Common.Constants.Functions.pow2(v.Y));
     }
@@ -121,7 +121,7 @@ public class vector2d
      * returns the angle of vector v as scalar
      * @return
      */
-    public static double Angle(vector2d v)
+    public static double Angle(Vector2d v)
     {
         return Math.atan2(v.Y, v.X);
     }
@@ -139,16 +139,16 @@ public class vector2d
      * @param scale
      * @return
      */
-    public static vector2d Scale(vector2d v1, double scale)
+    public static Vector2d Scale(Vector2d v1, double scale)
     {
-        return new vector2d(v1.X * scale, v1.Y * scale);
+        return new Vector2d(v1.X * scale, v1.Y * scale);
     }
     /**
      * scale this vector with scale
      * @param scale
      * @return
      */
-    public vector2d Scale(double scale)
+    public Vector2d Scale(double scale)
     {
         this.X *= scale;
         this.Y *= scale;
@@ -160,15 +160,15 @@ public class vector2d
      * @param v
      * @return
      */
-    public static vector2d LeftPerp(vector2d v)
+    public static Vector2d LeftPerp(Vector2d v)
     {
-        return new vector2d(v.Y, -v.X);
+        return new Vector2d(v.Y, -v.X);
     }
     /**
      * rotated this vector 90 degrees counter-clockwise
      * @return
      */
-    public vector2d LeftPerp()
+    public Vector2d LeftPerp()
     {
         double x = this.Y;
         double y = -this.X;
@@ -182,15 +182,15 @@ public class vector2d
      * @param v
      * @return
      */
-    public static vector2d LeftPerpRightPerp(vector2d v)
+    public static Vector2d LeftPerpRightPerp(Vector2d v)
     {
-        return new vector2d(-v.Y, v.X);
+        return new Vector2d(-v.Y, v.X);
     }
     /**
      * rotated this vector 90 degrees clockwise
      * @return
      */
-    public vector2d RightPerp()
+    public Vector2d RightPerp()
     {
         double x = -this.Y;
         double y = this.X;
@@ -205,12 +205,12 @@ public class vector2d
      * @param angle
      * @return
      */
-    public static vector2d RotateLeft(vector2d v, double angle)
+    public static Vector2d RotateLeft(Vector2d v, double angle)
     {
         double cos0 = Math.cos(angle);
         double sin0 = Math.sin(angle);
 
-        return new vector2d(cos0 * v.X - sin0 * v.Y,
+        return new Vector2d(cos0 * v.X - sin0 * v.Y,
                             sin0 * v.X + cos0 * v.Y);
 
     }
@@ -219,7 +219,7 @@ public class vector2d
      * @param angle
      * @return
      */
-    public vector2d RotateLeft(double angle)
+    public Vector2d RotateLeft(double angle)
     {
         double cos0 = Math.cos(angle);
         double sin0 = Math.sin(angle);
@@ -238,16 +238,16 @@ public class vector2d
      * @param angle
      * @return
      */
-    public static vector2d RotateRight(vector2d v, double angle)
+    public static Vector2d RotateRight(Vector2d v, double angle)
     {
-        return vector2d.RotateLeft(v, -angle);
+        return Vector2d.RotateLeft(v, -angle);
     }
     /**
      * rotate this vector clockwise
      * @param angle
      * @return
      */
-    public vector2d RotateRight(double angle)
+    public Vector2d RotateRight(double angle)
     {
         this.RotateLeft(-angle);
         return this;
@@ -260,7 +260,7 @@ public class vector2d
     * @param angle
     * @return
     */
-   public static double Costheta(vector2d v1, vector2d v2)
+   public static double Costheta(Vector2d v1, Vector2d v2)
    {
 	   return Dot(v1,v2) / (v1.Length() * v2.Length());
    }
@@ -269,17 +269,17 @@ public class vector2d
     * @param angle
     * @return
     */
-   public double Costheta(vector2d v)
+   public double Costheta(Vector2d v)
    {
 	   return Dot(this,v) / (this.Length() * v.Length());
    }
 
    
-   public static Boolean vectorInRectangle(vector2d v, vector2d rectLocation, vector2d rectSize)
+   public static Boolean vectorInRectangle(Vector2d v, Vector2d rectLocation, Vector2d rectSize)
    {
 	   return v.X > rectLocation.X && v.X < rectSize.X && v.Y > rectLocation.Y && v.Y < rectSize.Y;
    }
-   public Boolean vectorInRectangle(vector2d rectLocation, vector2d rectSize)
+   public Boolean vectorInRectangle(Vector2d rectLocation, Vector2d rectSize)
    {
 	   return this.X > rectLocation.X && this.X < rectSize.X && this.Y > rectLocation.Y && this.Y < rectSize.Y;
    }

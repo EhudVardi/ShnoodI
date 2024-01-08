@@ -9,7 +9,7 @@ import shnoodI.Common.ShnoodIOptions;
 import shnoodI.Common.Enums.GameMode;
 import shnoodI.Common.Events.EventClassPlaySound;
 import shnoodI.Common.Events.IEventListenerPlaySound;
-import shnoodI.Common.Geometry.vector2d;
+import shnoodI.Common.Geometry.Vector2d;
 import shnoodI.Logic.ShnoodIFactory;
 import shnoodI.Logic.ShnoodIGame;
 import shnoodI.Presentation.R;
@@ -92,7 +92,7 @@ public class ShnoodiGameAnimator implements IEventListenerPlaySound{
 		this.gameRenderer.GLESHandler.setViewOrthagonal(gl, width, height);
 		//this.gameRenderer.GLESHandler.setViewPerspective(gl, width, height);
 		
-		this.gameRenderer.SurfaceSize = new vector2d(width, height);
+		this.gameRenderer.SurfaceSize = new Vector2d(width, height);
 	}
 
 

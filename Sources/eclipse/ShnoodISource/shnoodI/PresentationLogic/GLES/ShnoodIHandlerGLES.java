@@ -4,7 +4,7 @@ import java.io.IOException;
 
 import javax.microedition.khronos.opengles.GL10;
 
-import shnoodI.Common.Geometry.vector2d;
+import shnoodI.Common.Geometry.Vector2d;
 import shnoodI.Presentation.R;
 import android.content.Context;
 import android.graphics.Color;
@@ -205,7 +205,7 @@ public class ShnoodIHandlerGLES {
 	}
 
 
-	public void drawGLESLine_UsingQuadTex(GL10 gl, vector2d p1, vector2d p2, float width, int color) {
+	public void drawGLESLine_UsingQuadTex(GL10 gl, Vector2d p1, Vector2d p2, float width, int color) {
 
 
 		float x = (float) ((p1.X + p2.X) /  2f);
@@ -216,25 +216,25 @@ public class ShnoodIHandlerGLES {
 		drawGLESQuad(gl, x, y, lineLength, width, angle, color, texIDQuadPlane);
 	}
 
-	public void drawGLESCircle_UsingQuadTex(GL10 gl, vector2d loc, float r, int color, Texture texture) {
+	public void drawGLESCircle_UsingQuadTex(GL10 gl, Vector2d loc, float r, int color, Texture texture) {
 
 		drawGLESQuad(gl, (float)loc.X, (float)loc.Y, r * 2f, r * 2f, 0f, color, texture);
 	}
 
 
-	public void drawGLESArrowUsingLine(GL10 gl, vector2d p1, vector2d p2, float width, int color, float tipSize, Boolean ratioToLength, double arrowTipOpenAngle) {
+	public void drawGLESArrowUsingLine(GL10 gl, Vector2d p1, Vector2d p2, float width, int color, float tipSize, Boolean ratioToLength, double arrowTipOpenAngle) {
 		drawGLESLine_UsingQuadTex(gl, p1, p2, width, color);//draw main line
 		if (ratioToLength)
 		{
-			vector2d tipTemplate = vector2d.Sub(p2, p1).Scale(tipSize).RotateLeft(Math.PI);
-			drawGLESLine_UsingQuadTex(gl, p2, vector2d.Add(p2, vector2d.RotateLeft(tipTemplate, arrowTipOpenAngle)), width, color);//draw left tip
-			drawGLESLine_UsingQuadTex(gl, p2, vector2d.Add(p2, vector2d.RotateRight(tipTemplate, arrowTipOpenAngle)), width, color);//draw right tip
+			Vector2d tipTemplate = Vector2d.Sub(p2, p1).Scale(tipSize).RotateLeft(Math.PI);
+			drawGLESLine_UsingQuadTex(gl, p2, Vector2d.Add(p2, Vector2d.RotateLeft(tipTemplate, arrowTipOpenAngle)), width, color);//draw left tip
+			drawGLESLine_UsingQuadTex(gl, p2, Vector2d.Add(p2, Vector2d.RotateRight(tipTemplate, arrowTipOpenAngle)), width, color);//draw right tip
 		}
 		else
 		{
-			vector2d tipTemplate = vector2d.Sub(p2, p1).Normal().Scale(tipSize).RotateLeft(Math.PI);
-			drawGLESLine_UsingQuadTex(gl,p2, vector2d.Add(p2, vector2d.RotateLeft(tipTemplate, arrowTipOpenAngle)), width, color);//draw left tip
-			drawGLESLine_UsingQuadTex(gl, p2, vector2d.Add(p2, vector2d.RotateRight(tipTemplate, arrowTipOpenAngle)), width, color);//draw right tip
+			Vector2d tipTemplate = Vector2d.Sub(p2, p1).Normal().Scale(tipSize).RotateLeft(Math.PI);
+			drawGLESLine_UsingQuadTex(gl,p2, Vector2d.Add(p2, Vector2d.RotateLeft(tipTemplate, arrowTipOpenAngle)), width, color);//draw left tip
+			drawGLESLine_UsingQuadTex(gl, p2, Vector2d.Add(p2, Vector2d.RotateRight(tipTemplate, arrowTipOpenAngle)), width, color);//draw right tip
 		}
 	}
 

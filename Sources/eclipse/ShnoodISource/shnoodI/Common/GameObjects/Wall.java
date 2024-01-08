@@ -1,15 +1,15 @@
 package shnoodI.Common.GameObjects;
 
-import shnoodI.Common.Geometry.vector2d;
+import shnoodI.Common.Geometry.Vector2d;
 
 
 public class Wall
 {
-    public vector2d P1 ;
-    public vector2d P2 ;
+    public Vector2d P1 ;
+    public Vector2d P2 ;
     public int color ;
 
-    public Wall(vector2d P1, vector2d P2, int color)
+    public Wall(Vector2d P1, Vector2d P2, int color)
     {
     	//this.P1 = new vector2d(P1);
         //this.P2 = new vector2d(P2);
@@ -25,7 +25,7 @@ public class Wall
         this.color = color;
     }
 
-    public static vector2d WallLinesIntersectionPoint(Wall w1, Wall w2)
+    public static Vector2d WallLinesIntersectionPoint(Wall w1, Wall w2)
     {
     	double x1 = w1.P1.X;
     	double y1 = w1.P1.Y;
@@ -50,11 +50,11 @@ public class Wall
 		double y = y1 + Ua*(x2-x1);
     	
     	
-    	return new vector2d(x, y);
+    	return new Vector2d(x, y);
     }
 
-    public static vector2d WallSegmentIntersectionPoint(Wall w1, Wall w2)
+    public static Vector2d WallSegmentIntersectionPoint(Wall w1, Wall w2)
     {
-    	return new vector2d();
+    	return new Vector2d();
     }
 }
