@@ -15,7 +15,7 @@ public class GameDrawerText extends GameDrawer {
 	public GameDrawerText(UILayer parentController, Vector2d Location,
 			float Direction, ShnoodIGame game, Vector2d surfaceSize,
 			String Text, float Scale, int Color) {
-		super(parentController, Location, Direction, game, surfaceSize);
+		super(parentController, Location, Direction);
 		this.Text = Text;
 		this.Scale = Scale;
 		this.Color = Color;

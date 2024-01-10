@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <classpath>
-	<classpathentry excluding="GLESCodeSkeleton/|convertedCode/|back/|shnoodI/EventSkeleton/|EventSkeleton/|shnoodI/PresentationLogic/ShnoodiAnimator_SinglePlayerMod.java|shnoodI/PresentationLogic/serializationCode.java|shnoodI/Common/serializationCode.java" kind="src" path="ShnoodISource"/>
+	<classpathentry excluding="GLESCodeSkeleton/|convertedCode/|back/|shnoodI/EventSkeleton/|EventSkeleton/|shnoodI/PresentationLogic/ShnoodiAnimator_SinglePlayerMod.java|shnoodI/PresentationLogic/serializationCode.java|shnoodI/Common/serializationCode.java|shnoodI/PresentationLogic/UIElements/GameDrawerBackgroundImage.java|shnoodI/PresentationLogic/UIElements/GameDrawerBackgroundImageMenu.java|shnoodI/PresentationLogic/UIElements/GameDrawerEndGameMessage.java|shnoodI/PresentationLogic/UIElements/GameDrawerInteractionResult.java|shnoodI/PresentationLogic/UIElements/GameDrawerMenu.java|shnoodI/PresentationLogic/UIElements/GameDrawerScoreBoard.java|shnoodI/PresentationLogic/UIElements/GameDrawerTableDynamicObjects.java|shnoodI/PresentationLogic/UIElements/GameDrawerTableStaticObjects.java" kind="src" path="ShnoodISource"/>
 	<classpathentry exported="true" kind="con" path="com.android.ide.eclipse.adt.ANDROID_FRAMEWORK"/>
 	<classpathentry kind="src" path="gen"/>
 	<classpathentry exported="true" kind="lib" path="lib/simple-xml-2.6.6.jar"/>

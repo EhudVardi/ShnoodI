@@ -16,7 +16,7 @@ public class ShnoodIOptions {
 	public GameMode SelectedGameMode;
 
 	public static int defaultRackSize = 4;
-	public static int defaultBallSize = 11;
+	public static int defaultBallSize = 10;
 	public static String defaultP1Name = "player1";
 	public static String defaultP2Name = "player2";
 	public static int defaultSoundsVolume = 70;

@@ -5,7 +5,6 @@ import java.util.Vector;
 
 import shnoodI.Common.ShnoodIOptions;
 import shnoodI.Common.Constants.Values;
-import shnoodI.Common.Enums.BallState;
 import shnoodI.Common.Enums.GameMode;
 import shnoodI.Common.Enums.GameState;
 import shnoodI.Common.Events.EventClassGameController;
