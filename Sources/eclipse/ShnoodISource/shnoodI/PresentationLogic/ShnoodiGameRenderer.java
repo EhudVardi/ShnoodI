@@ -45,8 +45,8 @@ public class ShnoodiGameRenderer extends GameDrawer {
 		// drawers
 		GameDrawerBackgroundImage drawerBackgroundImage = new GameDrawerBackgroundImage(
 				null, SurfaceSize, 0, game, SurfaceSize);
-		// GameDrawerTableStaticObjects drawerTableStaticObjects = new
-		// GameDrawerTableStaticObjects(null, SurfaceSize, 0, game,
+		// GameDrawerTableStaticObjects drawerTableStaticObjects = new GameDrawerTableStaticObjects(
+				// null, SurfaceSize, 0, game,
 		// SurfaceSize);
 		GameDrawerTableDynamicObjects drawerTableDynamicObjects = new GameDrawerTableDynamicObjects(
 				null, SurfaceSize, 0, game, SurfaceSize);

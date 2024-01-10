@@ -28,6 +28,8 @@ public class ShnoodIGLES10Activity extends ShnoodIActivity {
 
 		// SetFullScreenMode();
 
+		// new Example().doSerializeExample();
+		
 		options = new ShnoodIOptions(this);
 		options.ReadOptions();
 
@@ -198,6 +200,8 @@ class Example {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
+		
+		
 	}
 	//
 

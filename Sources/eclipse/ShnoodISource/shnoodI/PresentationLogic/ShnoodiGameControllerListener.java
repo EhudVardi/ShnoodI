@@ -13,7 +13,6 @@ import shnoodI.Common.Events.IEventListenerPressButton;
 import shnoodI.Common.Events.IEventListenerPressingButton;
 import shnoodI.Common.Events.IEventListenerReleaseButton;
 import shnoodI.Common.Events.IEventListenerSetAsActiveElement;
-import shnoodI.Common.GameObjects.Ball;
 import shnoodI.Common.Geometry.Vector2d;
 import shnoodI.Logic.ShnoodIFactory;
 import shnoodI.Logic.ShnoodIGame;
@@ -22,7 +21,6 @@ import shnoodI.PresentationLogic.UIElements.GameController;
 import shnoodI.PresentationLogic.UIElements.GameControllerButton;
 import shnoodI.PresentationLogic.UIElements.GameControllerButtonCircle;
 import shnoodI.PresentationLogic.UIElements.GameControllerButtonRectangleTouchBoard;
-import shnoodI.PresentationLogic.UIElements.GameControllerButtonRectangleTouchBoard.PointerSet;
 import shnoodI.PresentationLogic.UIElements.GameControllerButtonSwitch;
 import shnoodI.PresentationLogic.UIElements.GameControllerButtonText;
 import shnoodI.PresentationLogic.UIElements.GameControllerRuler;
@@ -67,26 +65,33 @@ public class ShnoodiGameControllerListener {
 	public void initControllers(ShnoodIHandlerGLES GLESHandler, Vector2d surfaceSize, ShnoodIGame game, ShnoodIOptions options) {
 
 		//geometrics of controllers
-		float r = 15;
-		Vector2d buttonRotateSlowLeftLocation = new Vector2d(148,18);
-		Vector2d buttonRotateMediumLeftLocation =   new Vector2d(232,18);
-		Vector2d buttonRotateStrongLeftLocation = new Vector2d(315,18);
-		Vector2d buttonRotateStrongRightLocation =   new Vector2d(484,18);
-		Vector2d buttonRotateMediumRightLocation =  new Vector2d(567,18);
-		Vector2d buttonRotateSlowRightLocation = new Vector2d(652,18);
-		Vector2d rulerFireStrengthLocation =  new Vector2d(784,69);
-		float rulerFireStrengthWidth = 14;
-		float rulerFireStrengthLength = 344;
+		Vector2d relativeSurfaceSize = new Vector2d(800,480);
+		
+		Vector2d ratio = new Vector2d(surfaceSize.X / relativeSurfaceSize.X,surfaceSize.Y / relativeSurfaceSize.Y);
+		
+		float r = 15f * ((float)ratio.X + (float)ratio.Y) / 2f;
+		
+		Vector2d buttonRotateSlowLeftLocation = 			new Vector2d(148,18).MultiplyMatrix(ratio);
+		Vector2d buttonRotateMediumLeftLocation =   		new Vector2d(232,18).MultiplyMatrix(ratio);
+		Vector2d buttonRotateStrongLeftLocation = 			new Vector2d(315,18).MultiplyMatrix(ratio);
+		Vector2d buttonRotateStrongRightLocation =   		new Vector2d(484,18).MultiplyMatrix(ratio);
+		Vector2d buttonRotateMediumRightLocation =  		new Vector2d(567,18).MultiplyMatrix(ratio);
+		Vector2d buttonRotateSlowRightLocation = 			new Vector2d(652,18).MultiplyMatrix(ratio);
+		Vector2d rulerFireStrengthLocation =  				new Vector2d(784,69).MultiplyMatrix(ratio);
+		Vector2d rulerFireStrengthSize =  					new Vector2d(14,344).MultiplyMatrix(ratio);
+		
+		//float rulerFireStrengthWidth = 14;
+		//float rulerFireStrengthLength = 344;
 
 
-		Vector2d buttonMainButtonLocation =  new Vector2d(20,460);
+		Vector2d buttonMainButtonLocation =  new Vector2d(20,460).MultiplyMatrix(ratio);
 
-		Vector2d buttonMenuRow1Location = new Vector2d(400,335);
-		Vector2d buttonMenuRow2Location = new Vector2d(400,295);
-		Vector2d buttonMenuRow3Location = new Vector2d(400,250);
-		Vector2d buttonMenuRow4Location = new Vector2d(400,205);
-		Vector2d buttonMenuRow5Location = new Vector2d(400,160);
-		Vector2d buttonMenuRow6Location = new Vector2d(400,115);
+		Vector2d buttonMenuRow1Location = new Vector2d(400,335).MultiplyMatrix(ratio);
+		Vector2d buttonMenuRow2Location = new Vector2d(400,295).MultiplyMatrix(ratio);
+		Vector2d buttonMenuRow3Location = new Vector2d(400,250).MultiplyMatrix(ratio);
+		Vector2d buttonMenuRow4Location = new Vector2d(400,205).MultiplyMatrix(ratio);
+		Vector2d buttonMenuRow5Location = new Vector2d(400,160).MultiplyMatrix(ratio);
+		Vector2d buttonMenuRow6Location = new Vector2d(400,115).MultiplyMatrix(ratio);
 		//
 
 
@@ -131,7 +136,7 @@ public class ShnoodiGameControllerListener {
 
 
 
-		rulerFireStrength = new GameControllerRuler(null, GLESHandler.texIDCirclePlane, rulerFireStrengthLocation, (float)Math.PI / 2.0f, true, Color.YELLOW, Color.DKGRAY, 0, rulerFireStrengthLength, rulerFireStrengthWidth, 100);
+		rulerFireStrength = new GameControllerRuler(null, GLESHandler.texIDCirclePlane, rulerFireStrengthLocation, (float)Math.PI / 2.0f, true, Color.YELLOW, Color.DKGRAY, 0, (float)rulerFireStrengthSize.Y, (float)rulerFireStrengthSize.X, 100);
 		rulerFireStrength.addEventListenerReleaseButton(new IEventListener_gameControllerListener(game)
 		{
 			public void handleReleaseButton(EventObject e) 

@@ -295,7 +295,7 @@ public class Vector2d {
 
 	public Boolean vectorInRectangle(Vector2d rectLocation, Vector2d rectSize) {
 		return this.X > rectLocation.X && this.X < rectSize.X
-				&& this.Y > rectLocation.Y && this.Y < rectSize.Y;
+		&& this.Y > rectLocation.Y && this.Y < rectSize.Y;
 	}
 
 	/**
@@ -311,9 +311,19 @@ public class Vector2d {
 		this.X = x;
 		this.Y = y;
 	}
-
 	public void Set(Vector2d v) {
 		this.X = v.X;
 		this.Y = v.Y;
+	}
+
+	public Vector2d MultiplyMatrix(Vector2d v) {
+		this.X = this.X * v.X;
+		this.Y = this.Y * v.Y;
+		return this;
+	}
+	public static Vector2d MultiplyMatrix(Vector2d v1, Vector2d v2) {
+		v1.X = v1.X * v2.X;
+		v1.Y = v1.Y * v2.Y;
+		return v1;
 	}
 }
