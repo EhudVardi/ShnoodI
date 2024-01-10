@@ -308,7 +308,7 @@ public class ShnoodIGame{
 
 		DoCollisionReaction(this.currentCollision);
 
-		DoForces(this.currentCollision);
+		AddFriction();
 	}
 
 	protected void MoveGameByTime(double frameTime) {
@@ -350,48 +350,20 @@ public class ShnoodIGame{
 		}
 	}
 
-	
-	public void applyGravity(Vector2d origin, double power)
-	{
+	protected void AddFriction() {
 		for (Integer i = 0; i < table.balls.size(); i++)
 		{
-			Ball b = table.balls.get(i);
-			b.SpeedP.Add(Vector2d.Sub(origin, b.Location).Normal().Scale(power));
-		}
-	}
-	
-	
-	Vector2d globalGravity = new Vector2d(0, -1);
-	public void applyGlobalGravity()
-	{
-		for (Integer i = 0; i < table.balls.size(); i++)
-		{
-			table.balls.get(i).SpeedP.Add(globalGravity);
-		}
-	}
-	
-	protected void DoForces(Collision collision) {
-		
-		
-		//friction
-		for (Integer i = 0; i < table.balls.size(); i++)
-		{
+			//add friction
 			table.balls.get(i).SpeedP.Scale(1.0 -  this.friction);
-		}	
-		
-		
-		////apply new speed (SpeedP)
-		for (Integer i = 0; i < table.balls.size(); i++)
-		{
+			//friction threshold ends movement.
 			if (table.balls.get(i).SpeedP.Length() < shnoodI.Common.Constants.Variables.speedLowThreshold)
 			{
 				table.balls.get(i).Speed = new Vector2d();
 				table.balls.get(i).SpeedP = new Vector2d();
 			}
-			else
-			{
-				table.balls.get(i).Speed.Set(Vector2d.Scale(table.balls.get(i).SpeedP, collision.TTC));
-			}
+
+			table.balls.get(i).Speed.X = table.balls.get(i).SpeedP.X;
+			table.balls.get(i).Speed.Y = table.balls.get(i).SpeedP.Y;
 		}
 	}
 
@@ -695,7 +667,7 @@ public class ShnoodIGame{
 	}
 
 
-	public void ShootCue(float power)
+	public void FireCue(float power)
 	{
 		Vector2d cueNewSpeed = Vector2d.Scale(Vector2d.Sub(this.release, this.pick).Normal(), shnoodI.Common.Constants.Variables.maxCueHitSpeed * power);
 		this.pick = new Vector2d(0,0);
