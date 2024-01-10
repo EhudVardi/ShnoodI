@@ -15,193 +15,304 @@ import shnoodI.Logic.ShnoodIPhysics;
 import shnoodI.PresentationLogic.GLES.ShnoodIHandlerGLES;
 import android.graphics.Color;
 
-public class GameDrawer extends UILayer{
+public class GameDrawer extends UILayer {
 
 	public ShnoodIGame gameContextObject;
 	public Vector2d surfaceSizeContextObject;
 
-	public GameDrawer(UILayer parentController, Vector2d Location, float Direction, ShnoodIGame game, Vector2d surfaceSize)
-	{
+	public GameDrawer(UILayer parentController, Vector2d Location,
+			float Direction, ShnoodIGame game, Vector2d surfaceSize) {
 		super(parentController, Location, Direction);
 		this.gameContextObject = game;
 		this.surfaceSizeContextObject = surfaceSize;
 	}
 
-	public void draw(GL10 gl, ShnoodIHandlerGLES GLESHandler)  { }
-
+	public void draw(GL10 gl, ShnoodIHandlerGLES GLESHandler) {
+	}
 
 	// common drawing functions
-	protected void DrawGameBackgroundImage(GL10 gl, ShnoodIHandlerGLES GLESHandler, ShnoodIGame game) {
-		GLESHandler.drawGLESQuad(gl, (int)this.surfaceSizeContextObject.X / 2f, (int)this.surfaceSizeContextObject.Y / 2f, (int)this.surfaceSizeContextObject.X, (int)this.surfaceSizeContextObject.Y, 0f, Color.WHITE, GLESHandler.texIDGameLayout);		
+	protected void DrawGameBackgroundImage(GL10 gl,
+			ShnoodIHandlerGLES GLESHandler, ShnoodIGame game) {
+		GLESHandler.drawGLESQuad(gl,
+				(int) this.surfaceSizeContextObject.X / 2f,
+				(int) this.surfaceSizeContextObject.Y / 2f,
+				(int) this.surfaceSizeContextObject.X,
+				(int) this.surfaceSizeContextObject.Y, 0f, Color.WHITE,
+				GLESHandler.texIDGameLayout);
 	}
 
-	protected void DrawGameMenu(GL10 gl, ShnoodIHandlerGLES GLESHandler, ShnoodIGame game) {
-		GLESHandler.drawGLESQuad(gl, (int)this.surfaceSizeContextObject.X / 2f, (int)this.surfaceSizeContextObject.Y / 2f, (int)this.surfaceSizeContextObject.X, (int)this.surfaceSizeContextObject.Y, 0f, Color.WHITE, GLESHandler.texIDILoveYouShani);		
+	protected void DrawGameMenu(GL10 gl, ShnoodIHandlerGLES GLESHandler,
+			ShnoodIGame game) {
+		GLESHandler.drawGLESQuad(gl,
+				(int) this.surfaceSizeContextObject.X / 2f,
+				(int) this.surfaceSizeContextObject.Y / 2f,
+				(int) this.surfaceSizeContextObject.X,
+				(int) this.surfaceSizeContextObject.Y, 0f, Color.WHITE,
+				GLESHandler.texIDILoveYouShani);
 	}
 
-	protected void DrawGameScoreBoard(GL10 gl, ShnoodIHandlerGLES GLESHandler, ShnoodIGame game) {
-		//draw score board old
+	protected void DrawGameScoreBoard(GL10 gl, ShnoodIHandlerGLES GLESHandler,
+			ShnoodIGame game) {
+		// draw score board old
 		Player[] players = game.turnQueue.getPlayersAsArray();
 
 		float ratio = 1.2f;
 		for (int i = 0; i < players.length; i++) {
 			String scoreText = players[i].getPlayerScoreText();
-			int x = (int)(this.surfaceSizeContextObject.X / (players.length + 1) * ( i+1 )) - GLESHandler.font.GetTextLength(scoreText) / 2;
-			int y = (int)this.surfaceSizeContextObject.Y - (int)((float)GLESHandler.font.GetTextHeight() * ratio);
-			GLESHandler.drawGLESText(gl, x, y, scoreText, ratio, players[i].Color);
+			int x = (int) (this.surfaceSizeContextObject.X
+					/ (players.length + 1) * (i + 1))
+					- GLESHandler.font.GetTextLength(scoreText) / 2;
+			int y = (int) this.surfaceSizeContextObject.Y
+					- (int) ((float) GLESHandler.font.GetTextHeight() * ratio);
+			GLESHandler.drawGLESText(gl, x, y, scoreText, ratio,
+					players[i].Color);
 		}
 	}
 
-	protected void DrawGameEndResultText(GL10 gl, ShnoodIHandlerGLES GLESHandler, ShnoodIGame game) {
-		if (game.turnQueue.Count() == 2)
-		{
-			//draw two players mode winner text
+	protected void DrawGameEndResultText(GL10 gl,
+			ShnoodIHandlerGLES GLESHandler, ShnoodIGame game) {
+		if (game.turnQueue.Count() == 2) {
+			// draw two players mode winner text
 			Player winner = game.turnQueue.GetWinner();
 			String text = winner.Name + " wins the game!";
 			float scale = 2f;
-			GLESHandler.drawGLESText(gl, (int)(((int)this.surfaceSizeContextObject.X - (int)(GLESHandler.font.GetTextLength(text) * scale)) / 2), (int)(((int)this.surfaceSizeContextObject.Y - (int)(GLESHandler.font.GetTextHeight() * scale)) / 2), text, scale , Color.YELLOW);
-		}
-		else if (game.turnQueue.Count() == 1)
-		{
-			//draw single player mode winner text
-			int Score =  game.turnQueue.Current().Score;
+			GLESHandler
+					.drawGLESText(
+							gl,
+							(int) (((int) this.surfaceSizeContextObject.X - (int) (GLESHandler.font
+									.GetTextLength(text) * scale)) / 2),
+							(int) (((int) this.surfaceSizeContextObject.Y - (int) (GLESHandler.font
+									.GetTextHeight() * scale)) / 2), text,
+							scale, Color.YELLOW);
+		} else if (game.turnQueue.Count() == 1) {
+			// draw single player mode winner text
+			int Score = game.turnQueue.Current().Score;
 			String text = "Nice! You've earned " + Score + " points.";
 			float scale = 1.5f;
-			GLESHandler.drawGLESText(gl, (int)(((int)this.surfaceSizeContextObject.X - (int)(GLESHandler.font.GetTextLength(text) * scale)) / 2), (int)(((int)this.surfaceSizeContextObject.Y - (int)(GLESHandler.font.GetTextHeight() * scale)) / 2) , text, scale, Color.YELLOW);
+			GLESHandler
+					.drawGLESText(
+							gl,
+							(int) (((int) this.surfaceSizeContextObject.X - (int) (GLESHandler.font
+									.GetTextLength(text) * scale)) / 2),
+							(int) (((int) this.surfaceSizeContextObject.Y - (int) (GLESHandler.font
+									.GetTextHeight() * scale)) / 2), text,
+							scale, Color.YELLOW);
 		}
 	}
 
-	protected void DrawShaniText(GL10 gl, ShnoodIHandlerGLES GLESHandler, ShnoodIGame game) {
-		//draw image
-		GLESHandler.drawGLESQuad(gl, (int)this.surfaceSizeContextObject.X / 2f, (int)this.surfaceSizeContextObject.Y / 2f, 0f, Color.WHITE, (int)this.surfaceSizeContextObject.X, (int)this.surfaceSizeContextObject.Y, GLESHandler.texIDILoveYouShani);
+	protected void DrawShaniText(GL10 gl, ShnoodIHandlerGLES GLESHandler,
+			ShnoodIGame game) {
+		// draw image
+		GLESHandler.drawGLESQuad(gl,
+				(int) this.surfaceSizeContextObject.X / 2f,
+				(int) this.surfaceSizeContextObject.Y / 2f, 0f, Color.WHITE,
+				(int) this.surfaceSizeContextObject.X,
+				(int) this.surfaceSizeContextObject.Y,
+				GLESHandler.texIDILoveYouShani);
 
-		//draw shani's text
+		// draw shani's text
 		String text = "<I Love You Shani>";
-		GLESHandler.drawGLESText(gl, (int)this.surfaceSizeContextObject.X - GLESHandler.font.GetTextLength(text), 3, text, 1.0f, Color.RED);
+		GLESHandler.drawGLESText(gl, (int) this.surfaceSizeContextObject.X
+				- GLESHandler.font.GetTextLength(text), 3, text, 1.0f,
+				Color.RED);
 	}
 
-	protected void DrawGameUserInteractionResult(GL10 gl, ShnoodIHandlerGLES GLESHandler, ShnoodIGame game) {
-		//draw user interaction result
+	protected void DrawGameUserInteractionResult(GL10 gl,
+			ShnoodIHandlerGLES GLESHandler, ShnoodIGame game) {
+		// draw user interaction result
 		Vector2d pickRelease = Vector2d.Sub(game.release, game.pick);
-		if (pickRelease.Length() > Values.EPSILON)
-		{
+		if (pickRelease.Length() > Values.EPSILON) {
 			Ball cue = game.table.balls.get(0);
 			float width = 2f;
 			int cuePredColor = Color.argb(127, 255, 255, 255);
 
-			//draw user PickRelease vector
-			//GLESHandler.drawGLESArrow_UsingLine(gl, 
-			//		cue.Location, 
-			//		new Vector2d(pickRelease).Normal().Scale(shnoodI.Common.Constants.Values.cueSpeedHintLength).Add(cue.Location), 
-			//		width, cuePredColor, 0.2f, true, Math.PI / 8.0);
-			GLESHandler.drawGLESLine_UsingQuadTex(gl, 
-					cue.Location, 
-					new Vector2d(pickRelease).Normal().Scale(shnoodI.Common.Constants.Values.cueSpeedHintLength).Add(cue.Location), 
-					width, cuePredColor);
-			//draw the stick direction
+			// draw user PickRelease vector
+			// GLESHandler.drawGLESArrow_UsingLine(gl,
+			// cue.Location,
+			// new
+			// Vector2d(pickRelease).Normal().Scale(shnoodI.Common.Constants.Values.cueSpeedHintLength).Add(cue.Location),
+			// width, cuePredColor, 0.2f, true, Math.PI / 8.0);
+			GLESHandler
+					.drawGLESLine_UsingQuadTex(
+							gl,
+							cue.Location,
+							new Vector2d(pickRelease)
+									.Normal()
+									.Scale(shnoodI.Common.Constants.Values.cueSpeedHintLength)
+									.Add(cue.Location), width, cuePredColor);
+			// draw the stick direction
 			float stickLength = 2;
-			Vector2d p1 = Vector2d.Sub(cue.Location, new Vector2d(pickRelease).Normal().Scale(shnoodI.Common.Constants.Values.cueSpeedHintLength * stickLength)); 
-			Vector2d p2 = Vector2d.Add(p1, new Vector2d(pickRelease).Normal().Scale(shnoodI.Common.Constants.Values.cueSpeedHintLength * stickLength - cue.Radious - 1.0f));
-			//GLESHandler.drawGLESLine_UsingQuadTex(gl, p1, p2, width*2, Color.WHITE);
-			GLESHandler.drawGLESArrow_UsingLine(gl, p1, p2, width*2, cuePredColor, 0.3f, true, Math.PI / 32.0);
+			Vector2d p1 = Vector2d.Sub(
+					cue.Location,
+					new Vector2d(pickRelease).Normal().Scale(
+							shnoodI.Common.Constants.Values.cueSpeedHintLength
+									* stickLength));
+			Vector2d p2 = Vector2d.Add(
+					p1,
+					new Vector2d(pickRelease).Normal().Scale(
+							shnoodI.Common.Constants.Values.cueSpeedHintLength
+									* stickLength - cue.Radious - 1.0f));
+			// GLESHandler.drawGLESLine_UsingQuadTex(gl, p1, p2, width*2,
+			// Color.WHITE);
+			GLESHandler.drawGLESArrow_UsingLine(gl, p1, p2, width * 2,
+					cuePredColor, 0.3f, true, Math.PI / 32.0);
 
-			//draw predicting hit
+			// draw predicting hit
 			Vector2d cueSpeedTemp = new Vector2d(cue.Speed);
 			cue.Speed = pickRelease;
 
-			CollisionTimeAndIndex colWithBall = ShnoodIPhysics.GetClosestBallIndexAndTTC(cue, game.table.balls);
-			CollisionTimeAndIndex colBnW = ShnoodIPhysics.GetClosestWallIndexAndTTC(cue, game.table.walls);
-			CollisionTimeAndIndex colBnWT = ShnoodIPhysics.GetClosestWallTipIndexAndTTC(cue, game.table.walls);
-			double tt = Math.min(Math.min(colWithBall.TTC, colBnW.TTC), colBnWT.TTC);
+			CollisionTimeAndIndex colWithBall = ShnoodIPhysics
+					.GetClosestBallIndexAndTTC(cue, game.table.balls);
+			CollisionTimeAndIndex colBnW = ShnoodIPhysics
+					.GetClosestWallIndexAndTTC(cue, game.table.walls);
+			CollisionTimeAndIndex colBnWT = ShnoodIPhysics
+					.GetClosestWallTipIndexAndTTC(cue, game.table.walls);
+			double tt = Math.min(Math.min(colWithBall.TTC, colBnW.TTC),
+					colBnWT.TTC);
 
-			Vector2d cuePredictedPosition = Vector2d.Add(cue.Location, Vector2d.Scale(pickRelease, tt));
+			Vector2d cuePredictedPosition = Vector2d.Add(cue.Location,
+					Vector2d.Scale(pickRelease, tt));
 
-			if (tt == colWithBall.TTC && tt != Integer.MAX_VALUE)
-			{
-				//creating virtual cue ball for the prediction
-				Ball bb1 = new Ball(cue); bb1.Location = cuePredictedPosition;
+			if (tt == colWithBall.TTC && tt != Integer.MAX_VALUE) {
+				// creating virtual cue ball for the prediction
+				Ball bb1 = new Ball(cue);
+				bb1.Location = cuePredictedPosition;
 				Ball bb2 = game.table.balls.get(colWithBall.CollideWith);
 
-				//hit with ball Collision reaction
-				CollisionBallToBallReaction ColBtBR = ShnoodIPhysics.CollisionWithBallReaction(bb1, bb2);
+				// hit with ball Collision reaction
+				CollisionBallToBallReaction ColBtBR = ShnoodIPhysics
+						.CollisionWithBallReaction(bb1, bb2);
 
-				//draw the predicted cue position at hit time
-				GLESHandler.drawGLESCircle_UsingQuadTex(gl, cuePredictedPosition, (float)bb1.Radious, cuePredColor, GLESHandler.texIDCirclePlane);
-				//- optional- draw a hollow circle on target ball
-				GLESHandler.drawGLESCircle_UsingQuadTex(gl, bb2.Location, (float)bb2.Radious, cuePredColor, GLESHandler.texIDCirclePlane);
+				// draw the predicted cue position at hit time
+				GLESHandler.drawGLESCircle_UsingQuadTex(gl,
+						cuePredictedPosition, (float) bb1.Radious,
+						cuePredColor, GLESHandler.texIDCirclePlane);
+				// - optional- draw a hollow circle on target ball
+				GLESHandler.drawGLESCircle_UsingQuadTex(gl, bb2.Location,
+						(float) bb2.Radious, cuePredColor,
+						GLESHandler.texIDCirclePlane);
 
-				//draw the cue speed after predicted hit
-				GLESHandler.drawGLESArrow_UsingLine(gl, bb1.Location, new Vector2d(bb1.Location).Add(ColBtBR.Ball1SpeedAfter.Normal().Scale(shnoodI.Common.Constants.Values.cueSpeedHintLength)), width, cuePredColor, 0.2f, true, Math.PI / 8.0);
-				//draw the target ball speed after predicted hit
-				GLESHandler.drawGLESArrow_UsingLine(gl, bb2.Location, new Vector2d(bb1.Location).Add(ColBtBR.Ball2SpeedAfter.Normal().Scale(shnoodI.Common.Constants.Values.cueSpeedHintLength)), width, game.turnQueue.Current().Color, 0.2f, true, Math.PI / 8.0);
-			}
-			else if (tt == colBnW.TTC && tt != Integer.MAX_VALUE)
-			{
-				//hit with wall Collision reaction
-				Ball bb1 = new Ball(cue); bb1.Location = cuePredictedPosition;
-				Wall w = game.table.walls.get(  colBnW.CollideWith);
+				// draw the cue speed after predicted hit
+				GLESHandler
+						.drawGLESArrow_UsingLine(
+								gl,
+								bb1.Location,
+								new Vector2d(bb1.Location)
+										.Add(ColBtBR.Ball1SpeedAfter
+												.Normal()
+												.Scale(shnoodI.Common.Constants.Values.cueSpeedHintLength)),
+								width, cuePredColor, 0.2f, true, Math.PI / 8.0);
+				// draw the target ball speed after predicted hit
+				GLESHandler
+						.drawGLESArrow_UsingLine(
+								gl,
+								bb2.Location,
+								new Vector2d(bb1.Location)
+										.Add(ColBtBR.Ball2SpeedAfter
+												.Normal()
+												.Scale(shnoodI.Common.Constants.Values.cueSpeedHintLength)),
+								width, game.turnQueue.Current().Color, 0.2f,
+								true, Math.PI / 8.0);
+			} else if (tt == colBnW.TTC && tt != Integer.MAX_VALUE) {
+				// hit with wall Collision reaction
+				Ball bb1 = new Ball(cue);
+				bb1.Location = cuePredictedPosition;
+				Wall w = game.table.walls.get(colBnW.CollideWith);
 
-				//hit with wall coliision reaction
-				Vector2d cueSpeedAfter = ShnoodIPhysics.CollisionWithWallReaction(bb1, Vector2d.Sub(w.P2, w.P1).Normal());
+				// hit with wall coliision reaction
+				Vector2d cueSpeedAfter = ShnoodIPhysics
+						.CollisionWithWallReaction(bb1, Vector2d
+								.Sub(w.P2, w.P1).Normal());
 
-				//draw the predicted cue position at hit time
-				GLESHandler.drawGLESCircle_UsingQuadTex(gl, cuePredictedPosition, (float)bb1.Radious, cuePredColor, GLESHandler.texIDCirclePlane);
-				//draw the cue speed after predicted hit
-				GLESHandler.drawGLESArrow_UsingLine(gl, bb1.Location, new Vector2d(bb1.Location).Add(cueSpeedAfter.Normal().Scale(shnoodI.Common.Constants.Values.cueSpeedHintLength)), width, cuePredColor, 0.2f, true, Math.PI / 8.0);
-			}
-			else if (tt == colBnWT.TTC && tt != Integer.MAX_VALUE)
-			{
-				//hit with wall Collision reaction
-				Ball bb1 = new Ball(cue); bb1.Location = cuePredictedPosition;
+				// draw the predicted cue position at hit time
+				GLESHandler.drawGLESCircle_UsingQuadTex(gl,
+						cuePredictedPosition, (float) bb1.Radious,
+						cuePredColor, GLESHandler.texIDCirclePlane);
+				// draw the cue speed after predicted hit
+				GLESHandler
+						.drawGLESArrow_UsingLine(
+								gl,
+								bb1.Location,
+								new Vector2d(bb1.Location)
+										.Add(cueSpeedAfter
+												.Normal()
+												.Scale(shnoodI.Common.Constants.Values.cueSpeedHintLength)),
+								width, cuePredColor, 0.2f, true, Math.PI / 8.0);
+			} else if (tt == colBnWT.TTC && tt != Integer.MAX_VALUE) {
+				// hit with wall Collision reaction
+				Ball bb1 = new Ball(cue);
+				bb1.Location = cuePredictedPosition;
 				Wall w = game.table.walls.get(colBnWT.CollideWith);
 				Vector2d P1Ct = Vector2d.Sub(cuePredictedPosition, w.P1);
 
-				Vector2d cueSpeedAfter = ShnoodIPhysics.CollisionWithPointReaction(bb1, P1Ct);
+				Vector2d cueSpeedAfter = ShnoodIPhysics
+						.CollisionWithPointReaction(bb1, P1Ct);
 
-				//draw the predicted cue position at hit time
-				GLESHandler.drawGLESCircle_UsingQuadTex(gl, cuePredictedPosition, (float)bb1.Radious, cuePredColor, GLESHandler.texIDCirclePlane);
-				//draw the cue speed after predicted hit
-				GLESHandler.drawGLESArrow_UsingLine(gl, bb1.Location, new Vector2d(bb1.Location).Add(cueSpeedAfter.Normal().Scale(shnoodI.Common.Constants.Values.cueSpeedHintLength)), width, cuePredColor, 0.2f,  true, Math.PI / 8.0);
+				// draw the predicted cue position at hit time
+				GLESHandler.drawGLESCircle_UsingQuadTex(gl,
+						cuePredictedPosition, (float) bb1.Radious,
+						cuePredColor, GLESHandler.texIDCirclePlane);
+				// draw the cue speed after predicted hit
+				GLESHandler
+						.drawGLESArrow_UsingLine(
+								gl,
+								bb1.Location,
+								new Vector2d(bb1.Location)
+										.Add(cueSpeedAfter
+												.Normal()
+												.Scale(shnoodI.Common.Constants.Values.cueSpeedHintLength)),
+								width, cuePredColor, 0.2f, true, Math.PI / 8.0);
 			}
 
-			//restore the original speed of the cue ball.
+			// restore the original speed of the cue ball.
 			cue.Speed = new Vector2d(cueSpeedTemp);
 		}
 	}
 
-	protected void DrawGameWalls(GL10 gl, ShnoodIHandlerGLES GLESHandler, ShnoodIGame game) {
-		//draw walls
-		for (Integer i = 0; i < game.table.walls.size(); i++)
-		{
+	protected void DrawGameWalls(GL10 gl, ShnoodIHandlerGLES GLESHandler,
+			ShnoodIGame game) {
+		// draw walls
+		for (Integer i = 0; i < game.table.walls.size(); i++) {
 			Wall w = game.table.walls.get(i);
-			GLESHandler.drawGLESArrow_UsingLine(gl, w.P1, w.P2,3f, Color.BLUE, 10f, false, 0.5);
+			GLESHandler.drawGLESArrow_UsingLine(gl, w.P1, w.P2, 3f, Color.BLUE,
+					10f, false, 0.5);
 		}
 	}
 
-	protected void DrawGamePots(GL10 gl, ShnoodIHandlerGLES GLESHandler, ShnoodIGame game) {
-		//draw pots
-		for (Integer i = 0; i < game.table.pots.size(); i++)
-		{
+	protected void DrawGamePots(GL10 gl, ShnoodIHandlerGLES GLESHandler,
+			ShnoodIGame game) {
+		// draw pots
+		for (Integer i = 0; i < game.table.pots.size(); i++) {
 			Pot p = game.table.pots.get(i);
-			GLESHandler.drawGLESCircle_UsingQuadTex(gl, p.Location,(float)p.Radious, p.Color, GLESHandler.texIDCirclePlane);
+			GLESHandler.drawGLESCircle_UsingQuadTex(gl, p.Location,
+					(float) p.Radious, p.Color, GLESHandler.texIDCirclePlane);
 		}
 	}
 
-	protected void DrawGameBalls(GL10 gl, ShnoodIHandlerGLES GLESHandler, ShnoodIGame game) {
-		//draw balls
-		for (Integer i = 0; i < game.table.balls.size(); i++)
-		{
+	protected void DrawGameBalls(GL10 gl, ShnoodIHandlerGLES GLESHandler,
+			ShnoodIGame game) {
+		// draw balls
+		for (Integer i = 0; i < game.table.balls.size(); i++) {
 			Ball b = game.table.balls.get(i);
-			GLESHandler.drawGLESCircle_UsingQuadTex(gl, b.Location, (float)b.Radious, b.Color, GLESHandler.texIDCirclePlane);
+			GLESHandler.drawGLESCircle_UsingQuadTex(gl, b.Location,
+					(float) b.Radious, b.Color, GLESHandler.texIDCirclePlane);
 		}
 	}
 
-	protected void DrawGameBallsPoints(GL10 gl, ShnoodIHandlerGLES GLESHandler, ShnoodIGame game) {
-		//draw balls
-		for (Integer i = 0; i < game.table.balls.size(); i++)
-		{
+	protected void DrawGameBallsPoints(GL10 gl, ShnoodIHandlerGLES GLESHandler,
+			ShnoodIGame game) {
+		// draw balls
+		for (Integer i = 0; i < game.table.balls.size(); i++) {
 			Ball b = game.table.balls.get(i);
-			GLESHandler.drawGLESCircle_UsingQuadTex(gl, b.Location,  (float)b.Radious * Math.min(77.0f, Math.max(11.0f, (float)b.Health)) / 99.0f, Color.WHITE, GLESHandler.texIDCirclePlane);
+			GLESHandler
+					.drawGLESCircle_UsingQuadTex(
+							gl,
+							b.Location,
+							(float) b.Radious
+									* Math.min(77.0f,
+											Math.max(11.0f, (float) b.Health))
+									/ 99.0f, Color.WHITE,
+							GLESHandler.texIDCirclePlane);
 		}
 	}
 }

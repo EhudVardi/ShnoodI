@@ -8,20 +8,19 @@ public class Rectangle extends RectF {
 		super(left, top, right, bottom);
 	}
 
-	public float getNormalAxisLeft()
-	{
+	public float getNormalAxisLeft() {
 		return this.left;
 	}
-	public float getNormalAxisButtom()
-	{
+
+	public float getNormalAxisButtom() {
 		return this.top;
 	}
-	public float getNormalAxisRight()
-	{
+
+	public float getNormalAxisRight() {
 		return this.right;
 	}
-	public float getNormalAxisTop()
-	{
+
+	public float getNormalAxisTop() {
 		return this.bottom;
 	}
 }

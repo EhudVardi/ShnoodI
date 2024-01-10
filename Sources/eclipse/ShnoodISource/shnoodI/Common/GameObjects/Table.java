@@ -4,7 +4,6 @@ import java.util.Vector;
 
 import shnoodI.Common.Geometry.Rectangle;
 
-
 public class Table {
 
 	/* A List of the balls */
@@ -15,6 +14,7 @@ public class Table {
 	public Vector<Wall> walls;
 	/* Dimension of max rendered screen */
 	public Rectangle gameViewBounds;
-	
-	public Table() {}
+
+	public Table() {
+	}
 }

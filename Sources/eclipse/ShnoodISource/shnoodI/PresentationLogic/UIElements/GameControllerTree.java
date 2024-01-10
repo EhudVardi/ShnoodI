@@ -15,58 +15,59 @@ import shnoodI.PresentationLogic.GLES.ShnoodIHandlerGLES;
 import shnoodI.PresentationLogic.GLES.Texture;
 import android.view.MotionEvent;
 
-
-public class GameControllerTree extends GameControllerButton implements IEventListenerSetAsActiveElement{
+public class GameControllerTree extends GameControllerButton implements
+		IEventListenerSetAsActiveElement {
 
 	private UILayer current;
 
 	private GameControllerButton backButton;
-	
-	public GameControllerTree(GameController parentController, Texture Texture, Vector2d Location, float Direction, Boolean isInteractive, int PressedColor, int ReleasedColor, long pressMinimunTime, float Radious, ShnoodIHandlerGLES GLESHandler) {
-		super(parentController, Texture, Location, Direction, isInteractive, PressedColor, ReleasedColor, pressMinimunTime);
+
+	public GameControllerTree(GameController parentController, Texture Texture,
+			Vector2d Location, float Direction, Boolean isInteractive,
+			int PressedColor, int ReleasedColor, long pressMinimunTime,
+			float Radious, ShnoodIHandlerGLES GLESHandler) {
+		super(parentController, Texture, Location, Direction, isInteractive,
+				PressedColor, ReleasedColor, pressMinimunTime);
 
 		current = this;
 		this.children = new Vector<UILayer>();
-		this.backButton = new GameControllerButtonText(this, Texture, Location, Direction, isInteractive, PressedColor, ReleasedColor, pressMinimunTime, "Back", GLESHandler);
-		this.backButton.addEventListenerReleaseButton(new IEventListener_backButton(this));
+		this.backButton = new GameControllerButtonText(this, Texture, Location,
+				Direction, isInteractive, PressedColor, ReleasedColor,
+				pressMinimunTime, "Back", GLESHandler);
+		this.backButton
+				.addEventListenerReleaseButton(new IEventListener_backButton(
+						this));
 	}
 
-	
-	public void SetElementAsActiveElement(UILayer element)
-	{
+	public void SetElementAsActiveElement(UILayer element) {
 		current = element;
 	}
 
-	public UIElementNode GetActiveElement()
-	{
+	public UIElementNode GetActiveElement() {
 		return current;
 	}
 
-	public void AddChildElement(UILayer childElement)
-	{
+	public void AddChildElement(UILayer childElement) {
 		super.AddChildElement(childElement);
 		childElement.addEventListener_SetAsActiveElement(this);
 	}
-	
-	public void GoBack()
-	{
-		if (current.parent != null)
-		{
+
+	public void GoBack() {
+		if (current.parent != null) {
 			SetElementAsActiveElement(current.parent);
 		}
 	}
-	
-	
+
 	public synchronized Vector2d touchInput(MotionEvent e, Vector2d surfaceSize) {
 		backButton.touchInput(e, surfaceSize);
 		for (UIElementNode element : current.children) {
-			((GameController)element).touchInput(e, surfaceSize);
+			((GameController) element).touchInput(e, surfaceSize);
 		}
-		
+
 		return null;
-		
+
 	}
-	
+
 	public void draw(GL10 gl, ShnoodIHandlerGLES GLESHandler) {
 		backButton.draw(gl, GLESHandler);
 		for (UIElementNode element : current.children) {
@@ -74,32 +75,21 @@ public class GameControllerTree extends GameControllerButton implements IEventLi
 		}
 	}
 
-	
-	
-	
-	
-	
 	public void handleSetElementAsActive(EventObject e) {
-		
-		SetElementAsActiveElement(((EventClassElementToTree)e).element);
+
+		SetElementAsActiveElement(((EventClassElementToTree) e).element);
 	}
 
-	
 }
 
-
-
-
-class IEventListener_backButton implements IEventListenerPressButton, IEventListenerPressingButton, IEventListenerReleaseButton
-{
+class IEventListener_backButton implements IEventListenerPressButton,
+		IEventListenerPressingButton, IEventListenerReleaseButton {
 
 	GameControllerTree contextTreeController;
-	
-	public IEventListener_backButton(GameControllerTree contextTreeController)
-	{
+
+	public IEventListener_backButton(GameControllerTree contextTreeController) {
 		this.contextTreeController = contextTreeController;
 	}
-
 
 	public void handlePressButton(EventObject e) {
 
@@ -109,8 +99,7 @@ class IEventListener_backButton implements IEventListenerPressButton, IEventList
 
 	}
 
-	public void handleReleaseButton(EventObject e) 
-	{
+	public void handleReleaseButton(EventObject e) {
 		contextTreeController.GoBack();
 	}
 

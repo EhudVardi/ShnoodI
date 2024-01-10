@@ -6,10 +6,10 @@ import shnoodI.Common.Geometry.Vector2d;
 import shnoodI.Logic.ShnoodIGame;
 import shnoodI.PresentationLogic.GLES.ShnoodIHandlerGLES;
 
-public class GameDrawerScoreBoard extends GameDrawer{
+public class GameDrawerScoreBoard extends GameDrawer {
 
-	public GameDrawerScoreBoard(UILayer parentController, Vector2d Location, float Direction, ShnoodIGame game, Vector2d surfaceSize)
-	{
+	public GameDrawerScoreBoard(UILayer parentController, Vector2d Location,
+			float Direction, ShnoodIGame game, Vector2d surfaceSize) {
 		super(parentController, Location, Direction, game, surfaceSize);
 	}
 

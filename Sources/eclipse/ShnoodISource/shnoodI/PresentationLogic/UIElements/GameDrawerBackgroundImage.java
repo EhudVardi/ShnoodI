@@ -6,13 +6,14 @@ import shnoodI.Common.Geometry.Vector2d;
 import shnoodI.Logic.ShnoodIGame;
 import shnoodI.PresentationLogic.GLES.ShnoodIHandlerGLES;
 
-public class GameDrawerBackgroundImage extends GameDrawer{
+public class GameDrawerBackgroundImage extends GameDrawer {
 
-	public GameDrawerBackgroundImage(UILayer parentController, Vector2d Location, float Direction, ShnoodIGame game, Vector2d surfaceSize)
-	{
+	public GameDrawerBackgroundImage(UILayer parentController,
+			Vector2d Location, float Direction, ShnoodIGame game,
+			Vector2d surfaceSize) {
 		super(parentController, Location, Direction, game, surfaceSize);
 	}
-	
+
 	@Override
 	public void draw(GL10 gl, ShnoodIHandlerGLES GLESHandler) {
 		DrawGameBackgroundImage(gl, GLESHandler, gameContextObject);

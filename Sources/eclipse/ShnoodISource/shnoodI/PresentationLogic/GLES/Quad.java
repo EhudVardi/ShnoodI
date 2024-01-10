@@ -1,6 +1,5 @@
 package shnoodI.PresentationLogic.GLES;
 
-
 // A simple textured quad object 
 
 import java.nio.ByteBuffer;
@@ -11,23 +10,23 @@ import java.nio.ShortBuffer;
 import javax.microedition.khronos.opengles.GL10;
 
 public class Quad {
-	
+
 	public float quadRadious = 10f;
 	// Our vertices.
 	private float vertices[] = {
-			
-			-quadRadious,  -quadRadious, 0.0f,  // 0, Left Bottom
-			-quadRadious,   quadRadious, 0.0f,  // 1, Left Top
-			quadRadious,    quadRadious, 0.0f,  // 2, Right Top
-			quadRadious,   -quadRadious, 0.0f,  // 3, Right Bottom 
-			
+
+	-quadRadious, -quadRadious, 0.0f, // 0, Left Bottom
+			-quadRadious, quadRadious, 0.0f, // 1, Left Top
+			quadRadious, quadRadious, 0.0f, // 2, Right Top
+			quadRadious, -quadRadious, 0.0f, // 3, Right Bottom
+
 	};
 
 	// The order we like to connect them.
 	private short[] indices = { 0, 1, 2, 0, 2, 3 };
 
 	// tex coords
-	private float[] uvs = {0,0, 0,1, 1,1, 1,0};
+	private float[] uvs = { 0, 0, 0, 1, 1, 1, 1, 0 };
 
 	// Our vertex buffer.
 	private FloatBuffer vertexBuffer;
@@ -36,7 +35,7 @@ public class Quad {
 	private ShortBuffer indexBuffer;
 
 	// Texture buffer
-	private FloatBuffer texBuffer; 
+	private FloatBuffer texBuffer;
 
 	public Quad() {
 		// a float is 4 bytes, therefore we multiply the number if
@@ -64,8 +63,7 @@ public class Quad {
 
 	}
 
-	public void draw(GL10 gl) 
-	{
+	public void draw(GL10 gl) {
 		gl.glDisable(GL10.GL_DEPTH_TEST);
 
 		gl.glEnableClientState(GL10.GL_VERTEX_ARRAY);
@@ -80,20 +78,19 @@ public class Quad {
 		gl.glEnable(GL10.GL_BLEND);
 		gl.glBlendFunc(GL10.GL_SRC_ALPHA, GL10.GL_ONE_MINUS_SRC_ALPHA);
 
-		gl.glDrawElements(GL10.GL_TRIANGLES, indices.length, GL10.GL_UNSIGNED_SHORT, indexBuffer);
+		gl.glDrawElements(GL10.GL_TRIANGLES, indices.length,
+				GL10.GL_UNSIGNED_SHORT, indexBuffer);
 
 		// Disable the vertex buffer.
 		gl.glDisableClientState(GL10.GL_VERTEX_ARRAY);
 	}
 
-	public float getDiameter()
-	{
+	public float getDiameter() {
 		return 2f * quadRadious;
 	}
-	
-	public float getRadious()
-	{
+
+	public float getRadious() {
 		return quadRadious;
 	}
-	
+
 }

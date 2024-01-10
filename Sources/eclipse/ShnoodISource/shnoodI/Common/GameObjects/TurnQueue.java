@@ -3,42 +3,34 @@ package shnoodI.Common.GameObjects;
 import java.util.Iterator;
 import java.util.Queue;
 
-public class TurnQueue
-{
+public class TurnQueue {
 	public Queue<Player> turn;
 
-	public TurnQueue(Queue<Player> players)
-	{
+	public TurnQueue(Queue<Player> players) {
 		turn = players;
 	}
 
-	public Player Next()
-	{
+	public Player Next() {
 		Player p = turn.poll();
 		turn.add(p);
 		return Current();
 	}
 
-	public Player Current()
-	{
+	public Player Current() {
 		return turn.peek();
 	}
 
-	public int Count()
-	{
+	public int Count() {
 		return turn.size();
 	}
 
-	public Player GetWinner()
-	{
+	public Player GetWinner() {
 		int highestScore = Integer.MIN_VALUE;
 		Iterator<Player> a = this.turn.iterator();
 		Player Winner = null;
-		while (a.hasNext())
-		{
+		while (a.hasNext()) {
 			Player p = a.next();
-			if (p.Score > highestScore)
-			{
+			if (p.Score > highestScore) {
 				highestScore = p.Score;
 				Winner = p;
 			}
@@ -52,12 +44,10 @@ public class TurnQueue
 		return Players;
 	}
 
-	public String[] getGamePlayersScore()
-	{
+	public String[] getGamePlayersScore() {
 		Player[] players = this.getPlayersAsArray();
 		String[] scoreStrings = new String[players.length];
-		for (int i=0; i< players.length ; i++)
-		{
+		for (int i = 0; i < players.length; i++) {
 			scoreStrings[i] = players[i].getPlayerScoreText();
 		}
 		return scoreStrings;

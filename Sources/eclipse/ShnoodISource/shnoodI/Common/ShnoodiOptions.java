@@ -7,7 +7,7 @@ import android.content.SharedPreferences;
 
 public class ShnoodIOptions {
 
-	public int rackSize; 
+	public int rackSize;
 	public int ballSize;
 	public String P1Name;
 	public String P2Name;
@@ -27,9 +27,10 @@ public class ShnoodIOptions {
 
 	public Activity activityContextObject;
 
-	public ShnoodIOptions(Activity activityContextObject, int rackSize, int ballSize, String P1Name, String P2Name, int SoundsVolume, Boolean ShowBallPoints, GameMode gameMode)
-	{
-		this.activityContextObject = activityContextObject;	
+	public ShnoodIOptions(Activity activityContextObject, int rackSize,
+			int ballSize, String P1Name, String P2Name, int SoundsVolume,
+			Boolean ShowBallPoints, GameMode gameMode) {
+		this.activityContextObject = activityContextObject;
 
 		this.rackSize = rackSize;
 		this.ballSize = ballSize;
@@ -40,8 +41,8 @@ public class ShnoodIOptions {
 		this.SelectedGameMode = gameMode;
 	}
 
-	public ShnoodIOptions(Activity activityContextObject){
-		this.activityContextObject = activityContextObject;	
+	public ShnoodIOptions(Activity activityContextObject) {
+		this.activityContextObject = activityContextObject;
 		RestoreDefaults();
 	}
 
@@ -54,9 +55,11 @@ public class ShnoodIOptions {
 		this.ShowBallPoints = defaultShowBallPoints;
 		this.SelectedGameMode = defaultGameMode;
 	}
-	
+
 	public void WriteOptions() {
-		SharedPreferences.Editor ed = activityContextObject.getSharedPreferences(ShnoodIOptions.FILE_NAME, Context.MODE_PRIVATE).edit();
+		SharedPreferences.Editor ed = activityContextObject
+				.getSharedPreferences(ShnoodIOptions.FILE_NAME,
+						Context.MODE_PRIVATE).edit();
 		ed.putInt("RackSize", this.rackSize);
 		ed.putInt("BallSize", this.ballSize);
 		ed.putString("P1Name", this.P1Name);
@@ -67,14 +70,17 @@ public class ShnoodIOptions {
 		ed.commit();
 	}
 
-	public void ReadOptions(){
-		SharedPreferences mPrefs = activityContextObject.getSharedPreferences(ShnoodIOptions.FILE_NAME, Context.MODE_PRIVATE);
+	public void ReadOptions() {
+		SharedPreferences mPrefs = activityContextObject.getSharedPreferences(
+				ShnoodIOptions.FILE_NAME, Context.MODE_PRIVATE);
 		this.rackSize = mPrefs.getInt("RackSize", defaultRackSize);
 		this.ballSize = mPrefs.getInt("BallSize", defaultBallSize);
 		this.P1Name = mPrefs.getString("P1Name", defaultP1Name);
 		this.P2Name = mPrefs.getString("P2Name", defaultP2Name);
 		this.SoundsVolume = mPrefs.getInt("SoundsVolume", defaultSoundsVolume);
-		this.ShowBallPoints = mPrefs.getBoolean("ShowBallPoints", defaultShowBallPoints);
-		this.SelectedGameMode = GameMode.values()[mPrefs.getInt("SelectedGameMode", defaultGameMode.ordinal())];
+		this.ShowBallPoints = mPrefs.getBoolean("ShowBallPoints",
+				defaultShowBallPoints);
+		this.SelectedGameMode = GameMode.values()[mPrefs.getInt(
+				"SelectedGameMode", defaultGameMode.ordinal())];
 	}
 }
