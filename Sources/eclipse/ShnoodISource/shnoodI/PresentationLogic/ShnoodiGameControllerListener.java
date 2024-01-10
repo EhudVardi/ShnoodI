@@ -72,13 +72,13 @@ public class ShnoodiGameControllerListener {
 
 
 
-	public ShnoodiGameControllerListener(ShnoodIHandlerGLES GLESHandler, ShnoodIGame game, ShnoodIOptions options) {
+	public ShnoodiGameControllerListener(ShnoodIHandlerGLES GLESHandler, Vector2d surfaceSize, ShnoodIGame game, ShnoodIOptions options) {
 
-		initControllers(GLESHandler, game, options);
+		initControllers(GLESHandler, surfaceSize, game, options);
 	}
 
 
-	public void initControllers(ShnoodIHandlerGLES GLESHandler, ShnoodIGame game, ShnoodIOptions options) {
+	public void initControllers(ShnoodIHandlerGLES GLESHandler, Vector2d surfaceSize, ShnoodIGame game, ShnoodIOptions options) {
 
 		//geometrics of controllers
 		float r = 15;

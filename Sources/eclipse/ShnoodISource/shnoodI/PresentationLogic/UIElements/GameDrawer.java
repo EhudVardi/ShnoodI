@@ -44,7 +44,7 @@ public class GameDrawer extends UILayer{
 
 	protected void DrawGameMenu(GL10 gl, ShnoodIHandlerGLES GLESHandler, ShnoodIGame game) 
 	{
-		//TODO DrawShaniText(gl, GLESHandler, game);
+		GLESHandler.drawGLESQuad(gl, (int)this.surfaceSizeContextObject.X / 2f, (int)this.surfaceSizeContextObject.Y / 2f, (int)this.surfaceSizeContextObject.X, (int)this.surfaceSizeContextObject.Y, 0f, Color.WHITE, GLESHandler.texIDILoveYouShani);		
 	}
 
 	protected void DrawGameScoreBoard(GL10 gl, ShnoodIHandlerGLES GLESHandler, ShnoodIGame game) {

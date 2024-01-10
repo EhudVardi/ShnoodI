@@ -62,7 +62,7 @@ public class ShnoodiGameAnimator implements IEventListenerPlaySound{
 		
 		gameRenderer = new ShnoodiGameRenderer(gl, context, width, height, game);
 		
-		gameControllerInputListener = new ShnoodiGameControllerListener(gameRenderer.GLESHandler, game, options);
+		gameControllerInputListener = new ShnoodiGameControllerListener(gameRenderer.GLESHandler, gameRenderer.SurfaceSize, game, options);
 		
 		
 		

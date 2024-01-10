@@ -9,11 +9,13 @@ import shnoodI.Logic.ShnoodIGame;
 import shnoodI.PresentationLogic.GLES.ShnoodIHandlerGLES;
 import shnoodI.PresentationLogic.UIElements.GameDrawer;
 import shnoodI.PresentationLogic.UIElements.GameDrawerBackgroundImage;
+import shnoodI.PresentationLogic.UIElements.GameDrawerBackgroundImageMenu;
 import shnoodI.PresentationLogic.UIElements.GameDrawerEndGameMessage;
 import shnoodI.PresentationLogic.UIElements.GameDrawerInteractionResult;
 import shnoodI.PresentationLogic.UIElements.GameDrawerScoreBoard;
 import shnoodI.PresentationLogic.UIElements.GameDrawerTableDynamicObjects;
 import shnoodI.PresentationLogic.UIElements.GameDrawerTableStaticObjects;
+import shnoodI.PresentationLogic.UIElements.UIElementNode;
 import shnoodI.PresentationLogic.UIElements.UILayer;
 import android.content.Context;
 
@@ -26,6 +28,7 @@ public 	class ShnoodiGameRenderer extends GameDrawer{
 	private UILayer layerMainButton;
 	
 	private UILayer layerMenuTree;
+	private UILayer layerMenuBackground;
 	
 	private UILayer layerWaitForPlayerInput;
 	private UILayer layerRunTurn;
@@ -53,16 +56,17 @@ public 	class ShnoodiGameRenderer extends GameDrawer{
 		GameDrawerInteractionResult drawerInteractionResult = new GameDrawerInteractionResult(null, SurfaceSize, 0, game, SurfaceSize);
 		GameDrawerScoreBoard drawerScoreBoard = new GameDrawerScoreBoard(null, SurfaceSize, 0, game, SurfaceSize);
 		GameDrawerEndGameMessage drawerEndGameMessage = new GameDrawerEndGameMessage(null, SurfaceSize, 0, game, SurfaceSize);
-		
+		GameDrawerBackgroundImageMenu menuBackground = new GameDrawerBackgroundImageMenu(null, SurfaceSize, Direction, game, SurfaceSize);
 		
 		
 		//drawer layer combinations
 		
 		layerMenuTree = new UILayer(null,null,0f);
-		
+
+		layerMenuBackground = new UILayer(null,null,0f);
+		layerMenuBackground.AddChildElement(menuBackground);
 		
 		layerMainButton = new UILayer(null,null,0f);
-		
 		
 		layerWaitForPlayerInput = new UILayer(null,null,0f);
 		layerWaitForPlayerInput.AddChildElement(drawerBackgroundImage);
@@ -109,7 +113,7 @@ public 	class ShnoodiGameRenderer extends GameDrawer{
 			
 			break;
 		case Paused:
-			layerRunTurn.draw(gl, GLESHandler);
+			layerMenuBackground.draw(gl, GLESHandler);
 			layerMenuTree.draw(gl, GLESHandler);
 			
 			break;

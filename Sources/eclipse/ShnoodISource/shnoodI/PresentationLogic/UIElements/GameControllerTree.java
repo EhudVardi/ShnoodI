@@ -28,7 +28,7 @@ public class GameControllerTree extends GameControllerButton implements IEventLi
 		current = this;
 		this.children = new Vector<UILayer>();
 		this.backButton = new GameControllerButtonText(this, Texture, Location, Direction, isInteractive, PressedColor, ReleasedColor, pressMinimunTime, "Back", GLESHandler);
-		backButton.addEventListenerReleaseButton(new IEventListener_backButton(this));
+		this.backButton.addEventListenerReleaseButton(new IEventListener_backButton(this));
 	}
 
 	
