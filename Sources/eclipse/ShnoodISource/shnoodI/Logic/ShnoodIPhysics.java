@@ -12,14 +12,14 @@ import shnoodI.Common.ReturnObjects.CollisionBallToBallReaction;
 import shnoodI.Common.ReturnObjects.CollisionTimeAndIndex;
 
 public class ShnoodIPhysics {
-	
+
 	static Collision col = new Collision();
 	static CollisionBallToBallReaction colBtBR = new CollisionBallToBallReaction();
 	static Vector2d BallSpeedAfter = new Vector2d();
 	static CollisionTimeAndIndex colTnIB = new CollisionTimeAndIndex();
 	static CollisionTimeAndIndex colTnIW = new CollisionTimeAndIndex();
 	static CollisionTimeAndIndex colTnIWT = new CollisionTimeAndIndex();
-	
+
 	/// <summary>
 	/// Returns the amount of frames untill a collision will occur
 	/// </summary>
@@ -27,7 +27,7 @@ public class ShnoodIPhysics {
 	public static Collision timeToCollision(Vector<Ball> bd, Vector<Wall> walls)
 	{
 		col.resetCollision();
-		
+
 		for (Integer i = 0; i < bd.size(); i++)
 		{
 			CollisionTimeAndIndex colWithBall = GetClosestBallIndexAndTTC(bd.get(i),bd);
@@ -207,7 +207,7 @@ public class ShnoodIPhysics {
 		double tttMinWithBall = Integer.MAX_VALUE;
 
 		Integer i = bd.indexOf(b);
-		for (Integer j = 0; j < bd.size(); j++)
+		for (Integer j = i+1; j < bd.size(); j++)
 		{
 			if (j != i)
 			{
@@ -350,7 +350,7 @@ public class ShnoodIPhysics {
 
 		colBtBR.Ball1SpeedAfter = (new Vector2d(b1.Speed)).Sub(Vector2d.Scale(n, p * b2.Mass));
 		colBtBR.Ball2SpeedAfter = (new Vector2d(b2.Speed)).Add(Vector2d.Scale(n, p * b1.Mass));
-		
+
 		return colBtBR;
 	}
 
