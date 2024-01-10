@@ -27,7 +27,7 @@ public class ShnoodiGameRenderer {
 	public ShnoodIHandlerGLES GLESHandler;
 	public Vector2d SurfaceSize;
 
-	public ShnoodIGame game;
+	private ShnoodIGame game;
 	
 	private UILayer layerMainButton;
 

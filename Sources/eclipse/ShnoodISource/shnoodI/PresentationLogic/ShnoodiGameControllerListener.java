@@ -30,28 +30,28 @@ import android.view.MotionEvent;
 public class ShnoodiGameControllerListener {
 
 	//game input listener
-	public GameControllerButton buttonRotateSlowLeft;
-	public GameControllerButton buttonRotateMediumLeft;
-	public GameControllerButton buttonRotateStrongLeft;
-	public GameControllerButton buttonRotateStrongRight;
-	public GameControllerButton buttonRotateMediumRight;
-	public GameControllerButton buttonRotateSlowRight;
+	private GameControllerButton buttonRotateSlowLeft;
+	private GameControllerButton buttonRotateMediumLeft;
+	private GameControllerButton buttonRotateStrongLeft;
+	private GameControllerButton buttonRotateStrongRight;
+	private GameControllerButton buttonRotateMediumRight;
+	private GameControllerButton buttonRotateSlowRight;
 
-	public GameControllerRuler rulerFireStrength;
-	public GameControllerButtonRectangleTouchBoard buttonRectangleTouchBoard;
+	private GameControllerRuler rulerFireStrength;
+	private GameControllerButtonRectangleTouchBoard buttonRectangleTouchBoard;
 
-	public GameControllerButton buttonMainMenuButton;
-	public GameControllerTree treeMenu;
+	private GameControllerButton buttonMainMenuButton;
+	private GameControllerTree treeMenu;
 
-	public GameControllerButtonText buttonMenuStartNewGame;
-	public GameControllerButtonText buttonMenuResumeGame;
-	public GameControllerButtonText buttonMenuSettings;
-	public GameControllerButtonText buttonMenuHelp;
-	public GameControllerButtonText buttonMenuCredits;
+	private GameControllerButtonText buttonMenuStartNewGame;
+	private GameControllerButtonText buttonMenuResumeGame;
+	private GameControllerButtonText buttonMenuSettings;
+	private GameControllerButtonText buttonMenuHelp;
+	private GameControllerButtonText buttonMenuCredits;
 
-	public GameControllerRuler buttonMenuSettingsGameSize;
-	public GameControllerRuler buttonMenuSettingsSoundVolume;
-	public GameControllerButtonSwitch buttonMenuSettingsGameMode;
+	GameControllerRuler buttonMenuSettingsGameSize;
+	private GameControllerRuler buttonMenuSettingsSoundVolume;
+	private GameControllerButtonSwitch buttonMenuSettingsGameMode;
 
 	Vector<GameController> controllerLayer_game;
 	Vector<GameController> controllerLayer_menu;

@@ -21,15 +21,9 @@ import android.view.MotionEvent;
 
 public class ShnoodiGameAnimator implements IEventListenerPlaySound{
 
-
 	public ShnoodIGame game;
-
-
-
 	public ShnoodIHandlerSoundPool SoundHandler;
-
 	public ShnoodiGameRenderer gameRenderer;
-
 	public ShnoodiGameControllerListener gameControllerInputListener;
 
 	public ShnoodIOptions mOptions;
@@ -42,10 +36,8 @@ public class ShnoodiGameAnimator implements IEventListenerPlaySound{
 
 		mOptions = options;
 
-		
 		SoundHandler = new ShnoodIHandlerSoundPool(context, audioManager, new int[] { R.raw.pool_ball_hit_light , R.raw.pool_ball_hit_hard , R.raw.sound_poolshot_hifi});
 
-		
 		if (game == null) {
 			this.game = ShnoodIFactory.initializeGameLogicObject(shnoodI.Common.Constants.Values.initialHealthPointsPerBall, shnoodI.Common.Constants.Values.friction, this);
 			
@@ -55,34 +47,25 @@ public class ShnoodiGameAnimator implements IEventListenerPlaySound{
 				game = ShnoodIFactory.initializeGameObjects2Players(mOptions.rackSize, mOptions.ballSize, shnoodI.Common.Constants.Values.initialHealthPointsPerBall, mOptions.P1Name, mOptions.P2Name, game);
 			else if (mOptions.SelectedGameMode == GameMode.ShnoodI)
 				game = ShnoodIFactory.initializeGameObjectsShnoodI(mOptions.rackSize, mOptions.ballSize, shnoodI.Common.Constants.Values.initialHealthPointsPerBall, "ShnoodI", game);
-
-			
 		}
 		
 		gameRenderer = new ShnoodiGameRenderer(gl, context, width, height, game);
-		
 		gameControllerInputListener = new ShnoodiGameControllerListener(gameRenderer.GLESHandler, gameRenderer.SurfaceSize, game, options);
-		
-		
 		
 		Vector<UILayer> gameDrawableControls = new Vector<UILayer>();
 		for (UILayer layer : gameControllerInputListener.controllerLayer_game) {
 			gameDrawableControls.add(layer);
 		}
-		
 		Vector<UILayer> menuDrawableControls = new Vector<UILayer>();
 		for (UILayer layer : gameControllerInputListener.controllerLayer_menu) {
 			menuDrawableControls.add(layer);
 		}
-		
 		Vector<UILayer> mainDrawableControls = new Vector<UILayer>();
 		for (UILayer layer : gameControllerInputListener.controllerLayer_main) {
 			mainDrawableControls.add(layer);
 		}
 		
 		gameRenderer.addControllersToLayers(gameDrawableControls, menuDrawableControls, mainDrawableControls);
-
-
 	}
 
 	
@@ -90,7 +73,6 @@ public class ShnoodiGameAnimator implements IEventListenerPlaySound{
 
 		this.gameRenderer.GLESHandler.setViewOrthagonal(gl, width, height);
 		//this.gameRenderer.GLESHandler.setViewPerspective(gl, width, height);
-		
 		this.gameRenderer.SurfaceSize = new Vector2d(width, height);
 	}
 
@@ -99,33 +81,20 @@ public class ShnoodiGameAnimator implements IEventListenerPlaySound{
 		////main loop
 		double elapsed = System.nanoTime() - LastRenderTimeStamp;
 		double frameTime = 1.0 / (fps * shnoodI.Common.Constants.Values.NANO_EPSILON) ;
-
 		if (elapsed > frameTime)
 		{
 			game.DoSingleGameFrameLoop(mOptions);
-
 			gameRenderer.renderScene(gl, game); LastRenderTimeStamp = System.nanoTime();
-			
 			gameControllerInputListener.controllersGameMainLoopResponse(game);
 		}
-
 	}
 
-	
 	public void gameTouchInput(MotionEvent e) {
-
-		//vector2d touchPointAtNormalAlign = new vector2d(e.getX(), gameRenderer.SurfaceSize.Y - e.getY());
 		gameControllerInputListener.controllerTouchInput(e, gameRenderer.SurfaceSize, game);
 	}
-
-
-
-
-
+	
 	public void handlePlaySound(EventObject e)    {
 		EventClassPlaySound event = (EventClassPlaySound)e;
 		SoundHandler.playSound(event.soundID, 1.0f, ((float)mOptions.SoundsVolume * 0.01f) * event.volume);
-
 	}
-
 }
