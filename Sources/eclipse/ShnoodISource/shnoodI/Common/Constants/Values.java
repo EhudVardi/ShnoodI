@@ -28,7 +28,7 @@ public class Values {
 	public static double maxCueHitSpeed = 30f;
 
 	/* The initial health points each ball gets */
-	public static int initialHealthPointsPerBall = 55;
+	public static int initialHealthPointsPerBall = 33;
 
 	/* The speed threshold which any object moving below will be stopped */
 	public static double speedLowThreshold = 100000000 * NANO_EPSILON;

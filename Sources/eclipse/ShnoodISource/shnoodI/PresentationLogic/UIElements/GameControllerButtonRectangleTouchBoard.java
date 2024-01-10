@@ -14,15 +14,17 @@ public class GameControllerButtonRectangleTouchBoard extends
 		GameControllerButtonRectangle {
 
 	public PointerSet pointers;
-
+	public PointerSet prevPointers;
+	
 	public GameControllerButtonRectangleTouchBoard(
 			GameController parentController, Texture Texture,
 			Vector2d Location, float Direction, Boolean isInteractive,
 			int PressedColor, int ReleasedColor, long pressMinimunTime,
-			Vector2d Size) {
+			Vector2d Size, int pointersCount) {
 		super(parentController, Texture, Location, Direction, isInteractive,
 				PressedColor, ReleasedColor, pressMinimunTime, Size);
-		pointers = new PointerSet(10);
+		pointers = new PointerSet(pointersCount);
+		prevPointers = new PointerSet(pointersCount);
 	}
 
 	public void draw(GL10 gl, ShnoodIHandlerGLES GLESHandler) {
@@ -56,6 +58,7 @@ public class GameControllerButtonRectangleTouchBoard extends
 			float y = (float) surfaceSize.Y - ev.getY();
 			float pressure = ev.getPressure();
 
+			prevPointers.setAt(0, x, y, pressure);
 			pointers.setAt(0, x, y, pressure);
 			break;
 		}
@@ -83,9 +86,8 @@ public class GameControllerButtonRectangleTouchBoard extends
 					final float y = (float) surfaceSize.Y - ev.getY(i);
 					float pressure = ev.getPressure(i);
 
+					prevPointers.setAt(i, pointers.getAt(i));
 					pointers.setAt(i, x, y, pressure);
-				} else {
-
 				}
 			}
 
@@ -93,6 +95,7 @@ public class GameControllerButtonRectangleTouchBoard extends
 		}
 
 		case MotionEvent.ACTION_UP: { // first pointer has left
+			prevPointers.resetAllPointers();
 			pointers.resetAllPointers();
 			break;
 		}
@@ -137,6 +140,11 @@ public class GameControllerButtonRectangleTouchBoard extends
 			pointers.get(index).setPressure(pressure);
 		}
 
+		public void setAt(int index, Pointer pointer) {
+			pointers.get(index).setLocation(pointer.getLocation());
+			pointers.get(index).setPressure(pointer.getPressure());
+		}
+
 		public void resetAt(int index) {
 			pointers.get(index).reset();
 		}
@@ -172,6 +180,10 @@ public class GameControllerButtonRectangleTouchBoard extends
 
 		public void setLocation(float x, float y) {
 			this.location.Set(x, y);
+		}
+
+		public void setLocation(Vector2d v) {
+			this.location.Set(v);
 		}
 
 		public void setPressure(float pressure) {
