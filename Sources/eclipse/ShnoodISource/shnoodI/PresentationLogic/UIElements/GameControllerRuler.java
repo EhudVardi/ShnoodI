@@ -41,7 +41,7 @@ public class GameControllerRuler extends GameController {
 	}
 	
 	public void resetRuler() {
-		this.Position = (float)shnoodI.Common.Constants.Variables.NANO_EPSILON;
+		this.Position = (float)shnoodI.Common.Constants.Values.NANO_EPSILON;
 	}
 
 	public Vector2d findCenterOfRuler()

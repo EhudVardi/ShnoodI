@@ -15,7 +15,7 @@ public class GameControllerButtonCircle extends GameControllerButton{
 	public GameControllerButtonCircle(GameController parentController, Texture Texture, Vector2d Location, float Direction, Boolean isInteractive, int PressedColor, int ReleasedColor, long pressMinimunTimeInSeconds, 
 			float Radious)
 	{
-		super(parentController ,Texture, Location, Direction, isInteractive, PressedColor, ReleasedColor, (long)((double)pressMinimunTimeInSeconds / shnoodI.Common.Constants.Variables.NANO_EPSILON));
+		super(parentController ,Texture, Location, Direction, isInteractive, PressedColor, ReleasedColor, (long)((double)pressMinimunTimeInSeconds / shnoodI.Common.Constants.Values.NANO_EPSILON));
 		
 		this.Radious = Radious;
 	}

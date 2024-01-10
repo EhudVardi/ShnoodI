@@ -2,7 +2,7 @@ package shnoodI.Logic;
 
 import java.util.Vector;
 
-import shnoodI.Common.Constants.Variables;
+import shnoodI.Common.Constants.Values;
 import shnoodI.Common.Constants.Functions;
 import shnoodI.Common.GameObjects.Ball;
 import shnoodI.Common.GameObjects.Wall;
@@ -12,7 +12,14 @@ import shnoodI.Common.ReturnObjects.CollisionBallToBallReaction;
 import shnoodI.Common.ReturnObjects.CollisionTimeAndIndex;
 
 public class ShnoodIPhysics {
+	
 	static Collision col = new Collision();
+	static CollisionBallToBallReaction colBtBR = new CollisionBallToBallReaction();
+	static Vector2d BallSpeedAfter = new Vector2d();
+	static CollisionTimeAndIndex colTnIB = new CollisionTimeAndIndex();
+	static CollisionTimeAndIndex colTnIW = new CollisionTimeAndIndex();
+	static CollisionTimeAndIndex colTnIWT = new CollisionTimeAndIndex();
+	
 	/// <summary>
 	/// Returns the amount of frames untill a collision will occur
 	/// </summary>
@@ -102,12 +109,12 @@ public class ShnoodIPhysics {
 					double tt2 = (-bb - descriminant) / (2 * aa);
 
 					double absMin = Integer.MAX_VALUE;
-					if (tt1 > 0F + Variables.EPSILON /*&& tt1 <= 1F*/)
+					if (tt1 > 0F + Values.EPSILON /*&& tt1 <= 1F*/)
 					{
 						absMin = tt1;
 						//tt = Math.Min(tt1, tt);
 					}
-					if (tt2 > 0F + Variables.EPSILON /*&& tt2 <= 1F*/)
+					if (tt2 > 0F + Values.EPSILON /*&& tt2 <= 1F*/)
 					{
 						absMin = Math.min(tt2, absMin);
 						//tt = Math.Min(tt2, tt);
@@ -125,11 +132,10 @@ public class ShnoodIPhysics {
 			}
 		}
 
-		CollisionTimeAndIndex colTnI = new CollisionTimeAndIndex();
-		colTnI.TTC = tttMinWithWallTip;
-		colTnI.CollideWith = closestWallTipIndex;
+		colTnIWT.TTC = tttMinWithWallTip;
+		colTnIWT.CollideWith = closestWallTipIndex;
 
-		return colTnI;
+		return colTnIWT;
 	}
 
 	/// <summary>
@@ -186,11 +192,10 @@ public class ShnoodIPhysics {
 
 		}
 
-		CollisionTimeAndIndex colTnI = new CollisionTimeAndIndex();
-		colTnI.TTC = tttMinWithWall;
-		colTnI.CollideWith = closestWallIndex;
+		colTnIW.TTC = tttMinWithWall;
+		colTnIW.CollideWith = closestWallIndex;
 
-		return colTnI;
+		return colTnIW;
 	}
 
 	/// <summary>
@@ -251,11 +256,10 @@ public class ShnoodIPhysics {
 			}
 		}
 
-		CollisionTimeAndIndex colTnI = new CollisionTimeAndIndex();
-		colTnI.TTC = tttMinWithBall;
-		colTnI.CollideWith = closestBallIndex;
+		colTnIB.TTC = tttMinWithBall;
+		colTnIB.CollideWith = closestBallIndex;
 
-		return colTnI;
+		return colTnIB;
 	}
 
 
@@ -310,8 +314,8 @@ public class ShnoodIPhysics {
 		double xx = (aaa * b1.Speed.X + bbb * b1.Speed.Y) / ccc;
 		double yy = (bbb * b1.Speed.X - aaa * b1.Speed.Y) / ccc;
 
-		Vector2d ballSpeedAfter = new Vector2d(xx, yy);
-		return ballSpeedAfter;
+		BallSpeedAfter.Set(xx, yy);
+		return BallSpeedAfter;
 	}
 
 	/// <summary>
@@ -330,7 +334,8 @@ public class ShnoodIPhysics {
 		double xx = (aaa * b1.Speed.X + bbb * b1.Speed.Y) / ccc;
 		double yy = (bbb * b1.Speed.X - aaa * b1.Speed.Y) / ccc;
 
-		Vector2d BallSpeedAfter = new Vector2d(xx, yy);
+		BallSpeedAfter.Set(xx, yy);
+
 		return BallSpeedAfter;
 	}
 
@@ -343,29 +348,12 @@ public class ShnoodIPhysics {
 	/// <param name="targetSpeedAfter">the second ball new speed vector</param>
 	public static CollisionBallToBallReaction CollisionWithBallReaction(Ball b1, Ball b2)
 	{
-		//vector2d n = new vector2d((b1.Location.X - b2.Location.X) / (b1.Radious + b2.Radious), (b1.Location.Y - b2.Location.Y) / (b1.Radious + b2.Radious));
-
-		//double a1 = bb1.Speed.X * n.X + bb1.Speed.Y * n.Y;
-		//double a2 = bb2.Speed.X * n.X + bb2.Speed.Y * n.Y;
-		//double p = 2 * (a1 - a2) / (b1.Mass + b2.Mass);
-
-		//cueSpeedAfter =   new vector2d();
-		//targetSpeedAfter = new vector2d();
-		//cueSpeedAfter.X = bb1.Speed.X - p * n.X * bb2.Mass;
-		//cueSpeedAfter.Y = bb1.Speed.Y - p * n.Y * bb2.Mass;
-		//targetSpeedAfter.X = bb2.Speed.X + p * n.X * bb1.Mass;
-		//targetSpeedAfter.Y = bb2.Speed.Y + p * n.Y * bb1.Mass;
-
 		Vector2d n = Vector2d.Sub(b1.Location, b2.Location).Scale(1.0 / (b1.Radious + b2.Radious));
 
 		double a1 = Vector2d.Dot(b1.Speed, n);
 		double a2 = Vector2d.Dot(b2.Speed, n);
 		double p = 2 * (a1 - a2) / (b1.Mass + b2.Mass);
 
-		CollisionBallToBallReaction colBtBR = new CollisionBallToBallReaction();
-		
-		//cueSpeedAfter = (new vector2d(b1.Speed)).Sub(vector2dStatic.Scale(n, p * b2.Mass));
-		//targetSpeedAfter = (new vector2d(b2.Speed)).Add(vector2dStatic.Scale(n, p * b1.Mass));
 		colBtBR.Ball1SpeedAfter = (new Vector2d(b1.Speed)).Sub(Vector2d.Scale(n, p * b2.Mass));
 		colBtBR.Ball2SpeedAfter = (new Vector2d(b2.Speed)).Add(Vector2d.Scale(n, p * b1.Mass));
 		

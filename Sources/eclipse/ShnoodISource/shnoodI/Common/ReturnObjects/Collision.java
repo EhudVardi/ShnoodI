@@ -1,11 +1,10 @@
 package shnoodI.Common.ReturnObjects;
 
-
 public class Collision
 {
 	public int closestHitBallIndex, hitWithBallWallWalltip, targetIndex;
 	public double TTC;
-	
+
 	public Collision()
 	{
 		resetCollision();

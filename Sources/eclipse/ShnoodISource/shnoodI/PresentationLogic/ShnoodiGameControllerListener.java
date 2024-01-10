@@ -4,7 +4,7 @@ import java.util.EventObject;
 import java.util.Vector;
 
 import shnoodI.Common.ShnoodIOptions;
-import shnoodI.Common.Constants.Variables;
+import shnoodI.Common.Constants.Values;
 import shnoodI.Common.Enums.BallState;
 import shnoodI.Common.Enums.GameMode;
 import shnoodI.Common.Enums.GameState;
@@ -123,7 +123,7 @@ public class ShnoodiGameControllerListener {
 				if (gameContextObject.gameState == GameState.WaitForPlayerInput)
 				{
 					gameContextObject.pick = new Vector2d();
-					gameContextObject.release = Vector2d.Sub(((GameControllerButtonRectangleTouchBoard)((EventClassGameController)e).controller).lastTouchPoint, gameContextObject.table.balls.get(0).Location).Normal().Scale(shnoodI.Common.Constants.Variables.cueSpeedHintLength);
+					gameContextObject.release = Vector2d.Sub(((GameControllerButtonRectangleTouchBoard)((EventClassGameController)e).controller).lastTouchPoint, gameContextObject.table.balls.get(0).Location).Normal().Scale(shnoodI.Common.Constants.Values.cueSpeedHintLength);
 				}
 				else if (gameContextObject.gameState == GameState.RunTurn)
 				{
@@ -146,7 +146,7 @@ public class ShnoodiGameControllerListener {
 			public void handleReleaseButton(EventObject e) 
 			{
 				GameControllerRuler ruler = (GameControllerRuler)((EventClassGameController)e).controller;
-				gameContextObject.FireCue(ruler.Position);
+				gameContextObject.FireCue(ruler.Position * 0.7f);
 				ruler.resetRuler();
 			}
 		});
@@ -369,13 +369,13 @@ public class ShnoodiGameControllerListener {
 	public void controllersGameMainLoopResponse(ShnoodIGame game) {
 
 		//regular game loop respons (rotate game controllers). this is because touch input event doesnt fire regularly (only on down/move/up)
-		if (buttonRotateSlowLeft.IsPressed) game.rotatePickReleaseLeft(Variables.rotateAngleSlow);
-		if (buttonRotateMediumLeft.IsPressed) game.rotatePickReleaseLeft(Variables.rotateAngleMedium);
-		if (buttonRotateStrongLeft.IsPressed) game.rotatePickReleaseLeft(Variables.rotateAngleFast);
-		if (buttonRotateStrongRight.IsPressed)  game.rotatePickReleaseRight(Variables.rotateAngleFast);
-		if (buttonRotateMediumRight.IsPressed) game.rotatePickReleaseRight(Variables.rotateAngleMedium);
-		if (buttonRotateSlowRight.IsPressed) game.rotatePickReleaseRight(Variables.rotateAngleSlow);
-		if (buttonRotateSlowRight.IsPressed) game.rotatePickReleaseRight(Variables.rotateAngleSlow);
+		if (buttonRotateSlowLeft.IsPressed) game.rotatePickReleaseLeft(Values.rotateAngleSlow);
+		if (buttonRotateMediumLeft.IsPressed) game.rotatePickReleaseLeft(Values.rotateAngleMedium);
+		if (buttonRotateStrongLeft.IsPressed) game.rotatePickReleaseLeft(Values.rotateAngleFast);
+		if (buttonRotateStrongRight.IsPressed)  game.rotatePickReleaseRight(Values.rotateAngleFast);
+		if (buttonRotateMediumRight.IsPressed) game.rotatePickReleaseRight(Values.rotateAngleMedium);
+		if (buttonRotateSlowRight.IsPressed) game.rotatePickReleaseRight(Values.rotateAngleSlow);
+		if (buttonRotateSlowRight.IsPressed) game.rotatePickReleaseRight(Values.rotateAngleSlow);
 		
 		handleRectangleReleaseButton(game);
 			
@@ -463,9 +463,7 @@ class IEventListener_optionsMenuNodeListener extends IEventListener_menuNodeList
 		this.optionsContextObject = optionsContextObject;
 	}
 
-	public void handleReleaseButton(EventObject e) 
-	{ 
-	}
+	public void handleReleaseButton(EventObject e)	{}
 }
 
 
@@ -475,9 +473,4 @@ class IEventListener_gameControllerListener extends IEventListener_controllerLis
 	{
 		super(gameContextObject);
 	}
-
 }
-
-
-
-

@@ -2,7 +2,7 @@ package shnoodI.PresentationLogic.UIElements;
 
 import javax.microedition.khronos.opengles.GL10;
 
-import shnoodI.Common.Constants.Variables;
+import shnoodI.Common.Constants.Values;
 import shnoodI.Common.GameObjects.Ball;
 import shnoodI.Common.GameObjects.Player;
 import shnoodI.Common.GameObjects.Pot;
@@ -121,13 +121,13 @@ public class GameDrawer extends UILayer{
 		float width = 2f;
 
 		Vector2d pickRelease = Vector2d.Sub(game.release, game.pick);
-		if (pickRelease.Length() > Variables.EPSILON)
+		if (pickRelease.Length() > Values.EPSILON)
 		{
 			int cuePredColor = Color.argb(127, 255, 255, 255);
 
 			//draw user PickRelease vector
 			//DrawGLESLine(gl, vector2dStatic.Add(bd.get(0).Location,tableLoc), vector2dStatic.Add(pickRelease, bd.get(0).Location).Add(tableLoc), Color.WHITE);
-			GLESHandler.drawGLESArrowUsingLine(gl, game.table.balls.get(0).Location, new Vector2d(pickRelease).Normal().Scale(shnoodI.Common.Constants.Variables.cueSpeedHintLength).Add(game.table.balls.get(0).Location), width, cuePredColor, 0.2f, true, Math.PI / 8.0);
+			GLESHandler.drawGLESArrowUsingLine(gl, game.table.balls.get(0).Location, new Vector2d(pickRelease).Normal().Scale(shnoodI.Common.Constants.Values.cueSpeedHintLength).Add(game.table.balls.get(0).Location), width, cuePredColor, 0.2f, true, Math.PI / 8.0);
 
 			//draw predicting hit
 			Vector2d cueSpeedTemp = new Vector2d(game.table.balls.get(0).Speed);
@@ -161,9 +161,9 @@ public class GameDrawer extends UILayer{
 				GLESHandler.drawGLESCircle_UsingQuadTex(gl, bb2.Location, (float)bb2.Radious, cuePredColor, GLESHandler.texIDCirclePlane);
 
 				//draw the cue speed after predicted hit
-				GLESHandler.drawGLESArrowUsingLine(gl, bb1.Location, new Vector2d(bb1.Location).Add(ColBtBR.Ball1SpeedAfter.Normal().Scale(shnoodI.Common.Constants.Variables.cueSpeedHintLength)), width, cuePredColor, 0.2f, true, Math.PI / 8.0);
+				GLESHandler.drawGLESArrowUsingLine(gl, bb1.Location, new Vector2d(bb1.Location).Add(ColBtBR.Ball1SpeedAfter.Normal().Scale(shnoodI.Common.Constants.Values.cueSpeedHintLength)), width, cuePredColor, 0.2f, true, Math.PI / 8.0);
 				//draw the target ball speed after predicted hit
-				GLESHandler.drawGLESArrowUsingLine(gl, bb2.Location, new Vector2d(bb1.Location).Add(ColBtBR.Ball2SpeedAfter.Normal().Scale(shnoodI.Common.Constants.Variables.cueSpeedHintLength)), width, game.turnQueue.Current().Color, 0.2f, true, Math.PI / 8.0);
+				GLESHandler.drawGLESArrowUsingLine(gl, bb2.Location, new Vector2d(bb1.Location).Add(ColBtBR.Ball2SpeedAfter.Normal().Scale(shnoodI.Common.Constants.Values.cueSpeedHintLength)), width, game.turnQueue.Current().Color, 0.2f, true, Math.PI / 8.0);
 
 			}
 			else if (tt == colBnW.TTC && tt != Integer.MAX_VALUE)
@@ -180,7 +180,7 @@ public class GameDrawer extends UILayer{
 				GLESHandler.drawGLESCircle_UsingQuadTex(gl, cuePredictedPosition, (float)game.table.balls.get(0).Radious, cuePredColor, GLESHandler.texIDCirclePlane);
 
 				//draw the cue speed after predicted hit
-				GLESHandler.drawGLESArrowUsingLine(gl, bb1.Location, new Vector2d(bb1.Location).Add(cueSpeedAfter.Normal().Scale(shnoodI.Common.Constants.Variables.cueSpeedHintLength)), width, cuePredColor, 0.2f, true, Math.PI / 8.0);
+				GLESHandler.drawGLESArrowUsingLine(gl, bb1.Location, new Vector2d(bb1.Location).Add(cueSpeedAfter.Normal().Scale(shnoodI.Common.Constants.Values.cueSpeedHintLength)), width, cuePredColor, 0.2f, true, Math.PI / 8.0);
 
 			}
 			else if (tt == colBnWT.TTC && tt != Integer.MAX_VALUE)
@@ -196,7 +196,7 @@ public class GameDrawer extends UILayer{
 				GLESHandler.drawGLESCircle_UsingQuadTex(gl, cuePredictedPosition, (float)bb1.Radious, cuePredColor, GLESHandler.texIDCirclePlane);
 
 				//draw the cue speed after predicted hit
-				GLESHandler.drawGLESArrowUsingLine(gl, bb1.Location, new Vector2d(bb1.Location).Add(cueSpeedAfter.Normal().Scale(shnoodI.Common.Constants.Variables.cueSpeedHintLength)), width, cuePredColor, 0.2f,  true, Math.PI / 8.0);
+				GLESHandler.drawGLESArrowUsingLine(gl, bb1.Location, new Vector2d(bb1.Location).Add(cueSpeedAfter.Normal().Scale(shnoodI.Common.Constants.Values.cueSpeedHintLength)), width, cuePredColor, 0.2f,  true, Math.PI / 8.0);
 			}
 
 

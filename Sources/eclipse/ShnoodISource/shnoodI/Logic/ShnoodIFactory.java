@@ -1,12 +1,10 @@
 package shnoodI.Logic;
 
 import java.util.Arrays;
-import java.util.Iterator;
 import java.util.LinkedList;
-import java.util.Random;
 import java.util.Vector;
 
-import shnoodI.Common.Constants.Variables;
+import shnoodI.Common.Constants.Values;
 import shnoodI.Common.Constants.Functions;
 import shnoodI.Common.Enums.BallState;
 import shnoodI.Common.Enums.BallType;
@@ -27,13 +25,10 @@ import android.graphics.PointF;
 
 public class ShnoodIFactory {
 
-
-
-
-
 	public static ShnoodIGame initializeGameLogicObject(int unifieldstartHP, double friction, IEventListenerPlaySound soundListener) {
 
 		ShnoodIGame game = new ShnoodIGame();
+
 		game.table = new Table();
 		game.table.balls = new Vector<Ball>();
 		game.table.walls = new Vector<Wall>();
@@ -41,15 +36,16 @@ public class ShnoodIFactory {
 		game.pick = new Vector2d();
 		game.release = new Vector2d();
 		game.currentCollision = new Collision();
-		game.addEventListener(soundListener);
-		game.friction = friction;
 		game.ballPeakHealth = unifieldstartHP;
 		game.gameTime = 0;
 		game.gameState = GameState.Stop;
 
+		game.friction = friction;
+
+		game.addEventListener(soundListener);
+
 		return game;
 	}
-
 
 	public static ShnoodIGame initializeGameObjects2Players(int rackSize, int ballSize, int unifieldstartHP, String P1Name, String P2Name, ShnoodIGame game, GameMode gameMode) {
 
@@ -59,20 +55,13 @@ public class ShnoodIFactory {
 		Integer[] pColors = {Color.RED , Color.BLUE};
 		Vector<Integer> playerColors = new Vector<Integer>(Arrays.asList(pColors));
 
-
 		game.turnQueue = initializeGamePlayers(playerNames, playerColors);
-
 		game.table.gameViewBounds = initializeTableBounds();
-
 		game.table.pots = initializeGamePots();
-
 		game.table.walls = initializeGameWalls();
-
 		game.table.balls = initializeGameBalls(rackSize, ballSize, unifieldstartHP, game);
-
 		game.gameState = GameState.WaitForPlayerInput;
-		
-		game.friction = Variables.friction;
+		game.friction = Values.friction;
 
 		return game;
 	}
@@ -88,8 +77,8 @@ public class ShnoodIFactory {
 		game.turnQueue.Current().OwnedBalls = new Vector<Ball>(game.table.balls.subList(1, game.table.balls.size() - 1));
 
 		for (int i = 1; i < game.table.balls.size(); i++) {
-			int index = (int)Math.round(Math.random() * (Variables.Colors.length - 1));
-			game.table.balls.get(i).Color = Variables.Colors[index];
+			int index = (int)Math.round(Math.random() * (Values.Colors.length - 1));
+			game.table.balls.get(i).Color = Values.Colors[index];
 		}
 		return game;
 	}
@@ -100,43 +89,38 @@ public class ShnoodIFactory {
 
 		game.turnQueue.Current().Color = Color.GREEN;
 
-		game.friction = Variables.friction / 30;
-		
+		game.friction = Values.friction / 30;
+
 		return game;
 	}
-
-
 
 	private static TurnQueue initializeGamePlayers(Vector<String> playersName, Vector<Integer> playersColor) {
 
 		//init game players
 		Vector<Player> players = new Vector<Player>();
 
-		//
 		for (int i = 0; i < playersName.size(); i++) {
 			players.add(new Player(playersName.get(i), 0 , playersColor.get(i), null));
 		}
-		//
-
-		//		Vector<Player> players = new Vector<Player>();
-		//		players.add(new Player(P1Name, 0 , Color.BLUE, null));
-		//		players.add(new Player(P2Name, 0 , Color.RED, null));
 
 		java.util.Queue<Player> playerQueue = new LinkedList<Player>(players);
 		return new TurnQueue(playerQueue);
 	}
 
 	private static Rectangle initializeTableBounds() {
+
 		Vector2d boundingRectangleLocation = new Vector2d(64,72);
 		Vector2d boundingRectangleSize = new Vector2d(670,335);
 
-		return new Rectangle((float)boundingRectangleLocation.X, 
+		return new Rectangle(
+				(float)boundingRectangleLocation.X, 
 				(float)boundingRectangleLocation.Y, 
 				(float)(boundingRectangleLocation.X + boundingRectangleSize.X), 
 				(float)(boundingRectangleLocation.Y + boundingRectangleSize.Y));
 	}
 
 	private static Vector<Pot> initializeGamePots() {
+
 		double r = 15;
 		Vector2d ptA_loc = new Vector2d(61,69);
 		Vector2d ptB_loc = new Vector2d(399,57);
@@ -144,7 +128,6 @@ public class ShnoodIFactory {
 		Vector2d ptD_loc = new Vector2d(61,409);
 		Vector2d ptE_loc = new Vector2d(399,422);
 		Vector2d ptF_loc = new Vector2d(737,409);
-
 
 		Vector<Pot> tablePots = new Vector<Pot>();
 		tablePots.add(new Pot(ptA_loc, 0f, r, Color.BLACK));
@@ -194,7 +177,6 @@ public class ShnoodIFactory {
 		Vector2d ptF_p3 = new Vector2d(47,402);
 		Vector2d ptF_p4 = new Vector2d(64,383);
 
-
 		Vector<Vector2d> poligon = new Vector<Vector2d>();
 		poligon.add(ptA_p1);
 		poligon.add(ptA_p2);
@@ -227,7 +209,6 @@ public class ShnoodIFactory {
 			tableWalls.add(new Wall(new Vector2d(poligon.get((i+1) % poligon.size())), new Vector2d(poligon.get((i) % poligon.size())), Color.BLACK));
 		}
 
-
 		return tableWalls;
 	}
 
@@ -255,20 +236,11 @@ public class ShnoodIFactory {
 		balls.addAll(player1NBalls);
 		balls.addAll(player2NBalls);
 
-
 		return balls;
 	}
 
-
-
-
-
-
-	public static Ball CreateBallSet_Single(double ballSize, Integer startHp, PointF Location, Integer color)
+	private static Ball CreateBallSet_Single(double ballSize, Integer startHp, PointF Location, Integer color)
 	{
-		//set cue ball
-		//tempX = maxX / 2;
-		//tempY = maxY - yTeta;
 		double ballSizeEpsilon = (double)ballSize / 15;
 
 		Ball bdc = new Ball();
@@ -328,38 +300,19 @@ public class ShnoodIFactory {
 			}
 		}
 
-
-
-
-		//		vector2d rackCenter = new vector2d( (2f * (ballPackSize - 1) * (int)ballSize) , (2f * (ballPackSize - 1) * (int)ballSize) );
-		//		
-		//		//move rack to center of rack
-		//		for (int i = 0; i < newbd.size(); i++) {
-		//			newbd.get(i).Location.Add(rackCenter);
-		//		}
-
 		//rotate rack by angle
 		for (int i = 0; i < newbd.size(); i++) {
 			newbd.get(i).Location.RotateLeft(Math.PI / 6f);
 		}
-
 
 		//move rack to position
 		for (int i = 0; i < newbd.size(); i++) {
 			newbd.get(i).Location.Add(Location);
 		}
 
-
 		return newbd;
-
 	}
 
-
-
-
-
-
-	//old factory
 
 	public static Vector<Wall> WallSet_Complex(float h, int wallsColor, int maxX, int maxY)
 	{
@@ -378,7 +331,6 @@ public class ShnoodIFactory {
 			Wall w = walls.get(i);
 			w.P1 = new Vector2d(w.P1.X + maxX / 2, w.P1.Y + maxY / 2);
 			w.P2 = new Vector2d(w.P2.X + maxX / 2, w.P2.Y + maxY / 2);
-
 		}
 
 		return walls;
@@ -397,7 +349,6 @@ public class ShnoodIFactory {
 			Wall w = walls.get(i);
 			w.P1 = new Vector2d(w.P1.X + maxX / 2, w.P1.Y + maxY / 2);
 			w.P2 = new Vector2d(w.P2.X + maxX / 2, w.P2.Y + maxY / 2);
-
 		}
 		return walls;
 	}
@@ -415,7 +366,6 @@ public class ShnoodIFactory {
 			Wall w = walls.get(i);
 			w.P1 = new Vector2d(w.P1.X + maxX / 2, w.P1.Y + maxY / 2);
 			w.P2 = new Vector2d(w.P2.X + maxX / 2, w.P2.Y + maxY / 2);
-
 		}
 		return walls;
 	}
@@ -437,16 +387,11 @@ public class ShnoodIFactory {
 			double cos0 = Math.cos(ph0);
 			double sin0 = Math.sin(ph0);
 
-			//w.P1.Location.Location.X = w.P1.Location.Location.X * (float)cos0 - w.P1.Location.Y * (float)sin0;
-			//w.P1.Location.Y = w.P1.Location.Location.X * (float)sin0 + w.P1.Location.Y * (float)cos0;
 			w.P1 = new Vector2d(w.P1.X * cos0 - w.P1.Y * sin0, w.P1.X * sin0 + w.P1.Y * cos0);
 			w.P2 = new Vector2d(w.P2.X * cos0 - w.P2.Y * sin0, w.P2.X * sin0 + w.P2.Y * cos0);
-
 		}
 		return walls;
 	}
-
-
 
 	public static Vector<Ball> BallSet_Random(Integer ballCount, Integer startHp, int maxX, int maxY)
 	{
@@ -505,7 +450,6 @@ public class ShnoodIFactory {
 		bdc.IsInvincible = false;
 		bd.add(bdc);
 
-
 		//set ball rack;
 		tempX = xTeta;
 		tempY = yTeta;
@@ -533,7 +477,6 @@ public class ShnoodIFactory {
 				bd.add(bdi);
 
 				tempX += 2 * ballSize;
-
 			}
 		}
 
@@ -600,12 +543,10 @@ public class ShnoodIFactory {
 				newbd.add(bdi);
 
 				tempX += 2 * (int)ballSize;
-
 			}
 		}
 
 		return newbd;
-
 	}
 
 	public static Vector<Ball> BallSet_Snooker_With_Pots(Integer ballPackSize, Integer ballSize, Integer tb_startHpValue, int maxX, Integer maxY)
@@ -640,7 +581,6 @@ public class ShnoodIFactory {
 		bdc.IsInvincible = true;
 		bd.add(bdc);
 
-
 		//set ball rack;
 		tempX = xTeta;
 		tempY = yTeta;
@@ -666,15 +606,11 @@ public class ShnoodIFactory {
 				bd.add(bdi);
 
 				tempX += 2 * ballSize;
-
 			}
 		}
 
-
 		return bd;
 	}
-
-
 
 
 	public static void Table_PoolTable(double tableBoundsOffset, double potsRadious, int potsColor, int wallsColor, int width, int height)
@@ -804,14 +740,9 @@ public class ShnoodIFactory {
 
 	}
 
-
 	public static void Table_PoolTable111(double tableBoundOffset, double potsRadious, int potsColor, int wallsColor, int width, int height)
 	{
-
-
 		double middlePotOpenAngle = Math.PI / 12;
-
-
 
 		//create pots on the table
 		Pot pt_left_bottom = new Pot(); 
@@ -850,12 +781,10 @@ public class ShnoodIFactory {
 		pots.add(pt_right_middle);
 		pots.add(pt_left_middle);
 
-
 		Vector2d protoVec = new Vector2d(1 * potsRadious , 0);
 
 		pt_right_middle.Location.Sub(new Vector2d(protoVec).RotateLeft(pt_right_middle.Direction).Scale(0.5));
 		pt_left_middle.Location.Sub(new Vector2d(protoVec).RotateLeft(pt_left_middle.Direction).Scale(0.5));
-
 
 		Wall protoWall1 = new Wall(new Vector2d(0, potsRadious), 
 				new Vector2d(0, potsRadious).Add(protoVec), 
@@ -866,16 +795,12 @@ public class ShnoodIFactory {
 
 		double middlePotsRaysCommonLength = protoVec.Length() / Math.cos(middlePotOpenAngle);
 
-
-
 		Wall protoMiddleWall1 = new Wall(new Vector2d(0, potsRadious), 
 				new Vector2d(protoVec).RotateLeft(middlePotOpenAngle).Normal().Scale(middlePotsRaysCommonLength).Add(new Vector2d(0, potsRadious)),
 				wallsColor);
 		Wall protoMiddleWall2 = new Wall(new Vector2d(protoVec).RotateRight(middlePotOpenAngle).Normal().Scale(middlePotsRaysCommonLength).Add(new Vector2d(0, -potsRadious)),
 				new Vector2d(0, -potsRadious), 
 				wallsColor);
-
-
 
 		Wall pt1w1 = new Wall(Vector2d.RotateLeft(protoWall1.P1, pt_left_bottom.Direction).Add(pt_left_bottom.Location)
 				, Vector2d.RotateLeft(protoWall1.P2, pt_left_bottom.Direction).Add(pt_left_bottom.Location)
@@ -1003,13 +928,9 @@ public class ShnoodIFactory {
 		//test code //vector2d intersect = Wall.WallLinesIntersectionPoint(pt1w2, new Wall(new vector2d(pt1w2.P1), new vector2d(pt2w1.P2), Color.BLACK));
 	}
 
-
 	public static void Table_PoolTable222(double potsRadious, int potsColor, int wallsColor, int width, int height)
 	{
-
 		double middlePotOpenAngle = Math.PI / 12;
-
-
 
 		//create pots on the table
 		Pot pt_left_bottom = new Pot(); 
@@ -1018,8 +939,6 @@ public class ShnoodIFactory {
 		Pot pt_left_top = new Pot(); 
 		Pot pt_right_middle = new Pot(); 
 		Pot pt_left_middle = new Pot(); 
-
-
 
 		pt_left_bottom.Location 	= new Vector2d(potsRadious								     , potsRadious									  ); 
 		pt_right_bottom.Location 	= new Vector2d((double)width - potsRadious  , potsRadious									  ); 
@@ -1066,15 +985,12 @@ public class ShnoodIFactory {
 
 		double middlePotsRaysCommonLength = protoVec.Length() / Math.cos(middlePotOpenAngle);
 
-
-
 		Wall protoMiddleWall1 = new Wall(new Vector2d(0, potsRadious), 
 				new Vector2d(protoVec).RotateLeft(middlePotOpenAngle).Normal().Scale(middlePotsRaysCommonLength).Add(new Vector2d(0, potsRadious)),
 				wallsColor);
 		Wall protoMiddleWall2 = new Wall(new Vector2d(protoVec).RotateRight(middlePotOpenAngle).Normal().Scale(middlePotsRaysCommonLength).Add(new Vector2d(0, -potsRadious)),
 				new Vector2d(0, -potsRadious), 
 				wallsColor);
-
 
 
 		Wall pt1w1 = new Wall(Vector2d.RotateLeft(protoWall1.P1, pt_left_bottom.Direction).Add(pt_left_bottom.Location)
@@ -1202,81 +1118,4 @@ public class ShnoodIFactory {
 
 		//test code //vector2d intersect = Wall.WallLinesIntersectionPoint(pt1w2, new Wall(new vector2d(pt1w2.P1), new vector2d(pt2w1.P2), Color.BLACK));
 	}
-
-	//
-
-
 }
-
-
-
-
-
-/* initGameObject_old
-//public static ShnoodIGame initGameObject_old(int x, int y, int width, int height, int rackSize, int ballSize, String P1Name, String P2Name)
-//{
-//
-//	ShnoodIGame game = new ShnoodIGame();
-//
-//	game.bd = new Vector<Ball>();
-//	game.walls = new Vector<Wall>();
-//	game.pots = new Vector<Pot>();
-//	game.pick = new vector2d();
-//	game.release = new vector2d();
-//
-//	game.gameTime = 0;
-//	game.gameState = GameState.Stop;
-//
-//	game.currentCollision = new Collision();
-//
-//
-//	double PotSize = (double)ballSize * 1.5f;
-//	double friction = 0.025f;
-//	Integer startHP = 99;
-//
-//
-//	initializeGamePlayers(P1Name, P2Name, game);
-//
-//	game.friction = friction;
-//	game.ballPeakHealth = startHP;
-//	game.gameTime = 0;
-//
-//	game.gameViewBounds = new Rect(x, y, x + width, y + height);
-//
-//	game.currentCollision = new Collision();
-//
-//
-//	for (Integer i = 0; i < game.turnQueue.Count(); i++)
-//	{
-//		Player p = (Player)game.turnQueue.turn.toArray()[i];
-//
-//		vector2d location = new vector2d(game.gameViewBounds.width() / (game.turnQueue.Count() + 1) * (i + 1) , game.gameViewBounds.height() - 6 * (int)ballSize);
-//		Vector<Ball> playerNBalls = ShnoodIFactory.CreateBallSet_Snooker(rackSize, ballSize, startHP, location, p.Color, 0f);
-//		p.OwnedBalls = playerNBalls;
-//
-//		game.bd.addAll(playerNBalls);
-//	}
-//
-//	Ball cue = ShnoodIFactory.CreateBallSet_Single(ballSize, startHP, new PointF(game.gameViewBounds.width() / 2, 6 * (int)ballSize), Color.WHITE);
-//	game.bd.add(0, cue);
-//
-//
-//	ShnoodIFactory.Table_PoolTable(PotSize, PotSize, Color.argb(255, 1, 20, 2), Color.BLACK, width, height);
-//
-//	game.gameState = GameState.Initialize;
-//
-//
-//	return game;
-//}
- */
-
-
-
-//public static ShnoodIGame createGameObject(int rackSize, int ballSize, int unifieldstartHP, double friction, String P1Name, String P2Name, IEventListenerPlaySound soundListener, GameMode gameMode)
-//{
-//	ShnoodIGame game = initializeGameLogicObject(unifieldstartHP, friction, soundListener);
-//
-//	game = initializeGameObjects(rackSize, ballSize, unifieldstartHP, P1Name, P2Name, game, gameMode);		
-//
-//	return game;
-//}

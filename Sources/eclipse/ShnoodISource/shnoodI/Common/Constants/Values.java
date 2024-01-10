@@ -1,0 +1,33 @@
+package shnoodI.Common.Constants;
+
+public class Values
+{
+	/* A nano (10e-9) scale unit */
+	public static double NANO_EPSILON = 0.000000001;
+
+	/* Used for The maximum distance two balls can be apart and still be considered colliding */
+	public static double EPSILON = NANO_EPSILON * 1.0;
+
+	/* A single cue shot rotation level */
+	public static double rotateAngleSlow = Math.PI / 40000;
+	public static double rotateAngleMedium = Math.PI / 2000;
+	public static double rotateAngleFast = Math.PI / 100;
+
+	/* Fire cue power factor */
+	public static final double fireCuePowerFactor = 2.16;
+
+	/* Table to ball constant friction */
+	public static final double friction = 0.027 * 0.5;
+
+	/* Table to ball constant friction */
+	public static float cueSpeedHintLength = 60f;
+
+	/* Table to ball constant friction */
+	public static double maxCueHitSpeed = 30f;
+
+	/* The speed threshold which any object moving below will be stopped */
+	public static double speedLowThreshold = 100000000 * NANO_EPSILON;
+
+	/* A color cue that any object which changes color takes the next color from*/
+	public static int[] Colors = new int[] {android.graphics.Color.RED , android.graphics.Color.BLUE, android.graphics.Color.GREEN};
+}

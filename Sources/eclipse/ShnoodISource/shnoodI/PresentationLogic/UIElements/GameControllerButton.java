@@ -12,7 +12,7 @@ public class GameControllerButton extends GameController{
 	
 	public GameControllerButton(GameController parentController, Texture Texture, Vector2d Location, float Direction, Boolean isInteractive, int PressedColor, int ReleasedColor, long pressMinimunTimeInSeconds)
 	{
-		super(parentController ,Texture, Location, Direction, isInteractive, PressedColor, ReleasedColor, (long)((double)pressMinimunTimeInSeconds / shnoodI.Common.Constants.Variables.NANO_EPSILON));
+		super(parentController ,Texture, Location, Direction, isInteractive, PressedColor, ReleasedColor, (long)((double)pressMinimunTimeInSeconds / shnoodI.Common.Constants.Values.NANO_EPSILON));
 	}
 	
 	public Vector2d isPointIncontrollerRange(Vector2d Ct)

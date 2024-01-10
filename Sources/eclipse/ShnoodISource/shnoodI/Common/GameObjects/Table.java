@@ -17,8 +17,5 @@ public class Table {
 	/* Dimension of max rendered screen */
 	public Rectangle gameViewBounds;
 	
-	public Table()
-	{
-		
-	}
+	public Table() {}
 }

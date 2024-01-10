@@ -48,7 +48,7 @@ public class ShnoodiGameAnimator implements IEventListenerPlaySound{
 		
 		if (game == null) {
 			//this.game = .createGameObject(options.rackSize, options.ballSize, 99, shnoodI.Common.Constants.friction, options.P1Name, options.P2Name, this, options.SelectedGameMode);
-			this.game = ShnoodIFactory.initializeGameLogicObject(99, shnoodI.Common.Constants.Variables.friction, this);
+			this.game = ShnoodIFactory.initializeGameLogicObject(99, shnoodI.Common.Constants.Values.friction, this);
 			
 			if (mOptions.SelectedGameMode == GameMode.Single)
 				game = ShnoodIFactory.initializeGameObjects1Player(mOptions.rackSize, mOptions.ballSize, 99, mOptions.P1Name, game, mOptions.SelectedGameMode);
@@ -99,7 +99,7 @@ public class ShnoodiGameAnimator implements IEventListenerPlaySound{
 	public void gameMainLoop_syncToOneFrame(GL10 gl) {
 		////main loop
 		double elapsed = System.nanoTime() - LastRenderTimeStamp;
-		double frameTime = 1.0 / (fps * shnoodI.Common.Constants.Variables.NANO_EPSILON) ;
+		double frameTime = 1.0 / (fps * shnoodI.Common.Constants.Values.NANO_EPSILON) ;
 
 		if (elapsed > frameTime)
 		{

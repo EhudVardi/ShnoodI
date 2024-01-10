@@ -15,7 +15,6 @@ public class Surface2D {
 
 		Vector2d P1P2n = Vector2d.Sub(P2, P1).Normal();
 
-
 		double distFromStartPerp = Vector2d.Dot(P1P2n, P1Ct);
 		double distFromEndPerp = Vector2d.Dot(P1P2n, P2Ct);
 		double distFromRulerLine = Math.abs(Vector2d.Dot(Vector2d.LeftPerp(P1P2n), P1Ct));
@@ -34,6 +33,4 @@ public class Surface2D {
 	public static Boolean inRectabgleRange(Vector2d Ct, Vector2d tableButtomLeft, Vector2d tableTopRight) {
 		return Vector2d.vectorInRectangle(Ct, tableButtomLeft, tableTopRight);
 	}
-	//
-	
 }
