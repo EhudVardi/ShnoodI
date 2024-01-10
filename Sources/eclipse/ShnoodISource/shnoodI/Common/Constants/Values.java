@@ -17,7 +17,7 @@ public class Values
 	public static final double fireCuePowerFactor = 2.16;
 
 	/* Table to ball constant friction */
-	public static final double friction = 0.027 * 0.5;
+	public static final double friction = 0.027 * 0.7;
 
 	/* Table to ball constant friction */
 	public static float cueSpeedHintLength = 60f;

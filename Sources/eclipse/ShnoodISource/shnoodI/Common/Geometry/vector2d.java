@@ -297,4 +297,9 @@ public class Vector2d
 		this.X = x;	
 		this.Y = y;	
 	}
+	public void Set(Vector2d v)
+	{
+		this.X = v.X;	
+		this.Y = v.Y;	
+	}
 }

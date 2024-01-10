@@ -26,17 +26,10 @@ public class ShnoodIPhysics {
 	/// <returns></returns>
 	public static Collision timeToCollision(Vector<Ball> bd, Vector<Wall> walls)
 	{
-		//Collision col = new Collision();
 		col.resetCollision();
 		
 		for (Integer i = 0; i < bd.size(); i++)
 		{
-			//			Integer closestBallIndex = -1;
-			//			Integer closestWallIndex = -1;
-			//			Integer closestWallTipIndex = -1;
-			//double tttMinWithBall = GetClosestBallIndexAndTTC(bd.get(i),bd, closestBallIndex);
-			//double tttMinWithWall = GetClosestWallIndexAndTTC(bd.get(i), walls, closestWallIndex);
-			//double tttMinWithWallTip = GetClosestWallTipIndexAndTTC(bd.get(i), walls, closestWallTipIndex);
 			CollisionTimeAndIndex colWithBall = GetClosestBallIndexAndTTC(bd.get(i),bd);
 			CollisionTimeAndIndex colWithWall = GetClosestWallIndexAndTTC(bd.get(i), walls);
 			CollisionTimeAndIndex colWithWallTip = GetClosestWallTipIndexAndTTC(bd.get(i), walls);
@@ -57,14 +50,13 @@ public class ShnoodIPhysics {
 					col.hitWithBallWallWalltip = 1;
 					col.targetIndex = colWithWall.CollideWith;
 				}
-				else // (minTotal == colWithWallTip.TTC)
+				else if (minTotal == colWithWallTip.TTC)
 				{
 					col.hitWithBallWallWalltip = 2;
 					col.targetIndex = colWithWallTip.CollideWith;
 				}
 			}
 		}
-
 
 		return col;
 	}
@@ -132,6 +124,7 @@ public class ShnoodIPhysics {
 			}
 		}
 
+		colTnIWT.reset();
 		colTnIWT.TTC = tttMinWithWallTip;
 		colTnIWT.CollideWith = closestWallTipIndex;
 
@@ -192,6 +185,7 @@ public class ShnoodIPhysics {
 
 		}
 
+		colTnIW.reset();
 		colTnIW.TTC = tttMinWithWall;
 		colTnIW.CollideWith = closestWallIndex;
 
@@ -213,7 +207,7 @@ public class ShnoodIPhysics {
 		double tttMinWithBall = Integer.MAX_VALUE;
 
 		Integer i = bd.indexOf(b);
-		for (Integer j = i + 1; j < bd.size(); j++)
+		for (Integer j = 0; j < bd.size(); j++)
 		{
 			if (j != i)
 			{
@@ -256,6 +250,7 @@ public class ShnoodIPhysics {
 			}
 		}
 
+		colTnIB.reset();
 		colTnIB.TTC = tttMinWithBall;
 		colTnIB.CollideWith = closestBallIndex;
 
@@ -335,7 +330,6 @@ public class ShnoodIPhysics {
 		double yy = (bbb * b1.Speed.X - aaa * b1.Speed.Y) / ccc;
 
 		BallSpeedAfter.Set(xx, yy);
-
 		return BallSpeedAfter;
 	}
 
