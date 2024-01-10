@@ -8,9 +8,7 @@ import shnoodI.Common.Geometry.Vector2d;
 import shnoodI.Presentation.R;
 import android.content.Context;
 import android.graphics.Color;
-import android.opengl.GLES20;
 import android.opengl.GLU;
-import android.opengl.Matrix;
 
 public class ShnoodIHandlerGLES {
 

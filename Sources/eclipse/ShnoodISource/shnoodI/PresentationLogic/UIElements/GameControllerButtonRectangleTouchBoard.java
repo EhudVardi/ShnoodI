@@ -4,8 +4,6 @@ import java.util.Vector;
 
 import javax.microedition.khronos.opengles.GL10;
 
-import android.graphics.Color;
-import android.util.Log;
 import android.view.MotionEvent;
 
 import shnoodI.Common.Geometry.Vector2d;
@@ -15,9 +13,7 @@ import shnoodI.PresentationLogic.GLES.Texture;
 
 public class GameControllerButtonRectangleTouchBoard extends GameControllerButtonRectangle{
 
-	
 	public PointerSet pointers;
-	
 	
 	public GameControllerButtonRectangleTouchBoard(GameController parentController, Texture Texture, Vector2d Location, float Direction, Boolean isInteractive, int PressedColor, int ReleasedColor, long pressMinimunTime, Vector2d Size)
 	{

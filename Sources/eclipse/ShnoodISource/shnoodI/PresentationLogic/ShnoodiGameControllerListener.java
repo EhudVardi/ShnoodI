@@ -21,7 +21,6 @@ import shnoodI.PresentationLogic.GLES.ShnoodIHandlerGLES;
 import shnoodI.PresentationLogic.UIElements.GameController;
 import shnoodI.PresentationLogic.UIElements.GameControllerButton;
 import shnoodI.PresentationLogic.UIElements.GameControllerButtonCircle;
-import shnoodI.PresentationLogic.UIElements.GameControllerButtonRectangle;
 import shnoodI.PresentationLogic.UIElements.GameControllerButtonRectangleTouchBoard;
 import shnoodI.PresentationLogic.UIElements.GameControllerButtonRectangleTouchBoard.PointerSet;
 import shnoodI.PresentationLogic.UIElements.GameControllerButtonSwitch;
@@ -356,7 +355,6 @@ public class ShnoodiGameControllerListener {
 		}
 		else if (game.gameState == GameState.RunTurn)
 		{
-			
 			for (GameController controller : controllerLayer_game) {
 				buttonRectangleTouchBoard.touchInput(e, surfaceSize);
 			}
@@ -368,7 +366,7 @@ public class ShnoodiGameControllerListener {
 
 	public void controllersGameMainLoopResponse(ShnoodIGame game) {
 
-		//regular game loop respons (rotate game controllers). this is because touch input event doesnt fire regularly (only on down/move/up)
+		//regular game loop resposes (rotate game controllers). this is because touch input event doesnt fire regularly (only on down/move/up)
 		if (buttonRotateSlowLeft.IsPressed) game.rotatePickReleaseLeft(Values.rotateAngleSlow);
 		if (buttonRotateMediumLeft.IsPressed) game.rotatePickReleaseLeft(Values.rotateAngleMedium);
 		if (buttonRotateStrongLeft.IsPressed) game.rotatePickReleaseLeft(Values.rotateAngleFast);

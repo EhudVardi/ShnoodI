@@ -3,8 +3,6 @@ package shnoodI.Logic;
 import java.util.EventListener;
 import java.util.Vector;
 
-import android.graphics.Color;
-
 import shnoodI.Common.ShnoodIOptions;
 import shnoodI.Common.Constants.Values;
 import shnoodI.Common.Enums.BallState;
@@ -85,13 +83,11 @@ public class ShnoodIGame{
 	}
 
 	protected void StepGameOneFrameForward(ShnoodIOptions options) {
-		runToNextGameStep(options);
 		double frameTimeAcc = 0;
-		while (frameTimeAcc < 1f)
-		{
+		do {
 			runToNextGameStep(options);
 			frameTimeAcc += currentCollision.TTC;
-		}
+		} while (frameTimeAcc < 1f);
 	}
 
 	protected void runToNextGameStep(ShnoodIOptions options) {
@@ -100,8 +96,8 @@ public class ShnoodIGame{
 		else if (options.SelectedGameMode == GameMode.Multi) DoGameStateSwitchLogic2();
 		else if (options.SelectedGameMode == GameMode.ShnoodI) DoGameStateSwitchLogic3();
 
-		CheckForCollisionAndGetTTC();
-		UpdateBallPhysicsByTTC();
+		SearchForNextCollision();
+		UpdatePhysicsByTime();
 		DoGameSound(options);
 
 		if (options.SelectedGameMode == GameMode.Single) DoGameLogic();
@@ -220,7 +216,6 @@ public class ShnoodIGame{
 	protected Boolean IsGameEnded()
 	{
 		//game ends if there's no balls owned by any player
-
 		Boolean anyOwnedBallsAreAlive = true;
 		int ownedBallsCount = 0;
 		for (Player player : this.turnQueue.getPlayersAsArray()) {
@@ -259,7 +254,7 @@ public class ShnoodIGame{
 		return  IsGameEnded2();
 	}
 
-	protected void CheckForCollisionAndGetTTC()
+	protected void SearchForNextCollision()
 	{
 		this.currentCollision = ShnoodIPhysics.timeToCollision(table.balls, table.walls);
 		if (this.currentCollision.TTC > 1.0)
@@ -269,21 +264,21 @@ public class ShnoodIGame{
 		}
 	}
 
-	protected void UpdateBallPhysicsByTTC()
+	protected void UpdatePhysicsByTime()
 	{
-		MoveGameByTime(this.currentCollision.TTC);
-		DoCollisionReaction(this.currentCollision);
+		MoveGameByFrameTime(this.currentCollision.TTC);
+		ReactToCollision(this.currentCollision);
 		AddFriction();
 	}
 
-	protected void MoveGameByTime(double frameTime) {
+	protected void MoveGameByFrameTime(double frameTime) {
 		for (Integer i = 0; i < table.balls.size(); i++)
 		{
 			table.balls.get(i).Location.Add(Vector2d.Scale(table.balls.get(i).Speed, frameTime));
 		}
 	}
 
-	protected void DoCollisionReaction(Collision collision) {
+	protected void ReactToCollision(Collision collision) {
 		if (collision.closestHitBallIndex != -1)
 		{
 			Ball b1 = table.balls.get(collision.closestHitBallIndex);

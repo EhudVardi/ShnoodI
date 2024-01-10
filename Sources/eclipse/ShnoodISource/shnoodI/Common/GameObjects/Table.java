@@ -3,7 +3,6 @@ package shnoodI.Common.GameObjects;
 import java.util.Vector;
 
 import shnoodI.Common.Geometry.Rectangle;
-import android.graphics.Color;
 
 
 public class Table {
