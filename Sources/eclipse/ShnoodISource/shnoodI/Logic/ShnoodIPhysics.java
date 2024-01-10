@@ -12,16 +12,16 @@ import shnoodI.Common.ReturnObjects.CollisionBallToBallReaction;
 import shnoodI.Common.ReturnObjects.CollisionTimeAndIndex;
 
 public class ShnoodIPhysics {
-
+	static Collision col = new Collision();
 	/// <summary>
 	/// Returns the amount of frames untill a collision will occur
 	/// </summary>
 	/// <returns></returns>
 	public static Collision timeToCollision(Vector<Ball> bd, Vector<Wall> walls)
 	{
-		Collision col = new Collision();
-
-
+		//Collision col = new Collision();
+		col.resetCollision();
+		
 		for (Integer i = 0; i < bd.size(); i++)
 		{
 			//			Integer closestBallIndex = -1;
