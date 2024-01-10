@@ -18,14 +18,8 @@ public class GameControllerButtonRectangleTouchBoard extends GameControllerButto
 	public GameControllerButtonRectangleTouchBoard(GameController parentController, Texture Texture, Vector2d Location, float Direction, Boolean isInteractive, int PressedColor, int ReleasedColor, long pressMinimunTime, Vector2d Size)
 	{
 		super(parentController, Texture, Location, Direction, isInteractive, PressedColor, ReleasedColor, pressMinimunTime, Size);
-
 		pointers = new PointerSet(10);
-		
 	}
-
-
-
-
 
 	public void draw(GL10 gl, ShnoodIHandlerGLES GLESHandler) { 
 
@@ -46,10 +40,6 @@ public class GameControllerButtonRectangleTouchBoard extends GameControllerButto
 		}
 		*/
 	}
-
-
-	
-	
 
 	@Override
 	public synchronized Vector2d touchInput(MotionEvent ev, Vector2d surfaceSize) {
@@ -129,22 +119,6 @@ public class GameControllerButtonRectangleTouchBoard extends GameControllerButto
 	    return super.touchInput(ev, surfaceSize);
 	}
 	
-	
-//	 void printSamples(MotionEvent ev) {
-//	     final int historySize = ev.getHistorySize();
-//	     final int pointerCount = ev.getPointerCount();
-//	     for (int h = 0; h < historySize; h++) {
-//	    	 Log.v("", String.format("At time %d:", ev.getHistoricalEventTime(h)));
-//	         for (int p = 0; p < pointerCount; p++) {
-//	        	 Log.v("", String.format("  pointer %d: (%f,%f)", ev.getPointerId(p), ev.getHistoricalX(p, h), ev.getHistoricalY(p, h)));
-//	         }
-//	     }
-//	     Log.v("", String.format("At time %d:", ev.getEventTime()));
-//	     for (int p = 0; p < pointerCount; p++) {
-//	    	 Log.v("", String.format("  pointer %d: (%f,%f)", ev.getPointerId(p), ev.getX(p), ev.getY(p)));
-//	     }
-//	 }
-
 
 	public class PointerSet
 	{
@@ -153,11 +127,9 @@ public class GameControllerButtonRectangleTouchBoard extends GameControllerButto
 		public PointerSet(int pointerCount)
 		{
 			pointers = new Vector<Pointer>();
-			
 			for (int i = 0; i < pointerCount; i++) {
 				pointers.add(new Pointer());
 			}
-			
 			resetAllPointers();
 		}
 		
@@ -165,29 +137,24 @@ public class GameControllerButtonRectangleTouchBoard extends GameControllerButto
 		{
 			return pointers.get(index);
 		}
-		
 		public void setAt(int index, float x, float y, float pressure)
 		{
 			pointers.get(index).setLocation(x, y);
 			pointers.get(index).setPressure(pressure);
 		}
-		
 		public void resetAt(int index)
 		{
 			pointers.get(index).reset();
 		}
-		
 		private void resetAllPointers() {
 			for (int i = 0; i < pointers.size(); i++) {
 				resetAt(i);
 			}
 		}
-		
 		public int size()
 		{
 			return pointers.size();
 		}
-		
 		public int countActivePointers()
 		{
 			int count = 0;
@@ -213,30 +180,21 @@ public class GameControllerButtonRectangleTouchBoard extends GameControllerButto
 		public void setLocation(float x, float y) {
 			this.location.Set(x, y);
 		}
-
 		public void setPressure(float pressure) {
 			this.pressure = pressure;
 		}
-
 		public Vector2d getLocation() {
 			return this.location;
 		}
-
 		public float getPressure() {
 			return this.pressure;
 		}
-
 		public void reset() {
 			setLocation(-1,-1);
 			setPressure(0);
 		}
-		
 		public Boolean isReset() {
 			return location.X == -1f && location.Y == -1f && pressure == 0f;
 		}
-		
-		
-
-		
 	}
 }

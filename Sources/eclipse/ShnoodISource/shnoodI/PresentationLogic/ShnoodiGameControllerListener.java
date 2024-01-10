@@ -33,7 +33,6 @@ import android.view.MotionEvent;
 public class ShnoodiGameControllerListener {
 
 	//game input listener
-
 	public GameControllerButton buttonRotateSlowLeft;
 	public GameControllerButton buttonRotateMediumLeft;
 	public GameControllerButton buttonRotateStrongLeft;
@@ -44,11 +43,8 @@ public class ShnoodiGameControllerListener {
 	public GameControllerRuler rulerFireStrength;
 	public GameControllerButtonRectangleTouchBoard buttonRectangleTouchBoard;
 
-
 	public GameControllerButton buttonMainMenuButton;
-
 	public GameControllerTree treeMenu;
-
 
 	public GameControllerButtonText buttonMenuStartNewGame;
 	public GameControllerButtonText buttonMenuResumeGame;
@@ -56,26 +52,17 @@ public class ShnoodiGameControllerListener {
 	public GameControllerButtonText buttonMenuHelp;
 	public GameControllerButtonText buttonMenuCredits;
 
-
-
 	public GameControllerRuler buttonMenuSettingsGameSize;
 	public GameControllerRuler buttonMenuSettingsSoundVolume;
 	public GameControllerButtonSwitch buttonMenuSettingsGameMode;
-
-
 
 	Vector<GameController> controllerLayer_game;
 	Vector<GameController> controllerLayer_menu;
 	Vector<GameController> controllerLayer_main;
 
-
-
-
 	public ShnoodiGameControllerListener(ShnoodIHandlerGLES GLESHandler, Vector2d surfaceSize, ShnoodIGame game, ShnoodIOptions options) {
-
 		initControllers(GLESHandler, surfaceSize, game, options);
 	}
-
 
 	public void initControllers(ShnoodIHandlerGLES GLESHandler, Vector2d surfaceSize, ShnoodIGame game, ShnoodIOptions options) {
 
@@ -129,12 +116,12 @@ public class ShnoodiGameControllerListener {
 					handleRectangleReleaseButton(gameContextObject);
 				}
 			}
-			
+
 			public void handleReleaseButton(EventObject e) {
 				//handleRectangleReleaseButton(gameContextObject);
 			}
 
-			
+
 		});
 
 
@@ -283,10 +270,10 @@ public class ShnoodiGameControllerListener {
 			//@Override
 			public void handleReleaseButton(EventObject e) {
 				int index = ((GameControllerButtonSwitch)(((EventClassGameController)e).controller)).getIndex();
-				
+
 				//optionsContextObject.SelectedGameMode = index == 1 ? GameMode.Single : (index == 2 ? GameMode.Multi : index == 3 ? GameMode.ShnoodI : GameMode.ShnoodI);
 				optionsContextObject.SelectedGameMode = (index == 0 ? GameMode.Single : (index == 1 ? GameMode.Multi : index == 2 ? GameMode.ShnoodI : GameMode.ShnoodI));
-				
+
 				optionsContextObject.WriteOptions(); 
 			}
 		});
@@ -332,11 +319,9 @@ public class ShnoodiGameControllerListener {
 
 	}
 
-
 	public void controllerTouchInput(MotionEvent e, Vector2d surfaceSize, ShnoodIGame game) {
 
 		buttonMainMenuButton.touchInput(e, surfaceSize);
-
 		if (game.gameState == GameState.Paused)
 		{
 			treeMenu.touchInput(e, surfaceSize);
@@ -348,7 +333,6 @@ public class ShnoodiGameControllerListener {
 				game.release.X = 80.0f;
 				game.release.Y = 0.0f;
 			}
-
 			for (GameController controller : controllerLayer_game) {
 				controller.touchInput(e, surfaceSize);
 			}
@@ -359,13 +343,9 @@ public class ShnoodiGameControllerListener {
 				buttonRectangleTouchBoard.touchInput(e, surfaceSize);
 			}
 		}
-
 	}
 
-
-
 	public void controllersGameMainLoopResponse(ShnoodIGame game) {
-
 		//regular game loop resposes (rotate game controllers). this is because touch input event doesnt fire regularly (only on down/move/up)
 		if (buttonRotateSlowLeft.IsPressed) game.rotatePickReleaseLeft(Values.rotateAngleSlow);
 		if (buttonRotateMediumLeft.IsPressed) game.rotatePickReleaseLeft(Values.rotateAngleMedium);
@@ -374,12 +354,9 @@ public class ShnoodiGameControllerListener {
 		if (buttonRotateMediumRight.IsPressed) game.rotatePickReleaseRight(Values.rotateAngleMedium);
 		if (buttonRotateSlowRight.IsPressed) game.rotatePickReleaseRight(Values.rotateAngleSlow);
 		if (buttonRotateSlowRight.IsPressed) game.rotatePickReleaseRight(Values.rotateAngleSlow);
-		
+
 		handleRectangleReleaseButton(game);
-			
 	}
-
-
 
 	public void handleRectangleReleaseButton(ShnoodIGame game) {
 		int count = buttonRectangleTouchBoard.pointers.countActivePointers();
@@ -395,24 +372,20 @@ public class ShnoodiGameControllerListener {
 					if (Vector2d.Sub(pointers.getAt(0).getLocation(), balls.get(i).Location).Length() < 30) ball1I = i;
 					if (Vector2d.Sub(pointers.getAt(1).getLocation(), balls.get(i).Location).Length() < 30) ball2I = i;
 				}
-				
+
 				if ((ball1I != -1 && ball2I != -1) && (ball1I != ball2I) && (balls.get(ball1I).Color == balls.get(ball2I).Color ))
 				{
 					balls.get(ball1I).State = BallState.Dead;
 					balls.get(ball2I).State = BallState.Dead;
 				}
 			}
-			
 		}
 		else
 		{
-			
+
 		}
 	}
-	
 }
-
-
 
 
 class IEventListener_controllerListerer implements IEventListenerPressButton, IEventListenerPressingButton, IEventListenerReleaseButton, IEventListenerSetAsActiveElement
@@ -425,19 +398,13 @@ class IEventListener_controllerListerer implements IEventListenerPressButton, IE
 	}
 
 	public void handlePressButton(EventObject e) { }
-
 	public void handlePressingButton(EventObject e) { }
-
 	public void handleReleaseButton(EventObject e) { }
-
 	public void handleSetElementAsActive(EventObject e) { }
 }
 
-
-
 class IEventListener_menuNodeListener extends IEventListener_controllerListerer 
 {
-
 	public IEventListener_menuNodeListener(ShnoodIGame gameContextObject)
 	{
 		super(gameContextObject);
@@ -448,8 +415,6 @@ class IEventListener_menuNodeListener extends IEventListener_controllerListerer
 		((EventClassGameController)e).controller.SetThisAsActive();
 	}
 }
-
-
 
 class IEventListener_optionsMenuNodeListener extends IEventListener_menuNodeListener
 {
@@ -463,7 +428,6 @@ class IEventListener_optionsMenuNodeListener extends IEventListener_menuNodeList
 
 	public void handleReleaseButton(EventObject e)	{}
 }
-
 
 class IEventListener_gameControllerListener extends IEventListener_controllerListerer
 {

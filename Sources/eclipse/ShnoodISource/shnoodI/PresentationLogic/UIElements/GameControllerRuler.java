@@ -92,7 +92,7 @@ public class GameControllerRuler extends GameController {
 		Vector2d center = findCenterOfRuler();
 		
 		GLESHandler.drawGLESQuad(gl, (float)center.X, (float)center.Y, this.Length, this.Width, this.Direction, this.ReleasedColor, this.Texture);
-		GLESHandler.drawGLESArrowUsingLine(gl, rv1, rv2, 4f, this.getCurrentRulerColor(), this.Width, false, 0.5f);
+		GLESHandler.drawGLESArrow_UsingLine(gl, rv1, rv2, 4f, this.getCurrentRulerColor(), this.Width, false, 0.5f);
 		
 	}
 	

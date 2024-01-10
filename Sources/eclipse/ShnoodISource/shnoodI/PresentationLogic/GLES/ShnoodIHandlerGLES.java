@@ -11,20 +11,14 @@ import android.graphics.Color;
 import android.opengl.GLU;
 
 public class ShnoodIHandlerGLES {
-
-	//background color
+	/*background color*/
 	public int backgroundColor = Color.rgb(5, 5, 5);
-
-
-	//drawables
-
-	////special
+	/*drawables special*/
 	public TexFont font;
-	////shapes
+	/*drawables shapes*/
 	public Quad quad;
 
-
-	//textures
+	/*textures*/
 	public Texture texIDCirclePlane;
 	public Texture texIDHollowThickerBallPlane;
 	//public Texture texIDHollowEvenThickerBallPlane;
@@ -33,7 +27,6 @@ public class ShnoodIHandlerGLES {
 	public Texture texIDILoveYouShani;
 	public Texture texIDGameLayout;
 
-
 	public ShnoodIHandlerGLES(GL10 gl, Context context) 
 	{
 		initGLESSettings(gl);
@@ -41,7 +34,6 @@ public class ShnoodIHandlerGLES {
 		initTexFont(gl, context);
 		initDrawableShapes();
 	}
-
 
 	public void initTexFont(GL10 gl, Context context) {
 		// init font
@@ -90,8 +82,6 @@ public class ShnoodIHandlerGLES {
 		quad = new Quad();
 	}
 
-
-
 	public void setViewOrthagonal(GL10 gl, int width, int height) {
 		gl.glViewport(0, 0, width, height);
 
@@ -109,7 +99,6 @@ public class ShnoodIHandlerGLES {
 		gl.glLoadIdentity();
 
 	}
-
 	public void setViewPerspective(GL10 gl, int width, int height) {
 		gl.glMatrixMode(GL10.GL_PROJECTION);
 		float size = .01f * (float) Math.tan(Math.toRadians(45.0) / 2); 
@@ -124,12 +113,10 @@ public class ShnoodIHandlerGLES {
 
 	}
 
-
 	/* Sets the projection to the ortho matrix */
 	public void gluOrtho2D(GL10 gl, int width, int height){
 		GLU.gluOrtho2D( gl, 0, width, 0, height );
 	}
-
 
 	/* Sets the projection to the perspective matrix */
 	public void gluPerspective(GL10 gl, int width, int height, float near, float far){
@@ -147,18 +134,12 @@ public class ShnoodIHandlerGLES {
 		GLU.gluLookAt( gl,positionX, positionY, positionZ, zentrumX, zentrumY, zentrumZ, upX, upY, upZ );
 	}
 
-
-
-
 	public int getFontTextWidth(String text) {
 		return font.GetTextLength(text);
 	}
-
 	public int getFontTextHeight() {
 		return font.GetTextHeight();
 	}
-
-
 
 	public void frameInit(GL10 gl) {
 		gl.glClear(GL10.GL_COLOR_BUFFER_BIT | GL10.GL_DEPTH_BUFFER_BIT);
@@ -171,8 +152,6 @@ public class ShnoodIHandlerGLES {
 		gl.glLoadIdentity();
 	}
 
-
-
 	public void drawGLESText(GL10 gl, int x, int y, String text, float scale, int color) {
 
 		font.SetScale(scale);
@@ -183,18 +162,13 @@ public class ShnoodIHandlerGLES {
 		font.Print(gl, text);
 		font.SetScale(1.0f);
 	}
-
 	public void drawGLESQuad(GL10 gl, float x, float y, float width, float height, float angle, int color, Texture texture) {
 
 		gl.glLoadIdentity();
 		gl.glBindTexture(GL10.GL_TEXTURE_2D, texture.texID);
-
 		gl.glTranslatef(x, y, 0.0f);
-
 		gl.glRotatef(angle / (float)Math.PI * 180f,0.0f,0.0f,1.f);
-
 		gl.glScalef(width / quad.getDiameter(), height / quad.getDiameter(), 1.0f);
-
 		gl.glColor4f((float)Color.red(color) / 255.0f, 
 				(float)Color.green(color) / 255.0f, 
 				(float)Color.blue(color) / 255.0f,
@@ -203,10 +177,7 @@ public class ShnoodIHandlerGLES {
 		quad.draw(gl);
 	}
 
-
 	public void drawGLESLine_UsingQuadTex(GL10 gl, Vector2d p1, Vector2d p2, float width, int color) {
-
-
 		float x = (float) ((p1.X + p2.X) /  2f);
 		float y = (float) ((p1.Y + p2.Y) /  2f);
 		float angle = (float)Math.atan2(p1.Y - p2.Y, p1.X - p2.X); //note: Math.atan2() produces angle in degrees!  i expected it to be in radians;
@@ -214,14 +185,11 @@ public class ShnoodIHandlerGLES {
 
 		drawGLESQuad(gl, x, y, lineLength, width, angle, color, texIDQuadPlane);
 	}
-
 	public void drawGLESCircle_UsingQuadTex(GL10 gl, Vector2d loc, float r, int color, Texture texture) {
-
 		drawGLESQuad(gl, (float)loc.X, (float)loc.Y, r * 2f, r * 2f, 0f, color, texture);
 	}
 
-
-	public void drawGLESArrowUsingLine(GL10 gl, Vector2d p1, Vector2d p2, float width, int color, float tipSize, Boolean ratioToLength, double arrowTipOpenAngle) {
+	public void drawGLESArrow_UsingLine(GL10 gl, Vector2d p1, Vector2d p2, float width, int color, float tipSize, Boolean ratioToLength, double arrowTipOpenAngle) {
 		drawGLESLine_UsingQuadTex(gl, p1, p2, width, color);//draw main line
 		if (ratioToLength)
 		{
@@ -236,7 +204,4 @@ public class ShnoodIHandlerGLES {
 			drawGLESLine_UsingQuadTex(gl, p2, Vector2d.Add(p2, Vector2d.RotateRight(tipTemplate, arrowTipOpenAngle)), width, color);//draw right tip
 		}
 	}
-
-
-
 }

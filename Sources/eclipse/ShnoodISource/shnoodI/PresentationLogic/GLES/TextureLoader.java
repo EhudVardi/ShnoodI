@@ -65,6 +65,4 @@ public class TextureLoader {
 	    
 	    return new Texture(id, texSize);
 	}
-	
-	
 }
