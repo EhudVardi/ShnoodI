@@ -66,14 +66,13 @@ public class ShnoodIGame {
 		}
 	}
 
-	GameState stateBeforeSwitchingToMenu;
-
+	GameState prevGameState;
 	public void SwitchMenuInGame() {
 		if (gameState != GameState.Paused) {
-			stateBeforeSwitchingToMenu = gameState;
+			prevGameState = gameState;
 			gameState = GameState.Paused;
 		} else {
-			gameState = stateBeforeSwitchingToMenu;
+			gameState = prevGameState;
 		}
 	}
 
