@@ -21,7 +21,6 @@ public class ShnoodIHandlerGLES {
 	/*textures*/
 	public Texture texIDCirclePlane;
 	public Texture texIDHollowThickerBallPlane;
-	//public Texture texIDHollowEvenThickerBallPlane;
 	public Texture texIDQuadPlane;
 	public Texture texIDButtonArrowPlane;
 	public Texture texIDILoveYouShani;
@@ -54,14 +53,10 @@ public class ShnoodIHandlerGLES {
 		// Loading textures
 		texIDCirclePlane = TextureLoader.loadTexture(gl, context, R.drawable.texture_circle_white_300x300);
 		texIDHollowThickerBallPlane = TextureLoader.loadTexture(gl, context, R.drawable.texture_thick_hollow_circle_white_300x300);
-		//texIDHollowEvenThickerBallPlane = TextureLoader.loadTexture(gl, context, R.drawable.ball_hollow_white_highres_x10_even_thicker_ring);
 		texIDQuadPlane = TextureLoader.loadTexture(gl, context, R.drawable.background_white);
 		texIDButtonArrowPlane = TextureLoader.loadTexture(gl, context, R.drawable.button_arrow);
 		texIDILoveYouShani = TextureLoader.loadTexture(gl, context, R.drawable.i_love_u_shani_flip_h);
 		texIDGameLayout = TextureLoader.loadTexture(gl, context, R.drawable.game_background_table_image_800x480_wood_table_shnoodi);
-		//TextureLoader.loadTexture(gl, context, R.drawable.game_background_table_image_800x480_green_with_background);
-		//TextureLoader.loadTexture(gl, context, R.drawable.game_background_table_image_with_background_800x480);
-		//TextureLoader.loadTexture(gl, context, R.drawable.game_background_table_image_800x480_with_object_marks);
 	}
 	public void initGLESSettings(GL10 gl) {
 		gl.glDisable(GL10.GL_DITHER);

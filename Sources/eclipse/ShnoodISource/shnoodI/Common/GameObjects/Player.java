@@ -19,6 +19,6 @@ public class Player
 
 	public String getPlayerScoreText()
 	{
-		return this.Name +" "+ this.Score;
+		return this.Name +" = "+ this.Score;
 	}
 }

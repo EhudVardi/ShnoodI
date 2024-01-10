@@ -67,7 +67,7 @@ public class UILayer extends UIElementNode{
 	//the event listeners of the particular event
 	private synchronized void fireEvent_SetAsActiveElement(UILayer elementToSet) {
 		EventClassElementToTree e = new EventClassElementToTree(this, elementToSet);
-		Iterator i = _listeners.iterator();
+		Iterator<IEventListenerSetAsActiveElement> i = _listeners.iterator();
 		while(i.hasNext())  {
 			((IEventListenerSetAsActiveElement)i.next()).handleSetElementAsActive(e);
 		}

@@ -41,7 +41,7 @@ public class Wall
 		}
 
 		double Ua = ((x4 - x3)*(y1 - y3) - (y4 - y3)*(x1 - x3)) / cd;
-		double Ub = ((x2 - x3)*(y1 - y3) - (y2 - y3)*(x1 - x3)) / cd;
+		//double Ub = ((x2 - x3)*(y1 - y3) - (y2 - y3)*(x1 - x3)) / cd;
 
 		double x = x1 + Ua*(x2-x1);
 		double y = y1 + Ua*(x2-x1);

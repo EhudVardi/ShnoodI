@@ -94,12 +94,12 @@ public class ShnoodiGameControllerListener {
 		//////initialize in-game controllers
 
 		//no handlers cause their input is taken acount in game main loop
-		buttonRotateSlowLeft 	= new GameControllerButtonCircle(null, GLESHandler.texIDButtonArrowPlane, buttonRotateSlowLeftLocation, (float)Math.PI, true, Color.YELLOW, Color.DKGRAY, 0, r);
-		buttonRotateMediumLeft  = new GameControllerButtonCircle(null, GLESHandler.texIDButtonArrowPlane, buttonRotateMediumLeftLocation, (float)Math.PI, true, Color.YELLOW, Color.DKGRAY, 0, 1.1f * r);
-		buttonRotateStrongLeft  = new GameControllerButtonCircle(null, GLESHandler.texIDButtonArrowPlane, buttonRotateStrongLeftLocation, (float)Math.PI, true, Color.YELLOW, Color.DKGRAY, 0, 1.2f * r);
-		buttonRotateStrongRight = new GameControllerButtonCircle(null, GLESHandler.texIDButtonArrowPlane, buttonRotateStrongRightLocation, 0f, true, Color.YELLOW, Color.DKGRAY, 0, 1.2f *r);
-		buttonRotateMediumRight = new GameControllerButtonCircle(null, GLESHandler.texIDButtonArrowPlane, buttonRotateMediumRightLocation, 0f, true, Color.YELLOW, Color.DKGRAY, 0, 1.1f * r);
-		buttonRotateSlowRight   = new GameControllerButtonCircle(null, GLESHandler.texIDButtonArrowPlane, buttonRotateSlowRightLocation, 0f, true, Color.YELLOW, Color.DKGRAY, 0, r);
+		buttonRotateSlowLeft 	= new GameControllerButtonCircle(null, GLESHandler.texIDButtonArrowPlane, buttonRotateSlowLeftLocation, (float)Math.PI, true, Color.YELLOW, Color.DKGRAY, 0,1.25f * r);
+		buttonRotateMediumLeft  = new GameControllerButtonCircle(null, GLESHandler.texIDButtonArrowPlane, buttonRotateMediumLeftLocation, (float)Math.PI, true, Color.YELLOW, Color.DKGRAY, 0, 1.275f * r);
+		buttonRotateStrongLeft  = new GameControllerButtonCircle(null, GLESHandler.texIDButtonArrowPlane, buttonRotateStrongLeftLocation, (float)Math.PI, true, Color.YELLOW, Color.DKGRAY, 0, 1.3f * r);
+		buttonRotateStrongRight = new GameControllerButtonCircle(null, GLESHandler.texIDButtonArrowPlane, buttonRotateStrongRightLocation, 0f, true, Color.YELLOW, Color.DKGRAY, 0, 1.3f *r);
+		buttonRotateMediumRight = new GameControllerButtonCircle(null, GLESHandler.texIDButtonArrowPlane, buttonRotateMediumRightLocation, 0f, true, Color.YELLOW, Color.DKGRAY, 0, 1.275f * r);
+		buttonRotateSlowRight   = new GameControllerButtonCircle(null, GLESHandler.texIDButtonArrowPlane, buttonRotateSlowRightLocation, 0f, true, Color.YELLOW, Color.DKGRAY, 0,1.25f * r);
 		//
 
 		buttonRectangleTouchBoard = new GameControllerButtonRectangleTouchBoard(null, GLESHandler.texIDCirclePlane, new Vector2d(game.table.gameViewBounds.left, game.table.gameViewBounds.top), 0f, true, Color.WHITE, Color.TRANSPARENT, 0, new Vector2d(game.table.gameViewBounds.width(), game.table.gameViewBounds.height()));

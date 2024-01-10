@@ -16,9 +16,9 @@ public class ShnoodIOptions {
 	public GameMode SelectedGameMode;
 
 	public static int defaultRackSize = 4;
-	public static int defaultBallSize = 14;
-	public static String defaultP1Name = "player 1";
-	public static String defaultP2Name = "player 2";
+	public static int defaultBallSize = 11;
+	public static String defaultP1Name = "player1";
+	public static String defaultP2Name = "player2";
 	public static int defaultSoundsVolume = 70;
 	public static Boolean defaultShowBallPoints = true;
 	public static GameMode defaultGameMode = GameMode.Single;
@@ -40,10 +40,8 @@ public class ShnoodIOptions {
 		this.SelectedGameMode = gameMode;
 	}
 
-	public ShnoodIOptions(Activity activityContextObject)
-	{
+	public ShnoodIOptions(Activity activityContextObject){
 		this.activityContextObject = activityContextObject;	
-
 		RestoreDefaults();
 	}
 
@@ -56,10 +54,9 @@ public class ShnoodIOptions {
 		this.ShowBallPoints = defaultShowBallPoints;
 		this.SelectedGameMode = defaultGameMode;
 	}
-
+	
 	public void WriteOptions() {
-		SharedPreferences.Editor ed = activityContextObject.getSharedPreferences(ShnoodIOptions.FILE_NAME, Context.MODE_WORLD_WRITEABLE).edit();
-
+		SharedPreferences.Editor ed = activityContextObject.getSharedPreferences(ShnoodIOptions.FILE_NAME, Context.MODE_PRIVATE).edit();
 		ed.putInt("RackSize", this.rackSize);
 		ed.putInt("BallSize", this.ballSize);
 		ed.putString("P1Name", this.P1Name);
@@ -70,10 +67,8 @@ public class ShnoodIOptions {
 		ed.commit();
 	}
 
-	public void ReadOptions()
-	{
-		SharedPreferences mPrefs = activityContextObject.getSharedPreferences(ShnoodIOptions.FILE_NAME, Context.MODE_WORLD_READABLE);
-
+	public void ReadOptions(){
+		SharedPreferences mPrefs = activityContextObject.getSharedPreferences(ShnoodIOptions.FILE_NAME, Context.MODE_PRIVATE);
 		this.rackSize = mPrefs.getInt("RackSize", defaultRackSize);
 		this.ballSize = mPrefs.getInt("BallSize", defaultBallSize);
 		this.P1Name = mPrefs.getString("P1Name", defaultP1Name);

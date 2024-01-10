@@ -19,10 +19,10 @@ public class Values
 	/* Table to ball constant friction */
 	public static final double friction = 0.027 * 0.7;
 
-	/* Table to ball constant friction */
-	public static float cueSpeedHintLength = 60f;
+	/* Turn result cue ball predicted speed arrow length */
+	public static float cueSpeedHintLength = 67f;
 
-	/* Table to ball constant friction */
+	/* The maximum speed the cue ball can be shot */
 	public static double maxCueHitSpeed = 30f;
 
 	/* The speed threshold which any object moving below will be stopped */

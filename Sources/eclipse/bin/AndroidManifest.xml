@@ -4,10 +4,13 @@
     android:versionName="1.0.0.1" 
     xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <application
+    <uses-sdk android:minSdkVersion="8" android:targetSdkVersion="21" android:maxSdkVersion="21"/>
+	<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+	<uses-feature android:glEsVersion="0x0002000"></uses-feature>
+	
+	<application
         android:icon="@drawable/icon_fractal"
-        android:label="@string/app_name" android:hardwareAccelerated="true">
-         
+        android:allowBackup="false">
         
         <activity android:name=".Menu.ShnoodIStartGameActivity" android:screenOrientation="landscape"> </activity>
 		<activity android:name=".Menu.ShnoodIHelpActivityivity" android:screenOrientation="landscape"> </activity>
@@ -21,9 +24,4 @@
 <!--             <intent-filter> <action android:name="android.intent.action.MAIN"/> <category android:name="android.intent.category.LAUNCHER"/> </intent-filter> </activity> -->
         
     </application>
-
-    <uses-sdk android:minSdkVersion="8" android:targetSdkVersion="17" android:maxSdkVersion="17"/>
-	<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
-	<uses-feature android:glEsVersion="0x0002000"></uses-feature>
-
 </manifest>
