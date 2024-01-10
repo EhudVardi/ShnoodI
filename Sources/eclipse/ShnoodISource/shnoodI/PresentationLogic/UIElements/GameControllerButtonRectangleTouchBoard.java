@@ -33,6 +33,8 @@ public class GameControllerButtonRectangleTouchBoard extends GameControllerButto
 
 	public void draw(GL10 gl, ShnoodIHandlerGLES GLESHandler) { 
 
+		/* DO NOT DRAW TOUCH BOARD (not nice :) */
+		/*
 		//draw pointers
 		for (int i = 0; i < pointers.size(); i++) {
 			Pointer pointer = pointers.getAt(i);
@@ -46,6 +48,7 @@ public class GameControllerButtonRectangleTouchBoard extends GameControllerButto
 			
 			GLESHandler.drawGLESLine_UsingQuadTex(gl, pointer.getLocation(), pointers.getAt((i + 1) % pointers.size()).getLocation(), 5, Color.BLACK);
 		}
+		*/
 	}
 
 
