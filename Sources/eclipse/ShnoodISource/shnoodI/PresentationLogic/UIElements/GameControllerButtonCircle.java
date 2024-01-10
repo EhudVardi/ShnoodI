@@ -28,7 +28,7 @@ public class GameControllerButtonCircle extends GameControllerButton {
 		this.Radious = Radious;
 	}
 
-	public Vector2d isPointIncontrollerRange(Vector2d Ct) {
+	protected Vector2d isPointIncontrollerRange(Vector2d Ct) {
 		return Surface2D.inCircleRange(Ct, this.Location, this.Radious);
 	}
 

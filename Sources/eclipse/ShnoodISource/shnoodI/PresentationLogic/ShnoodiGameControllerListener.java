@@ -357,13 +357,13 @@ public class ShnoodiGameControllerListener {
 
 	public void controllersGameMainLoopResponse(ShnoodIGame game) {
 		//regular game loop resposes (rotate game controllers). this is because touch input event doesnt fire regularly (only on down/move/up)
-		if (buttonRotateSlowLeft.IsPressed) game.rotatePickReleaseLeft(Values.rotateAngleSlow);
-		if (buttonRotateMediumLeft.IsPressed) game.rotatePickReleaseLeft(Values.rotateAngleMedium);
-		if (buttonRotateStrongLeft.IsPressed) game.rotatePickReleaseLeft(Values.rotateAngleFast);
-		if (buttonRotateStrongRight.IsPressed)  game.rotatePickReleaseRight(Values.rotateAngleFast);
-		if (buttonRotateMediumRight.IsPressed) game.rotatePickReleaseRight(Values.rotateAngleMedium);
-		if (buttonRotateSlowRight.IsPressed) game.rotatePickReleaseRight(Values.rotateAngleSlow);
-		if (buttonRotateSlowRight.IsPressed) game.rotatePickReleaseRight(Values.rotateAngleSlow);
+		if (buttonRotateSlowLeft.IsPressed()) game.rotatePickReleaseLeft(Values.rotateAngleSlow);
+		if (buttonRotateMediumLeft.IsPressed()) game.rotatePickReleaseLeft(Values.rotateAngleMedium);
+		if (buttonRotateStrongLeft.IsPressed()) game.rotatePickReleaseLeft(Values.rotateAngleFast);
+		if (buttonRotateStrongRight.IsPressed())  game.rotatePickReleaseRight(Values.rotateAngleFast);
+		if (buttonRotateMediumRight.IsPressed()) game.rotatePickReleaseRight(Values.rotateAngleMedium);
+		if (buttonRotateSlowRight.IsPressed()) game.rotatePickReleaseRight(Values.rotateAngleSlow);
+		if (buttonRotateSlowRight.IsPressed()) game.rotatePickReleaseRight(Values.rotateAngleSlow);
 
 		//handleRectangleReleaseButton(game);
 	}

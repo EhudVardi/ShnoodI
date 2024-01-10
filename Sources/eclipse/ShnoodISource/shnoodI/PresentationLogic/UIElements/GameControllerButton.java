@@ -23,7 +23,7 @@ public class GameControllerButton extends GameController {
 				(long) ((double) pressMinimunTimeInSeconds / shnoodI.Common.Constants.Values.NANO_EPSILON));
 	}
 
-	public Vector2d isPointIncontrollerRange(Vector2d Ct) {
+	protected Vector2d isPointIncontrollerRange(Vector2d Ct) {
 		return null;
 	}
 

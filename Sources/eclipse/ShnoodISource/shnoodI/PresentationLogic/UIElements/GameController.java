@@ -14,14 +14,13 @@ import android.view.MotionEvent;
 
 public class GameController extends UILayer implements ITouchInput {
 
-	public Boolean isInteractive;
-	public Boolean IsPressed;
-	public int PressedColor;
-	public int ReleasedColor;
-	public long pressMinimunTime;
-	public long MomentTimeStamp;
-
-	public Texture Texture;
+	private Boolean isInteractive;
+	private Boolean IsPressed;
+	protected int PressedColor;
+	protected int ReleasedColor;
+	private long pressMinimunTime;
+	private long MomentTimeStamp;
+	protected Texture Texture;
 
 	public GameController(GameController parentController, Texture Texture,
 			Vector2d Location, float Direction, Boolean isInteractive,
@@ -30,54 +29,41 @@ public class GameController extends UILayer implements ITouchInput {
 
 		this.isInteractive = isInteractive;
 		this.IsPressed = false;
-
 		this.PressedColor = PressedColor;
 		this.ReleasedColor = ReleasedColor;
-
 		this.pressMinimunTime = pressMinimunTime;
 		this.MomentTimeStamp = 0;
-
 		this.Texture = Texture;
-
 	}
 
 	public void PressButton() {
 		IsPressed = true;
 		this.MomentTimeStamp = System.nanoTime();
 	}
-
 	public void ReleaseButton() {
 		IsPressed = false;
 	}
 
-	public Boolean isButtonPressTimeOverMinimum() {
+	protected Boolean isButtonPressTimeOverMinimum() {
 		// if pressed the button for "pressMinimunTime" nano seconds
 		return (System.nanoTime() - this.MomentTimeStamp > this.pressMinimunTime);
 	}
 
 	public int getCurrentButtonColor() {
-		if (IsPressed)
-			return PressedColor;
-		else
-			return ReleasedColor;
+		return IsPressed ? PressedColor : ReleasedColor;
 	}
-
-	public int getIndex() {
-		return -1;
+	
+	public Boolean IsPressed(){
+		return this.IsPressed;
 	}
-
-	public void setIndex(int newIndex) {
-
-	}
-
-	public Vector2d isPointIncontrollerRange(Vector2d Ct) {
+	
+	protected Vector2d isPointIncontrollerRange(Vector2d Ct) {
 		return null;
 	}
 	
 	public synchronized Vector2d touchInput(MotionEvent e, Vector2d surfaceSize) {
 
-		Vector2d isPointInControllerRange = 
-				isPointIncontrollerRange(new Vector2d(e.getX(), surfaceSize.Y - e.getY()));
+		Vector2d isPointInControllerRange = isPointIncontrollerRange(new Vector2d(e.getX(), surfaceSize.Y - e.getY()));
 
 		if (isPointInControllerRange != null) {
 			if (e.getAction() == MotionEvent.ACTION_DOWN || e.getAction() == MotionEvent.ACTION_MOVE) {

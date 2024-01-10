@@ -66,7 +66,7 @@ public class GameControllerRuler extends GameController {
 								.blue(ReleasedColor) * (1f - Position))));
 	}
 
-	public Vector2d isPointIncontrollerRange(Vector2d Ct) {
+	protected Vector2d isPointIncontrollerRange(Vector2d Ct) {
 		Vector2d P1 = this.Location;
 		Vector2d P2 = new Vector2d(this.Location.X + this.Length
 				* Math.cos(this.Direction), this.Location.Y + this.Length

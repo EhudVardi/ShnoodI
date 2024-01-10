@@ -24,7 +24,7 @@ public class GameControllerButtonText extends GameControllerButton {
 		this.GLESHandlercontextObject = GLESHandler;
 	}
 
-	public Vector2d isPointIncontrollerRange(Vector2d Ct) {
+	protected Vector2d isPointIncontrollerRange(Vector2d Ct) {
 		Vector2d P1 = new Vector2d(this.Location.X
 				- GLESHandlercontextObject.getFontTextWidth(Text) / 2f,
 				this.Location.Y);

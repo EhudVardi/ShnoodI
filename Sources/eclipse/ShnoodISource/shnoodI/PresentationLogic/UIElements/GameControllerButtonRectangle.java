@@ -25,7 +25,7 @@ public class GameControllerButtonRectangle extends GameControllerButton {
 		lastTouchPoint = new Vector2d();
 	}
 
-	public Vector2d isPointIncontrollerRange(Vector2d Ct) {
+	protected Vector2d isPointIncontrollerRange(Vector2d Ct) {
 		Vector2d tableButtomLeft = new Vector2d(this.Location);
 		Vector2d tableTopRight = new Vector2d(this.Location).Add(this.Size);
 
