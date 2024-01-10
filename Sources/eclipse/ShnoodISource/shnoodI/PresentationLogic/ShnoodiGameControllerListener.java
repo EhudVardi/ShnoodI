@@ -246,7 +246,7 @@ public class ShnoodiGameControllerListener {
 			@Override
 			public void handleReleaseButton(EventObject e) {
 				optionsContextObject.rackSize = ((GameControllerRuler)(((EventClassGameController)e).controller)).getIndex();
-				optionsContextObject.ballSize = 9;
+				optionsContextObject.ballSize = 11;
 				optionsContextObject.WriteOptions();
 			}
 		});

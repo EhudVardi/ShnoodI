@@ -241,12 +241,7 @@ public class GameDrawer extends UILayer{
 		{
 			Ball b = game.table.balls.get(i);
 
-			String ballHealth = String.valueOf(b.Health);
-			float scale = (float)(1.5 * b.Radious) / (float)GLESHandler.font.GetTextHeight();
-			int x = (int)(b.Location.X - (float)GLESHandler.font.GetTextLength(ballHealth)  * scale / 2.f);
-			int y = (int)(b.Location.Y - (float)GLESHandler.font.GetTextHeight() * scale / 2.f);
-
-			GLESHandler.drawGLESText(gl, x, y, ballHealth, scale, Color.WHITE);
+			GLESHandler.drawGLESCircle_UsingQuadTex(gl, b.Location,  (float)b.Radious * Math.min(77.0f, Math.max(11.0f, (float)b.Health)) / 99.0f, Color.WHITE, GLESHandler.texIDCirclePlane);
 		}
 	}
 	//
