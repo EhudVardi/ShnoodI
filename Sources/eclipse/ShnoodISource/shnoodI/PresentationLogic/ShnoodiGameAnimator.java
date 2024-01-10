@@ -50,11 +50,11 @@ public class ShnoodiGameAnimator implements IEventListenerPlaySound{
 			this.game = ShnoodIFactory.initializeGameLogicObject(shnoodI.Common.Constants.Values.initialHealthPointsPerBall, shnoodI.Common.Constants.Values.friction, this);
 			
 			if (mOptions.SelectedGameMode == GameMode.Single)
-				game = ShnoodIFactory.initializeGameObjects1Player(mOptions.rackSize, mOptions.ballSize, shnoodI.Common.Constants.Values.initialHealthPointsPerBall, mOptions.P1Name, game, mOptions.SelectedGameMode);
+				game = ShnoodIFactory.initializeGameObjects1Player(mOptions.rackSize, mOptions.ballSize, shnoodI.Common.Constants.Values.initialHealthPointsPerBall, mOptions.P1Name, game);
 			else if (mOptions.SelectedGameMode == GameMode.Multi)
-				game = ShnoodIFactory.initializeGameObjects2Players(mOptions.rackSize, mOptions.ballSize, shnoodI.Common.Constants.Values.initialHealthPointsPerBall, mOptions.P1Name, mOptions.P2Name, game, mOptions.SelectedGameMode);
+				game = ShnoodIFactory.initializeGameObjects2Players(mOptions.rackSize, mOptions.ballSize, shnoodI.Common.Constants.Values.initialHealthPointsPerBall, mOptions.P1Name, mOptions.P2Name, game);
 			else if (mOptions.SelectedGameMode == GameMode.ShnoodI)
-				game = ShnoodIFactory.initializeGameObjectsShnoodI(mOptions.rackSize, mOptions.ballSize, shnoodI.Common.Constants.Values.initialHealthPointsPerBall, "ShnoodI", game, mOptions.SelectedGameMode);
+				game = ShnoodIFactory.initializeGameObjectsShnoodI(mOptions.rackSize, mOptions.ballSize, shnoodI.Common.Constants.Values.initialHealthPointsPerBall, "ShnoodI", game);
 
 			
 		}

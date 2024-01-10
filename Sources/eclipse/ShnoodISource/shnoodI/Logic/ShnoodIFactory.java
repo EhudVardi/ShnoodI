@@ -50,7 +50,7 @@ public class ShnoodIFactory {
 
 	public static ShnoodIGame initializeGameObjects2Players(int rackSize,
 			int ballSize, int unifieldstartHP, String P1Name, String P2Name,
-			ShnoodIGame game, GameMode gameMode) {
+			ShnoodIGame game) {
 
 		String[] pNames = { P1Name, P2Name };
 		Vector<String> playerNames = new Vector<String>(Arrays.asList(pNames));
@@ -71,54 +71,41 @@ public class ShnoodIFactory {
 		return game;
 	}
 
-	public static ShnoodIGame initializeGameObjects1Player(int rackSize,
-			int ballSize, int unifieldstartHP, String P1Name, ShnoodIGame game,
-			GameMode gameMode) {
+	public static ShnoodIGame initializeGameObjects1Player(
+			int rackSize, int ballSize, int unifieldstartHP, String P1Name, ShnoodIGame game) {
 
-		initializeGameObjects2Players(rackSize, ballSize, unifieldstartHP,
-				P1Name, "", game, gameMode);
-
+		initializeGameObjects2Players(rackSize, ballSize, unifieldstartHP, P1Name, "", game);
 		game.turnQueue.turn.remove(game.turnQueue.getPlayersAsArray()[1]);
-
 		game.turnQueue.Current().Color = Color.WHITE;
-
-		game.turnQueue.Current().OwnedBalls = new Vector<Ball>(
-				game.table.balls.subList(1, game.table.balls.size() - 1));
-
+		game.turnQueue.Current().OwnedBalls = new Vector<Ball>(game.table.balls.subList(1, game.table.balls.size() - 1));
 		for (int i = 1; i < game.table.balls.size(); i++) {
-			int index = (int) Math.round(Math.random()
-					* (Values.Colors.length - 1));
+			int index = (int) Math.round(Math.random() * (Values.Colors.length - 1));
 			game.table.balls.get(i).Color = Values.Colors[index];
 		}
+		
 		return game;
 	}
 
-	public static ShnoodIGame initializeGameObjectsShnoodI(int rackSize,
-			int ballSize, int unifieldstartHP, String P1Name, ShnoodIGame game,
-			GameMode gameMode) {
+	public static ShnoodIGame initializeGameObjectsShnoodI(
+			int rackSize, int ballSize, int unifieldstartHP, String P1Name, ShnoodIGame game) {
 
-		initializeGameObjects1Player(rackSize, ballSize, unifieldstartHP,
-				P1Name, game, gameMode);
-
+		initializeGameObjects1Player(rackSize, ballSize, unifieldstartHP, P1Name, game);
 		game.turnQueue.Current().Color = Color.GREEN;
-
 		game.friction = Values.friction / 30;
 
 		return game;
 	}
 
-	private static TurnQueue initializeGamePlayers(Vector<String> playersName,
-			Vector<Integer> playersColor) {
+	private static TurnQueue initializeGamePlayers(
+			Vector<String> playersName, Vector<Integer> playersColor) {
 
 		// init game players
 		Vector<Player> players = new Vector<Player>();
-
 		for (int i = 0; i < playersName.size(); i++) {
-			players.add(new Player(playersName.get(i), 0, playersColor.get(i),
-					null));
+			players.add(new Player(playersName.get(i), 0, playersColor.get(i), null));
 		}
-
 		java.util.Queue<Player> playerQueue = new LinkedList<Player>(players);
+		
 		return new TurnQueue(playerQueue);
 	}
 

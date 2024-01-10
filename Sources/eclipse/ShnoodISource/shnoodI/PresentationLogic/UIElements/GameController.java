@@ -18,7 +18,6 @@ public class GameController extends UILayer implements ITouchInput {
 	public Boolean IsPressed;
 	public int PressedColor;
 	public int ReleasedColor;
-
 	public long pressMinimunTime;
 	public long MomentTimeStamp;
 
@@ -45,12 +44,10 @@ public class GameController extends UILayer implements ITouchInput {
 	public void PressButton() {
 		IsPressed = true;
 		this.MomentTimeStamp = System.nanoTime();
-
 	}
 
 	public void ReleaseButton() {
 		IsPressed = false;
-
 	}
 
 	public Boolean isButtonPressTimeOverMinimum() {
@@ -76,63 +73,14 @@ public class GameController extends UILayer implements ITouchInput {
 	public Vector2d isPointIncontrollerRange(Vector2d Ct) {
 		return null;
 	}
-
-	// public synchronized vector2d touchInput(MotionEvent e, vector2d
-	// touchPointAtNormalAxisAlign) {
-	//
-	// lastTouchPointAtNormalAxisAlign = touchPointAtNormalAxisAlign;
-	//
-	// vector2d isPointInControllerRange =
-	// isPointIncontrollerRange(touchPointAtNormalAxisAlign);
-	//
-	//
-	// if (e.getAction() == MotionEvent.ACTION_DOWN || e.getAction() ==
-	// MotionEvent.ACTION_MOVE)
-	// {
-	// if (isPointInControllerRange != null)
-	// {
-	// if (!IsPressed)
-	// {
-	// fireEvent_PressButton();
-	// PressButton();
-	// }
-	// else
-	// {
-	// fireEvent_PressingButton();
-	// }
-	// }
-	// else
-	// {
-	// ReleaseButton();
-	// }
-	// }
-	// else if (e.getAction() == MotionEvent.ACTION_UP)
-	// {
-	// if (isPointInControllerRange != null)
-	// {
-	// if (IsPressed)
-	// {
-	// fireEvent_ReleaseButton();
-	// ReleaseButton();
-	// }
-	// }
-	// else
-	// {
-	// ReleaseButton();
-	// }
-	// }
-	//
-	// return isPointInControllerRange;
-	// }
-
+	
 	public synchronized Vector2d touchInput(MotionEvent e, Vector2d surfaceSize) {
 
-		Vector2d isPointInControllerRange = isPointIncontrollerRange(new Vector2d(
-				e.getX(), surfaceSize.Y - e.getY()));
+		Vector2d isPointInControllerRange = 
+				isPointIncontrollerRange(new Vector2d(e.getX(), surfaceSize.Y - e.getY()));
 
 		if (isPointInControllerRange != null) {
-			if (e.getAction() == MotionEvent.ACTION_DOWN
-					|| e.getAction() == MotionEvent.ACTION_MOVE) {
+			if (e.getAction() == MotionEvent.ACTION_DOWN || e.getAction() == MotionEvent.ACTION_MOVE) {
 				if (!IsPressed) {
 					fireEvent_PressButton();
 					PressButton();
@@ -154,74 +102,46 @@ public class GameController extends UILayer implements ITouchInput {
 
 	// PressButton
 	private Vector<EventListener> _listenersPressButton = new Vector<EventListener>();
-
-	public synchronized void addEventListenerPressButton(
-			IEventListenerPressButton listener) {
+	public synchronized void addEventListenerPressButton(IEventListenerPressButton listener) {
 		_listenersPressButton.add(listener);
 	}
-
-	public synchronized void removeEventListenerPressButton(
-			IEventListenerPressButton listener) {
+	public synchronized void removeEventListenerPressButton(IEventListenerPressButton listener) {
 		_listenersPressButton.remove(listener);
 	}
-
-	// call this method whenever you want to notify
-	// the event listeners of the particular event
 	protected synchronized void fireEvent_PressButton() {
 		EventClassGameController e = new EventClassGameController(this, this);
-
 		for (EventListener listener : _listenersPressButton) {
 			((IEventListenerPressButton) listener).handlePressButton(e);
 		}
-
 	}
 
 	// PressingButton
 	private Vector<EventListener> _listenersPressingButton = new Vector<EventListener>();
-
-	public synchronized void addEventListenerPressingButton(
-			IEventListenerPressingButton listener) {
+	public synchronized void addEventListenerPressingButton(IEventListenerPressingButton listener) {
 		_listenersPressingButton.add(listener);
 	}
-
-	public synchronized void removeEventListenerPressingButton(
-			IEventListenerPressingButton listener) {
+	public synchronized void removeEventListenerPressingButton(IEventListenerPressingButton listener) {
 		_listenersPressingButton.remove(listener);
 	}
-
-	// call this method whenever you want to notify
-	// the event listeners of the particular event
 	protected synchronized void fireEvent_PressingButton() {
 		EventClassGameController e = new EventClassGameController(this, this);
-
 		for (EventListener listener : _listenersPressingButton) {
 			((IEventListenerPressingButton) listener).handlePressingButton(e);
 		}
-
 	}
 
 	// ReleaseButton
 	private Vector<EventListener> _listenersReleaseButton = new Vector<EventListener>();
-
-	public synchronized void addEventListenerReleaseButton(
-			IEventListenerReleaseButton listener) {
+	public synchronized void addEventListenerReleaseButton(IEventListenerReleaseButton listener) {
 		_listenersReleaseButton.add(listener);
 	}
-
-	public synchronized void removeEventListenerReleaseButton(
-			IEventListenerReleaseButton listener) {
+	public synchronized void removeEventListenerReleaseButton(IEventListenerReleaseButton listener) {
 		_listenersReleaseButton.remove(listener);
 	}
-
-	// call this method whenever you want to notify
-	// the event listeners of the particular event
 	protected synchronized void fireEvent_ReleaseButton() {
 		EventClassGameController e = new EventClassGameController(this, this);
-
 		for (EventListener listener : _listenersReleaseButton) {
 			((IEventListenerReleaseButton) listener).handleReleaseButton(e);
 		}
-
 	}
-
 }

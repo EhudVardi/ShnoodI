@@ -48,27 +48,22 @@ public class ShnoodIHandlerGLES {
 			e.printStackTrace();
 		}
 	}
-
 	public void initTextures(GL10 gl, Context context) {
 
 		// Loading textures
-		texIDCirclePlane = TextureLoader.loadTexture(gl, context,
-				R.drawable.texture_circle_white_300x300);
-		texIDHollowThickerBallPlane = TextureLoader.loadTexture(gl, context,
-				R.drawable.texture_thick_hollow_circle_white_300x300);
-		texIDQuadPlane = TextureLoader.loadTexture(gl, context,
-				R.drawable.background_white);
-		texIDButtonArrowPlane = TextureLoader.loadTexture(gl, context,
-				R.drawable.button_arrow);
-		texIDILoveYouShani = TextureLoader.loadTexture(gl, context,
-				R.drawable.i_love_u_shani_flip_h);
-		texIDGameLayout = TextureLoader
-				.loadTexture(
-						gl,
-						context,
-						R.drawable.game_background_table_image_800x480_wood_table_shnoodi);
+		texIDCirclePlane = TextureLoader.loadTexture(
+				gl, context, R.drawable.texture_circle_white_300x300);
+		texIDHollowThickerBallPlane = TextureLoader.loadTexture(
+				gl, context, R.drawable.texture_thick_hollow_circle_white_300x300);
+		texIDQuadPlane = TextureLoader.loadTexture(
+				gl, context, R.drawable.background_white);
+		texIDButtonArrowPlane = TextureLoader.loadTexture(
+				gl, context, R.drawable.button_arrow);
+		texIDILoveYouShani = TextureLoader.loadTexture(
+				gl, context, R.drawable.i_love_u_shani_flip_h);
+		texIDGameLayout = TextureLoader.loadTexture(
+				gl, context, R.drawable.game_background_table_image_800x480_wood_table_shnoodi);
 	}
-
 	public void initGLESSettings(GL10 gl) {
 		gl.glDisable(GL10.GL_DITHER);
 		gl.glHint(GL10.GL_PERSPECTIVE_CORRECTION_HINT, GL10.GL_FASTEST);
@@ -82,9 +77,7 @@ public class ShnoodIHandlerGLES {
 
 		gl.glFrontFace(GL10.GL_CW);
 		gl.glCullFace(GL10.GL_CCW);
-
 	}
-
 	public void initDrawableShapes() {
 		quad = new Quad();
 	}
@@ -129,8 +122,7 @@ public class ShnoodIHandlerGLES {
 	}
 
 	/* Sets the projection to the perspective matrix */
-	public void gluPerspective(GL10 gl, int width, int height, float near,
-			float far) {
+	public void gluPerspective(GL10 gl, int width, int height, float near, float far) {
 		GLU.gluPerspective(gl, 67, width / height, near, far);
 	}
 
@@ -155,7 +147,8 @@ public class ShnoodIHandlerGLES {
 
 	public void frameInit(GL10 gl) {
 		gl.glClear(GL10.GL_COLOR_BUFFER_BIT | GL10.GL_DEPTH_BUFFER_BIT);
-		gl.glClearColor((float) Color.red(backgroundColor) / 255.0f,
+		gl.glClearColor(
+				(float) Color.red(backgroundColor) / 255.0f,
 				(float) Color.green(backgroundColor) / 255.0f,
 				(float) Color.blue(backgroundColor) / 255.0f, 0.7f);
 
@@ -163,8 +156,7 @@ public class ShnoodIHandlerGLES {
 		gl.glLoadIdentity();
 	}
 
-	public void drawGLESText(GL10 gl, int x, int y, String text, float scale,
-			int color) {
+	public void drawGLESText(GL10 gl, int x, int y, String text, float scale, int color) {
 
 		font.SetScale(scale);
 		font.SetCursor(x, y);
@@ -175,15 +167,13 @@ public class ShnoodIHandlerGLES {
 		font.SetScale(1.0f);
 	}
 
-	public void drawGLESQuad(GL10 gl, float x, float y, float width,
-			float height, float angle, int color, Texture texture) {
+	public void drawGLESQuad(GL10 gl, float x, float y, float width, float height, float angle, int color, Texture texture) {
 
 		gl.glLoadIdentity();
 		gl.glBindTexture(GL10.GL_TEXTURE_2D, texture.texID);
 		gl.glTranslatef(x, y, 0.0f);
 		gl.glRotatef(angle / (float) Math.PI * 180f, 0.0f, 0.0f, 1.f);
-		gl.glScalef(width / quad.getDiameter(), height / quad.getDiameter(),
-				1.0f);
+		gl.glScalef(width / quad.getDiameter(), height / quad.getDiameter(), 1.0f);
 		gl.glColor4f((float) Color.red(color) / 255.0f,
 				(float) Color.green(color) / 255.0f,
 				(float) Color.blue(color) / 255.0f,
@@ -192,54 +182,32 @@ public class ShnoodIHandlerGLES {
 		quad.draw(gl);
 	}
 
-	public void drawGLESLine_UsingQuadTex(GL10 gl, Vector2d p1, Vector2d p2,
-			float width, int color) {
+	public void drawGLESLine_UsingQuadTex(GL10 gl, Vector2d p1, Vector2d p2, float width, int color) {
 		float x = (float) ((p1.X + p2.X) / 2f);
 		float y = (float) ((p1.Y + p2.Y) / 2f);
-		float angle = (float) Math.atan2(p1.Y - p2.Y, p1.X - p2.X); // note:
-																	// Math.atan2()
-																	// produces
-																	// angle in
-																	// degrees!
-																	// i
-																	// expected
-																	// it to be
-																	// in
-																	// radians;
+		float angle = (float) Math.atan2(p1.Y - p2.Y, p1.X - p2.X); // note: Math.atan2() produces angle in degrees! i expected it to be in radians
 		float lineLength = (float) Math.sqrt(Math.pow(p1.X - p2.X, 2)
 				+ Math.pow(p1.Y - p2.Y, 2));
 
 		drawGLESQuad(gl, x, y, lineLength, width, angle, color, texIDQuadPlane);
 	}
 
-	public void drawGLESCircle_UsingQuadTex(GL10 gl, Vector2d loc, float r,
-			int color, Texture texture) {
-		drawGLESQuad(gl, (float) loc.X, (float) loc.Y, r * 2f, r * 2f, 0f,
-				color, texture);
+	public void drawGLESCircle_UsingQuadTex(GL10 gl, Vector2d loc, float r, int color, Texture texture) {
+		drawGLESQuad(gl, (float) loc.X, (float) loc.Y, r * 2f, r * 2f, 0f, color, texture);
 	}
 
-	public void drawGLESArrow_UsingLine(GL10 gl, Vector2d p1, Vector2d p2,
-			float width, int color, float tipSize, Boolean ratioToLength,
-			double arrowTipOpenAngle) {
+	public void drawGLESArrow_UsingLine(GL10 gl, Vector2d p1, Vector2d p2, float width, int color, 
+			float tipSize, Boolean ratioToLength, double arrowTipOpenAngle) {
 		drawGLESLine_UsingQuadTex(gl, p1, p2, width, color);// draw main line
 		if (ratioToLength) {
-			Vector2d tipTemplate = Vector2d.Sub(p2, p1).Scale(tipSize)
-					.RotateLeft(Math.PI);
-			drawGLESLine_UsingQuadTex(gl, p2, Vector2d.Add(p2,
-					Vector2d.RotateLeft(tipTemplate, arrowTipOpenAngle)),
-					width, color);// draw left tip
-			drawGLESLine_UsingQuadTex(gl, p2, Vector2d.Add(p2,
-					Vector2d.RotateRight(tipTemplate, arrowTipOpenAngle)),
-					width, color);// draw right tip
-		} else {
-			Vector2d tipTemplate = Vector2d.Sub(p2, p1).Normal().Scale(tipSize)
-					.RotateLeft(Math.PI);
-			drawGLESLine_UsingQuadTex(gl, p2, Vector2d.Add(p2,
-					Vector2d.RotateLeft(tipTemplate, arrowTipOpenAngle)),
-					width, color);// draw left tip
-			drawGLESLine_UsingQuadTex(gl, p2, Vector2d.Add(p2,
-					Vector2d.RotateRight(tipTemplate, arrowTipOpenAngle)),
-					width, color);// draw right tip
+			Vector2d tipTemplate = Vector2d.Sub(p2, p1).Scale(tipSize).RotateLeft(Math.PI);
+			drawGLESLine_UsingQuadTex(gl, p2, Vector2d.Add(p2, Vector2d.RotateLeft(tipTemplate, arrowTipOpenAngle)), width, color); // draw left tip
+			drawGLESLine_UsingQuadTex(gl, p2, Vector2d.Add(p2, Vector2d.RotateRight(tipTemplate, arrowTipOpenAngle)), width, color); // draw right tip
+		} 
+		else {
+			Vector2d tipTemplate = Vector2d.Sub(p2, p1).Normal().Scale(tipSize).RotateLeft(Math.PI);
+			drawGLESLine_UsingQuadTex(gl, p2, Vector2d.Add(p2, Vector2d.RotateLeft(tipTemplate, arrowTipOpenAngle)), width, color); // draw left tip
+			drawGLESLine_UsingQuadTex(gl, p2, Vector2d.Add(p2, Vector2d.RotateRight(tipTemplate, arrowTipOpenAngle)), width, color); // draw right tip
 		}
 	}
 }
