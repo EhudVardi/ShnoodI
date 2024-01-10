@@ -409,8 +409,14 @@ public class ShnoodIGame{
 				{
 					if (b1.Color == b2.Color) 
 					{
-						b1.State = BallState.Dead;
-						b2.nextColor(); 
+						if (b1.Speed.Length() > b2.Speed.Length())
+						{
+							b2.State = BallState.Dead;
+						}
+						else
+						{
+							b1.State = BallState.Dead;
+						}
 					}
 					else
 					{
