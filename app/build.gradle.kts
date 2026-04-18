@@ -29,14 +29,6 @@ android {
         }
     }
 
-    sourceSets["main"].java.setSrcDirs(listOf("src/main/java"))
-    sourceSets["main"].java.exclude(
-        "**/back/**",
-        "**/convertedCode/**",
-        "**/GLESCodeSkeleton/**",
-        "**/EventSkeleton/**"
-    )
-
     lint {
         abortOnError = false
     }
