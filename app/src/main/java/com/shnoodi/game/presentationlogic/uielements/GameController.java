@@ -1,8 +1,6 @@
 package com.shnoodi.game.presentationlogic.uielements;
 
-import java.util.EventListener;
-import java.util.Vector;
-
+import com.shnoodi.game.common.events.EventBus;
 import com.shnoodi.game.common.events.EventClassGameController;
 import com.shnoodi.game.common.events.IEventListenerPressButton;
 import com.shnoodi.game.common.events.IEventListenerPressingButton;
@@ -45,22 +43,21 @@ public class GameController extends UILayer implements ITouchInput {
 	}
 
 	protected Boolean isButtonPressTimeOverMinimum() {
-		// if pressed the button for "pressMinimunTime" nano seconds
 		return (System.nanoTime() - this.MomentTimeStamp > this.pressMinimunTime);
 	}
 
 	public int getCurrentButtonColor() {
 		return IsPressed ? PressedColor : ReleasedColor;
 	}
-	
+
 	public Boolean IsPressed(){
 		return this.IsPressed;
 	}
-	
+
 	protected Vector2d isPointIncontrollerRange(Vector2d Ct) {
 		return null;
 	}
-	
+
 	public synchronized Vector2d touchInput(MotionEvent e, Vector2d surfaceSize) {
 
 		Vector2d isPointInControllerRange = isPointIncontrollerRange(new Vector2d(e.getX(), surfaceSize.Y - e.getY()));
@@ -87,47 +84,41 @@ public class GameController extends UILayer implements ITouchInput {
 	}
 
 	// PressButton
-	private Vector<EventListener> _listenersPressButton = new Vector<EventListener>();
+	private final EventBus<IEventListenerPressButton, EventClassGameController> pressButtonBus = new EventBus<>();
 	public synchronized void addEventListenerPressButton(IEventListenerPressButton listener) {
-		_listenersPressButton.add(listener);
+		pressButtonBus.subscribe(listener);
 	}
 	public synchronized void removeEventListenerPressButton(IEventListenerPressButton listener) {
-		_listenersPressButton.remove(listener);
+		pressButtonBus.unsubscribe(listener);
 	}
 	protected synchronized void fireEvent_PressButton() {
-		EventClassGameController e = new EventClassGameController(this, this);
-		for (EventListener listener : _listenersPressButton) {
-			((IEventListenerPressButton) listener).handlePressButton(e);
-		}
+		pressButtonBus.publish(new EventClassGameController(this, this),
+				IEventListenerPressButton::handlePressButton);
 	}
 
 	// PressingButton
-	private Vector<EventListener> _listenersPressingButton = new Vector<EventListener>();
+	private final EventBus<IEventListenerPressingButton, EventClassGameController> pressingButtonBus = new EventBus<>();
 	public synchronized void addEventListenerPressingButton(IEventListenerPressingButton listener) {
-		_listenersPressingButton.add(listener);
+		pressingButtonBus.subscribe(listener);
 	}
 	public synchronized void removeEventListenerPressingButton(IEventListenerPressingButton listener) {
-		_listenersPressingButton.remove(listener);
+		pressingButtonBus.unsubscribe(listener);
 	}
 	protected synchronized void fireEvent_PressingButton() {
-		EventClassGameController e = new EventClassGameController(this, this);
-		for (EventListener listener : _listenersPressingButton) {
-			((IEventListenerPressingButton) listener).handlePressingButton(e);
-		}
+		pressingButtonBus.publish(new EventClassGameController(this, this),
+				IEventListenerPressingButton::handlePressingButton);
 	}
 
 	// ReleaseButton
-	private Vector<EventListener> _listenersReleaseButton = new Vector<EventListener>();
+	private final EventBus<IEventListenerReleaseButton, EventClassGameController> releaseButtonBus = new EventBus<>();
 	public synchronized void addEventListenerReleaseButton(IEventListenerReleaseButton listener) {
-		_listenersReleaseButton.add(listener);
+		releaseButtonBus.subscribe(listener);
 	}
 	public synchronized void removeEventListenerReleaseButton(IEventListenerReleaseButton listener) {
-		_listenersReleaseButton.remove(listener);
+		releaseButtonBus.unsubscribe(listener);
 	}
 	protected synchronized void fireEvent_ReleaseButton() {
-		EventClassGameController e = new EventClassGameController(this, this);
-		for (EventListener listener : _listenersReleaseButton) {
-			((IEventListenerReleaseButton) listener).handleReleaseButton(e);
-		}
+		releaseButtonBus.publish(new EventClassGameController(this, this),
+				IEventListenerReleaseButton::handleReleaseButton);
 	}
 }

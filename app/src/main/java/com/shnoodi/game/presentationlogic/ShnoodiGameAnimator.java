@@ -10,6 +10,7 @@ import com.shnoodi.game.common.enums.GameMode;
 import com.shnoodi.game.common.events.EventClassPlaySound;
 import com.shnoodi.game.common.events.IEventListenerPlaySound;
 import com.shnoodi.game.common.geometry.Vector2d;
+import com.shnoodi.game.logic.IGameFactory;
 import com.shnoodi.game.logic.ShnoodIFactory;
 import com.shnoodi.game.logic.ShnoodIGame;
 import com.shnoodi.game.R;
@@ -22,6 +23,11 @@ import android.view.MotionEvent;
 public class ShnoodiGameAnimator implements IEventListenerPlaySound{
 
 	public ShnoodIGame game;
+	private IGameFactory factory = ShnoodIFactory.INSTANCE;
+
+	public void setFactory(IGameFactory factory) {
+		this.factory = factory;
+	}
 	public ShnoodIHandlerSoundPool SoundHandler;
 	public ShnoodiGameRenderer gameRenderer;
 	public ShnoodiGameControllerListener gameControllerInputListener;
@@ -44,14 +50,14 @@ public class ShnoodiGameAnimator implements IEventListenerPlaySound{
 		com.shnoodi.game.common.constants.Values.cueSpeedHintLength = (float)(67f * avgRatio);
 
 		if (game == null) {
-			this.game = ShnoodIFactory.initializeGameLogicObject(com.shnoodi.game.common.constants.Values.initialHealthPointsPerBall, com.shnoodi.game.common.constants.Values.friction, this);
+			this.game = factory.initializeGameLogicObject(com.shnoodi.game.common.constants.Values.initialHealthPointsPerBall, com.shnoodi.game.common.constants.Values.friction, this);
 
 			if (mOptions.SelectedGameMode == GameMode.Single)
-				game = ShnoodIFactory.initializeGameObjects1Player(mOptions.rackSize, mOptions.ballSize, com.shnoodi.game.common.constants.Values.initialHealthPointsPerBall, mOptions.P1Name, surfaceSize, game);
+				game = factory.initializeGameObjects1Player(mOptions.rackSize, mOptions.ballSize, com.shnoodi.game.common.constants.Values.initialHealthPointsPerBall, mOptions.P1Name, surfaceSize, game);
 			else if (mOptions.SelectedGameMode == GameMode.Multi)
-				game = ShnoodIFactory.initializeGameObjects2Players(mOptions.rackSize, mOptions.ballSize, com.shnoodi.game.common.constants.Values.initialHealthPointsPerBall, mOptions.P1Name, mOptions.P2Name, surfaceSize, game);
+				game = factory.initializeGameObjects2Players(mOptions.rackSize, mOptions.ballSize, com.shnoodi.game.common.constants.Values.initialHealthPointsPerBall, mOptions.P1Name, mOptions.P2Name, surfaceSize, game);
 			else if (mOptions.SelectedGameMode == GameMode.ShnoodI)
-				game = ShnoodIFactory.initializeGameObjectsShnoodI(mOptions.rackSize, mOptions.ballSize, com.shnoodi.game.common.constants.Values.initialHealthPointsPerBall, "ShnoodI", surfaceSize, game);
+				game = factory.initializeGameObjectsShnoodI(mOptions.rackSize, mOptions.ballSize, com.shnoodi.game.common.constants.Values.initialHealthPointsPerBall, "ShnoodI", surfaceSize, game);
 		}
 		
 		gameRenderer = new ShnoodiGameRenderer(gl, context, width, height, game);

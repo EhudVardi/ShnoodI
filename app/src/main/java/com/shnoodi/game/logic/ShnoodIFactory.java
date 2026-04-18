@@ -22,9 +22,40 @@ import com.shnoodi.game.common.returnobjects.Collision;
 import android.graphics.Color;
 import android.graphics.PointF;
 
-public class ShnoodIFactory {
+public class ShnoodIFactory implements IGameFactory {
 
-	public static ShnoodIGame initializeGameLogicObject(int unifieldstartHP,
+	public static final ShnoodIFactory INSTANCE = new ShnoodIFactory();
+
+	// --- IGameFactory interface (instance methods delegating to statics) ---
+
+	@Override
+	public ShnoodIGame initializeGameLogicObject(int unifieldstartHP,
+			double friction, IEventListenerPlaySound soundListener) {
+		return initializeGameLogicObject_impl(unifieldstartHP, friction, soundListener);
+	}
+
+	@Override
+	public ShnoodIGame initializeGameObjects1Player(int rackSize, int ballSize,
+			int unifieldstartHP, String p1Name, Vector2d surfaceSize, ShnoodIGame game) {
+		return initializeGameObjects1Player_impl(rackSize, ballSize, unifieldstartHP, p1Name, surfaceSize, game);
+	}
+
+	@Override
+	public ShnoodIGame initializeGameObjects2Players(int rackSize, int ballSize,
+			int unifieldstartHP, String p1Name, String p2Name,
+			Vector2d surfaceSize, ShnoodIGame game) {
+		return initializeGameObjects2Players_impl(rackSize, ballSize, unifieldstartHP, p1Name, p2Name, surfaceSize, game);
+	}
+
+	@Override
+	public ShnoodIGame initializeGameObjectsShnoodI(int rackSize, int ballSize,
+			int unifieldstartHP, String p1Name, Vector2d surfaceSize, ShnoodIGame game) {
+		return initializeGameObjectsShnoodI_impl(rackSize, ballSize, unifieldstartHP, p1Name, surfaceSize, game);
+	}
+
+	// --- Static implementations ---
+
+	public static ShnoodIGame initializeGameLogicObject_impl(int unifieldstartHP,
 			double friction, IEventListenerPlaySound soundListener) {
 
 		ShnoodIGame game = new ShnoodIGame();
@@ -41,13 +72,14 @@ public class ShnoodIFactory {
 		game.gameState = GameState.Stop;
 
 		game.friction = friction;
+		game.physics = new PhysicsEngine();
 
 		game.addEventListener(soundListener);
 
 		return game;
 	}
 
-	public static ShnoodIGame initializeGameObjects2Players(int rackSize,
+	public static ShnoodIGame initializeGameObjects2Players_impl(int rackSize,
 			int ballSize, int unifieldstartHP, String P1Name, String P2Name,
 			Vector2d surfaceSize, ShnoodIGame game) {
 
@@ -69,15 +101,16 @@ public class ShnoodIFactory {
 				unifieldstartHP, game, ratio);
 		game.gameState = GameState.WaitForPlayerInput;
 		game.friction = Values.friction;
+		game.strategy = new MultiModeStrategy();
 
 		return game;
 	}
 
-	public static ShnoodIGame initializeGameObjects1Player(
+	public static ShnoodIGame initializeGameObjects1Player_impl(
 			int rackSize, int ballSize, int unifieldstartHP, String P1Name,
 			Vector2d surfaceSize, ShnoodIGame game) {
 
-		initializeGameObjects2Players(rackSize, ballSize, unifieldstartHP, P1Name, "", surfaceSize, game);
+		initializeGameObjects2Players_impl(rackSize, ballSize, unifieldstartHP, P1Name, "", surfaceSize, game);
 		game.turnQueue.turn.remove(game.turnQueue.getPlayersAsArray()[1]);
 		game.turnQueue.Current().Color = Color.WHITE;
 		game.turnQueue.Current().OwnedBalls = new Vector<Ball>(game.table.balls.subList(1, game.table.balls.size() - 1));
@@ -85,17 +118,19 @@ public class ShnoodIFactory {
 			int index = (int) Math.round(Math.random() * (Values.Colors.length - 1));
 			game.table.balls.get(i).Color = Values.Colors[index];
 		}
+		game.strategy = new SingleModeStrategy();
 
 		return game;
 	}
 
-	public static ShnoodIGame initializeGameObjectsShnoodI(
+	public static ShnoodIGame initializeGameObjectsShnoodI_impl(
 			int rackSize, int ballSize, int unifieldstartHP, String P1Name,
 			Vector2d surfaceSize, ShnoodIGame game) {
 
-		initializeGameObjects1Player(rackSize, ballSize, unifieldstartHP, P1Name, surfaceSize, game);
+		initializeGameObjects1Player_impl(rackSize, ballSize, unifieldstartHP, P1Name, surfaceSize, game);
 		game.turnQueue.Current().Color = Color.GREEN;
 		game.friction = Values.friction / 30;
+		game.strategy = new ShnoodIModeStrategy();
 
 		return game;
 	}

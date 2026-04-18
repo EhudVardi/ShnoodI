@@ -180,11 +180,11 @@ public class ShnoodiGameControllerListener {
 		{
 			public void handleReleaseButton(EventObject e) {
 				if (optionsContextObject.SelectedGameMode == GameMode.Single)
-					gameContextObject = ShnoodIFactory.initializeGameObjects1Player(optionsContextObject.rackSize, optionsContextObject.ballSize, com.shnoodi.game.common.constants.Values.initialHealthPointsPerBall, optionsContextObject.P1Name, surfaceSize, gameContextObject);
+					gameContextObject = ShnoodIFactory.INSTANCE.initializeGameObjects1Player(optionsContextObject.rackSize, optionsContextObject.ballSize, com.shnoodi.game.common.constants.Values.initialHealthPointsPerBall, optionsContextObject.P1Name, surfaceSize, gameContextObject);
 				else if (optionsContextObject.SelectedGameMode == GameMode.Multi)
-					gameContextObject = ShnoodIFactory.initializeGameObjects2Players(optionsContextObject.rackSize, optionsContextObject.ballSize, com.shnoodi.game.common.constants.Values.initialHealthPointsPerBall, optionsContextObject.P1Name, optionsContextObject.P2Name, surfaceSize, gameContextObject);
+					gameContextObject = ShnoodIFactory.INSTANCE.initializeGameObjects2Players(optionsContextObject.rackSize, optionsContextObject.ballSize, com.shnoodi.game.common.constants.Values.initialHealthPointsPerBall, optionsContextObject.P1Name, optionsContextObject.P2Name, surfaceSize, gameContextObject);
 				else if (optionsContextObject.SelectedGameMode == GameMode.ShnoodI)
-					gameContextObject = ShnoodIFactory.initializeGameObjectsShnoodI(optionsContextObject.rackSize, optionsContextObject.ballSize, com.shnoodi.game.common.constants.Values.initialHealthPointsPerBall, "ShnoodI", surfaceSize, gameContextObject);
+					gameContextObject = ShnoodIFactory.INSTANCE.initializeGameObjectsShnoodI(optionsContextObject.rackSize, optionsContextObject.ballSize, com.shnoodi.game.common.constants.Values.initialHealthPointsPerBall, "ShnoodI", surfaceSize, gameContextObject);
 
 			}
 		});

@@ -36,4 +36,6 @@ android {
 
 dependencies {
     implementation(files("libs/simple-xml-2.6.6.jar"))
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("org.mockito:mockito-core:5.11.0")
 }
