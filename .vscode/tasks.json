@@ -1,0 +1,52 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Gradle: Build Debug",
+            "type": "shell",
+            "command": "./gradlew",
+            "args": ["assembleDebug"],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Gradle: Install Debug",
+            "type": "shell",
+            "command": "./gradlew",
+            "args": ["installDebug"],
+            "problemMatcher": []
+        },
+        {
+            "label": "Gradle: Clean",
+            "type": "shell",
+            "command": "./gradlew",
+            "args": ["clean"],
+            "problemMatcher": []
+        },
+        {
+            "label": "adb: Logcat (filtered)",
+            "type": "shell",
+            "command": "adb",
+            "args": ["logcat", "-v", "time", "com.shnoodi.game:V", "AndroidRuntime:E", "*:S"],
+            "isBackground": true,
+            "problemMatcher": []
+        },
+        {
+            "label": "adb: Devices",
+            "type": "shell",
+            "command": "adb",
+            "args": ["devices"],
+            "problemMatcher": []
+        },
+        {
+            "label": "adb: Launch App",
+            "type": "shell",
+            "command": "adb",
+            "args": ["shell", "am", "start", "-n", "com.shnoodi.game/.presentation.game.ShnoodIGLES10Activity"],
+            "problemMatcher": []
+        }
+    ]
+}

@@ -1,0 +1,22 @@
+{
+    "java.configuration.updateBuildConfiguration": "automatic",
+    "java.jdt.ls.java.home": "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.18.8-hotspot",
+    "java.import.gradle.java.home": "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.18.8-hotspot",
+    "gradle.javaHome": "C:\\Program Files\\Eclipse Adoptium\\jdk-17.0.18.8-hotspot",
+    "java.compile.nullAnalysis.mode": "disabled",
+    "java.project.sourcePaths": [
+        "app/src/main/java"
+    ],
+    "java.project.referencedLibraries": [
+        "app/libs/*.jar"
+    ],
+    "files.exclude": {
+        "**/build": true,
+        "**/.gradle": true,
+        "Sources/eclipse/ShnoodISource/back": true,
+        "Sources/eclipse/ShnoodISource/convertedCode": true,
+        "Sources/eclipse/ShnoodISource/GLESCodeSkeleton": true,
+        "Sources/eclipse/ShnoodISource/EventSkeleton": true,
+        "Sources/eclipse/ShnoodISource/objectaid": true
+    }
+}
