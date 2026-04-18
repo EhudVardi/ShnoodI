@@ -49,7 +49,7 @@ public class ShnoodIFactory {
 
 	public static ShnoodIGame initializeGameObjects2Players(int rackSize,
 			int ballSize, int unifieldstartHP, String P1Name, String P2Name,
-			ShnoodIGame game) {
+			Vector2d surfaceSize, ShnoodIGame game) {
 
 		String[] pNames = { P1Name, P2Name };
 		Vector<String> playerNames = new Vector<String>(Arrays.asList(pNames));
@@ -58,12 +58,15 @@ public class ShnoodIFactory {
 		Vector<Integer> playerColors = new Vector<Integer>(
 				Arrays.asList(pColors));
 
+		Vector2d ratio = new Vector2d(surfaceSize.X / Values.referenceSurfaceSize.X, surfaceSize.Y / Values.referenceSurfaceSize.Y);
+		double avgRatio = (ratio.X + ratio.Y) / 2.0;
+
 		game.turnQueue = initializeGamePlayers(playerNames, playerColors);
-		game.table.gameViewBounds = initializeTableBounds();
-		game.table.pots = initializeGamePots();
-		game.table.walls = initializeGameWalls();
-		game.table.balls = initializeGameBalls(rackSize, ballSize,
-				unifieldstartHP, game);
+		game.table.gameViewBounds = initializeTableBounds(ratio);
+		game.table.pots = initializeGamePots(ratio, avgRatio);
+		game.table.walls = initializeGameWalls(ratio);
+		game.table.balls = initializeGameBalls(rackSize, ballSize * avgRatio,
+				unifieldstartHP, game, ratio);
 		game.gameState = GameState.WaitForPlayerInput;
 		game.friction = Values.friction;
 
@@ -71,9 +74,10 @@ public class ShnoodIFactory {
 	}
 
 	public static ShnoodIGame initializeGameObjects1Player(
-			int rackSize, int ballSize, int unifieldstartHP, String P1Name, ShnoodIGame game) {
+			int rackSize, int ballSize, int unifieldstartHP, String P1Name,
+			Vector2d surfaceSize, ShnoodIGame game) {
 
-		initializeGameObjects2Players(rackSize, ballSize, unifieldstartHP, P1Name, "", game);
+		initializeGameObjects2Players(rackSize, ballSize, unifieldstartHP, P1Name, "", surfaceSize, game);
 		game.turnQueue.turn.remove(game.turnQueue.getPlayersAsArray()[1]);
 		game.turnQueue.Current().Color = Color.WHITE;
 		game.turnQueue.Current().OwnedBalls = new Vector<Ball>(game.table.balls.subList(1, game.table.balls.size() - 1));
@@ -81,14 +85,15 @@ public class ShnoodIFactory {
 			int index = (int) Math.round(Math.random() * (Values.Colors.length - 1));
 			game.table.balls.get(i).Color = Values.Colors[index];
 		}
-		
+
 		return game;
 	}
 
 	public static ShnoodIGame initializeGameObjectsShnoodI(
-			int rackSize, int ballSize, int unifieldstartHP, String P1Name, ShnoodIGame game) {
+			int rackSize, int ballSize, int unifieldstartHP, String P1Name,
+			Vector2d surfaceSize, ShnoodIGame game) {
 
-		initializeGameObjects1Player(rackSize, ballSize, unifieldstartHP, P1Name, game);
+		initializeGameObjects1Player(rackSize, ballSize, unifieldstartHP, P1Name, surfaceSize, game);
 		game.turnQueue.Current().Color = Color.GREEN;
 		game.friction = Values.friction / 30;
 
@@ -108,10 +113,10 @@ public class ShnoodIFactory {
 		return new TurnQueue(playerQueue);
 	}
 
-	private static Rectangle initializeTableBounds() {
+	private static Rectangle initializeTableBounds(Vector2d ratio) {
 
-		Vector2d boundingRectangleLocation = new Vector2d(64, 72);
-		Vector2d boundingRectangleSize = new Vector2d(670, 335);
+		Vector2d boundingRectangleLocation = new Vector2d(64, 72).MultiplyMatrix(ratio);
+		Vector2d boundingRectangleSize = new Vector2d(670, 335).MultiplyMatrix(ratio);
 
 		return new Rectangle(
 				(float) boundingRectangleLocation.X,
@@ -120,15 +125,15 @@ public class ShnoodIFactory {
 				(float) (boundingRectangleLocation.Y + boundingRectangleSize.Y));
 	}
 
-	private static Vector<Pot> initializeGamePots() {
+	private static Vector<Pot> initializeGamePots(Vector2d ratio, double avgRatio) {
 
-		double r = 15;
-		Vector2d ptA_loc = new Vector2d(61, 69);
-		Vector2d ptB_loc = new Vector2d(399, 57);
-		Vector2d ptC_loc = new Vector2d(737, 69);
-		Vector2d ptD_loc = new Vector2d(61, 409);
-		Vector2d ptE_loc = new Vector2d(399, 422);
-		Vector2d ptF_loc = new Vector2d(737, 409);
+		double r = 15 * avgRatio;
+		Vector2d ptA_loc = new Vector2d(61, 69).MultiplyMatrix(ratio);
+		Vector2d ptB_loc = new Vector2d(399, 57).MultiplyMatrix(ratio);
+		Vector2d ptC_loc = new Vector2d(737, 69).MultiplyMatrix(ratio);
+		Vector2d ptD_loc = new Vector2d(61, 409).MultiplyMatrix(ratio);
+		Vector2d ptE_loc = new Vector2d(399, 422).MultiplyMatrix(ratio);
+		Vector2d ptF_loc = new Vector2d(737, 409).MultiplyMatrix(ratio);
 
 		Vector<Pot> tablePots = new Vector<Pot>();
 		tablePots.add(new Pot(ptA_loc, 0f, r, Color.BLACK));
@@ -141,42 +146,42 @@ public class ShnoodIFactory {
 		return tablePots;
 	}
 
-	private static Vector<Wall> initializeGameWalls() {
+	private static Vector<Wall> initializeGameWalls(Vector2d ratio) {
 		// A
-		Vector2d ptA_p1 = new Vector2d(64, 98);
-		Vector2d ptA_p2 = new Vector2d(47, 76);
-		Vector2d ptA_p3 = new Vector2d(68, 55);
-		Vector2d ptA_p4 = new Vector2d(88, 72);
+		Vector2d ptA_p1 = new Vector2d(64, 98).MultiplyMatrix(ratio);
+		Vector2d ptA_p2 = new Vector2d(47, 76).MultiplyMatrix(ratio);
+		Vector2d ptA_p3 = new Vector2d(68, 55).MultiplyMatrix(ratio);
+		Vector2d ptA_p4 = new Vector2d(88, 72).MultiplyMatrix(ratio);
 
 		// B
-		Vector2d ptB_p1 = new Vector2d(380, 72);
-		Vector2d ptB_p2 = new Vector2d(384, 51);
-		Vector2d ptB_p3 = new Vector2d(414, 51);
-		Vector2d ptB_p4 = new Vector2d(418, 73);
+		Vector2d ptB_p1 = new Vector2d(380, 72).MultiplyMatrix(ratio);
+		Vector2d ptB_p2 = new Vector2d(384, 51).MultiplyMatrix(ratio);
+		Vector2d ptB_p3 = new Vector2d(414, 51).MultiplyMatrix(ratio);
+		Vector2d ptB_p4 = new Vector2d(418, 73).MultiplyMatrix(ratio);
 
 		// C
-		Vector2d ptC_p1 = new Vector2d(709, 73);
-		Vector2d ptC_p2 = new Vector2d(730, 55);
-		Vector2d ptC_p3 = new Vector2d(752, 74);
-		Vector2d ptC_p4 = new Vector2d(734, 97);
+		Vector2d ptC_p1 = new Vector2d(709, 73).MultiplyMatrix(ratio);
+		Vector2d ptC_p2 = new Vector2d(730, 55).MultiplyMatrix(ratio);
+		Vector2d ptC_p3 = new Vector2d(752, 74).MultiplyMatrix(ratio);
+		Vector2d ptC_p4 = new Vector2d(734, 97).MultiplyMatrix(ratio);
 
 		// D
-		Vector2d ptD_p1 = new Vector2d(734, 383);
-		Vector2d ptD_p2 = new Vector2d(751, 402);
-		Vector2d ptD_p3 = new Vector2d(731, 424);
-		Vector2d ptD_p4 = new Vector2d(709, 407);
+		Vector2d ptD_p1 = new Vector2d(734, 383).MultiplyMatrix(ratio);
+		Vector2d ptD_p2 = new Vector2d(751, 402).MultiplyMatrix(ratio);
+		Vector2d ptD_p3 = new Vector2d(731, 424).MultiplyMatrix(ratio);
+		Vector2d ptD_p4 = new Vector2d(709, 407).MultiplyMatrix(ratio);
 
 		// E
-		Vector2d ptE_p1 = new Vector2d(418, 407);
-		Vector2d ptE_p2 = new Vector2d(414, 427);
-		Vector2d ptE_p3 = new Vector2d(384, 427);
-		Vector2d ptE_p4 = new Vector2d(380, 407);
+		Vector2d ptE_p1 = new Vector2d(418, 407).MultiplyMatrix(ratio);
+		Vector2d ptE_p2 = new Vector2d(414, 427).MultiplyMatrix(ratio);
+		Vector2d ptE_p3 = new Vector2d(384, 427).MultiplyMatrix(ratio);
+		Vector2d ptE_p4 = new Vector2d(380, 407).MultiplyMatrix(ratio);
 
 		// F
-		Vector2d ptF_p1 = new Vector2d(89, 407);
-		Vector2d ptF_p2 = new Vector2d(68, 423);
-		Vector2d ptF_p3 = new Vector2d(47, 402);
-		Vector2d ptF_p4 = new Vector2d(64, 383);
+		Vector2d ptF_p1 = new Vector2d(89, 407).MultiplyMatrix(ratio);
+		Vector2d ptF_p2 = new Vector2d(68, 423).MultiplyMatrix(ratio);
+		Vector2d ptF_p3 = new Vector2d(47, 402).MultiplyMatrix(ratio);
+		Vector2d ptF_p4 = new Vector2d(64, 383).MultiplyMatrix(ratio);
 
 		Vector<Vector2d> poligon = new Vector<Vector2d>();
 		poligon.add(ptA_p1);
@@ -214,17 +219,17 @@ public class ShnoodIFactory {
 		return tableWalls;
 	}
 
-	private static Vector<Ball> initializeGameBalls(int rackSize, int ballSize,
-			int unifieldstartHP, ShnoodIGame game) {
+	private static Vector<Ball> initializeGameBalls(int rackSize, double scaledBallSize,
+			int unifieldstartHP, ShnoodIGame game, Vector2d ratio) {
 		// init game balls
 
-		Vector2d cuePosition = new Vector2d(148, 239);
-		Vector2d p1RackPosition = new Vector2d(567, 155);
-		Vector2d p2RackPosition = new Vector2d(567, 324);
+		Vector2d cuePosition = new Vector2d(148, 239).MultiplyMatrix(ratio);
+		Vector2d p1RackPosition = new Vector2d(567, 155).MultiplyMatrix(ratio);
+		Vector2d p2RackPosition = new Vector2d(567, 324).MultiplyMatrix(ratio);
 
 		Vector<Ball> balls = new Vector<Ball>();
 
-		Ball cue = ShnoodIFactory.CreateBallSet_Single(ballSize,
+		Ball cue = ShnoodIFactory.CreateBallSet_Single(scaledBallSize,
 				unifieldstartHP, cuePosition.getPointF(), Color.WHITE);
 		balls.add(0, cue);
 
@@ -232,12 +237,12 @@ public class ShnoodIFactory {
 		Player p2 = (Player) game.turnQueue.turn.toArray()[1];
 
 		Vector<Ball> player1NBalls = ShnoodIFactory.CreateBallSet_Snooker(
-				rackSize, ballSize, unifieldstartHP, p1RackPosition, p1.Color,
+				rackSize, scaledBallSize, unifieldstartHP, p1RackPosition, p1.Color,
 				Math.PI / 2f);
 		p1.OwnedBalls = player1NBalls;
 
 		Vector<Ball> player2NBalls = ShnoodIFactory.CreateBallSet_Snooker(
-				rackSize, ballSize, unifieldstartHP, p2RackPosition, p2.Color,
+				rackSize, scaledBallSize, unifieldstartHP, p2RackPosition, p2.Color,
 				Math.PI / 2f);
 		p2.OwnedBalls = player2NBalls;
 

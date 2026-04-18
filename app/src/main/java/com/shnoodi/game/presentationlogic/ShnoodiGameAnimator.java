@@ -38,15 +38,20 @@ public class ShnoodiGameAnimator implements IEventListenerPlaySound{
 
 		SoundHandler = new ShnoodIHandlerSoundPool(context, audioManager, new int[] { R.raw.pool_ball_hit_light , R.raw.pool_ball_hit_hard , R.raw.sound_poolshot_hifi});
 
+		Vector2d surfaceSize = new Vector2d(width, height);
+		double avgRatio = (surfaceSize.X / com.shnoodi.game.common.constants.Values.referenceSurfaceSize.X
+				+ surfaceSize.Y / com.shnoodi.game.common.constants.Values.referenceSurfaceSize.Y) / 2.0;
+		com.shnoodi.game.common.constants.Values.cueSpeedHintLength = (float)(67f * avgRatio);
+
 		if (game == null) {
 			this.game = ShnoodIFactory.initializeGameLogicObject(com.shnoodi.game.common.constants.Values.initialHealthPointsPerBall, com.shnoodi.game.common.constants.Values.friction, this);
-			
+
 			if (mOptions.SelectedGameMode == GameMode.Single)
-				game = ShnoodIFactory.initializeGameObjects1Player(mOptions.rackSize, mOptions.ballSize, com.shnoodi.game.common.constants.Values.initialHealthPointsPerBall, mOptions.P1Name, game);
+				game = ShnoodIFactory.initializeGameObjects1Player(mOptions.rackSize, mOptions.ballSize, com.shnoodi.game.common.constants.Values.initialHealthPointsPerBall, mOptions.P1Name, surfaceSize, game);
 			else if (mOptions.SelectedGameMode == GameMode.Multi)
-				game = ShnoodIFactory.initializeGameObjects2Players(mOptions.rackSize, mOptions.ballSize, com.shnoodi.game.common.constants.Values.initialHealthPointsPerBall, mOptions.P1Name, mOptions.P2Name, game);
+				game = ShnoodIFactory.initializeGameObjects2Players(mOptions.rackSize, mOptions.ballSize, com.shnoodi.game.common.constants.Values.initialHealthPointsPerBall, mOptions.P1Name, mOptions.P2Name, surfaceSize, game);
 			else if (mOptions.SelectedGameMode == GameMode.ShnoodI)
-				game = ShnoodIFactory.initializeGameObjectsShnoodI(mOptions.rackSize, mOptions.ballSize, com.shnoodi.game.common.constants.Values.initialHealthPointsPerBall, "ShnoodI", game);
+				game = ShnoodIFactory.initializeGameObjectsShnoodI(mOptions.rackSize, mOptions.ballSize, com.shnoodi.game.common.constants.Values.initialHealthPointsPerBall, "ShnoodI", surfaceSize, game);
 		}
 		
 		gameRenderer = new ShnoodiGameRenderer(gl, context, width, height, game);

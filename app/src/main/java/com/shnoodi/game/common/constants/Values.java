@@ -1,6 +1,11 @@
 package com.shnoodi.game.common.constants;
 
+import com.shnoodi.game.common.geometry.Vector2d;
+
 public class Values {
+
+	/* Reference resolution all hardcoded game-world coordinates are defined in */
+	public static final Vector2d referenceSurfaceSize = new Vector2d(800, 480);
 	/* A nano (10e-9) scale unit */
 	public static double NANO_EPSILON = 0.000000001;
 
