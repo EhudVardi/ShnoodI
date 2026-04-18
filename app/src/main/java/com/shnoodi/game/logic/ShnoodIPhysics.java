@@ -141,9 +141,8 @@ public class ShnoodIPhysics {
 
 		for (Integer k = 0; k < walls.size(); k++) {
 			Wall w = walls.get(k);
-			Vector2d P1P2n = Vector2d.Sub(w.P2, w.P1).Normal();
-
 			if (MovingToWall(b, w)) {
+				Vector2d P1P2n = Vector2d.Sub(w.P2, w.P1).Normal();
 				// calculate time to hit with any wall left side method 2
 				double xxc = b.Location.X;
 				double yyc = b.Location.Y;
@@ -198,7 +197,7 @@ public class ShnoodIPhysics {
 	// / <returns></returns>
 	public static CollisionTimeAndIndex GetClosestBallIndexAndTTC(Ball b,
 			Vector<Ball> bd) {
-		double A, B, C, D, DISC;
+		double A, B, D, DISC;
 		int closestBallIndex = -1;
 		double tttMinWithBall = Integer.MAX_VALUE;
 
@@ -223,15 +222,12 @@ public class ShnoodIPhysics {
 							+ Functions.pow2(vy2);
 					B = -x1 * vx1 - y1 * vy1 + vx1 * x2 + vy1 * y2 + x1 * vx2
 							- x2 * vx2 + y1 * vy2 - y2 * vy2;
-					C = Functions.pow2(vx1) + Functions.pow2(vy1) - 2 * vx1
-							* vx2 + Functions.pow2(vx2) - 2 * vy1 * vy2
-							+ Functions.pow2(vy2);
 					D = Functions.pow2(x1) + Functions.pow2(y1)
 							- Functions.pow2(r1) - 2 * x1 * x2
 							+ Functions.pow2(x2) - 2 * y1 * y2
 							+ Functions.pow2(y2) - 2 * r1 * r2
 							- Functions.pow2(r2);
-					DISC = Functions.pow2(-2 * B) - 4 * C * D;
+					DISC = Functions.pow2(-2 * B) - 4 * A * D;
 
 					/*
 					 * If the discriminent if non negative, a collision will
@@ -240,8 +236,9 @@ public class ShnoodIPhysics {
 					 * that has occurd earlier * than the previous one.
 					 */
 					if (DISC >= 0) {
-						double minTemp = Math.min((2 * B - Math.sqrt(DISC))
-								/ (2 * A), (2 * B + Math.sqrt(DISC)) / (2 * A));
+						double sqrtDisc = Math.sqrt(DISC);
+						double minTemp = Math.min((2 * B - sqrtDisc)
+								/ (2 * A), (2 * B + sqrtDisc) / (2 * A));
 						if (tttMinWithBall > minTemp) {
 							tttMinWithBall = minTemp;
 							closestBallIndex = j;
