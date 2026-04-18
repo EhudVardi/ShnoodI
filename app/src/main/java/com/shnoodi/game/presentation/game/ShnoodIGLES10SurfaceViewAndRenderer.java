@@ -27,6 +27,7 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView
 		this.mOptions = options;
 		this.mAudioManager = audioManager;
 
+		setEGLContextClientVersion(2);
 		setRenderer(this);
 		setRenderMode(GLSurfaceView.RENDERMODE_WHEN_DIRTY);
 

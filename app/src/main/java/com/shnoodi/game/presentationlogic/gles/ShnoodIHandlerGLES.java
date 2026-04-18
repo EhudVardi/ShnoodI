@@ -8,206 +8,199 @@ import com.shnoodi.game.common.geometry.Vector2d;
 import com.shnoodi.game.R;
 import android.content.Context;
 import android.graphics.Color;
-import android.opengl.GLU;
+import android.opengl.GLES20;
+import android.opengl.Matrix;
 
 public class ShnoodIHandlerGLES {
-	/* background color */
-	public int backgroundColor = Color.rgb(5, 5, 5);
-	/* drawables special */
-	public TexFont font;
-	/* drawables shapes */
-	public Quad quad;
+    public int backgroundColor = Color.rgb(5, 5, 5);
+    public TexFont font;
+    public Quad quad;
 
-	/* textures */
-	public Texture texIDCirclePlane;
-	public Texture texIDHollowThickerBallPlane;
-	public Texture texIDQuadPlane;
-	public Texture texIDButtonArrowPlane;
-	public Texture texIDILoveYouShani;
-	public Texture texIDGameLayout;
+    public Texture texIDCirclePlane;
+    public Texture texIDHollowThickerBallPlane;
+    public Texture texIDQuadPlane;
+    public Texture texIDButtonArrowPlane;
+    public Texture texIDILoveYouShani;
+    public Texture texIDGameLayout;
 
-	public ShnoodIHandlerGLES(GL10 gl, Context context) {
-		initGLESSettings(gl);
-		initTextures(gl, context);
-		initTexFont(gl, context);
-		initDrawableShapes();
-	}
+    private ShaderProgram quadProgram;
+    private ShaderProgram fontProgram;
 
-	public void initTexFont(GL10 gl, Context context) {
-		// init font
-		font = new TexFont(context, gl);
-		// Load font file from Assets
-		try {
-			// Note, this is an 8bit BFF file and will be used as alpha channel
-			// only
-			font.LoadFont("Arial-alpha.bff", gl); // "Arial-alpha.bff"
-													// "Brush Script MT Italic.bff"
-													// "Brush Script MT Italic2.bff"
-													// "Colonna MT.bff"
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
-	}
-	public void initTextures(GL10 gl, Context context) {
+    // Orthographic projection stored at setViewOrthagonal time, reused each draw.
+    private final float[] orthoMatrix = new float[16];
+    // Scratch matrices for per-draw MVP construction.
+    private final float[] modelMatrix = new float[16];
+    private final float[] mvpMatrix   = new float[16];
 
-		// Loading textures
-		texIDCirclePlane = TextureLoader.loadTexture(
-				gl, context, R.drawable.texture_circle_white_300x300);
-		texIDHollowThickerBallPlane = TextureLoader.loadTexture(
-				gl, context, R.drawable.texture_thick_hollow_circle_white_300x300);
-		texIDQuadPlane = TextureLoader.loadTexture(
-				gl, context, R.drawable.background_white);
-		texIDButtonArrowPlane = TextureLoader.loadTexture(
-				gl, context, R.drawable.button_arrow);
-		texIDILoveYouShani = TextureLoader.loadTexture(
-				gl, context, R.drawable.i_love_u_shani_flip_h);
-		texIDGameLayout = TextureLoader.loadTexture(
-				gl, context, R.drawable.game_background_table_image_800x480_wood_table_shnoodi);
-	}
-	public void initGLESSettings(GL10 gl) {
-		gl.glDisable(GL10.GL_DITHER);
-		gl.glHint(GL10.GL_PERSPECTIVE_CORRECTION_HINT, GL10.GL_FASTEST);
-		gl.glClearColor(.0f, .0f, .0f, 1);
-		gl.glShadeModel(GL10.GL_SMOOTH);
-		gl.glDisable(GL10.GL_DEPTH_TEST);
-		gl.glEnable(GL10.GL_TEXTURE_2D);
+    public ShnoodIHandlerGLES(GL10 gl, Context context) {
+        initGLESSettings();
+        initTextures(gl, context);
+        initShaders();
+        initTexFont(gl, context);
+        initDrawableShapes();
+    }
 
-		// gl.glDisable(GL10.GL_CULL_FACE);
-		gl.glEnable(GL10.GL_CULL_FACE);
+    public void initGLESSettings() {
+        GLES20.glClearColor(0f, 0f, 0f, 1f);
+        GLES20.glDisable(GLES20.GL_DEPTH_TEST);
+        GLES20.glEnable(GLES20.GL_CULL_FACE);
+        GLES20.glFrontFace(GLES20.GL_CW);
+        GLES20.glCullFace(GLES20.GL_BACK);
+    }
 
-		gl.glFrontFace(GL10.GL_CW);
-		gl.glCullFace(GL10.GL_CCW);
-	}
-	public void initDrawableShapes() {
-		quad = new Quad();
-	}
+    // Keep old signature for callers that pass gl — parameter is ignored.
+    public void initGLESSettings(GL10 gl) {
+        initGLESSettings();
+    }
 
-	public void setViewOrthagonal(GL10 gl, int width, int height) {
-		gl.glViewport(0, 0, width, height);
+    private void initShaders() {
+        quadProgram = new ShaderProgram(ShaderProgram.VERT_SRC, ShaderProgram.FRAG_QUAD_SRC);
+        fontProgram = new ShaderProgram(ShaderProgram.VERT_SRC, ShaderProgram.FRAG_FONT_SRC);
+    }
 
-		// Select and reset the projection matrix
-		gl.glMatrixMode(GL10.GL_PROJECTION);
-		gl.glLoadIdentity();
+    public void initTexFont(GL10 gl, Context context) {
+        font = new TexFont(context, gl);
+        try {
+            font.LoadFont("Arial-alpha.bff", gl);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        font.setRenderingContext(fontProgram, orthoMatrix, quad != null ? quad : new Quad());
+    }
 
-		// We're using an ortho view for now
-		gl.glOrthof(0.0f, (float) width, 0.0f, (float) height, -1.0f, 100.0f); // normal
-																				// axis
-		// gl.glOrthof(0.0f, (float)width, (float)height, 0.0f, -1.0f, 100.0f);
-		// //reversed y axis
-		// gl.glOrthof(-1, 1, -1 / ratio, 1 / ratio, 0.01f, 100.0f);
+    public void initTextures(GL10 gl, Context context) {
+        texIDCirclePlane = TextureLoader.loadTexture(gl, context,
+                R.drawable.texture_circle_white_300x300);
+        texIDHollowThickerBallPlane = TextureLoader.loadTexture(gl, context,
+                R.drawable.texture_thick_hollow_circle_white_300x300);
+        texIDQuadPlane = TextureLoader.loadTexture(gl, context,
+                R.drawable.background_white);
+        texIDButtonArrowPlane = TextureLoader.loadTexture(gl, context,
+                R.drawable.button_arrow);
+        texIDILoveYouShani = TextureLoader.loadTexture(gl, context,
+                R.drawable.i_love_u_shani_flip_h);
+        texIDGameLayout = TextureLoader.loadTexture(gl, context,
+                R.drawable.game_background_table_image_800x480_wood_table_shnoodi);
+    }
 
-		// Select and reset the modelview matrix
-		gl.glMatrixMode(GL10.GL_MODELVIEW);
-		gl.glLoadIdentity();
+    public void initDrawableShapes() {
+        quad = new Quad();
+        // Update font's quad reference now that quad is created.
+        if (font != null) {
+            font.setRenderingContext(fontProgram, orthoMatrix, quad);
+        }
+    }
 
-	}
+    public void setViewOrthagonal(GL10 gl, int width, int height) {
+        GLES20.glViewport(0, 0, width, height);
+        Matrix.orthoM(orthoMatrix, 0, 0f, (float) width, 0f, (float) height, -1f, 100f);
+    }
 
-	public void setViewPerspective(GL10 gl, int width, int height) {
-		gl.glMatrixMode(GL10.GL_PROJECTION);
-		float size = .01f * (float) Math.tan(Math.toRadians(45.0) / 2);
-		float ratio = width / height;
+    // Dead-code path — perspective is not used by the game.
+    public void setViewPerspective(GL10 gl, int width, int height) { }
 
-		// perspective:
-		gl.glFrustumf(-size, size, -size / ratio, size / ratio, 100f, -1f);
+    public void gluOrtho2D(GL10 gl, int width, int height) { }
 
-		gl.glViewport(0, 0, (int) width, (int) height);
-		gl.glMatrixMode(GL10.GL_MODELVIEW);
-		gl.glEnable(GL10.GL_DEPTH_TEST);
+    public void gluPerspective(GL10 gl, int width, int height, float near, float far) { }
 
-	}
+    public void gluLookAt(GL10 gl, float positionX, float positionY,
+            float positionZ, float zentrumX, float zentrumY, float zentrumZ,
+            float upX, float upY, float upZ) { }
 
-	/* Sets the projection to the ortho matrix */
-	public void gluOrtho2D(GL10 gl, int width, int height) {
-		GLU.gluOrtho2D(gl, 0, width, 0, height);
-	}
+    public int getFontTextWidth(String text) {
+        return font.GetTextLength(text);
+    }
 
-	/* Sets the projection to the perspective matrix */
-	public void gluPerspective(GL10 gl, int width, int height, float near, float far) {
-		GLU.gluPerspective(gl, 67, width / height, near, far);
-	}
+    public int getFontTextHeight() {
+        return font.GetTextHeight();
+    }
 
-	/* Sets the projection to the model view matrix */
-	public void gluLookAt(GL10 gl, float positionX, float positionY,
-			float positionZ, float zentrumX, float zentrumY, float zentrumZ,
-			float upX, float upY, float upZ) {
+    public void frameInit(GL10 gl) {
+        GLES20.glClearColor(
+                (float) Color.red(backgroundColor)   / 255f,
+                (float) Color.green(backgroundColor) / 255f,
+                (float) Color.blue(backgroundColor)  / 255f,
+                0.7f);
+        GLES20.glClear(GLES20.GL_COLOR_BUFFER_BIT | GLES20.GL_DEPTH_BUFFER_BIT);
+    }
 
-		gl.glMatrixMode(GL10.GL_MODELVIEW);
-		gl.glLoadIdentity();
-		GLU.gluLookAt(gl, positionX, positionY, positionZ, zentrumX, zentrumY,
-				zentrumZ, upX, upY, upZ);
-	}
+    public void drawGLESText(GL10 gl, int x, int y, String text, float scale, int color) {
+        font.SetScale(scale);
+        font.SetCursor(x, y);
+        font.SetPolyColor(
+                (float) Color.red(color)   / 255f,
+                (float) Color.green(color) / 255f,
+                (float) Color.blue(color)  / 255f);
+        font.Print(gl, text);
+        font.SetScale(1.0f);
+    }
 
-	public int getFontTextWidth(String text) {
-		return font.GetTextLength(text);
-	}
+    public void drawGLESQuad(GL10 gl, float x, float y, float width, float height,
+            float angle, int color, Texture texture) {
 
-	public int getFontTextHeight() {
-		return font.GetTextHeight();
-	}
+        // Build model matrix: translate → rotate → scale
+        Matrix.setIdentityM(modelMatrix, 0);
+        Matrix.translateM(modelMatrix, 0, x, y, 0f);
+        Matrix.rotateM(modelMatrix, 0, angle / (float) Math.PI * 180f, 0f, 0f, 1f);
+        Matrix.scaleM(modelMatrix, 0,
+                width  / quad.getDiameter(),
+                height / quad.getDiameter(),
+                1f);
+        Matrix.multiplyMM(mvpMatrix, 0, orthoMatrix, 0, modelMatrix, 0);
 
-	public void frameInit(GL10 gl) {
-		gl.glClear(GL10.GL_COLOR_BUFFER_BIT | GL10.GL_DEPTH_BUFFER_BIT);
-		gl.glClearColor(
-				(float) Color.red(backgroundColor) / 255.0f,
-				(float) Color.green(backgroundColor) / 255.0f,
-				(float) Color.blue(backgroundColor) / 255.0f, 0.7f);
+        quadProgram.use();
+        GLES20.glUniformMatrix4fv(quadProgram.uMVP, 1, false, mvpMatrix, 0);
+        GLES20.glUniform4f(quadProgram.uColor,
+                (float) Color.red(color)   / 255f,
+                (float) Color.green(color) / 255f,
+                (float) Color.blue(color)  / 255f,
+                (float) Color.alpha(color) / 255f);
+        // Full UV coverage for regular quads
+        GLES20.glUniform2f(quadProgram.uUVOffset, 0f, 0f);
+        GLES20.glUniform2f(quadProgram.uUVScale,  1f, 1f);
+        GLES20.glUniform1i(quadProgram.uTexture, 0);
 
-		gl.glMatrixMode(GL10.GL_MODELVIEW);
-		gl.glLoadIdentity();
-	}
+        GLES20.glActiveTexture(GLES20.GL_TEXTURE0);
+        GLES20.glBindTexture(GLES20.GL_TEXTURE_2D, texture.texID);
 
-	public void drawGLESText(GL10 gl, int x, int y, String text, float scale, int color) {
+        quad.draw(gl);
+    }
 
-		font.SetScale(scale);
-		font.SetCursor(x, y);
-		font.SetPolyColor((float) Color.red(color) / 255.0f,
-				(float) Color.green(color) / 255.0f,
-				(float) Color.blue(color) / 255.0f);
-		font.Print(gl, text);
-		font.SetScale(1.0f);
-	}
+    public void drawGLESLine_UsingQuadTex(GL10 gl, Vector2d p1, Vector2d p2,
+            float width, int color) {
+        float x = (float) ((p1.X + p2.X) / 2f);
+        float y = (float) ((p1.Y + p2.Y) / 2f);
+        float angle = (float) Math.atan2(p1.Y - p2.Y, p1.X - p2.X);
+        float lineLength = (float) Math.sqrt(
+                Math.pow(p1.X - p2.X, 2) + Math.pow(p1.Y - p2.Y, 2));
+        drawGLESQuad(gl, x, y, lineLength, width, angle, color, texIDQuadPlane);
+    }
 
-	public void drawGLESQuad(GL10 gl, float x, float y, float width, float height, float angle, int color, Texture texture) {
+    public void drawGLESCircle_UsingQuadTex(GL10 gl, Vector2d loc, float r,
+            int color, Texture texture) {
+        drawGLESQuad(gl, (float) loc.X, (float) loc.Y, r * 2f, r * 2f, 0f, color, texture);
+    }
 
-		gl.glLoadIdentity();
-		gl.glBindTexture(GL10.GL_TEXTURE_2D, texture.texID);
-		gl.glTranslatef(x, y, 0.0f);
-		gl.glRotatef(angle / (float) Math.PI * 180f, 0.0f, 0.0f, 1.f);
-		gl.glScalef(width / quad.getDiameter(), height / quad.getDiameter(), 1.0f);
-		gl.glColor4f((float) Color.red(color) / 255.0f,
-				(float) Color.green(color) / 255.0f,
-				(float) Color.blue(color) / 255.0f,
-				(float) Color.alpha(color) / 255.0f);
-
-		quad.draw(gl);
-	}
-
-	public void drawGLESLine_UsingQuadTex(GL10 gl, Vector2d p1, Vector2d p2, float width, int color) {
-		float x = (float) ((p1.X + p2.X) / 2f);
-		float y = (float) ((p1.Y + p2.Y) / 2f);
-		float angle = (float) Math.atan2(p1.Y - p2.Y, p1.X - p2.X); // note: Math.atan2() produces angle in degrees! i expected it to be in radians
-		float lineLength = (float) Math.sqrt(Math.pow(p1.X - p2.X, 2)
-				+ Math.pow(p1.Y - p2.Y, 2));
-
-		drawGLESQuad(gl, x, y, lineLength, width, angle, color, texIDQuadPlane);
-	}
-
-	public void drawGLESCircle_UsingQuadTex(GL10 gl, Vector2d loc, float r, int color, Texture texture) {
-		drawGLESQuad(gl, (float) loc.X, (float) loc.Y, r * 2f, r * 2f, 0f, color, texture);
-	}
-
-	public void drawGLESArrow_UsingLine(GL10 gl, Vector2d p1, Vector2d p2, float width, int color, 
-			float tipSize, Boolean ratioToLength, double arrowTipOpenAngle) {
-		drawGLESLine_UsingQuadTex(gl, p1, p2, width, color);// draw main line
-		if (ratioToLength) {
-			Vector2d tipTemplate = Vector2d.Sub(p2, p1).Scale(tipSize).RotateLeft(Math.PI);
-			drawGLESLine_UsingQuadTex(gl, p2, Vector2d.Add(p2, Vector2d.RotateLeft(tipTemplate, arrowTipOpenAngle)), width, color); // draw left tip
-			drawGLESLine_UsingQuadTex(gl, p2, Vector2d.Add(p2, Vector2d.RotateRight(tipTemplate, arrowTipOpenAngle)), width, color); // draw right tip
-		} 
-		else {
-			Vector2d tipTemplate = Vector2d.Sub(p2, p1).Normal().Scale(tipSize).RotateLeft(Math.PI);
-			drawGLESLine_UsingQuadTex(gl, p2, Vector2d.Add(p2, Vector2d.RotateLeft(tipTemplate, arrowTipOpenAngle)), width, color); // draw left tip
-			drawGLESLine_UsingQuadTex(gl, p2, Vector2d.Add(p2, Vector2d.RotateRight(tipTemplate, arrowTipOpenAngle)), width, color); // draw right tip
-		}
-	}
+    public void drawGLESArrow_UsingLine(GL10 gl, Vector2d p1, Vector2d p2,
+            float width, int color, float tipSize, Boolean ratioToLength,
+            double arrowTipOpenAngle) {
+        drawGLESLine_UsingQuadTex(gl, p1, p2, width, color);
+        if (ratioToLength) {
+            Vector2d tipTemplate = Vector2d.Sub(p2, p1).Scale(tipSize).RotateLeft(Math.PI);
+            drawGLESLine_UsingQuadTex(gl, p2,
+                    Vector2d.Add(p2, Vector2d.RotateLeft(tipTemplate, arrowTipOpenAngle)),
+                    width, color);
+            drawGLESLine_UsingQuadTex(gl, p2,
+                    Vector2d.Add(p2, Vector2d.RotateRight(tipTemplate, arrowTipOpenAngle)),
+                    width, color);
+        } else {
+            Vector2d tipTemplate = Vector2d.Sub(p2, p1).Normal().Scale(tipSize).RotateLeft(Math.PI);
+            drawGLESLine_UsingQuadTex(gl, p2,
+                    Vector2d.Add(p2, Vector2d.RotateLeft(tipTemplate, arrowTipOpenAngle)),
+                    width, color);
+            drawGLESLine_UsingQuadTex(gl, p2,
+                    Vector2d.Add(p2, Vector2d.RotateRight(tipTemplate, arrowTipOpenAngle)),
+                    width, color);
+        }
+    }
 }
