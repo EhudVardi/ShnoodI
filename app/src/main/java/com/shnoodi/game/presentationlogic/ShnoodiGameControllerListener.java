@@ -27,7 +27,7 @@ import com.shnoodi.game.presentationlogic.uielements.GameControllerTree;
 import android.graphics.Color;
 import android.view.MotionEvent;
 
-public class ShnoodiGameControllerListener {
+public class ShnoodiGameControllerListener implements ITouchController {
 
 	//game input listener
 	private GameControllerButton buttonRotateSlowLeft;

@@ -121,4 +121,15 @@ public class GameController extends UILayer implements ITouchInput {
 		releaseButtonBus.publish(new EventClassGameController(this, this),
 				IEventListenerReleaseButton::handleReleaseButton);
 	}
+
+	// Test helpers — invoke event directly without MotionEvent
+	void simulatePress() {
+		PressButton();
+		fireEvent_PressButton();
+	}
+
+	void simulateRelease() {
+		ReleaseButton();
+		fireEvent_ReleaseButton();
+	}
 }

@@ -28,12 +28,13 @@ public class ShnoodIPhysics {
 		col.resetCollision();
 
 		for (Integer i = 0; i < bd.size(); i++) {
-			CollisionTimeAndIndex colWithBall = GetClosestBallIndexAndTTC(
-					bd.get(i), bd);
-			CollisionTimeAndIndex colWithWall = GetClosestWallIndexAndTTC(
-					bd.get(i), walls);
-			CollisionTimeAndIndex colWithWallTip = GetClosestWallTipIndexAndTTC(
-					bd.get(i), walls);
+			Ball b = bd.get(i);
+			double vx = b.Speed.X, vy = b.Speed.Y;
+			if (vx * vx + vy * vy < Values.speedLowThreshold * Values.speedLowThreshold) continue;
+
+			CollisionTimeAndIndex colWithBall    = GetClosestBallIndexAndTTC(b, bd);
+			CollisionTimeAndIndex colWithWall    = GetClosestWallIndexAndTTC(b, walls);
+			CollisionTimeAndIndex colWithWallTip = GetClosestWallTipIndexAndTTC(b, walls);
 
 			double minTotal = Math.min(
 					Math.min(colWithBall.TTC, colWithWall.TTC),

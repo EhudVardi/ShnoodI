@@ -69,14 +69,12 @@ public class ShnoodIHandlerGLES {
     }
 
     public void initTextures(GL10 gl, Context context) {
-        texIDCirclePlane = TextureLoader.loadTexture(gl, context,
-                R.drawable.texture_circle_white_300x300);
-        texIDHollowThickerBallPlane = TextureLoader.loadTexture(gl, context,
-                R.drawable.texture_thick_hollow_circle_white_300x300);
-        texIDQuadPlane = TextureLoader.loadTexture(gl, context,
-                R.drawable.background_white);
-        texIDButtonArrowPlane = TextureLoader.loadTexture(gl, context,
-                R.drawable.button_arrow);
+        TextureAtlas atlas = new TextureAtlas(gl, context);
+        texIDCirclePlane            = atlas.circle;
+        texIDHollowThickerBallPlane = atlas.ring;
+        texIDQuadPlane              = atlas.white;
+        texIDButtonArrowPlane       = atlas.arrow;
+        // Full-screen images not atlased — too large, drawn once each
         texIDILoveYouShani = TextureLoader.loadTexture(gl, context,
                 R.drawable.i_love_u_shani_flip_h);
         texIDGameLayout = TextureLoader.loadTexture(gl, context,
@@ -155,9 +153,8 @@ public class ShnoodIHandlerGLES {
                 (float) Color.green(color) / 255f,
                 (float) Color.blue(color)  / 255f,
                 (float) Color.alpha(color) / 255f);
-        // Full UV coverage for regular quads
-        GLES20.glUniform2f(quadProgram.uUVOffset, 0f, 0f);
-        GLES20.glUniform2f(quadProgram.uUVScale,  1f, 1f);
+        GLES20.glUniform2f(quadProgram.uUVOffset, texture.region.uOffset, texture.region.vOffset);
+        GLES20.glUniform2f(quadProgram.uUVScale,  texture.region.uScale,  texture.region.vScale);
         GLES20.glUniform1i(quadProgram.uTexture, 0);
 
         GLES20.glActiveTexture(GLES20.GL_TEXTURE0);
