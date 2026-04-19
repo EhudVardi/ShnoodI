@@ -29,7 +29,7 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView
 
 		setEGLContextClientVersion(2);
 		setRenderer(this);
-		setRenderMode(GLSurfaceView.RENDERMODE_WHEN_DIRTY);
+		setRenderMode(GLSurfaceView.RENDERMODE_CONTINUOUSLY);
 
 		gameAnimator = new ShnoodiGameAnimator();
 	}
@@ -45,8 +45,6 @@ public class ShnoodIGLES10SurfaceViewAndRenderer extends GLSurfaceView
 
 	public void onDrawFrame(GL10 gl) {
 		gameAnimator.gameMainLoop_syncToOneFrame(gl);
-
-		this.requestRender();
 	}
 
 	@Override

@@ -89,15 +89,14 @@ public class ShnoodiGameAnimator implements IEventListenerPlaySound{
 
 
 	public void gameMainLoop_syncToOneFrame(GL10 gl) {
-		////main loop
 		double elapsed = System.nanoTime() - LastRenderTimeStamp;
-		double frameTime = 1.0 / (fps * com.shnoodi.game.common.constants.Values.NANO_EPSILON) ;
-		if (elapsed > frameTime)
-		{
+		double frameTime = 1.0 / (fps * com.shnoodi.game.common.constants.Values.NANO_EPSILON);
+		if (elapsed > frameTime) {
 			game.DoSingleGameFrameLoop(mOptions);
-			gameRenderer.renderScene(gl, game); LastRenderTimeStamp = System.nanoTime();
 			gameControllerInputListener.controllersGameMainLoopResponse(game);
+			LastRenderTimeStamp = System.nanoTime();
 		}
+		gameRenderer.renderScene(gl, game);
 	}
 
 	public void gameTouchInput(MotionEvent e) {
