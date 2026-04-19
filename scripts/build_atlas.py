@@ -49,7 +49,9 @@ x = 0
 for name, img in imgs:
     atlas.paste(img, (x, 0))
     u0 = x / atlas_w
-    v0 = 0.0
+    # vOffset accounts for TextureLoader's vertical flip: images are placed at
+    # y=0 (top) but the flip moves them to the bottom of GPU texture space.
+    v0 = (atlas_h - img.height) / atlas_h
     us = img.width  / atlas_w
     vs = img.height / atlas_h
     print(f"    private static final float[] R_{name} = "
